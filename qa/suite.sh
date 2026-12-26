@@ -19,7 +19,7 @@ run_test() {
 }
 run_test chronicle
 run_test tower slow
-for t in contracts equipment skills grimoire_test saga_test simme_test domain_test legion_test pacts_test arts_test academy_test classes_test berufe_test lives_test interiors_qa wohnen rosen spur mirror_test grove_test portrait_test outfit_test nav; do
+for t in contracts equipment skills grimoire_test saga_test moped_test domain_test legion_test pacts_test arts_test academy_test classes_test berufe_test lives_test interiors_qa wohnen rosen spur mirror_test grove_test portrait_test outfit_test nav; do
   export XDG_DATA_HOME="$temp/$t"
   mkdir -p "$XDG_DATA_HOME"
   run_test "$t"

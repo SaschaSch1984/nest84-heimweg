@@ -187,7 +187,7 @@ func run():
 	await click("saga:iron:pick:1")
 	check(g.saga.forge.pick==1,"Rudelring")
 	await click("saga:page:1")
-	check(g.menu=="simme","Karl")
+	check(g.menu=="moped","Karl")
 	await key(KEY_ESCAPE)
 	g.show_screen("")
 	await key(KEY_F9)

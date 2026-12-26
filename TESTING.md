@@ -1,4 +1,4 @@
-# Verification for 0.7.5
+# Verification for 0.7.6
 
 The release used Godot 4.8 Standard stable on Linux x86-64. The test scripts use simulated inputs, fast-forwarded time, supplied materials and prepared characters to cover late unlocks. They do not measure how long a normal playthrough takes.
 
@@ -17,12 +17,12 @@ The test runner creates an isolated temporary user data directory and deletes it
 XDG_DATA_HOME="$(mktemp -d)" HEIM_TEST_UI_ONLY=1 godot --path game --script "$PWD/qa/input.gd"
 ```
 
-To test migration with the optional tool, open a fresh shell in this folder, export a new temporary XDG_DATA_HOME under /tmp, then run the following command twice in that shell. Use the absolute path to the old 0.6.5 pack first and the new 0.7.5 pack second.
+To test migration with the optional tool, open a fresh shell in this folder, export a new temporary XDG_DATA_HOME under /tmp, then run the following command twice in that shell. Use the absolute path to the old 0.6.5 pack first and the new 0.7.6 pack second.
 
 ```bash
 export XDG_DATA_HOME="$(mktemp -d /tmp/heim-migrate.XXXXXXXX)"
 godot --headless --main-pack "/path/to/0.6.5/Heimweg.pck" --script "$PWD/tools/slots_065.gd"
-godot --headless --main-pack "/path/to/0.7.5/Heimweg.pck" --script "$PWD/tools/slots_065.gd"
+godot --headless --main-pack "/path/to/0.7.6/Heimweg.pck" --script "$PWD/tools/slots_065.gd"
 ```
 
 ## Results
@@ -32,7 +32,7 @@ All 25 scripts in the main suite passed after importing a clean copy of the proj
 | Test | Result |
 | --- | --- |
 | saga_test | 244 checks covering names, Theo, pupils, equipment and talents |
-| simme_test | 41 checks covering workshop, ride, patrol and saves |
+| moped_test | 41 checks covering workshop, ride, patrol and saves |
 | legion_test | 314 checks including 212 bonds and a simulated army of 5,040 |
 | domain_test | 80 checks covering pocket world upgrades, buildings and time |
 | nav | 591 successful routes |

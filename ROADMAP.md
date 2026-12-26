@@ -1,10 +1,10 @@
 # Heimweg development roadmap
 
-## Playable alpha 0.7.5
+## Playable alpha 0.7.6
 
-- [x] Integrate the 0.7.5 systems into the original Godot 4.8 project.
+- [x] Integrate the 0.7.6 systems into the original Godot 4.8 project.
 - [x] Verify migration on three 0.6.5 test profiles while keeping old saves intact.
-- [x] Cover the new quest lines, S51, summons, army and item box in automated checks.
+- [x] Cover the new quest lines, moped, summons, army and item box in automated checks.
 - [x] Build both desktop packages and run a graphical smoke test on Linux.
 
 ## Next playtests

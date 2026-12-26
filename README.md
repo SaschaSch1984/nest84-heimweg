@@ -2,21 +2,23 @@
 
 # HEIMWEG · Die erwachende Welt
 
-**Playable alpha 0.7.5 · Godot 4.8 Standard · offline single-player · German**
+**Playable alpha 0.7.6 · Godot 4.8 Standard · offline single-player · German**
 
 You wake up on the road to Aurecanto without a home, a coat of arms or your dog. Take your first job from Mira, look for a trail of paw prints and decide how close to get to the Black Roses. Promotions are optional. If you have a minute, Karl needs help with a carburettor.
 
-![Riding the red S51 into Aurecanto](docs/S51.jpg)
+![Riding the red moped into Aurecanto](docs/Die-Rote.jpg)
 
 ## Download the playable alpha
 
-[Heimweg 0.7.5 · Windows x64, Linux x64 and SHA-256 checksums](https://github.com/SaschaSch1984/nest84-heimweg/releases/tag/v0.7.5)
+[Heimweg 0.7.6 · Windows x64, Linux x64 and SHA-256 checksums](https://github.com/SaschaSch1984/nest84-heimweg/releases/tag/v0.7.6)
 
 Extract the complete ZIP and keep the data pack next to the executable. Launch `Heimweg.exe` on Windows or `./Heimweg.x86_64` on Linux. For Linux archives extracted without execute permissions, run `chmod +x Heimweg.x86_64` in the game folder first. The in-game text and bundled manual are in German.
 
+**Save compatibility** · This patch keeps the 0.7.5 save format, including workshop progress and mileage.
+
 ## First ride
 
-- **F10** opens the workshop. Follow the directions to Karl in the market square. Talk to him with **E**, find Misao and Évariste, then return and repair the S51. Start the engine and follow six markers. Use **F10** outside to mount or dismount.
+- **F10** opens the workshop. Follow the directions to Karl in the market square. Talk to him with **E**, find Misao and Évariste, then return and repair the moped. Start the engine and follow six markers. Use **F10** outside to mount or dismount.
 - **F9** opens the adventure journal. Learn from your companions, send generals on missions or follow a pupil from his first wooden sword to the next generation.
 - **N** picks up Theo's trail after your first guild job. Your dachshund cannot die. His second story begins after the reunion.
 - **F6** opens the Grimoire. Combine 16 classes and 112 specializations. Each summon type shares a named leader. The mist wolf has seven possible evolutions.

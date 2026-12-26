@@ -17,6 +17,6 @@ run --path "game" --script "$root/qa/pacts_test.gd"
 run --path "game" --script "$root/qa/academy_test.gd"
 run --path "game" --script "$root/qa/grimoire_test.gd"
 
-for test in saga_test simme_test domain_test legion_test; do
+for test in saga_test moped_test domain_test legion_test; do
   run --path "game" --script "$root/qa/$test.gd"
 done

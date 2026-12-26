@@ -180,11 +180,11 @@ static func _garage(m,h,x,y):
 	for i in 2:
 		var xx=x+i*537
 		var parked=d.bike if i==0 else d.cart
-		var owned=m.g.simme.owned() if i==0 else m.g.s.carriage or d.cart
+		var owned=m.g.moped.owned() if i==0 else m.g.s.carriage or d.cart
 		h.box(xx,y,523,288,CARD,h.edge,12)
-		h.text(xx+21,y+21,"Rote S51" if i==0 else "Reisekutsche",26,h.white,h.serif)
+		h.text(xx+21,y+21,"Die Rote" if i==0 else "Reisekutsche",26,h.white,h.serif)
 		h.text(xx+21,y+70,"Eingelagert" if parked else "Reisebereit" if owned else "Noch nicht im Besitz",17,h.green if owned else h.gold,h.bold)
-		var msg="Beim Einlagern steht deine Simme in Jarnos Remise. Hole sie hier wieder ab, bevor du im Tal losfährst." if i==0 else "Die Kutsche gehört zum Kutschenpass unter P. Solange sie im Hort steht, entfallen ihre Zeitvorteile."
+		var msg="Beim Einlagern steht dein Moped in Jarnos Remise. Hole es hier wieder ab, bevor du im Tal losfährst." if i==0 else "Die Kutsche gehört zum Kutschenpass unter P. Solange sie im Hort steht, entfallen ihre Zeitvorteile."
 		h.para(xx+21,y+109,msg,473,17,h.sub,24)
 		h.btn(xx+21,y+210,480,56,"Herausholen" if parked else "In die Remise stellen","domain:park:"+str(i) if active and owned else "",1 if active and owned else 0,18)
 	h.btn(x,y+310,523,53,"Zur Sternenremise" if active else "Zum Bauplatz der Sternenremise","domain:walk:9" if active else "domain:pin:9",3,17)

@@ -90,9 +90,9 @@ func actions():
 	ck(s.coins==gold+3,"buy")
 	step("park:0")
 	ck(not d.bike,"bike gated")
-	g.simme.state.stage=5
+	g.moped.state.stage=5
 	step("park:0")
-	ck(d.bike and g.simme.stored() and is_instance_valid(g.simme.parked),"bike parked")
+	ck(d.bike and g.moped.stored() and is_instance_valid(g.moped.parked),"bike parked")
 	s.carriage=true
 	step("park:1")
 	ck(d.cart and not s.carriage,"carriage parked")
@@ -169,7 +169,7 @@ func run():
 	ck(m.estate() and m.crop()==3 and "domthrone" in g.npcs,"reloaded terrain")
 	step("park:0")
 	step("park:1")
-	ck(not g.simme.stored() and g.s.carriage,"vehicle retrieval")
+	ck(not g.moped.stored() and g.s.carriage,"vehicle retrieval")
 	step("exit")
 	ck(g.room=="" and g.a.distance_to(original)<1. and g.s.rank==0,"return to original spot")
 	print("Domain checks ",checks," failures ",failures)

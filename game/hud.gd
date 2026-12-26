@@ -74,7 +74,7 @@ func back():
 		"choose":mirror.start(self,false,true)
 		"licenses":g.show_screen("credits")
 		"roses":g.show_screen("card")
-		"simme":g.simme.back()
+		"moped":g.moped.back()
 		"legion":g.legion.back()
 		"domain":g.domain.back()
 		"saga":g.saga.back()
@@ -142,7 +142,7 @@ func _input(e):
 				KEY_Y:g.academy.open()
 				KEY_F7:g.academy.cast()
 				KEY_F9:g.saga.open()
-				KEY_F10:g.simme.handle()
+				KEY_F10:g.moped.handle()
 				KEY_1:action("art:0")
 				KEY_2:action("art:1")
 				KEY_L:action("chronicle")
@@ -250,9 +250,9 @@ func action(id):
 			g.show_screen("map")
 		"cart":cart.act(id)
 		"academy":g.academy.open()
-		"simme":
-			if id==key:g.simme.open()
-			else:g.simme.act(id)
+		"moped":
+			if id==key:g.moped.open()
+			else:g.moped.act(id)
 		"legion":
 			if id==key:g.legion.open()
 			else:g.legion.act(id)
@@ -480,14 +480,14 @@ func _draw():
 			g.codex.ui.hotbar(self,g.s.compact and not touch)
 			if g.academy.trial():g.academy.overlay(self)
 			g.saga.overlay(self)
-			g.simme.overlay(self)
+			g.moped.overlay(self)
 	elif g.menu not in ["title","load"]:
 		draw_rect(Rect2(Vector2.ZERO,size),Color(.01,.045,.085,.09 if g.menu=="dialog" else .48))
 		match g.menu:
 			"dialog":dialogue()
 			"expeditions":g.contracts.book(self)
 			"jobs":journal()
-			"simme":g.simme.draw(self)
+			"moped":g.moped.draw(self)
 			"legion":g.legion.draw(self)
 			"domain":g.domain.draw(self)
 			"saga":g.saga.draw(self)
@@ -532,7 +532,7 @@ func home():
 	if g.saved:btn(x+3,y+325,355,57,"Neue Reise","again",3)
 	btn(x+3,y+397 if g.saved else y+325,172,54,"Steuerung","help",0,19)
 	btn(x+186,y+397 if g.saved else y+325,172,54,"Beenden","quit",0,19)
-	text(x+4,H-45,"AURECANTO     /     ALPHA  0.7.5",15,sub,bold)
+	text(x+4,H-45,"AURECANTO     /     ALPHA  0.7.6",15,sub,bold)
 	btn(W-pad-148,H-68,148,48,"Mitwirkende","credits",3,16)
 func confirm():
 	var reset=g.menu=="reset"
@@ -801,13 +801,13 @@ func pause():
 		for i in 2:
 			btn(p.x+i*(colw+18),p.y+11,colw,66,row[i][0],row[i][1],1 if row[i][1]=="close" else 0)
 		p.y+=82
-	text(p.x,p.y+24,"%d Min.  ·  0.7.5"%int(g.playtime/60.),17,sub,body,false,179)
+	text(p.x,p.y+24,"%d Min.  ·  0.7.6"%int(g.playtime/60.),17,sub,body,false,179)
 	btn(p.x+183,p.y+16,311,47,"F8    ·    Details "+("an" if g.s.outdoor_detail else "aus")+"   (Außenwelt)","polish",3,16)
 	btn(p.x+506,p.y+16,262,47,"Zeit einstellen   T","time",3,17)
 	btn(p.x+780,p.y+16,274,47,"Spiegel   ·   Aussehen","mirror",3,17)
 func info():
 	var help=g.menu=="help"
-	var p=pane("Steuerung" if help else "Mitwirkende","Aurecanto   /   Prolog   /   Heimweg  0.7.5")
+	var p=pane("Steuerung" if help else "Mitwirkende","Aurecanto   /   Prolog   /   Heimweg  0.7.6")
 	if help:
 		var lines=[
 			["Laufen","W A S D   ·   Umschalt zum Rennen","Pos1  Nordblick"],
@@ -825,7 +825,7 @@ func info():
 			text(p.x+269,y+10,lines[i][1],20,white)
 			text(p.x+782,y+10,lines[i][2],19,sub)
 		text(p.x+3,p.y+421,"N Spur / Theo    ·    H Lebenswege    ·    T Zeit    ·    P Reich    ·    V Reiten    ·    U Ringe    ·    O Itembox",18,gold,bold,false,1054)
-		text(p.x+3,p.y+460,"F6 Grimoire   ·   F5 Leiste   ·   X Klassen   ·   Z Berufe   ·   Y Akademie   ·   F7 Legende   ·   F9 Abenteuer   ·   F10 Simme",18,sub,body,false,1050)
+		text(p.x+3,p.y+460,"F6 Grimoire   ·   F5 Leiste   ·   X Klassen   ·   Z Berufe   ·   Y Akademie   ·   F7 Legende   ·   F9 Abenteuer   ·   F10 Moped",18,sub,body,false,1050)
 	else:
 		var rows=[["Welt & Buchvorlage","Saschas „Die schwarzen Rosen“   /   Stand nach Kapitel 256"],["Spiel und Umsetzung","NEST84 mit ChatGPT   /   3D-Modelle und Welt in Godot"],["Illustration","KI-generiertes Titelbild für Heimweg"],["Technik","Godot 4.8   ·   © Godot Engine contributors, MIT-Lizenz"],["Schriften","Inter und Lora   ·   SIL Open Font License"],["Ausgabe","Eigenständiger Spielprolog mit neu erfundenen Szenen und Stadtplan"]]
 		for i in rows.size():

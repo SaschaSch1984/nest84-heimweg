@@ -3,7 +3,7 @@ extends Node3D
 const HUD=preload("res://hud.gd")
 const Story=preload("res://story.gd")
 const Fight=preload("res://fight.gd")
-var simme=preload("res://simme.gd").new()
+var moped=preload("res://moped.gd").new()
 var legion=preload("res://legion.gd").new()
 var domain=preload("res://domain.gd").new()
 var saga=preload("res://saga.gd").new()
@@ -122,7 +122,7 @@ func _ready():
 	hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	story.g=self
 	battle.g=self
-	for system in [simme,legion,domain,saga,codex,academy,arts,pacts,classes,beruf,trail,lives,company,closet,contracts,atlas,clockwork,inv,quest]:system.g=self
+	for system in [moped,legion,domain,saga,codex,academy,arts,pacts,classes,beruf,trail,lives,company,closet,contracts,atlas,clockwork,inv,quest]:system.g=self
 	Names.merge(atlas.LABELS,true)
 	Names["titan"]="Ewiger Titan"
 	saved=not slots_empty()
@@ -264,7 +264,7 @@ func begin(which:int):
 	lives.init_save()
 	company.init_save()
 	closet.init_save()
-	for mod in [saga,legion,simme,domain]:mod.init_save()
+	for mod in [saga,legion,moped,domain]:mod.init_save()
 	if world:world.visible=true
 	story=Story.new()
 	story.g=self
@@ -284,7 +284,7 @@ func begin(which:int):
 	save_game()
 
 func clear_scene():
-	for mod in [saga,legion,simme,domain]:mod.clear()
+	for mod in [saga,legion,moped,domain]:mod.clear()
 	academy.clear()
 	codex.clear()
 	company.clear_scene()
@@ -338,7 +338,7 @@ func transition(id,at=null,goal="",facing=0.):
 		landscape.stream(a)
 	else:atlas.populate_room()
 	company.spawn()
-	for mod in [domain,legion,simme,saga]:mod.spawn()
+	for mod in [domain,legion,moped,saga]:mod.spawn()
 	polish.set_enabled(s.outdoor_detail)
 	polish.actors()
 	track=goal
@@ -403,7 +403,7 @@ func portrait():
 	theo.visible=false
 
 func show_screen(id):
-	if id!="" and started:simme.silence()
+	if id!="" and started:moped.silence()
 	if menu=="dialog" and id!="dialog":
 		for marker in dialogue_markers:
 			if is_instance_valid(marker) and not marker.is_queued_for_deletion():marker.visible=true
@@ -750,7 +750,7 @@ func walk_to(id):
 
 func update_cam(dt,snap=false):
 	var back=Vector3(sin(yaw)*cos(elev),sin(elev),cos(yaw)*cos(elev))
-	var goal=v3(a,1.35 if simme.riding() else 1.68 if company.riding else 1.22)
+	var goal=v3(a,1.35 if moped.riding() else 1.68 if company.riding else 1.22)
 	var dist=zoom
 	var t=.44
 	while t<dist:
@@ -814,9 +814,9 @@ func _process(d):
 	if battle.roll>0.:
 		a=shift(a,battle.rollvec*dt*14)
 	elif moving.length()>.1:
-		var step=(simme.speed() if simme.riding() else 13.5 if company.riding else (7.1 if battle.haste>0. or codex.held(21) else 5.15)*inv.speed()*(1.+classes.amount("pace")*.04))*dt*moving
+		var step=(moped.speed() if moped.riding() else 13.5 if company.riding else (7.1 if battle.haste>0. or codex.held(21) else 5.15)*inv.speed()*(1.+classes.amount("pace")*.04))*dt*moving
 		if not route.is_empty():step=step.limit_length(a.distance_to(route.front()))
-		if (company.riding or simme.riding()) and step.length()>.47:
+		if (company.riding or moped.riding()) and step.length()>.47:
 			step*=.5
 			a=shift(a,step)
 		a=shift(a,step)
@@ -828,7 +828,7 @@ func _process(d):
 		else:path_interval=0.
 		if battle.swing<.08:face=moving.normalized()
 	running=old.distance_to(a)>.002
-	if running and not simme.riding():
+	if running and not moped.riding():
 		saga.travel(old.distance_to(a))
 		footsteps-=dt
 		if footsteps<=0:
@@ -849,7 +849,7 @@ func _process(d):
 	battle.tick(dt)
 	academy.tick(dt)
 	codex.tick(dt)
-	for mod in [domain,legion,simme,saga]:mod.tick(dt)
+	for mod in [domain,legion,moped,saga]:mod.tick(dt)
 	update_cam(dt)
 	near=""
 	var closest=2.92 if room=="" else 2.45
@@ -891,7 +891,7 @@ func interact():
 func dispatch(k):
 	if not k in npcs:return
 	near=k
-	if saga.interact(k) or simme.interact(k) or domain.interact(k) or legion.interact(k):return
+	if saga.interact(k) or moped.interact(k) or domain.interact(k) or legion.interact(k):return
 	if near in trail.KEYS:trail.meet()
 	elif near=="expedition":contracts.at_station()
 	elif near.begins_with("life"):lives.interact(near)

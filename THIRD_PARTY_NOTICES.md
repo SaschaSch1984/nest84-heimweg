@@ -10,6 +10,4 @@ The original code and project-created assets are offered under the [MIT license]
 
 The desktop builds include the Godot runtime. The source archive includes the fonts, project resources and notices. Keep these notices with redistributed builds.
 
-Original story, world and design by Sascha / NEST84. Development assisted by ChatGPT. The title image is AI-generated. The screenshots are in-game renders. The stylized moped was modeled in code for this game. The Simson and S51 names identify the vehicle that inspired it. This independent hobby project has no official affiliation with the brand.
-
-No comprehensive independent similarity or rights clearance is claimed. If you identify a specific third-party asset or notice that has been missed, please open an issue so it can be reviewed and corrected.
+Original story, world and design by Sascha / NEST84. Development assisted by ChatGPT. The title image is AI-generated. The screenshots are in-game renders. The stylized moped was modeled in code for this game.

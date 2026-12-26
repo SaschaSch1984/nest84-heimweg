@@ -301,10 +301,7 @@ func bike():
 	if not cache.has("chassis"):_frame()
 	for p in [FRONT,REAR]:wheels.append(_mesh("wheel",p))
 	_mesh("chassis",O)
-	for d in [-1,1]:
-		badge("SIMSON",Vector3(.126*d,.79,-.261),PI*.5*d,.00116)
-		badge("S 51",Vector3(.15*d,.554,.201),PI*.5*d,.001)
-	badge("EU\nS 51",Vector3(0,.488,.979),0.,.00116,BLACK)
+	badge("EU\nH 84",Vector3(0,.488,.979),0.,.00116,BLACK)
 	headlight=SpotLight3D.new()
 	headlight.position=Vector3(0,.841,-.632)
 	headlight.rotation.x=-.14

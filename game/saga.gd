@@ -11,10 +11,10 @@ var city=preload("res://saga_world.gd").new()
 var mentor=preload("res://pupil.gd").new()
 var nose=preload("res://nose.gd").new()
 var forge=preload("res://echo_gear.gd").new()
-const MENU=["Wege in Aurecanto","Die rote Simme","Seelenbund","Sternenhort","Meister & Schüler","Theo","Ringmagie","Lebende Waffen","Verborgene Talente"]
+const MENU=["Wege in Aurecanto","Die Rote","Seelenbund","Sternenhort","Meister & Schüler","Theo","Ringmagie","Lebende Waffen","Verborgene Talente"]
 const SIGNS=["Compass","Wheel","Moon","Star","Book","Paw","Ring","Sword","Sun"]
 const HUE=["fad086","ff9783","c3a6ff","8ee7f5","ffd687","efbc86","93dcc6","a7c7ff","dfde96"]
-const NOTES=["Entdecke die Geschichten im Startgebiet.","Eine rote S51, ein fehlendes Teil und drei Leben vor diesem.","Wesen entwickeln, Erinnerungen sammeln und ein Heer führen.","Errichte eine eigene Welt hinter dem Verschluss deiner Itembox.","Begleite einen jungen Menschen vom Holzschwert bis zur nächsten Generation.","Lerne mit deinem Dackel neue Tricks und folge einer Spur aus der Eifel.","Verteile drei schmale Ringe pro Finger und wecke gemeinsame Kräfte.","Lass eine ausgerüstete Waffe an deinen Entscheidungen wachsen.","Alles, was du immer wieder tust, kann Spuren hinterlassen."]
+const NOTES=["Entdecke die Geschichten im Startgebiet.","Ein rotes Moped, ein fehlendes Teil und drei frühere Leben.","Wesen entwickeln, Erinnerungen sammeln und ein Heer führen.","Errichte eine eigene Welt hinter dem Verschluss deiner Itembox.","Begleite einen jungen Menschen vom Holzschwert bis zur nächsten Generation.","Lerne mit deinem Dackel neue Tricks und folge einer Spur aus der Eifel.","Verteile drei schmale Ringe pro Finger und wecke gemeinsame Kräfte.","Lass eine ausgerüstete Waffe an deinen Entscheidungen wachsen.","Alles, was du immer wieder tust, kann Spuren hinterlassen."]
 const TRICKS=["Giftresistenz","Ausdauerläufer","Überlebenskünstler","Fotografisches Gedächtnis","Freund der Tiere","Meisterhandwerker","Der Unterschätzte","Grenzenlos","Dackelgott"]
 const TARGET=[100,500,100,1000,100,1000,3,16,1000]
 const UNIT=["Vergiftungen","Kilometer zu Fuß","Nächte im Freien","gelesene Bände","gerettete Tiere","Reparaturen","Jahre auf Rang F","gemeisterte Klassen","Streicheleinheiten"]
@@ -169,7 +169,7 @@ func act(id):
 			if k in g.npcs and g.available(k) and g.a.distance_to(g.npcs[k].p)<=3.15:g.dispatch(k)
 		"page":
 			match i:
-				1:g.simme.open()
+				1:g.moped.open()
 				2:g.legion.open()
 				3:g.domain.open()
 				_:open(i)
@@ -179,7 +179,7 @@ func act(id):
 				0:go("slime")
 				1:go("mill")
 				2:
-					if g.room!="" or g.battle.calm<4. or g.simme.riding() or g.company.riding:note="Raste zu Fuß im Freien, sobald der Kampf vorüber ist."
+					if g.room!="" or g.battle.calm<4. or g.moped.riding() or g.company.riding:note="Raste zu Fuß im Freien, sobald der Kampf vorüber ist."
 					else:
 						var hours=fposmod(6.-g.s.hour,24.)
 						if hours<6.:hours+=24.

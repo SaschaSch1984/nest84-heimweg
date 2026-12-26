@@ -31,7 +31,7 @@ const SITES=[
 	["Fischersteg",2,16,0,Vector2(-20,17),"Aida","maid","Hier kannst du täglich zwei Mondforellen fangen. Räuchere sie im Gästehaus."],
 	["Wanderbasar",2,28,1,Vector2(14,21),"Eron","grandpa","Korn, Eier und Fisch gegen Kupfer tauschen. Erz für den Ausbau kaufen."],
 	["Kaserne",3,48,3,Vector2(-29,-4),"Enna","ally2","Die Vorhut gewinnt 15 % Schaden. Bei Tageswechsel in Aurecanto bringt der Wachtrupp 10 Seelensplitter."],
-	["Sternenremise",3,40,2,Vector2(29,7),"Jarno","youth","Hier bewahrst du deine rote Simme und eine eigene Reisekutsche auf. Die Gebäude bleiben faltbar."]]
+	["Sternenremise",3,40,2,Vector2(29,7),"Jarno","youth","Hier bewahrst du dein rotes Moped und eine eigene Reisekutsche auf. Die Gebäude bleiben faltbar."]]
 const TALES=[
 	["„Meine Großmutter pflanzte die Samen immer bei Mondlicht. Wer am Morgen heimkam, fand einen ganz neuen Garten.“","„Behalte den letzten Apfel nie für dich. Aus seinen Kernen wächst vielleicht die nächste Welt.“"],
 	["„Wenn ich hier einen Hammer fallen lasse, höre ich das Echo erst morgen. Eine gerissene Klinge stört mich mehr.“","„Nela will eine eiserne Vogelscheuche. Ich habe ihr einen Drachen geschmiedet. Die Spatzen sitzen drauf.“"],
@@ -109,7 +109,7 @@ func spawn():
 			g.new_npc("dom"+str(i),a[4],a[6],a[5]+" · "+a[0])
 			g.npcs["dom"+str(i)].ob.life_style(i+2)
 	if d.stage==4:g.new_npc("domthrone",Vector2(0,-41),"","Thron von Morgenrot")
-	if present(9) and d.bike and g.simme.owned():g.simme.park(Vector2(27,3))
+	if present(9) and d.bike and g.moped.owned():g.moped.park(Vector2(27,3))
 	previous_crop=crop()
 	lights()
 func lights():
@@ -344,12 +344,12 @@ func _forge(n):
 func _park(i):
 	if not _require(9):return
 	if i==0:
-		if not g.simme.owned():
+		if not g.moped.owned():
 			note="Triff zuerst den Zweitakterfreund in Aurecanto."
 			return
 		d.bike=not d.bike
-		g.simme.stow(d.bike)
-		note="Die Simme steht in der Remise." if d.bike else "Die Simme steht draußen bereit."
+		g.moped.stow(d.bike)
+		note="Dein Moped steht in der Remise." if d.bike else "Dein Moped steht draußen bereit."
 	else:
 		if not d.cart and not g.s.carriage:
 			note="Kaufe zuerst unter P im Bereich Reisen den Kutschenpass."

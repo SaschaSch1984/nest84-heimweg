@@ -1,5 +1,5 @@
 HEIMWEG   /   DIE ERWACHENDE WELT
-NEST84   ·   Aurecanto   ·   Spielbare Alpha 0.7.5   ·   Einzelspieler
+NEST84   ·   Aurecanto   ·   Spielbare Alpha 0.7.6   ·   Einzelspieler
 
 SCHNELLSTART
 
@@ -15,16 +15,16 @@ Linux x86_64    Starte Heimweg.x86_64 im entpackten Ordner Heimweg.
                 chmod +x Heimweg.x86_64
                 ./Heimweg.x86_64
 
-NEU IN 0.7.5   /   DIE ERWACHENDE WELT
+ABENTEUER IN 0.7   /   DIE ERWACHENDE WELT
 
 F9 öffnet deine Abenteuer. Der Knopf sitzt auch links unter dem aktuellen
-Ziel. F10 öffnet die Werkstatt oder lässt dich auf die Simme steigen.
+Ziel. F10 öffnet die Werkstatt oder lässt dich auf dein Moped steigen.
 Die Tasten kannst du unter F6 ändern. Esc schließt die Ansicht.
 
-DIE ROTE SIMME
+DIE ROTE
 
 Folge in der Werkstatt der Wegführung zu Karl. Am Markt zwischen Gilde
-und Schmiede wartet eine rote S51 mit Weißwandreifen. Sprich mit E erst
+und Schmiede wartet ein rotes Moped mit Weißwandreifen. Sprich mit E erst
 mit Karl, dann mit Misao und Évariste. Bringe beide Teile zu Karl. Wenn
 du seinen Hinweis zur Reihenfolge brauchst, kannst du erneut nachfragen.
 Montiere den Vergaser im Werkstattmenü und tritt den Kickstarter.
@@ -32,11 +32,11 @@ Montiere den Vergaser im Werkstattmenü und tritt den Kickstarter.
 F10 ruft das Moped im Freien und lässt dich wieder absteigen. Fahre mit
 WASD und lenke über die Kamera. Die vier Gänge schalten automatisch.
 Die Probefahrt besteht aus sechs Markierungen. Kehre danach zu Karl zurück.
-In der Sternenremise lässt sich die Simme später sicher einlagern.
+In der Sternenremise lässt sich das Moped später sicher einlagern.
 
 DIE SCHWARZEN ROSEN
 
-Das Simmenmenü zeigt auch den Dienstplan der Rosen. Ihre Patrouille zieht
+Das Werkstattmenü zeigt auch den Dienstplan der Rosen. Ihre Patrouille zieht
 über den Tag zwischen acht Stationen weiter. Auf jeder Station gibt es
 eine täglich belohnte Interaktion. Freunde können einmal am Tag bei
 höchstens 35 % Leben Hilfe im Freien bekommen. Bei einer Fehde tritt
@@ -77,7 +77,7 @@ Möglichkeiten hinzu. Die innere Zeit läuft mit Faktor 1, 2, 4, 8 oder 12.
 Zehn feste Bauplätze nehmen Werkstätten, Kaserne, Basar, Remise und
 weitere Gebäude auf. Du kannst sie einlagern und zurückholen. Die Bewohner
 haben eigene Aufgaben. Baue Kräuter an, halte Tiere oder stärke die
-Vorhut durch die Kaserne. Die Remise nimmt die freigeschaltete Simme
+Vorhut durch die Kaserne. Die Remise nimmt das freigeschaltete Moped
 und eine Kutsche auf.
 
 MEISTER & SCHÜLER
@@ -492,7 +492,7 @@ F3               Kompakte und große Bedienung wechseln (Maus und Tastatur)
 F4               Spiegel öffnen (außerhalb von Menüs und Gesprächen)
 F8               Grafikdetails der Außenwelt wechseln
 F9               Abenteuer und neue Systeme
-F10              Werkstatt oder Simme auf- und absteigen
+F10              Werkstatt öffnen oder auf- und absteigen
 F11              Vollbild wechseln
 
 AUSRÜSTUNG UND INVENTAR
@@ -607,7 +607,8 @@ Linux      ~/.local/share/NEST84/Heimweg/
 Dateien    heimweg_07_1.sav, heimweg_07_2.sav, heimweg_07_3.sav
 Sicherung  .bak enthält jeweils die vorherige Fassung des Platzes.
 
-0.7.5 sucht pro leerem Platz nach 0.6, 0.5, 0.4, 0.3.1, 0.3.0 und 0.2.
+Spielstände aus 0.7.5 kannst du direkt weiterspielen.
+0.7.6 sucht pro leerem Platz nach 0.6, 0.5, 0.4, 0.3.1, 0.3.0 und 0.2.
 Platz 1 kann auch heimweg_01.sav lesen. Beim ersten Laden wird ein
 eigener 0.7-Spielstand im selben Benutzerordner angelegt.
 Bei Spielständen vor 0.5 bestimmt die Q-Technik die erste Hauptklasse.
@@ -623,7 +624,7 @@ Die 1.024 × 1.024 Meter große Region, die Innenräume und die zehn Dungeon-Eta
 bilden einen spielbaren Ausschnitt. Die Anlage und die eigenen Spielszenen
 orientieren sich an Saschas „Die schwarzen Rosen“ bis Kapitel 256. Das
 Wohnhaus enthält ausgewählte Räume. Die Wagen im Hof lassen sich besichtigen.
-Die Simme ist fahrbar.
+Das rote Moped ist fahrbar.
 Linas Handlung ist eine eigene Geschichte für Heimweg. Briefe springen
 kapitelweise vor. Die Uhr und das Wetter in Aurecanto laufen separat.
 

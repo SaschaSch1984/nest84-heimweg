@@ -1,4 +1,4 @@
-HEIMWEG   /   Projektstand 0.7.5
+HEIMWEG   /   Projektstand 0.7.6
 
 Öffne game/project.godot in Godot 4.8 Standard. Der erste Import legt
 den Cache an. Drücke F5 für das Spiel. Es sind keine Add-ons nötig.
@@ -60,7 +60,7 @@ game/map.gd         Kartenblätter und Vorschau der Laufwege
 
 TESTS UNTER LINUX
 
-Mit godot im Suchpfad nach dem ersten Import im Ordner Heimweg-0.7.5
+Mit godot im Suchpfad nach dem ersten Import im Ordner Heimweg-0.7.6
 diesen Befehl ausführen.
 
     bash qa/suite.sh
@@ -148,14 +148,14 @@ Kampfzielen. academy_test umfasst Unterricht, Übungspuppen, Briefe und
 die drei Geschichten. Die Suite nutzt dafür simulierte Kämpfe und setzt
 Voraussetzungen gezielt. Der separate Eingabetest prüft auch Tastenwechsel.
 
-ABENTEUER IN 0.7.5
+ABENTEUER IN 0.7
 
 saga.gd bündelt das Menü, Namensdialoge, Tierhilfe und Talente.
 pupil.gd speichert die Lehrstellen nach fortlaufender Hausnummer.
 nose.gd verwaltet Theos Fährte, Halsbänder, Taschen und Wächterruf.
 echo_gear.gd berechnet Ringboni und die Bindung der aktuellen Waffe.
 saga_world.gd steuert Laub und schwebende Partikel im Detailmodus.
-simme.gd und simme_bike.gd verwalten Werkstatt, Fahrt und Rosenpatrouille.
+moped.gd und moped_model.gd verwalten Werkstatt, Fahrt und Rosenpatrouille.
 legion*.gd ergänzt das Paktbuch und die Truppensimulation.
 domain*.gd und refuge.gd erzeugen die Innenwelt und ihre eigene Uhr.
 
@@ -163,7 +163,8 @@ Die vier neuen Testskripte sind in der Suite enthalten. Sie nutzen
 vorbereitete Zustände für lange Wartezeiten, Ressourcen, hohe Ränge und
 späte Begegnungen. Alte Tests verwenden weiterhin die bestehenden Wege.
 Versionswechsel niemals durch Umbenennen alter Spielstände erzwingen.
-0.7.5 sucht auf freien Plätzen zuerst nach den Dateien aus 0.6.
+Der Schlüssel zweirad bleibt mit 0.7.5 kompatibel.
+0.7.6 sucht auf freien Plätzen zuerst nach den Dateien aus 0.6.
 
 Für die Eingabeprüfung nach dem Import in einer grafischen Linux-Sitzung
 mit einem leeren Testprofil starten.

@@ -1,6 +1,6 @@
 extends RefCounted
-## Simme, returning travellers and the house patrol.
-const Bike=preload("res://simme_bike.gd")
+## Moped, returning travellers and the house patrol.
+const Bike=preload("res://moped_model.gd")
 const LOCATION=Vector2(-13.37,-10.65)
 const MOTOR=Vector2(-13.85,-8.58)
 const PEOPLE={
@@ -120,7 +120,7 @@ func handle():
 		return
 	if not owned() or stored() or g.room!="":
 		open()
-		note="Deine Simme steht in der Garage der Taschendimension." if stored() else ("Du brauchst draußen eine freie Straße." if owned() else "Besuche die Werkstatt zwischen Gildenhalle und Schmiede.")
+		note="Dein Moped steht in der Garage der Taschendimension." if stored() else ("Du brauchst draußen eine freie Straße." if owned() else "Besuche die Werkstatt zwischen Gildenhalle und Schmiede.")
 		return
 	if g.company.riding:g.company.mount()
 	if not is_instance_valid(vehicle):
@@ -136,12 +136,12 @@ func handle():
 	g.hero.saddle(true)
 	vel=2.2
 	_pose(0.,0.)
-	g.toast("Simson S51   ·   WASD fahren   ·   "+g.codex.key_name(51)+" absteigen")
+	g.toast("Die Rote   ·   WASD fahren   ·   "+g.codex.key_name(51)+" absteigen")
 func open():
 	page=0
 	_preview()
 	note=""
-	g.show_screen("simme")
+	g.show_screen("moped")
 func back():g.show_screen("")
 static var engine_snd
 var stage_clock=0.
@@ -298,7 +298,7 @@ func overlay(h):
 	var y=205 if g.s.compact and not h.touch else 268
 	var height=106 if state.stage==5 else 77
 	h.box(x,y,w,height,h.dark,Color("947451"),10)
-	h.text(x+13,y+8,"S 51    /    "+("N" if gearbox==0 else "Gang "+str(gearbox)),14,h.gold,h.bold)
+	h.text(x+13,y+8,"Moped  /  "+("N" if gearbox==0 else "Gang "+str(gearbox)),14,h.gold,h.bold)
 	h.text(x+153,y+8,"%d km/h"%roundi(vel*3.6),16,h.white,h.bold,true,64)
 	h.bar(x+13,y+31,169,6,vel/16.6667,Color("e95442"))
 	h.text(x+13,y+45,"%.2f km   ·   %s absteigen"%[state.km,g.codex.key_name(51)],13,h.sub,h.bold,false,170)
@@ -314,7 +314,7 @@ const BRIEF=[
 "Bring die Teile zu Karl. Lege sie in der Reihenfolge seiner Werkstattnotiz auf die Werkbank.",
 "Der Vergaser sitzt. Geh zu Karl und tritt in seiner Werkstatt zum ersten Mal den Kickstarter.",
 "Fahre im Sattel durch sechs goldene Punkte bis zum Südweg und zurück. Du kannst jederzeit absteigen und später weiterfahren.",
-"Die rote Simme gehört dir. Fahre mit WASD und lenke mit der Kamera. Rufe sie per Tastendruck auf der Straße herbei oder steige ab."]
+"Die Rote gehört dir. Fahre mit WASD und lenke mit der Kamera. Rufe sie per Tastendruck auf der Straße herbei oder steige ab."]
 const FRIENDS=[
 	["Karl Neubert","Suhl   /   DDR, 1984","Zweiradmechaniker","Vor der Nachtschicht presste er seinem Sohn noch fünf Mark für ein Eis in die Hand. Jetzt arbeitet Karl am Markt. Am liebsten würde er den Jungen einmal mitnehmen."],
 	["Misao Akiyama","Kyoto   /   Japan, 1927","Feinmechanikerin","In einer Fabrik für Spieluhren stanzte sie winzige Teile. Nun faltet sie Vögel aus Blech. Einer von ihnen kommt immer wieder mit einem Brief aus einer anderen Welt zurück."],
@@ -323,7 +323,7 @@ const CLOSE=["Bis bald","close"]
 const TO_KARL=["Zu Karl","walk:karl"]
 const TO_MISAO=["Zu Misao","walk:misao"]
 const TO_CLOCK=["Zum Uhrmacher","walk:evariste"]
-const HISTORY=["Deine alte Welt","simme:history"]
+const HISTORY=["Deine alte Welt","moped:history"]
 const PARTS=["Messingdüse","Schwimmer","Dichtung","Bowdenzug"]
 const HINTS=["Das Teil aus Lyon hat die kleinste Öffnung.","Jetzt benötige ich das Teil mit der Feder aus Kyoto.","Leg den weichen Ring auf die Kante.","Der Griff am Lenker wartet auf seinen Zug."]
 func _say(who,text,options,sub="Zwei Takte Heimat"):
@@ -338,17 +338,17 @@ func _guide(k):
 	else:g.walk_to(k)
 func _karl():
 	match state.stage:
-		0:_say("Karl Neubert","„Sag mal, du weißt nicht zufällig, wo man hier einen vernünftigen Vergaser herbekommt?“ Karl wischt sich die Finger am Lappen ab. Unter dem Tuch blitzt ein roter Tank auf. Weißwandreifen. Eine Simson S51.",[["Hier?! Eine Simme?","simme:accept"],HISTORY,CLOSE],"Eine fremde Welt   /   Ein vertrautes Geräusch")
+		0:_say("Karl Neubert","„Sag mal, du weißt nicht zufällig, wo man hier einen vernünftigen Vergaser herbekommt?“ Karl wischt sich die Finger am Lappen ab. Unter dem Tuch blitzt ein roter Tank auf. Weißwandreifen. „Die Rote“, sagt Karl und grinst. „Willst du sie mal hören?“",[["Ein Moped? Hier?!","moped:accept"],HISTORY,CLOSE],"Eine fremde Welt   /   Ein vertrautes Geräusch")
 		1:_say("Karl Neubert","„Meine Feder hat sich verdünnisiert. Misao biegt aus einem Fitzelchen Messing die tollsten Sachen. Such sie hinter dem Obststand.“",[TO_MISAO,HISTORY,CLOSE])
 		2:_say("Karl Neubert","„Da ist die Feder ja! Jetzt fehlt noch eine winzige Messingdüse. Versuch es bei Évariste gegenüber der Taverne.“",[TO_CLOCK,HISTORY,CLOSE])
-		3:_say("Karl Neubert","„Halt mir mal die Schale. Das winzige Teil aus Lyon kommt zuerst. Dann das, was schwimmt. Dann dichten wir ab und zum Schluss hängst du den Zug ein. Alles klar?“",[["An die Werkbank","simme:repair"],HISTORY,CLOSE],"Werkstatt   /   Der zerlegte Vergaser")
-		4:_say("Karl Neubert","„Sieh dir das an. Die passt wieder! Weißt du noch, wie sich das anfühlt, wenn der Motor beim ersten Tritt anspringt?“ Karl reicht dir den Schlüssel.",[["Kickstarter treten","simme:kick"],CLOSE],"Werkstatt   /   Der erste Funke")
-		5:_say("Karl Neubert","„Worauf wartest du? Über die Brücke, am Südweg umdrehen und dann schnurstracks zurück zu mir.“ Auf dem Tank liegt eine Skizze mit sechs Punkten.",[["Zur Probefahrt","simme:ride"],HISTORY,CLOSE])
+		3:_say("Karl Neubert","„Halt mir mal die Schale. Das winzige Teil aus Lyon kommt zuerst. Dann das, was schwimmt. Dann dichten wir ab und zum Schluss hängst du den Zug ein. Alles klar?“",[["An die Werkbank","moped:repair"],HISTORY,CLOSE],"Werkstatt   /   Der zerlegte Vergaser")
+		4:_say("Karl Neubert","„Sieh dir das an. Die passt wieder! Weißt du noch, wie sich das anfühlt, wenn der Motor beim ersten Tritt anspringt?“ Karl reicht dir den Schlüssel.",[["Kickstarter treten","moped:kick"],CLOSE],"Werkstatt   /   Der erste Funke")
+		5:_say("Karl Neubert","„Worauf wartest du? Über die Brücke, am Südweg umdrehen und dann schnurstracks zurück zu mir.“ Auf dem Tank liegt eine Skizze mit sechs Punkten.",[["Zur Probefahrt","moped:ride"],HISTORY,CLOSE])
 		6:
 			if not state.signed:
 				state.signed=true
 				_say("Karl Neubert","„Ich wusste doch, dass da noch ein bisschen Heimat drinsteckt.“ Karl zieht einen Ölbleistift aus der Tasche. Er schreibt deinen Namen unter den Sitz. „Die gehört dir. Fahr gelegentlich eine Runde für mich mit.“",[["Versprochen","close"],HISTORY],"Zwei Takte Heimat   /   Unter der Sitzbank")
-			else:_say("Karl Neubert","„Alle reden über Drachen und Flugschiffe. Und ich? Ich freu mich, wenn der Leerlauf stimmt.“ Karl tippt mit dem Stiefel gegen einen Reifen.",[["Zur Simme","simme:ride"],HISTORY,CLOSE],"S 51    /    %.2f km"%state.km)
+			else:_say("Karl Neubert","„Alle reden über Drachen und Flugschiffe. Und ich? Ich freu mich, wenn der Leerlauf stimmt.“ Karl tippt mit dem Stiefel gegen einen Reifen.",[["Zum Moped","moped:ride"],HISTORY,CLOSE],"Die Rote    /    %.2f km"%state.km)
 func interact(k):
 	if k=="rosenritt":
 		_escort()
@@ -359,21 +359,21 @@ func interact(k):
 		"karl":_karl()
 		"misao":
 			if state.stage==1:
-				_say("Misao","„Da war doch diese kleine Zunge, die immer wieder zurückfedert. Das ist wie die Nadel an meiner alten Spieluhr.“ Sie faltet einen Streifen Messing zweimal. „Évariste hat noch eine Düse im Schubfach.“",[["Feder mitnehmen","simme:spring"],HISTORY,CLOSE],"Das zweite Leben   /   Kyoto")
+				_say("Misao","„Da war doch diese kleine Zunge, die immer wieder zurückfedert. Das ist wie die Nadel an meiner alten Spieluhr.“ Sie faltet einen Streifen Messing zweimal. „Évariste hat noch eine Düse im Schubfach.“",[["Feder mitnehmen","moped:spring"],HISTORY,CLOSE],"Das zweite Leben   /   Kyoto")
 			else:_say("Misao","Oben auf der Laterne hockt ein kupferner Kranich. „Karl meint, für seinen Motor müsste ich eine Feder opfern. Hoffentlich denkt er dabei an den richtigen Vogel.“",[TO_KARL if state.stage==0 else TO_CLOCK,HISTORY,CLOSE],"Das zweite Leben   /   Kyoto")
 		"evariste":
 			if state.stage==2:
-				_say("Évariste","„Eine Düse? Für die Maschine des Mannes aus Suhl?“ Er öffnet die Schachtel seiner Taschenuhr. Zwischen den Samtfalten liegt ein winziges Messingteil. „Sage ihm, irgendwann höre ich diesen Motor laufen.“",[["Düse mitnehmen","simme:jet"],HISTORY,CLOSE],"Das zweite Leben   /   Lyon")
+				_say("Évariste","„Eine Düse? Für die Maschine des Mannes aus Suhl?“ Er öffnet die Schachtel seiner Taschenuhr. Zwischen den Samtfalten liegt ein winziges Messingteil. „Sage ihm, irgendwann höre ich diesen Motor laufen.“",[["Düse mitnehmen","moped:jet"],HISTORY,CLOSE],"Das zweite Leben   /   Lyon")
 			else:_say("Évariste","Er hält dir eine Uhr hin. „Hörst du den Doppelschlag? In der einen Welt ist es schon morgen. In der anderen sitzt meine Schwester noch auf der warmen Treppe vor der Tür.“",[TO_MISAO if state.stage==1 else TO_KARL,HISTORY,CLOSE],"Das zweite Leben   /   Lyon")
 	return true
 func _history():
 	if not g.near in PEOPLE or not _close_to(g.near):return
 	var i=PEOPLE.keys().find(g.near)
 	var line=[
-		"„Der Junge wollte unbedingt hinten mitfahren. Meine letzte Runde mit ihm endete an einem Kiosk in Suhl. Die Simme kam durch den Riss. Er ist drüben geblieben.“",
+		"„Der Junge wollte unbedingt hinten mitfahren. Meine letzte Runde mit ihm endete an einem Kiosk in Suhl. Die Rote kam durch den Riss. Er ist drüben geblieben.“",
 		"„Jedes Jahr im April versuche ich es noch einmal. Ein Vogel für jede Kirschblüte vor unserem Haus. Wenn meine Mutter auch nur einen sieht, weiß sie, dass es mir gut geht.“",
 		"„Kurz bevor ich hier aufwachte, lief ihre Uhr rückwärts. Jetzt steht sie still. Jeden Abend sehe ich nach, ob sie eine Sekunde näher bei mir ist.“"][i]
-	_say(FRIENDS[i][0],line,[["Weiterreden","simme:talk"],CLOSE],FRIENDS[i][1])
+	_say(FRIENDS[i][0],line,[["Weiterreden","moped:talk"],CLOSE],FRIENDS[i][1])
 func _parts(i):
 	if state.stage!=3 or not _close_to("karl") or i not in range(4):return
 	if state.tips==i:
@@ -402,7 +402,7 @@ func act(id):
 		"find":
 			var k=PATH[state.stage]
 			if state.stage==5:
-				if not driving:act("simme:ride")
+				if not driving:act("moped:ride")
 				else:g.show_screen("")
 			else:_guide(k)
 		"go":_guide(PEOPLE.keys()[clampi(j,0,2)])
@@ -442,14 +442,14 @@ func act(id):
 			if owned() and not stored() and g.room=="":
 				g.show_screen("")
 				if not driving:handle()
-			elif stored():note="Hole die Simme zuerst aus der Garage deiner Taschendimension."
+			elif stored():note="Hole dein Moped zuerst aus der Garage deiner Taschendimension."
 			else:note="Fahren kannst du nur unter freiem Himmel in Aurecanto."
 		"mount":
 			if driving or (owned() and not stored() and g.room==""):
 				g.show_screen("")
 				handle()
-			elif not owned():act("simme:find")
-			else:act("simme:ride")
+			elif not owned():act("moped:find")
+			else:act("moped:ride")
 		_:_patrol_action(cmd,j)
 
 const DUTY=[
@@ -613,10 +613,10 @@ func _escort():
 	if g.s.rose<0:
 		_say("Rosenstaffel","„Du kennst die Regeln. Dreh um! Ravna hört sich deine Geschichte an, wenn du Frieden schließen willst.“",[["Zu Ravna","walk:ravna"],CLOSE],"Schwarze Rosen   /   Fehde")
 	elif duty in state.paid and state.limit==g.s.day:
-		_say("Rosenstaffel","„Danke für die Hilfe! Beim nächsten Halt haben wir wieder etwas für dich.“",[["Tagesplan","simme:schedule"],CLOSE],"Schwarze Rosen   /   "+d[0])
+		_say("Rosenstaffel","„Danke für die Hilfe! Beim nächsten Halt haben wir wieder etwas für dich.“",[["Tagesplan","moped:schedule"],CLOSE],"Schwarze Rosen   /   "+d[0])
 	elif not patrol_route.is_empty():
-		_say("Rosenstaffel","„Wir sind auf dem Weg. Komm mit oder triff uns gleich am nächsten Halt.“",[["Weiterziehen","close"],["Tagesplan","simme:schedule"]],"Schwarze Rosen   /   "+d[0])
-	else:_say("Rosenstaffel",d[4],[[d[5],"simme:duty:"+str(duty)],["Tagesplan","simme:schedule"],CLOSE],"Schwarze Rosen   /   "+d[0])
+		_say("Rosenstaffel","„Wir sind auf dem Weg. Komm mit oder triff uns gleich am nächsten Halt.“",[["Weiterziehen","close"],["Tagesplan","moped:schedule"]],"Schwarze Rosen   /   "+d[0])
+	else:_say("Rosenstaffel",d[4],[[d[5],"moped:duty:"+str(duty)],["Tagesplan","moped:schedule"],CLOSE],"Schwarze Rosen   /   "+d[0])
 func _patrol_action(cmd,j):
 	match cmd:
 		"schedule":
@@ -642,7 +642,7 @@ func _patrol_action(cmd,j):
 			g.gain(10,6)
 			g.snd("loot")
 			var msg=["1 Trank","Kartenhilfe","1 Erz","Leben aufgefüllt","Unterricht","Geleit","Mana aufgefüllt","1 Erz"][j]
-			_say("Rosenstaffel",DUTY[j][6],[["Schönen Dienst!","close"],["Tagesplan","simme:schedule"]],"Schwarze Rosen   /   +10 EP   /   +6 Kupfer   /   "+msg)
+			_say("Rosenstaffel",DUTY[j][6],[["Schönen Dienst!","close"],["Tagesplan","moped:schedule"]],"Schwarze Rosen   /   +10 EP   /   +6 Kupfer   /   "+msg)
 func tick(dt):
 	if g.room!="":return
 	_motor(dt)
@@ -690,7 +690,7 @@ func draw(h):
 	h.text(x+28,y+20,"Zwei Takte Heimat",32,h.white,h.serif)
 	h.text(x+29,y+65,"AURECANTO    /    KARLS WERKSTATT",13,h.gold,h.bold)
 	for i in 3:
-		h.btn(x+481+i*159,y+28,150,46,["Simson S51","Wiedergeborene","Rosenstaffel"][i],"simme:page:"+str(i),1 if page==i else 0,16)
+		h.btn(x+481+i*159,y+28,150,46,["Die Rote","Wiedergeborene","Rosenstaffel"][i],"moped:page:"+str(i),1 if page==i else 0,16)
 	h.btn(x+969,y+28,115,46,"Abenteuer","saga",3,16)
 	h.btn(x+1094,y+28,51,46,"×","back",3,24)
 	h.line(x+25,y+99,1122,h.edge)
@@ -700,7 +700,7 @@ func draw(h):
 		2:_patrol_board(h,x+25,y+115)
 func _garage(h,x,y):
 	h.box(x,y,623,502,BOARD,Color("405563"),12)
-	h.text(x+23,y+17,"S 51    /    ZWEITAKTER",15,h.gold,h.bold)
+	h.text(x+23,y+17,"DIE ROTE    /    ZWEITAKTER",15,h.gold,h.bold)
 	h.text(x+502,y+17,"%.2f km"%state.km,16,h.white,h.bold,true)
 	for j in 3:
 		h.draw_arc(Vector2(x+310,y+211),134.+j*26.,PI*1.14,TAU-.4,52,Color("223d48"),1.3,true)
@@ -712,8 +712,8 @@ func _garage(h,x,y):
 		h.draw_circle(Vector2.ZERO,62,Color("00091288"))
 		h.draw_set_transform(Vector2.ZERO,0.,Vector2.ONE)
 	if is_instance_valid(inspect):h.draw_texture_rect(inspect.get_texture(),Rect2(x+3,y+40,615,346),false)
-	h.btn(x+14,y+170,44,55,"‹","simme:turn:-1",3,26)
-	h.btn(x+565,y+170,44,55,"›","simme:turn:1",3,26)
+	h.btn(x+14,y+170,44,55,"‹","moped:turn:-1",3,26)
+	h.btn(x+565,y+170,44,55,"›","moped:turn:1",3,26)
 	h.line(x+23,y+379,576,Color("344a53"))
 	for j in 3:
 		var mid=x+113+j*198
@@ -732,7 +732,7 @@ func _garage(h,x,y):
 		h.para(a+23,y+264,HINTS[state.tips],429,16,h.white,22)
 		for j in 4:
 			var i=[2,0,3,1][j]
-			h.btn(a+23+j%2*220,y+326+(j/2)*58,211,49,PARTS[i]+("    ✓" if i<state.tips else ""),"simme:part:"+str(i) if i>=state.tips else "",0,17)
+			h.btn(a+23+j%2*220,y+326+(j/2)*58,211,49,PARTS[i]+("    ✓" if i<state.tips else ""),"moped:part:"+str(i) if i>=state.tips else "",0,17)
 		h.text(a+23,y+451,note,15,h.gold,h.body,false,430)
 	else:
 		h.line(a+23,y+246,431,Color("344a53"))
@@ -745,7 +745,7 @@ func _garage(h,x,y):
 		h.para(a+23,y+351,hint,425,15,h.sub,22)
 		var label="Absteigen" if driving else "Aufsteigen" if owned() else ["Zu Karl","Zu Misao","Zu Évariste","Zu Karl","Zu Karl"][step]
 		if stored():label="Zur Taschendimension"
-		h.btn(a+23,y+423,433,55,label,"domain" if stored() else "simme:mount",1,19)
+		h.btn(a+23,y+423,433,55,label,"domain" if stored() else "moped:mount",1,19)
 func _arrivals(h,x,y):
 	for j in 3:
 		var xx=x+378*j
@@ -759,7 +759,7 @@ func _arrivals(h,x,y):
 		h.line(xx+23,y+153,317,Color("375261"))
 		h.para(xx+23,y+183,data[3],318,18,h.white,28)
 		h.text(xx+23,y+372,"Schon getroffen" if known else "Noch unbekannt",16,h.green if known else h.sub,h.bold)
-		h.btn(xx+22,y+422,322,55,"Weg zeigen","simme:go:"+str(j),3,18)
+		h.btn(xx+22,y+422,322,55,"Weg zeigen","moped:go:"+str(j),3,18)
 func _patrol_board(h,x,y):
 	var now=_today()
 	h.box(x,y,608,502,BOARD,Color("405563"),12)
@@ -785,4 +785,4 @@ func _patrol_board(h,x,y):
 	if g.s.rose==1 and state.rescue==g.s.day:why="Heute hat die Staffel dich bereits aus einer Notlage gerettet. Beim nächsten Sonnenaufgang sind die Reiter wieder für dich da."
 	h.para(a+23,y+264,why,446,17,h.white,24)
 	h.text(a+23,y+369,"Mitgeholfen   ·   "+str(state.runs)+" Mal",16,h.green,h.bold)
-	h.btn(a+23,y+423,452,54,"Zu Ravna" if g.s.rose<0 else "Zur Rosenstaffel","simme:peace" if g.s.rose<0 else "simme:follow",1,18)
+	h.btn(a+23,y+423,452,54,"Zu Ravna" if g.s.rose<0 else "Zur Rosenstaffel","moped:peace" if g.s.rose<0 else "moped:follow",1,18)
