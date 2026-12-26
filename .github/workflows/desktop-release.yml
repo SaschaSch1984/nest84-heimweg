@@ -1,35 +1,32 @@
 name: Desktop release builds
 on:
-  release:
-    types: [published]
-  workflow_dispatch:
-    inputs:
-      tag:
-        description: Existing published release tag (vMAJOR.MINOR.PATCH)
-        required: true
-        type: string
+  push:
+    branches: ['release/v0.8.10']
 permissions:
   contents: read
 concurrency:
-  group: desktop-release-${{ github.event.release.tag_name || inputs.tag }}
+  group: desktop-release-v0.8.10
   cancel-in-progress: false
 jobs:
   release:
-    # Only maintainers publishing a release or manually dispatching can trigger this job.
+    if: github.repository == 'SaschaSch1984/nest84-heimweg' && github.ref == 'refs/heads/release/v0.8.10'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     permissions:
       contents: write
     env:
-      RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      RELEASE_TAG: v0.8.10
+      RELEASE_SHA: e9f2c32fe2ee6f18d551b5411077ef630c9d612d
     steps:
-      - name: Validate release tag
-        run: |
-          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          ref: refs/tags/${{ github.event.release.tag_name || inputs.tag }}
+          ref: e9f2c32fe2ee6f18d551b5411077ef630c9d612d
           persist-credentials: false
+      - name: Check release source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$RELEASE_SHA"
+          test "$(git rev-parse HEAD^{tree})" = "3f10d17574b137d6dad9f44d6cb95d92a49cecb6"
       - name: Install verified Godot 4.8 Standard
         shell: bash
         run: |
@@ -55,10 +52,32 @@ jobs:
           rm "$RUNNER_TEMP/templates.tpz"
       - name: Build and verify Windows and Linux ZIPs
         run: bash scripts/release-desktop.sh "$RELEASE_TAG" "$RUNNER_TEMP/nest84-dist"
-      - name: Attach verified archives to the published release
+      - name: Publish the tested 0.8.10 alpha with both desktop downloads
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "$(gh release view "$RELEASE_TAG" --json isDraft --jq .isDraft)" = false
-          gh release upload "$RELEASE_TAG" "$RUNNER_TEMP"/nest84-dist/*.zip "$RUNNER_TEMP/nest84-dist/SHA256SUMS.txt"
+          test "$(gh api repos/SaschaSch1984/nest84-heimweg/commits/main --jq .sha)" = "$RELEASE_SHA"
+          cd "$RUNNER_TEMP/nest84-dist"
+          sha256sum --check SHA256SUMS.txt
+          cat >"$RUNNER_TEMP/notes.md" <<'NOTES'
+          **Spielbare Alpha · Deutsch · Offline-Rollenspiel für Windows und Linux (x64)**
+          
+          ## Neu in 0.8.10
+          
+          - **Die lebendige Wildnis** – Öffne mit **Strg + F12** dein Wildnisbuch. Gewinne das Vertrauen eines Tieres, erkenne Rivalen wieder und folge den Spuren von Nera, Mirai und Orun. Ein gezähmtes Tier kann dich zusammen mit Theo und Funkel begleiten.
+          - **Die Seele der Schmiede** – Unter **I → Waffenkammer → Feinschmiede** wählst du Bauteile, Namen und Schmiedezeichen. Probiere einen Quarz als Schwertknauf oder eine echte Rubineinlage im einfachen Amulett von Aurecanto aus.
+          - **Licht über Aurecanto** – Neue Wald- und Wetterdetails, Fuß- und Pfotenspuren, sichtbare Waffen und Treffer zum Zeitpunkt des Kontakts. Unter **F1 → Bild & Sicht** wählst du die Grafikstufe.
+          - **Geldbeutel** – 100 Kupfer ergeben 1 Silber, 100 Silber ergeben 1 Gold. Vorhandenes Guthaben behält seinen Wert.
+          
+          ## Herunterladen und spielen
+          
+          Lade unter **Assets** das ZIP für dein System herunter und entpacke es vollständig in einen eigenen Ordner. Starte unter Windows `Heimweg.exe` oder unter Linux `./Heimweg.x86_64`. Lass `Heimweg.pck` und den Ordner `Pakete` daneben liegen. Beide Downloads sind unsigniert. Die Prüfsummen stehen in `SHA256SUMS.txt`.
+          
+          **Spielstände** – Ein freier Platz übernimmt bestehende 0.8.9-Spielstände, die Originaldateien bleiben erhalten. Wer bereits eine Vorabversion von 0.8.10 gespielt hat, sollte vor dem Start die gleichnamigen Spielstände und Sicherungen kopieren.
+          
+          [Spielanleitung](https://github.com/SaschaSch1984/nest84-heimweg/blob/v0.8.10/ANLEITUNG.txt) · [Umfang und offene Punkte](https://github.com/SaschaSch1984/nest84-heimweg/blob/v0.8.10/NEU-0810.md)
+          NOTES
+          gh release create "$RELEASE_TAG" --repo 'SaschaSch1984/nest84-heimweg' --target "$RELEASE_SHA" --prerelease \
+            --title 'Heimweg 0.8.10 – Licht über Aurecanto' --notes-file "$RUNNER_TEMP/notes.md" \
+            Heimweg-0.8.10-Windows-x64.zip Heimweg-0.8.10-Linux-x64.zip SHA256SUMS.txt
