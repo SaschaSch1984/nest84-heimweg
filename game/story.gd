@@ -204,6 +204,9 @@ func turn_in(i):
 	dialog("Auftrag abgeschlossen","„%s“ bringt dir %d Kupfer, %d Erfahrung und einen Lernpunkt.%s Aktueller Rang %s."%[JOBS[i][0],JOBS[i][3],JOBS[i][4],bonus,g.RANKS[s.rank]],[["Weitere Aufträge","jobs"],["Mit Mira sprechen","mira"],["Weiter","close"]],"Gilde   /   %d von 8 Aufträgen"%s.done.size())
 
 func act(id):
+	if id.get_slice(":",0) in ["saga","simme","legion","domain"]:
+		g.hud.action(id)
+		return
 	if id.begins_with("acad:"):
 		g.academy.act(id)
 		return

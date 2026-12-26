@@ -260,6 +260,7 @@ func attack():
 		connected=true
 	if connected:
 		g.codex.event(8)
+		g.saga.hit()
 		hits+=1
 		if hits%8==0:g.inv.wear("weapon",1)
 		blessings=maxi(0,blessings-1)
@@ -271,7 +272,7 @@ func _damage(u,n,col):
 	n*=g.classes.damage_factor(u)
 	if _rift(u,2):n*=1.5
 	if u.fragile>0.:n*=1.25
-	n*=g.academy.factor(u)
+	n*=g.academy.factor(u)*g.saga.factor(u)
 	var dealt=maxi(1,roundi(n*(1.25 if g.s.rose==1 else 1.)))
 	if g.academy.damage(u,dealt):return
 	var before_hp=u.hp
@@ -307,6 +308,8 @@ func _damage(u,n,col):
 	if u.id!="armor":g.s[u.id]+=1
 	g.s.kill+=1
 	g.academy.kill(u)
+	g.legion.kill(u)
+	g.saga.kill(u)
 	g.codex.event(4)
 	var xp=roundi(FOES[u.id][5]*(1.+.32*u.depth))
 	var coins=roundi(FOES[u.id][6]*(1.+.24*u.depth))*(2 if greed>0 else 1)
@@ -794,6 +797,7 @@ func _strike(u):
 	if u.blinded>0.:hurt*=.65
 	if _rift(u,1):hurt*=.5
 	hurts=.35
+	if u.id=="slime":g.saga.poison()
 	g.s.hp-=roundi(hurt)
 	g.codex.event(3)
 	blows_taken+=1

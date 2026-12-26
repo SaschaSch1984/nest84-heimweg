@@ -1479,6 +1479,15 @@ func pose(delta:float,moving:bool,attack:float)->void:
 			rig.rleg.rotation.x+=.051*quiet
 			trunk.rotation.z+=.027*quiet
 			trunk.rotation.y+=.078*quiet
+			var glance:=quiet*smoothstep(.70,.98,sin(clock*.71))
+			var tilt:=quiet*smoothstep(.60,.99,cos(clock*.59))
+			rig.head.rotation.y+=.32*glance-.19*tilt
+			rig.head.rotation.x+=.094*tilt-.068*glance
+			trunk.rotation.y+=.042*glance
+			rig.larm.rotation.x+=.044*tilt
+			rig.rarm.rotation.z+=.059*glance
+			if rig.has("cape"):
+				rig.cape.rotation.z+=.034*sin(clock*1.64)*quiet
 			if costume[4]==0:rig.rarm.rotation.x-=.14*quiet
 		if _item("offhand")>0:
 			rig.larm.rotation.x= .17+.082*breath+.16*swing

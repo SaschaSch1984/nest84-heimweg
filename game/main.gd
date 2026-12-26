@@ -3,6 +3,10 @@ extends Node3D
 const HUD=preload("res://hud.gd")
 const Story=preload("res://story.gd")
 const Fight=preload("res://fight.gd")
+var simme=preload("res://simme.gd").new()
+var legion=preload("res://legion.gd").new()
+var domain=preload("res://domain.gd").new()
+var saga=preload("res://saga.gd").new()
 var lives=preload("res://lives.gd").new()
 var polish=preload("res://polish.gd").new()
 var trail=preload("res://trail.gd").new()
@@ -10,7 +14,7 @@ var company=preload("res://company.gd").new()
 var closet=preload("res://wardrobe.gd").new()
 var contracts=preload("res://contracts.gd").new()
 var slot=1
-var FILE="user://heimweg_06_1.sav"
+var FILE="user://heimweg_07_1.sav"
 var academy=preload("res://academy.gd").new()
 var arts=preload("res://arts.gd").new()
 var pacts=preload("res://pacts.gd").new()
@@ -118,7 +122,7 @@ func _ready():
 	hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	story.g=self
 	battle.g=self
-	for system in [codex,academy,arts,pacts,classes,beruf,trail,lives,company,closet,contracts,atlas,clockwork,inv,quest]:system.g=self
+	for system in [simme,legion,domain,saga,codex,academy,arts,pacts,classes,beruf,trail,lives,company,closet,contracts,atlas,clockwork,inv,quest]:system.g=self
 	Names.merge(atlas.LABELS,true)
 	Names["titan"]="Ewiger Titan"
 	saved=not slots_empty()
@@ -137,7 +141,7 @@ func _notification(what):
 
 func choose_slot(index):
 	slot=index
-	FILE="user://heimweg_06_%d.sav"%slot
+	FILE="user://heimweg_07_%d.sav"%slot
 func slots_empty():
 	for j in range(1,4):
 		if not inspect_slot(j).is_empty():return false
@@ -152,18 +156,19 @@ func valid_slot(data):
 	if data.schema>=2:
 		for key in ["name","skin","day","clock","lina","origin","lv","hp","mp","room","rank"]:
 			if not data.has(key):return false
-		if data.room not in ["","taverne","schmiede","gilde","haus","wagen","rosen","d1","d2","d3","d4","d5","d6","d7","d8","d9","d10","pocket","hof","aula"]:return false
+		if data.room not in ["","taverne","schmiede","gilde","haus","wagen","rosen","d1","d2","d3","d4","d5","d6","d7","d8","d9","d10","pocket","hof","aula","echo"]:return false
 		if data.lina not in range(15) or data.get("armor",0) not in range(5) or data.get("weapon",0) not in range(6):return false
 		if typeof(data.skin)!=TYPE_ARRAY or data.skin.size()!=4:return false
 	return true
 func inspect_slot(index):
-	var path="user://heimweg_06_%d.sav"%index
+	var path="user://heimweg_07_%d.sav"%index
 	var old_path="user://heimweg_02_%d.sav"%index
 	var prior="user://heimweg_03_%d.sav"%index
 	var last="user://heimweg_031_%d.sav"%index
 	var fourth="user://heimweg_04_%d.sav"%index
 	var fifth="user://heimweg_05_%d.sav"%index
-	var names=[path,path+".bak",fifth,fifth+".bak",fourth,fourth+".bak",last,last+".bak",prior,prior+".bak",old_path,old_path+".bak"]
+	var sixth="user://heimweg_06_%d.sav"%index
+	var names=[path,path+".bak",sixth,sixth+".bak",fifth,fifth+".bak",fourth,fourth+".bak",last,last+".bak",prior,prior+".bak",old_path,old_path+".bak"]
 	if index==1:names.append_array(["user://heimweg_01.sav","user://heimweg_01.sav.bak"])
 	for file in names:
 		if not FileAccess.file_exists(file):continue
@@ -250,6 +255,7 @@ func begin(which:int):
 	s.merge({"compact":true,"outdoor_detail":true,"theo_found":false,"paw_step":0,"paw_way":-1,"tempo":120,"hatchling":false,"weather_epoch":0.0})
 	if not world:
 		build_world()
+	saga.reset()
 	classes.init_save(which)
 	academy.init_save()
 	codex.init_save()
@@ -258,6 +264,7 @@ func begin(which:int):
 	lives.init_save()
 	company.init_save()
 	closet.init_save()
+	for mod in [saga,legion,simme,domain]:mod.init_save()
 	if world:world.visible=true
 	story=Story.new()
 	story.g=self
@@ -277,6 +284,7 @@ func begin(which:int):
 	save_game()
 
 func clear_scene():
+	for mod in [saga,legion,simme,domain]:mod.clear()
 	academy.clear()
 	codex.clear()
 	company.clear_scene()
@@ -330,6 +338,7 @@ func transition(id,at=null,goal="",facing=0.):
 		landscape.stream(a)
 	else:atlas.populate_room()
 	company.spawn()
+	for mod in [domain,legion,simme,saga]:mod.spawn()
 	polish.set_enabled(s.outdoor_detail)
 	polish.actors()
 	track=goal
@@ -394,6 +403,7 @@ func portrait():
 	theo.visible=false
 
 func show_screen(id):
+	if id!="" and started:simme.silence()
 	if menu=="dialog" and id!="dialog":
 		for marker in dialogue_markers:
 			if is_instance_valid(marker) and not marker.is_queued_for_deletion():marker.visible=true
@@ -740,7 +750,7 @@ func walk_to(id):
 
 func update_cam(dt,snap=false):
 	var back=Vector3(sin(yaw)*cos(elev),sin(elev),cos(yaw)*cos(elev))
-	var goal=v3(a,1.68 if company.riding else 1.22)
+	var goal=v3(a,1.35 if simme.riding() else 1.68 if company.riding else 1.22)
 	var dist=zoom
 	var t=.44
 	while t<dist:
@@ -804,9 +814,9 @@ func _process(d):
 	if battle.roll>0.:
 		a=shift(a,battle.rollvec*dt*14)
 	elif moving.length()>.1:
-		var step=(13.5 if company.riding else (7.1 if battle.haste>0. or codex.held(21) else 5.15)*inv.speed()*(1.+classes.amount("pace")*.04))*dt*moving
+		var step=(simme.speed() if simme.riding() else 13.5 if company.riding else (7.1 if battle.haste>0. or codex.held(21) else 5.15)*inv.speed()*(1.+classes.amount("pace")*.04))*dt*moving
 		if not route.is_empty():step=step.limit_length(a.distance_to(route.front()))
-		if company.riding and step.length()>.47:
+		if (company.riding or simme.riding()) and step.length()>.47:
 			step*=.5
 			a=shift(a,step)
 		a=shift(a,step)
@@ -818,7 +828,8 @@ func _process(d):
 		else:path_interval=0.
 		if battle.swing<.08:face=moving.normalized()
 	running=old.distance_to(a)>.002
-	if running:
+	if running and not simme.riding():
+		saga.travel(old.distance_to(a))
 		footsteps-=dt
 		if footsteps<=0:
 			footsteps=.30
@@ -838,6 +849,7 @@ func _process(d):
 	battle.tick(dt)
 	academy.tick(dt)
 	codex.tick(dt)
+	for mod in [domain,legion,simme,saga]:mod.tick(dt)
 	update_cam(dt)
 	near=""
 	var closest=2.92 if room=="" else 2.45
@@ -872,12 +884,19 @@ func interact():
 		route.clear()
 		face=a.direction_to(npcs[near].p)
 		snd("tap")
-		if near in trail.KEYS:trail.meet()
-		elif near=="expedition":contracts.at_station()
-		elif near.begins_with("life"):lives.interact(near)
-		elif company.interact(near):pass
-		elif not atlas.interact(near):story.talk(near)
+		if saga.greeting(near):return
+		dispatch(near)
 	else:toast("Geh näher an die Person oder den Fund heran.")
+
+func dispatch(k):
+	if not k in npcs:return
+	near=k
+	if saga.interact(k) or simme.interact(k) or domain.interact(k) or legion.interact(k):return
+	if near in trail.KEYS:trail.meet()
+	elif near=="expedition":contracts.at_station()
+	elif near.begins_with("life"):lives.interact(near)
+	elif company.interact(near):pass
+	elif not atlas.interact(near):story.talk(near)
 
 func pulse(p,col,rad,life=.4,height=.12):
 	var m=MeshInstance3D.new()

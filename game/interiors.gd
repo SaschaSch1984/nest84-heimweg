@@ -226,6 +226,7 @@ func build(id:String) -> void:
 		"rosen": _manor()
 		"gilde": _guildhouse()
 		"aula": _academy()
+		"echo": _memory()
 		"schmiede": _smith()
 		"taverne": _inn()
 		"haus": _home()
@@ -1834,3 +1835,17 @@ func _school_arena()->void:
 			_tube(mid+Z*(.017*k),mid+Z*(.017*k+.018),r,r,SCHOLAR_RUBY if not k%2 else IVORY,22)
 		_space()
 	_done("Lehrkreis und Puppen")
+
+func _memory()->void:
+	_shell(7.,8.,5.6,SLATE,true)
+	points={"scentkey":Vector2(0,-3.)}
+	_carpet(0.,-.5,3.8,9.,OXBLOOD)
+	_box_loot(0.,-5.,1.8,MOSS)
+	for sign in [-1,1]:
+		_plant(4.6*sign,-6.)
+		_shelf(6.*sign,-1.2,-sign*PI*.5,"books",4.)
+		_light(Vector3(3.1*sign,2.4,-5.),Color("ffc16b"),1.3,8.,true)
+		_space(2.2*sign,-6.8)
+		_lamp(Vector3(0.,2.2,0.))
+	_crown(0.,1.2,1.2,1.7)
+	_done("Erinnerung")

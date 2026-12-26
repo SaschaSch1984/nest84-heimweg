@@ -26,7 +26,14 @@ var shade:Color
 var white:Color
 var star:Color
 var height_off=0.
-func create(shape:String,id:int,color:Color,tier:int,aura:bool,blob:Mesh)->void:
+var phase:int=0
+var harness:int=0
+const AURAS=["ffffff","9c63f9","81f0ff","fd4166","ffbc53","87f5cf","b3a5ff","ffdf83"]
+const MANTLES=["ffffff","342650","9bb5ca","762340","463123","66bdba","5a5181","e8dcb9"]
+func create(shape:String,id:int,color:Color,tier:int,aura:bool,blob:Mesh,evo:int=0,kit:int=0)->void:
+	phase=evo
+	harness=kit
+	if phase:color=Color(AURAS[phase])
 	form_id=shape
 	oath=id
 	rank=tier
@@ -46,6 +53,7 @@ func create(shape:String,id:int,color:Color,tier:int,aura:bool,blob:Mesh)->void:
 	if dead and shape not in SHADE:coat=coat.lerp(INK,.32)
 	if shape=="wolf" and id==105:coat=Color("6087a7")
 	if shape=="fox" and id==119:coat=Color("cedad8")
+	if phase:coat=coat.lerp(Color(MANTLES[phase]),.89)
 	shade=coat.darkened(.48)
 	trim=(Color("bd9752") if not dead else Color("b49772")).lerp(dye,.14)
 	if shape in ["golem","knight","guard","cannon","ice","sword"]:trim=SILVER.lerp(dye,.17)
@@ -60,13 +68,14 @@ func create(shape:String,id:int,color:Color,tier:int,aura:bool,blob:Mesh)->void:
 	if shape=="titan":size*=1.23
 	if shape=="fairy":size*=.56
 	if shape in ["hawk","crow","bee","moth","bat","owl"]:size*=.83
+	if phase:size*=[1.,1.08,1.10,1.13,1.37,1.,1.20,1.25][phase]
 	if tiny:size*=.38
 	if airborne:height_off=2.28 if shape in FLIGHT else (.42 if shape in HUMAN else 1.05)
 	if shape=="fairy":height_off=1.04
 	if shape=="wyrm":height_off=1.28
 	if shape=="phoenix":height_off=2.57
 	if tiny:height_off=1.03+posmod(id,3)*.17
-	mesh_key="pact/"+str(oath)
+	mesh_key="pact/%d/%d/%d/%d/%d"%[oath,phase,harness,tier,int(aura)]
 	body=Node3D.new()
 	add_child(body)
 	rig.base=body
@@ -89,6 +98,7 @@ func create(shape:String,id:int,color:Color,tier:int,aura:bool,blob:Mesh)->void:
 		elif shape in ["wyrm","snake"]:_coil()
 		elif shape in ["tree","golem","rock","titan","cannon","plant"]:_giant()
 		else:_wisp()
+		if harness>0 or phase>0:_regalia()
 		_finish()
 	if blob!=null:
 		var floor_disc=MeshInstance3D.new()
@@ -98,6 +108,69 @@ func create(shape:String,id:int,color:Color,tier:int,aura:bool,blob:Mesh)->void:
 		floor_disc.scale=Vector3(1.,1.,1.43 if shape in BEASTS else 1.)*size
 		add_child(floor_disc)
 	animate(0.,false,0.,.5,1.)
+
+# Soul gear is a separate joint on the same cached mesh skeleton.
+func _regalia()->void:
+	var beast=form_id in BEASTS
+	var humanoid=form_id in HUMAN
+	var center:=Y*.12
+	if rig.has("head") and not form_id in ["sword","shield"]:
+		center=rig.head.position+rig.torso.position+Y*(.20 if humanoid else .105)
+	elif form_id in ["golem","titan","tree","cannon","rock"]:center=Y*1.1
+	elif form_id in ["snake","wyrm"]:center=Y*.6
+	elif form_id in ["scorpion","spider"]:center=Y*.36
+	var parent="head" if rig.has("head") else "torso"
+	_part("talisman",center,parent)
+	var w:float=.266 if humanoid else .178
+	var jewel:Color=Color(Color(["777778","ffb247","76bbff","91ffbd","ec9df5"][harness]),.23)
+	if harness>0:
+		var brow:Vector3=center+Y*(.15 if humanoid else .057)
+		if beast or humanoid:
+			_form(brow,[[0,w*1.17,w*1.24],[.048,w*1.11,w*1.18]],jewel,11)
+			_form(brow,[[-.024,w*1.18,w*1.24],[0,w*1.19,w*1.26]],trim,11)
+			_gem(brow-Z*w*1.21,.048,.095,.043,jewel)
+		for side in [X,-X]:
+			var point:Vector3=brow+side*w*1.14
+			if harness==1:
+				_rod(point-Z*w*.64,point+side*.079-Z*.20-Y*.16,.048,.004,jewel,5)
+			elif harness==2:
+				_egg(point-Y*.051,.063,.133,.122,SILVER,9)
+				_gem(point-Y*.054-Z*.10,.043,.081,.047,jewel)
+			elif harness==3:
+				for k in 3:
+					var peak:Vector3=point+side*.12+Z*.19+Y*(.24-.074*k)
+					_rod(point+Z*(.02*k),peak,.033,.004,jewel,5)
+			else:
+				_rod(point,point-Y*.153,.014,.014,GOLD,5)
+				_gem(point-Y*.156,.036,.075,.036,jewel)
+	if phase==0:return
+	var anchor:Vector3=center+Y*(.25 if humanoid else .145)
+	if phase in [6,7]:
+		_crown(anchor,w*.94)
+	elif phase in [1,3,4]:
+		for side in [X,-X]:_horn(anchor+side*w*.58,side,1.34 if phase==4 else .86)
+	elif phase==2:
+		for i in 7:
+			var root:Vector3=anchor+(i-3)*X*w*.26
+			var tip:Vector3=root+Y*(.23-.031*absf(3.-i))+Z*.075+X*((i-3)*.035)
+			_rod(root,tip,.04,.004,charge,6)
+	if phase in [5,7]:
+		var radius:float=.29 if phase==5 else .41
+		var halo:Vector3=anchor+Y*(.23 if phase==5 else .39)
+		for i in 18:
+			var a0:float=TAU*i/18.
+			var a1:float=TAU*(i+1)/18.
+			var start:Vector3=halo+Vector3(sin(a0),0,cos(a0))*radius
+			_rod(start,halo+Vector3(sin(a1),0,cos(a1))*radius,.014,.014,charge,4)
+			if i%3==0:_gem(start,.026,.057,.026,star)
+	if beast and phase in [1,5,7]:
+		var chest:Vector3=rig.torso.position
+		_part("plumes",chest,"torso")
+		for side in [-X,X]:
+			for i in 7:
+				var p:Vector3=chest+side*.14+Y*.163+Z*(i*.065-.14)
+				var q:Vector3=p+side*(.21+.068*i)+Y*(.52-.072*i)+Z*.33
+				_rod(p,q,.076,.002,charge if i%2==0 else white,6)
 
 func _ribbon(p:Vector3,q:Vector3,r:Vector3,left:Vector3,c:Color)->void:
 	_quad(p-left,p+left,q+left*.71,q-left*.71,c)
@@ -846,6 +919,7 @@ func animate(dt:float,moved:bool,attack:float,age:float,life:float)->void:
 	if rig.has("trail"):
 		rig.trail.rotation.y=sin(clock*3.13)*(.286+.137*pace)
 		rig.trail.rotation.x=.066*beat+.073*hit
+	if rig.has("plumes"):rig.plumes.rotation.x=sin(clock*3.1)*.117
 	if rig.has("satellites"):
 		rig.satellites.rotation.y=clock*2.7
 		rig.satellites.rotation.x=sin(clock*2.23)*.225

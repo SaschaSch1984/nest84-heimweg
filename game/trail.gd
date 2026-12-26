@@ -117,6 +117,7 @@ func meet():
 func act(cmd):
 	var s=g.s
 	if cmd=="pet" and s.theo_found:
+		g.saga.nose.pet()
 		g.show_screen("")
 		g.snd("bark")
 		g.pulse(g.dog,g.GOLD,.6)

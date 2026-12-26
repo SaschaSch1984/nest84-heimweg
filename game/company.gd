@@ -259,7 +259,8 @@ func act(id):
 				g.show_screen("")
 				g.company.mount()
 		"car":
-			if not s.carriage and spend(95):s.carriage=true
+			if s.get("domain",{}).get("cart",false):message="Hole zuerst deine Kutsche aus der Sternenremise."
+			elif not s.carriage and spend(95):s.carriage=true
 		"mana":
 			if s.rose!=1:message="Die Fahrer der Schwarzen Rosen nehmen nur Freunde des Hauses mit."
 			elif not s.manapass and spend(160):s.manapass=true
@@ -294,9 +295,9 @@ func draw():
 	var x=p.x
 	var y=p.y
 	var decor=g.room in ["hof","pocket"]
-	var tabs=TABS+["Einrichten"] if decor else TABS
+	var tabs=(TABS+["Einrichten"] if decor else TABS)+["Sternenhort"]
 	var stride=1060./tabs.size()
-	for i in tabs.size():h.btn(x+i*stride,y,stride-7,43,tabs[i],"p:tab:"+str(i),1 if page==i else 0,17)
+	for i in tabs.size():h.btn(x+i*stride,y,stride-7,43,tabs[i],"domain" if tabs[i]=="Sternenhort" else "p:tab:"+str(i),3 if tabs[i]=="Sternenhort" else 1 if page==i else 0,17)
 	y+=64
 	match page:
 		0:
@@ -362,7 +363,7 @@ func draw():
 			h.text(x,y+359,"Die Preise ändern sich mit dem Tageswechsel. Angelegte Ringe bleiben bei dir.",16,h.sub)
 		3:
 			h.btn(x,y,328,52,("Absteigen" if riding else "Aufsteigen    V") if s.mount else "Pferd kaufen   ·   60 K","p:horse",1,17)
-			h.btn(x+342,y,325,52,"Kutsche aktiv" if s.carriage else "Kutschenpass   ·   95 K","p:car",0,17)
+			h.btn(x+342,y,325,52,"In der Sternenremise" if s.get("domain",{}).get("cart",false) else "Kutsche aktiv" if s.carriage else "Kutschenpass   ·   95 K","p:car",0,17)
 			h.btn(x+681,y,372,52,("Manawagen aktiv" if s.rose==1 else "Fahrpass gesperrt") if s.manapass else "Rosen-Fahrpass   ·   160 K","p:mana",0,17)
 			h.para(x,y+68,"Wege kosten Zeit. Die Kutsche halbiert deine Reisezeit ungefähr. Mit dem Fahrpass der Schwarzen Rosen erreichst du jeden entdeckten Wegstein in einer Stunde.",1051,18,h.sub,26)
 			for i in 9:

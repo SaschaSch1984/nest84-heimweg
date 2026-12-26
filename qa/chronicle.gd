@@ -43,7 +43,7 @@ func arrive():
 	goto(g.quest.goal())
 	g.interact()
 func run():
-	if OS.get_environment("XDG_DATA_HOME")=="" or FileAccess.file_exists("user://heimweg_06_1.sav"):
+	if OS.get_environment("XDG_DATA_HOME")=="" or FileAccess.file_exists("user://heimweg_07_1.sav"):
 		quit(12)
 		return
 	g=load("res://main.tscn").instantiate()

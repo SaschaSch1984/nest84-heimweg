@@ -124,6 +124,7 @@ func special(key,power=1.):
 func _call(id,lv,mods):
 	if not is_instance_valid(g.world):return false
 	var tpl=_data(id)
+	g.legion.summoned(id)
 	var count=clampi(tpl[4]+int(mods.get("extra",0)),1,9)
 	var k=id%15 if id>=0 else 13
 	var left=0
@@ -153,7 +154,22 @@ func _call(id,lv,mods):
 		_trail(g.a,pet.p,col,2)
 	return true
 
+func redress(id):
+	var skin=g.legion.skin(id)
+	for pet in pack:
+		if pet.id!=id or not is_instance_valid(pet.ob):continue
+		var old=pet.ob
+		var body=Body.new()
+		g.world.add_child(body)
+		body.create(_data(id)[1],id,Color(pet.color,.24),pet.tier,pet.aura,g.soft_shadow,skin[0],skin[1])
+		body.rotation=old.rotation
+		body.position=old.position
+		body.animate(0.,false,0.,.5,1.)
+		pet.ob=body
+		old.visible=false
+		old.queue_free()
 func _spawn(id,lv,mods,aura):
+	if aura:g.legion.summoned(id)
 	var tpl=_data(id)
 	var key=tpl[2]
 	var role=BEHAVIOR[key]
@@ -165,7 +181,8 @@ func _spawn(id,lv,mods,aura):
 	var col=g.battle.COLORS[tpl[3]]
 	var ob=Body.new()
 	g.world.add_child(ob)
-	ob.create(tpl[1],id,Color(col,.24),tier,aura,g.soft_shadow)
+	var skin=g.legion.skin(id)
+	ob.create(tpl[1],id,Color(col,.24),tier,aura,g.soft_shadow,skin[0],skin[1])
 	ob.rotation.y=g.angle(g.face)
 	ob.position=g.v3(g.a)
 	var x=0
@@ -389,6 +406,7 @@ func _strike(m,u):
 	var power=(8.6+1.6*s.lv+1.8*s.power)*weight*(1.+m.tier*.21)*d.get("power",1.)
 	power*=m.role[4]*(1.+g.classes.amount("bite")*.18)*(1.+.002*(m.level-1))
 	power*=g.codex.forge.beast_scale()*g.inv.factor([1,m.element,0,1])
+	power*=g.legion.boost(m,u)
 	if _march>0. and m.key!="order":power*=1.25
 	var heal=maxf(0.,float(d.get("heal",1.)))
 	var duration=maxf(.1,float(d.get("duration",1.)))

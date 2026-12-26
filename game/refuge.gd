@@ -16,6 +16,7 @@ var chicken:Array[Node3D]=[]
 func setup(g,id:String)->void:
 	_begin_room(id)
 	if id=="hof":_farm(clampi(int(g.s.crop),0,3),bool(g.s.animals))
+	elif g.domain.estate():_kingdom(g)
 	else:_sanctuary(g.s.box_lv>=100)
 	var layout:Dictionary=g.s.furniture.get(id,{})
 	for i in squares.size():
@@ -466,3 +467,585 @@ func _sanctuary(expanded:bool)->void:
 			_box(v,Vector3(.091,.11,.44),[VIOLET,GOLD,AETHER][j],Basis(Y,phi))
 			if i%4==0:_blob(v,Vector3.ONE*.176,IVORY)
 		_part_at("Himmelsring",Vector3(0,6.+j*.87,-3.),.19 if j%2 else -.23,"ring",true)
+
+
+# THE POCKET KINGDOM. The furniture in the raised court uses exactly the
+# same positions as the old sanctuary. Only the landscape around it grows.
+var dome_material:ShaderMaterial
+var water_material:ShaderMaterial
+var sprouts:Node3D
+var banner_color=Color("116679")
+const DOM_PINE=Color("18554c")
+const DOM_STONE=Color("8b8da9")
+const DOM_WHITE=Color("ded8bb")
+
+func domain_sun(strength:float,solar_hour:float)->void:
+	if dome_material:
+		dome_material.set_shader_parameter("daylight",strength)
+		dome_material.set_shader_parameter("orbit",solar_hour)
+	if water_material:water_material.set_shader_parameter("daylight",strength)
+
+func _kingdom(g)->void:
+	var m=g.domain
+	var d:Dictionary=m.d
+	var level:int=d.stage
+	var radius:int=m.SIZE[level]
+	bounds=Rect2(-radius,-radius,2*radius,2*radius)
+	entry=Vector2(0,radius-6)
+	banner_color=g.inv.DYE[g.s.banner] if g.s.clan!="" else Color("235987")
+	points={"stockpile":Vector2(-9,-1),"work":Vector2(9,-1),"decor":Vector2(0,5),"relic":Vector2(4,-9)}
+	accent=AETHER
+	stone=DOM_STONE
+	sky=6.4
+	_realm_sky(radius)
+	_realm_ground(radius,level)
+	_realm_court(radius)
+	_orchard(radius,level)
+	if level>=2:_lake(m.present(6))
+	if level>=3:_village(level)
+	if level>=4:_castle()
+	if m.present(0):_acre(m.crop())
+	if m.present(1):_forge_hall()
+	if m.present(2):_coop()
+	if m.present(3):_inn_hall()
+	if m.present(4):_elixir()
+	if m.present(5):_armory()
+	if m.present(7):_tent()
+	if m.present(8):_barracks()
+	if m.present(9):
+		_barn(d.cart)
+		_space()
+		if d.bike:_block(27.,3.,1.95,.75)
+	for i in m.SITES.size():
+		if m.SITES[i][1]>level or m.present(i):continue
+		var p:Vector2=m.SITES[i][4]
+		_space(p.x,p.y-2)
+		for s:int in [-1,1]:
+			for t:int in [-1,1]:
+				_b(2*s,.29,t,.11,.58,.11,BEAM)
+				_lit(Vector3(2*s,.64,t),Vector3(.16,.18,.16),VIOLET if i in d.folded else AETHER)
+	_space()
+	_done("Bauplätze")
+	# Static props cast across the court. Keep background and small details
+	# out of the shadow pass so that the distant mountains never darken it.
+	for child in get_children():
+		if child is MeshInstance3D and (child.name.begins_with("Hort") or child.name.begins_with("Morgenrot")):
+			child.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+func _realm_sky(r:int)->void:
+	var dome:=MeshInstance3D.new()
+	var globe:=SphereMesh.new()
+	globe.height=452.
+	globe.radius=226.
+	globe.rings=18
+	globe.radial_segments=40
+	dome.mesh=globe
+	dome_material=ShaderMaterial.new()
+	dome_material.shader=preload("res://domain_sky.gdshader")
+	dome.material_override=dome_material
+	dome.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(dome)
+	_space()
+	for i in 93:
+		var theta:=i*TAU/93
+		var foot:=X.rotated(Y,theta)*_r(112.,169.)-Y*13.
+		var h:=_r(23.,58.)+5.*sin(theta*13)
+		var upper:=foot+Y*h
+		var base:=_r(21.,35.)
+		var offset:=X.rotated(Y,_r(0,TAU))*base*.24
+		var c:=_tone(Color("79879f") if i%3==0 else Color("718598"),.10)
+		var before:=foot+X*base
+		var top_before:=before.lerp(upper,.66)
+		for j in range(1,10):
+			var edge:=foot+X.rotated(Y,j*TAU/9.)*base
+			var middle:=edge.lerp(upper,.65 if j==9 else _r(.57,.81))
+			_quad(before,top_before,middle,edge,_tone(c,.10))
+			_tri(top_before,upper+offset,middle,_tone(Color("daddea"),.06))
+			before=edge
+			top_before=middle
+	_done("Kristallgebirge")
+	for i in 14:
+		var w:=_r(1.7,5.8)
+		var pt:=X.rotated(Y,i*2.39)*_r(r*1.46+10.,r*1.49+26.)+Y*_r(8.,23.)
+		_tube(-Y*w*1.51,Vector3.ZERO,w*.08,w,SLATE,8)
+		_tube(-Y*w*.13,.09*Y,w*1.02,w*.99,MOSS,8)
+		for j in 6:
+			var p:=X.rotated(Y,j*TAU/6.)*w*.36
+			_tube(p,p*1.83+Y*w*_r(.31,1.34),.211*w,.041,AETHER if j%2 else VIOLET,5)
+		_done("Himmelsinsel")
+		var n:Node3D=get_child(-1)
+		n.position=pt
+		n.set_meta("base_y",pt.y)
+		floating.append(n)
+
+func _pathway(x:float,z:float,stage:int)->bool:
+	if absf(x)<=1.79:return true
+	if absf(z-8)<1.9 and absf(x)<18.:return true
+	if absf(z+4)<1.9 and absf(x)<18.:return true
+	if stage>=2:
+		if absf(z+18.)<1.6 and absf(x)<19.:return true
+		if absf(z-20.)<2.1 and absf(x)<21.:return true
+		if absf(absf(x)-9.)<1.9 and z<21 and z> -19:return true
+	if stage>=3 and (absf(z+4)<1.9 and x<0 and x> -32 or absf(z-8)<1.9 and x>0 and x<32):return true
+	return false
+
+func _realm_ground(r:int,lv:int)->void:
+	_space()
+	_platform(0,0,320.,320.,-.089,Color("3d6652"))
+	for i in range(-r+1,r,2):
+		for j in range(-r+1,r,2):
+			var path:=_pathway(i,j,lv)
+			var hue:=Color("558454").lerp(Color("8bad5a"),.43+.28*cos(i*.43)+.22*sin(j*.36))
+			if path:hue=Color("ba9466")
+			_platform(i,j,2.002,2.002,-.045,_tone(hue,.053))
+			if path:
+				for n in 9:
+					_disc(Vector3(_r(i-.89,i+.89),-.021+n*.001,_r(j-.89,j+.89)),_r(.058,.258),_r(.047,.145),_tone(hue,.21),6)
+			elif absf(i)>9. or absf(j)>9.:
+				if lv>=4 and j<=-24 and absf(i)<18.:continue
+				if lv>=2 and Vector2(i,j).distance_squared_to(Vector2(-26,12))<77:continue
+				for n in 3:
+					var v:=Vector3(_r(i-.92,i+.92),-.035,_r(j-.92,j+.92))
+					var h:=_r(.2,.41)
+					for k in 3:
+						var edge:=X.rotated(Y,k*2.1)*.117
+						_tri(v-edge,v+edge,v+h*Y+edge.cross(Y),_tone(LEAF,.24))
+					if rng.randf()<.19:
+						var petal:Color=[IVORY,ROSE,VIOLET,GOLD][rng.randi()%4]
+						_blob(v+Y*h,Vector3(.093,.08,.102),petal,4)
+	_done("Anger")
+	# Small pilasters trace the edge of the current tier.
+	for j in 4:
+		_space(0,0,j*PI*.5)
+		for n in r+1:
+			var x:=n*2-r
+			var post:=Vector3(x,.66,r+.3)
+			_box(post,Vector3(.21,1.32,.21),BOARD)
+			_box(post+.66*Y,Vector3(.29,.12,.29),BRASS)
+			if n%5==0:_lit(post+.92*Y,Vector3(.19,.42,.19),AETHER)
+		for top in [.51,1.03]:_b(0,top,r+.3,2*r,.122,.11,BEAM)
+	_done("Zaun")
+	for i in 132:
+		var theta:=i*TAU/132.
+		var offset:=X.rotated(Y,theta)
+		var p:=offset*(float(r)/maxf(absf(offset.x),absf(offset.z))+_r(5.,30.))
+		_fir(p.x,p.z,_r(4.,15.),false)
+	_done("Fichtenmeer")
+
+func _fir(x:float,z:float,h:float,hit:=true)->void:
+	_space(x,z)
+	if hit:_block(0,0,.92,.92)
+	_tube(Vector3.ZERO,Y*h*.72,h*.034,h*.012,OAK)
+	for k in 5:
+		var top:=h*(.56+.119*k)
+		var rad:=h*(.25-.037*k)
+		var mid:=Y*top
+		var c:=_tone(DOM_PINE.lerp(LEAF,.07*k),.22)
+		for j in 10:
+			var a:=X.rotated(Y,TAU*j/10.)
+			var b:=X.rotated(Y,TAU*(j+1)/10.)
+			var edge:=mid-h*.34*Y
+			var tip:=edge+((a+b)*.56-Y*.38)*rad
+			_tri(mid,tip,edge+rad*a,_tone(c,.12))
+			_tri(mid,edge+rad*b,tip,_tone(c,.09))
+	_space()
+
+func _realm_court(r:int)->void:
+	_space()
+	_platform(0,-2.,20.5,16.3,-.03,SLATE)
+	for i in range(-8,9):
+		for j in range(-8,5):
+			var x:=i*1.2
+			var z:=j*1.23
+			_platform(x,z,1.178,1.215,-.006,_tone(Color("796e7e"),.125))
+	_runes(0,-3.,2.,36)
+	_space(0.,-3.)
+	for j in 5:
+		var edge:=X.rotated(Y,j*TAU/5.)
+		_tube(edge*1.47,edge*1.47+Y*.24,.34,.3,GOLD,6)
+		_tube_lit(edge*1.47+Y*.23,edge*1.47+Y*.68,.16,0.,AETHER)
+	_space()
+	_portal(0.,float(r)-1.4,PI,AETHER)
+	_box_loot(-9,-3.,2.56,BLUE)
+	_table(9,-3.,2.78,1.1,"map")
+	for side:int in [-1,1]:
+		_cottage(side*9,-3.3,4.2,3.8,3.4,SLATE,false)
+		_space()
+		for j in range(11,r-5,6):
+			var p:=Vector3(3.1*side,0,j)
+			_tube(p,p+Y*2.81,.16,.10,BEAM)
+			_tube(p,p+Y*.59,.25,.19,BRASS)
+			_tube(p+Y*2.65,p+Y*3.13,.11,.03,GOLD)
+			_beam(p+Y*2.74,p+Y*2.74-X*side,.10,BRASS)
+			_lamp(p+Y*2.13-X*side)
+			if j==11:_light(p+Y*2.-X*side,FLAME,1.2,8.)
+		_space(side*5.,-11.)
+		_block(0,0,.38,.38)
+		_b(0,2.5,0,.14,5.,.14,OAK)
+		_banner(Vector3(0,4.75,.12),1.38,2.6,banner_color)
+	_space()
+	_box_loot(4,-11.,1.5,banner_color)
+	_light(Vector3(0,3,-2.),AETHER,.95,9.)
+	_done("Hort • Marktplatz")
+	for j in 2:
+		for i in 36:
+			var phi:=i*TAU/36
+			var q:=(X*cos(phi)+Y*sin(phi))*(1.15+j*.32)
+			_box(q,Vector3(.10,.10,.10),AETHER if i%3 else GOLD,Basis(Z,phi))
+		_part_at("Sternenkern",Vector3(0,4.4,-3.),.33 if j%2 else -.29,"ring",true)
+
+func _orchard(r:int,level:int)->void:
+	for side:int in [-1,1]:
+		for i in 4:
+			var px:float=side*(4.68+i*4.83)
+			_tree(px,12.7+sin(i*2.13),_r(3.75,6.2),true)
+	for i in 12:
+		var xx:=_r(-19.,19.)
+		if absf(xx)<4.:continue
+		if level==1:_fir(xx,_r(-21.,-15.),_r(4.,9.))
+	if level>=2:
+		for i in 13:
+			var x:float=(1 if i%2 else -1)*_r(4.,24.)
+			_fir(x,_r(23.,30.),_r(4.5,10.))
+	if level>=3:
+		for j in 18:
+			var x:=_r(34.,r-2)
+			var z:=_r(-25.,31.)
+			_fir(x,z,_r(4.,11.))
+			if z<1:_fir(-x,z,_r(5.,10.))
+	_done("Hort • Obstwald")
+
+func _lake(steg:bool)->void:
+	_space()
+	var center:=Vector3(-26.,.017,12.)
+	var water:=MeshInstance3D.new()
+	var bed:=PlaneMesh.new()
+	bed.size=Vector2(15.,13.2)
+	water.mesh=bed
+	water_material=ShaderMaterial.new()
+	water_material.shader=preload("res://domain_lake.gdshader")
+	water.material_override=water_material
+	water.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	water.position=center
+	add_child(water)
+	for j in range(-6,7):
+		var half:=7.5*sqrt(1.-pow(float(j)/6.6,2.))
+		if steg and j>=3 and j<=5:half-=2.2
+		_block(-26.-(1.1 if steg and j>=3 and j<=5 else 0.),12.+j,half*2.,1.)
+	for k in 32:
+		var a:=k*TAU/32.
+		var p:=center+Vector3(sin(a)*7.58,.05,cos(a)*6.73)
+		if p.x> -22. and p.z>=14.5:continue
+		_blob(p,Vector3(_r(.29,.78),_r(.18,.48),_r(.32,.68)),_tone(STONE))
+		for j in 6:
+			var stalk:=p+Vector3(_r(-.36,.42),0,_r(-.36,.32))
+			var tip:=stalk+Y*_r(.58,1.15)+X*_r(-.21,.2)
+			_tube(stalk,tip,.037,.021,LEAF,4)
+			_tube(tip-Y*.12,tip,.063,.056,BOARD,5)
+	if steg:
+		for i in 17:
+			_b(-18.-i*.39,.046,16.,.37,.056,2.5,_tone(BOARD,.16))
+		for i in 4:
+			for side:int in [-1,1]:
+				var p:=Vector3(-18.-i*2.,0,16.+side*1.19)
+				_tube(p,p+Y*.66,.12,.11,OAK)
+		_barrel(-18.5,14.)
+		_barrel(-17.,14.,.43)
+		_lamp(Vector3(-24,.99,14.86))
+	_done("Hort • Sichelsee")
+
+func _village(level:int)->void:
+	for side:int in [-1,1]:
+		for j in 3:
+			var xx:=side*(8.+j*10.)
+			var tile:Color=[SLATE,TILE,Color("36796c")][posmod(j*side+level,3)]
+			_cottage(xx,35.,8.,5.6,4.+j*.49,tile)
+			_plant(xx+2,38.5)
+			_lamp(Vector3(xx-1.6,2.47,38.3))
+		for j in 2:
+			var zz:=-30.+j*10.
+			_cottage(28.*side,zz,8.5,7.,4.6,SLATE if j==0 else TILE)
+			_barrel(28.*side+2.,zz+4.4)
+	if level==3:
+		for side:int in [-1,1]:
+			for i in 4:_fir(side*(4.+4.4*i),-34.+_r(-4.,3.),_r(6.,11.))
+	_done("Hort • Laternenstadt")
+
+func _tower(x:float,z:float,h:float,roof:bool)->void:
+	_space(x,z)
+	_block(0.,0.,6.,6.)
+	_tube(Vector3.ZERO,Y*h,3.1,2.8,DOM_STONE,16)
+	_tube(Vector3.ZERO,Y*.82,3.3,3.11,SLATE,16)
+	for f in [h*.45,h*.91,h]:
+		_tube(Y*f,Y*(f+.22),3.22,3.21,DOM_WHITE,16)
+	for i in 16:
+		var theta:=i*TAU/16.
+		var rot:=Basis(Y,theta)
+		var radius:=rot*Z
+		_box(radius*3.+Y*(h+.52),Vector3(.72,.99,.59),DOM_WHITE,rot)
+		if i%2==0:
+			for floor_height in [.26,.64]:
+				var window:Vector3=radius*(3.14-.3*floor_height)+h*floor_height*Y
+				_box(window,Vector3(.51,1.56,.12),SLATE,rot)
+				_lit(window+radius*.084,Vector3(.26,1.23,.06),Color("ffcd75"),rot)
+	if roof:
+		_tube(Y*(h+.19),Y*(h+6.25),3.44,.14,banner_color,16)
+		for j in 5:
+			var r:=3.52-.58*j
+			_tube(Y*(h+.24+j),Y*(h+.32+j),r,r,BRASS,16)
+		_tube(Y*(h+6.),Y*(h+9.),.09,.05,BRASS)
+		for k in 6:
+			var a:=Vector3(k*.44,h+8.64,sin(k*1.54)*.28)
+			var b:=Vector3((k+1)*.44,h+8.64,sin((k+1)*1.54)*.28)
+			_quad(a,a-Y*1.23,b-Y*1.23,b,banner_color if k%3!=1 else GOLD)
+			_quad(b,b-Y*1.23,a-Y*1.23,a,banner_color if k%3!=1 else GOLD)
+	else:
+		_tube(Y*(h+.1),Y*(h+1.52),.28,.27,STEEL)
+		_tube_lit(Y*(h+1.51),Y*(h+3.99),.65,.03,AETHER,6)
+		_aura(Y*(h+2.7),3.,AETHER,.56)
+	_space()
+
+func _castle()->void:
+	_space()
+	_platform(0,-37.,34.,24.,-.017,SLATE)
+	for i in range(-8,9):
+		for j in range(12):
+			_platform(2.*i,-26.-j*2.,1.98,1.98,.001,_tone(DOM_STONE,.098))
+	_carpet(0,-33.,4.,18.,banner_color)
+	_space()
+	for s:int in [-1,1]:
+		_tower(6.*s,-27,10.7,true)
+		_tower(17.*s,-27,9.5,false)
+		_tower(14.*s,-45,15.,true)
+		_space()
+		_block(11.5*s,-27.,10.,1.3)
+		_b(11.5*s,3.,-27.,10.,6.,1.3,DOM_STONE)
+		_b(11.5*s,5.93,-27.,10.,.52,1.61,DOM_WHITE)
+		_block(17.*s,-35.,1.16,16.)
+		_b(17.*s,3.,-35.,1.16,6.,16.,DOM_STONE)
+		_b(17.*s,5.93,-35.,1.52,.52,16.,DOM_WHITE)
+		for i in 10:
+			_b(17.*s,6.53,-28.-i*1.52,.83,.94,.78,DOM_WHITE)
+			if i<6:_b((7.+i*1.65)*s,6.53,-27.,.82,.94,.78,DOM_WHITE)
+		_banner(Vector3(11.48*s,5.89,-26.2),2.,4.7,banner_color)
+		_banner(Vector3(6.*s,9.7,-23.8),2.13,5.,banner_color)
+		_lamp(Vector3(3.3*s,2.3,-24.95))
+		_light(Vector3(3.2*s,2.35,-24.7),FLAME,1.54,8.5)
+		_plant(4.*s,-32.)
+		_plant(4.*s,-39.)
+		_cottage(10.*s,-38.,7.,6.4,6.7,banner_color)
+		_space()
+		_banner(Vector3(3.1*s,8.2,-44.3),2.,6.2,banner_color)
+		for zz in [-33.,-37.,-41.]:
+			_space(5.5*s,zz)
+			_block(0,0,.98,.98)
+			_tube(Vector3.ZERO,Y*8.,.44,.32,DOM_WHITE,12)
+			_tube(Y*7.9,Y*8.46,.52,.71,GOLD)
+			_lamp(Vector3(-.48*s,2.36,0))
+	_space()
+	_block(0,-46.,30.,2.)
+	_b(0.,6.,-46.,30.,12.,2.,DOM_STONE)
+	_b(0.,11.19,-46.,30.,.52,2.53,DOM_WHITE)
+	_b(0.,8.8,-37.,11.87,.52,17.,DOM_WHITE)
+	for s:int in [-1,1]:
+		_beam(Vector3(6.78*s,8.9,-28.),Vector3(0,13.16,-28.),.55,GOLD)
+		var angle:float=s*atan2(4.21,6.78)
+		_box(Vector3(3.39*s,11.02,-37.),Vector3(8.13,.37,17.92),banner_color,Basis(Z,-angle))
+	for j in 9:
+		var rot:=Basis(Z,(j-4)*PI/9.)
+		_box(Vector3(0,4.35,-27.)+rot*Y*3.1,Vector3(1.09,.55,2.01),DOM_WHITE,rot)
+	_b(0,7.53,-27,8.,1.,1.86,DOM_WHITE)
+	_box(Vector3(0,7.7,-25.9),Vector3(1.53,1.53,.21),GOLD,Basis(Z,PI/4))
+	_lit(Vector3(0,7.7,-25.76),Vector3(.84,.84,.13),AETHER,Basis(Z,PI/4))
+	_block(0.,-43.,2.8,2.)
+	_b(0.,.26,-43.,3.7,.52,3.02,DOM_WHITE)
+	_b(0.,.57,-43.,2.88,.18,2.3,BRASS)
+	_b(0.,1.0,-43.,1.9,.86,1.69,OXBLOOD)
+	_b(0.,1.93,-43.78,1.92,2.91,.24,OXBLOOD)
+	for s:int in [-1,1]:
+		_b(1.*s,1.22,-43.,.22,1.48,1.77,GOLD)
+		_tube(Vector3(s,1.1,-43.78),Vector3(s,4.58,-43.78),.2,.04,GOLD)
+	for i in 7:
+		var p:=Vector3((i-3)*.28,3.3,-43.72)
+		_tube(p,p+Y*(1.9-.33*absi(i-3)),.19,.02,BRASS)
+		_lit(p+Y*(1.9-.33*absi(i-3)),Vector3(.11,.2,.11),AETHER)
+	_light(Vector3(0,3,-41),FLAME,1.48,9.)
+	_done("Morgenrot")
+
+func _acre(level:int)->void:
+	_space()
+	for j in 3:
+		_space(-15.,.41+j*2.35)
+		_block(0.,0.,7.4,1.7)
+		_b(0,.134,0,7.34,.268,1.67,BEAM)
+		for s:int in [-1,1]:
+			_b(0,.127,s*.88,7.56,.34,.11,BOARD)
+			_b(s*3.69,.127,0,.13,.34,1.69,BOARD)
+	_space()
+	_done("Hort • Beete")
+	update_sprouts(level)
+
+func update_sprouts(level:int)->void:
+	if is_instance_valid(sprouts):
+		sprouts.visible=false
+		sprouts.queue_free()
+		sprouts=null
+	if level<=0:return
+	var seed_before:=rng.state
+	rng.seed=66507
+	for j in 3:
+		_space(-15.,.41+j*2.35)
+		for i in 16:
+			for k:int in [-1,1]:
+				var p:=Vector3((i-7.5)*.436,.25,k*.36)
+				var h:=level*.23*_r(.74,1.2)
+				var c:=GRASS if level<3 else GOLD
+				if j==2:
+					for side:int in [-1,1]:
+						_blob(p+Y*h*.51+X*.07*side,Vector3(.162,h*.51,.17),_tone(LEAF,.13),4)
+					if level==3:_blob(p+.75*Y,Vector3(.155,.137,.16),VIOLET,6)
+				else:
+					for side:int in [-1,1]:
+						var stem:=p+X*side*.096
+						var tip:=stem+Y*h+X*_r(-.08,.12)
+						_tube(stem,tip,.027,.02,c,4)
+						if level>=2:_blob(tip,Vector3(.081,.158,.09),_tone(c,.16),4)
+	_done("Ernte")
+	sprouts=get_child(-1)
+	rng.state=seed_before
+
+func _forge_hall()->void:
+	_cottage(15,3.,7.4,6.2,3.8,SLATE,false)
+	_hearth(15,1.,0.)
+	_rack(12.4,3.3)
+	_table(17.,5.,2.8,1.14,"map")
+	_space()
+	_block(14,5,1.55,1.)
+	_b(14,.46,5.,.85,.94,.73,OAK)
+	_b(14,1.,5.,1.37,.28,.7,IRON)
+	_tube(Vector3(13.45,1.05,5.),Vector3(12.73,1.05,5.),.21,.021,IRON,6)
+	_done("Hort • Glutschmiede")
+
+func _coop()->void:
+	_cottage(-15,-14,5.3,4.,2.78,TILE)
+	_fence(-15,-6.7,0.,8.,5,true)
+	_fence(-19,-9.6,PI*.5,6.,5,true)
+	_fence(-11,-9.6,PI*.5,6.,5,true)
+	_block(-15,-9.6,8.,6.)
+	_done("Hort • Hühnerhof")
+	for i in 4:
+		var c:Color=[WHITECAP,INK,Color("cb6f30")][i%3]
+		for s:int in [-1,1]:
+			_b(.095*s,.135,0,.049,.26,.051,GOLD)
+			_blob(Vector3(s*.23,.36,.025),Vector3(.132,.167,.261),c.darkened(.17))
+			_blob(Vector3(s*.136,.659,.316),Vector3.ONE*.037,INK)
+		_blob(Y*.42,Vector3(.305,.288,.39),c)
+		_blob(Vector3(0,.62,.244),Vector3(.192,.224,.198),c)
+		_blob(Vector3(0,.833,.24),Vector3(.061,.112,.166),ROSE)
+		_tube(Vector3(0,.625,.371),Vector3(0,.576,.546),.081,.0,GOLD)
+		_tube(Vector3(0,.39,-.248),Vector3(0,.712,-.47),.152,.06,c)
+		_done("Huhn")
+		var n:Node3D=get_child(-1)
+		n.position=Vector3(-17.47+i*1.7,0,-8.7+_r(-.6,.6))
+		chicken.append(n)
+
+func _inn_hall()->void:
+	_cottage(15,-13,8.,5.8,3.7,TILE,false)
+	_bed(13.,-14.,0.,BLUE)
+	_bed(15.,-14.,0.,WINE)
+	_table(17.,-11.2,2.4,1.14,"desk")
+	_crown(15.,-11.9,.72,3.34)
+	_plant(11.,-8.8)
+	_plant(19.,-8.8)
+	_carpet(15.,-10.14,4.,2.45,banner_color)
+	_done("Hort • Gästehaus")
+
+func _elixir()->void:
+	_cottage(16,-23.,8.,6.,3.8,INDIGO,false)
+	_shelf(16.,-25.,0.,"pantry",5.2)
+	_table(16.,-21.,4.3,1.4,"desk")
+	_barrel(13.5,-21.7)
+	_barrel(18.5,-21.7)
+	_space()
+	for i in 6:_bottle(Vector3(14.55+.58*i,1.23,-21.34),[VIOLET,LEAF,ROSE][i%3],.19)
+	_light(Vector3(16.,2.25,-21.),VIOLET,2.01,8.,true)
+	_done("Hort • Alchemie")
+
+func _armory()->void:
+	_cottage(-16.,-23.,8.,6.,3.8,BLUE,false)
+	_rack(-18,-24)
+	_rack(-15,-24)
+	_rack(-13,-22)
+	_box_loot(-16,-21.,3.,BLUE)
+	_box_loot(-19.,-21.,1.8,banner_color)
+	_banner(Vector3(-16,3.52,-19.8),1.6,1.14,banner_color)
+	_done("Hort • Arsenal")
+
+func _tent()->void:
+	_space(15,17)
+	for s:int in [-1,1]:
+		for t:int in [-1,1]:
+			_block(3.6*s,1.8*t,.21,.21)
+			_b(3.6*s,1.88,1.8*t,.18,3.76,.18,OAK)
+		_b(0,3.65,1.8*s,7.46,.2,.18,OAK)
+	for i in 13:
+		var c:=OXBLOOD if not i%2 else IVORY
+		_box(Vector3((i-6)*.61,3.8,0),Vector3(.613,.13,4.69),c,Basis(X,.15))
+		_b((i-6)*.61,3.28,2.3,.61,.52,.08,c)
+	_space()
+	_table(15.,18.,6.4,1.34,"map")
+	for i in 5:
+		for j in 4:
+			var fruit:=Vector3(13.+i,.99+.17*float(j==3),17.68+j%3*.31)
+			_blob(fruit,Vector3.ONE*.206,[GOLD,ROSE,LEAF,VIOLET,BOARD][i])
+	_barrel(11.,17.)
+	_barrel(19.,17.)
+	_done("Hort • Basar")
+
+func _barracks()->void:
+	_cottage(-29.,-11.,8.,7.,4.1,SLATE,false)
+	for i in 4:_bed(-32.+i*1.9,-12.,0.,banner_color,true)
+	_rack(-31.5,-8.75)
+	_rack(-26.5,-8.75)
+	_crown(-29.,-9.,.63,3.3)
+	_banner(Vector3(-29,4.12,-7.41),1.31,1.77,banner_color)
+	for i in 3:
+		_space(-31.+i*2.7,-1.)
+		_block(0.,0.,.59,.47)
+		_b(0.,1.17,0,.17,2.34,.18,BOARD)
+		_b(0.,1.64,0,1.68,.17,.22,OAK)
+		_blob(Y*1.92,Vector3(.326,.42,.336),GOLD)
+		_tube(Y*1.21,Y*1.61,.26,.434,LEATHER_COLOR)
+	_done("Hort • Kaserne")
+const LEATHER_COLOR=Color("763c28")
+
+func _barn(cart:bool)->void:
+	_cottage(29,2.5,9.,5.9,4.3,SLATE,false)
+	_table(26.75,.71,2.77,1.13,"desk")
+	_shelf(31.,.31,0.,"pantry",4.25)
+	_space()
+	_lamp(Vector3(29.,3.89,5.4))
+	_light(Vector3(29.,2.96,2.84),FLAME,1.26,9.)
+	if cart:_coach_cart(31.3,2.81)
+	_done("Hort • Sternenremise")
+
+func _coach_cart(x:float,z:float)->void:
+	_space(x,z)
+	_block(0.,0.,2.53,3.16)
+	_b(0.,.71,0.,2.34,.21,3.5,BEAM)
+	_b(0.,1.15,-.34,2.12,.84,2.43,_tone(BOARD))
+	_b(0.,1.48,1.09,2.,.18,.74,OXBLOOD)
+	_b(0.,1.68,.86,2.,.623,.19,LEATHER_COLOR)
+	_b(0.,2.79,-.26,2.46,.18,3.22,SLATE)
+	for s:int in [-1,1]:
+		for t:int in [-1,1]:
+			_b(.94*s,2.05,t-.31,.14,1.34,.14,BRASS)
+			var axle:=Vector3(1.24*s,.61,1.08*t)
+			_tube(axle-.16*X,axle+.16*X,.13,.13,IRON)
+			for i in 16:
+				var spoke:=Y.rotated(X,i*TAU/16.)
+				_beam(axle+.61*spoke,axle+.61*spoke.rotated(X,TAU/16.),.094,IRON)
+				if i%2==0:_beam(axle,axle+spoke*.59,.06,BOARD)
+		_b(1.14*s,2.07,-.32,.08,1.064,2.42,banner_color)
+		_lamp(Vector3(1.06*s,2.05,1.514))
+	_space()

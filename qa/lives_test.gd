@@ -128,7 +128,7 @@ func interrupt_quest():
 	return ck(remaining==2 and l.path(3).hits==1 and l.target(3) in g.npcs,"restored guard count")
 func run():
 	var temp=OS.get_environment("XDG_DATA_HOME").simplify_path()
-	if not temp.begins_with("/tmp/") or not OS.get_user_data_dir().begins_with(temp+"/") or FileAccess.file_exists("user://heimweg_06_1.sav"):
+	if not temp.begins_with("/tmp/") or not OS.get_user_data_dir().begins_with(temp+"/") or FileAccess.file_exists("user://heimweg_07_1.sav"):
 		printerr("Use a fresh disposable XDG_DATA_HOME under /tmp.")
 		quit(2)
 		return

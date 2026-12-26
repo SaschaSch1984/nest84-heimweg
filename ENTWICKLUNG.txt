@@ -1,4 +1,4 @@
-HEIMWEG   /   Projektstand 0.6.5
+HEIMWEG   /   Projektstand 0.7.5
 
 Öffne game/project.godot in Godot 4.8 Standard. Der erste Import legt
 den Cache an. Drücke F5 für das Spiel. Es sind keine Add-ons nötig.
@@ -60,7 +60,7 @@ game/map.gd         Kartenblätter und Vorschau der Laufwege
 
 TESTS UNTER LINUX
 
-Mit godot im Suchpfad nach dem ersten Import im Ordner Heimweg-0.6.5
+Mit godot im Suchpfad nach dem ersten Import im Ordner Heimweg-0.7.5
 diesen Befehl ausführen.
 
     bash qa/suite.sh
@@ -103,7 +103,7 @@ für F8 inklusive Wechsel von Szenen und Slots. SHOTS ist ein optionaler
 vorhandener Ausgabeordner für native Renderings. Für alle grafischen Tests
 bitte ein leeres Profil unter /tmp verwenden.
 
-Das Speicherschema bleibt 3. Die neuen Dateien heißen heimweg_06_N.sav.
+Das Speicherschema bleibt 3. Die neuen Dateien heißen heimweg_07_N.sav.
 Daten ohne portrait werden mit derselben Haar-, Haut- und Mantelfarbe und
 einer Frisur für den alten Kurz- oder Langhaarwert ergänzt. Änderungen am
 Entwurf sind bis zum Bestätigen vom laufenden Inventar getrennt.
@@ -133,7 +133,7 @@ grafische Klicktest input.gd wählt Geschlecht und Volk, legt eine zweite
 Klasse an, baut Talente aus, setzt sie zurück, lernt einen Beruf,
 wirkt eine Kombo und prüft nach erneutem Laden den Fortschritt.
 
-NEU IN 0.6.5
+GRIMOIRE UND STERNENSCHULE
 
 grimoire speichert pro Spielstand alle gelernten Künste. Ihre IDs
 berechnen sich aus Klasse × 105 + Pfad × 15 + Feld, jeweils ab null.
@@ -147,3 +147,25 @@ und arts_test prüfen die Gefährten und die übrigen Klassen anhand von
 Kampfzielen. academy_test umfasst Unterricht, Übungspuppen, Briefe und
 die drei Geschichten. Die Suite nutzt dafür simulierte Kämpfe und setzt
 Voraussetzungen gezielt. Der separate Eingabetest prüft auch Tastenwechsel.
+
+ABENTEUER IN 0.7.5
+
+saga.gd bündelt das Menü, Namensdialoge, Tierhilfe und Talente.
+pupil.gd speichert die Lehrstellen nach fortlaufender Hausnummer.
+nose.gd verwaltet Theos Fährte, Halsbänder, Taschen und Wächterruf.
+echo_gear.gd berechnet Ringboni und die Bindung der aktuellen Waffe.
+saga_world.gd steuert Laub und schwebende Partikel im Detailmodus.
+simme.gd und simme_bike.gd verwalten Werkstatt, Fahrt und Rosenpatrouille.
+legion*.gd ergänzt das Paktbuch und die Truppensimulation.
+domain*.gd und refuge.gd erzeugen die Innenwelt und ihre eigene Uhr.
+
+Die vier neuen Testskripte sind in der Suite enthalten. Sie nutzen
+vorbereitete Zustände für lange Wartezeiten, Ressourcen, hohe Ränge und
+späte Begegnungen. Alte Tests verwenden weiterhin die bestehenden Wege.
+Versionswechsel niemals durch Umbenennen alter Spielstände erzwingen.
+0.7.5 sucht auf freien Plätzen zuerst nach den Dateien aus 0.6.
+
+Für die Eingabeprüfung nach dem Import in einer grafischen Linux-Sitzung
+mit einem leeren Testprofil starten.
+
+    XDG_DATA_HOME="$(mktemp -d)" godot --path game --script "$PWD/qa/input.gd"

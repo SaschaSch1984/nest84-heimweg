@@ -134,6 +134,9 @@ func advance(hours):
 		s.day+=1
 		g.inv.age_food()
 		g.company.dawn()
+		g.domain.dawn()
+		g.legion.dawn()
+		g.saga.dawn()
 	s.weather_epoch+=hours
 	while s.weather_epoch>=4.:
 		s.weather=(s.weather+1)%WEATHER.size()
@@ -153,7 +156,7 @@ func date_label():
 		count-=n
 		i+=1
 	return "%d. %s   ·   Jahr %d"%[count+1,MONTHS[i],1+day/365]
-func experienced():return maxi(g.academy.experienced(),maxi((g.s.day-1)/365,maxi(g.lives.elapsed_years(),g.quest.year())))
+func experienced():return maxi(maxi(g.saga.s.get("years",0),g.academy.experienced()),maxi((g.s.day-1)/365,maxi(g.lives.elapsed_years(),g.quest.year())))
 func act(id):
 	var key=id.get_slice(":",1)
 	var n=int(id.get_slice(":",2))

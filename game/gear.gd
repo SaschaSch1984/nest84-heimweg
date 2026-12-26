@@ -24,7 +24,7 @@ const JOBS=["Schmieden","Schneidern","Goldschmieden","Raummagie","Verzaubern","A
 const PACK=[0,4,12,24,36,48,64,100]
 const POUCH=[0,25,50,100,250,500,1000]
 const BOX={1:10,5:30,10:75,20:150,30:300,40:500,50:1000,60:2000,75:5000,90:10000,100:999999999}
-const POWERS={1:"Privater Stauraum",5:"Gleiche Gegenstände stapeln",10:"Automatische Sortierung",20:"Schwerelosigkeit",30:"Proviant konservieren",40:"Automatische Beuteablage",50:"Zeitstillstand für Speisen",60:"Zutaten aus der Box",75:"Fernzugriff aufs Gildendepot",90:"Portal zum Lagerraum",100:"Eigene Taschendimension"}
+const POWERS={1:"Privater Stauraum",5:"Gleiche Gegenstände stapeln",10:"Automatische Sortierung",20:"Schwerelosigkeit",30:"Proviant konservieren",40:"Automatische Beuteablage",50:"Zeitstillstand für Speisen",60:"Zutaten aus der Box",75:"Fernzugriff aufs Gildendepot",90:"Direktportal aus der Itembox",100:"Meisterportal zum Sternenhort"}
 const CREST={"cloak":6,"head":6,"offhand":6,"pack":7}
 const PERMISSION="Nur Freunde der Schwarzen Rosen dürfen ihr Wappen tragen."
 const DYE=[Color("aa273b"),Color("2d6d66"),Color("3c579b"),Color("72288e"),Color("f7ce66"),Color("eae8dc"),Color("262534")]
@@ -73,6 +73,9 @@ func _init():
 	ITEMS.append(["Raumhemd",3,14,"24 weitere Plätze im Gepäck, solange du es trägst.","shirt",4,"life",0,-1])
 	for i in 3:
 		ITEMS.append(["Runenring · "+["Klinge","Funke","Quelle"][i],3,3,"Mit Magie veredelt. Eine Breite pro Finger.","ring",7,"mana",1,-1])
+	for i in 13:
+		var gem=["Glut","Rudel","Raum","Gruft","Eis","Blitz","Quelle","Wind","Schatten","Licht","Blut","Fels","Zeit"][i]
+		ITEMS.append(["Sternring · "+gem,4,2,"Legendäre Fassung. Die Ringmagie wirkt über F9.","ring",i%10+1,"mana",1,-1])
 func make(n,k,v,desc=""):
 	var q=[0,0,1,2,2,3,3,4][v]
 	var job=0 if k in ["head","offhand","shoulder","gloves"] else 1
@@ -186,11 +189,12 @@ func variant(k):
 	if not k in g.s.worn or locked(g.s.worn[k]):return 0
 	return ITEMS[g.s.worn[k]][5]
 func capacity():
-	return 12+(24 if g.s.worn.get("shirt",-1)==ritter+2 else 0)+PACK[variant("pack")]+POUCH[variant("pouch")]
+	return 12+g.saga.nose.capacity()+(24 if g.s.worn.get("shirt",-1)==ritter+2 else 0)+PACK[variant("pack")]+POUCH[variant("pouch")]
 func boxsize():
 	var n=0
 	for lv in BOX:
 		if g.s.box_lv>=lv:n=BOX[lv]
+	if n>0 and g.saga.forge.has(2):n+=120
 	return n
 func boxused():
 	if g.s.box_lv>=5:return g.s.box.size()+int(g.s.reserve>0)
@@ -228,6 +232,7 @@ func recount():
 		var attr=ITEMS[id][6]
 		total[attr]+=value(id)
 		if id in s.enchanted and s.tough.get(id,100)>0:total[["attack","magic","life"][s.enchanted[id]]]+=[4,5,12][s.enchanted[id]]
+	g.saga.forge.recount()
 	var expertise=g.beruf.bonuses()
 	for key in expertise:total[key]+=expertise[key]
 	if ready:
@@ -244,6 +249,8 @@ func config():
 		if id in s.enchanted:d.glow[k]=[Color("ff6637"),Color("79dcff"),Color("78ffa9")][s.enchanted[id]]
 	if s.worn.get("cloak",-1)==ritter and not locked(ritter):d.glow.cloak=Color("f04265")
 	if s.worn.get("weapon",-1)==ritter+1:d.glow.weapon=Color("f07425")
+	var bond=g.saga.forge.s.get(s.worn.get("weapon",-1))
+	if bond!=null and bond.path>=0:d.glow.weapon=[Color("ff6437"),Color("6bffc7"),Color("ae9aff")][bond.path]
 	if not s.shown:d.head=0
 	return preload("res://identity.gd").appearance(d,s.skin,s.portrait)
 func dress():
@@ -258,7 +265,7 @@ func speed():
 	if variant("pouch")>=2:load=maxi(0,load-POUCH[variant("pouch")])
 	if g.s.box_lv<20:load+=int(boxused()*.25)
 	if g.beruf.is_on(3,1):load*=.5
-	return (1.+mini(45,total.speed)*.01)*(1.-minf(.21,.006*load))
+	return (1.12 if g.saga.got(1) else 1.)*(1.+mini(45,total.speed)*.01)*(1.-minf(.21,.006*load))
 func deposit(id,n):
 	if n<=0:return
 	var s=g.s
@@ -580,6 +587,7 @@ func modify(i,verb,num=0):
 		"repair":
 			price_cu=repair_price(i)
 			if not price_cu:return "Bereits in gutem Zustand."
+			if g.saga.got(5):price_cu=0
 		"improve":
 			if s.upgrades.get(i,0)>=5:return "Maximale Verstärkung."
 			price_cu=15
@@ -593,7 +601,9 @@ func modify(i,verb,num=0):
 	s.coins-=price_cu
 	use_ore(ore)
 	match verb:
-		"repair":s.tough[i]=100
+		"repair":
+			s.tough[i]=100
+			g.saga.s.repairs+=1
 		"improve":
 			s.upgrades[i]=s.upgrades.get(i,0)+1
 			trade_point(0)

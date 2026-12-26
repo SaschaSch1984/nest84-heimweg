@@ -27,3 +27,13 @@ qa-data/
 Thumbs.db
 .vscode/
 .idea/
+
+# Additional Godot and desktop packaging files
+export_credentials.cfg
+*.bak
+*.pck
+*.exe
+*.x86_64
+*.zip
+*.apk
+/reports/

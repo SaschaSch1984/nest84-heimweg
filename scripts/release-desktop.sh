@@ -10,6 +10,8 @@ mkdir -p "$out"
 version=${tag#v}
 project=game
 product=Heimweg
+# Prevent packaging a different game version under this tag.
+grep -Fxq "config/version=\"$version\"" "$project/project.godot" || { echo "Version mismatch for $tag" >&2; exit 1; }
 temp=$(mktemp -d)
 trap 'rm -rf -- "$temp"' EXIT
 # Preserve the project and engine license notices in the standalone archives.
@@ -30,12 +32,12 @@ for platform in Windows Linux; do
   else
     file "$exe" | grep -q 'PE32+'
   fi
-  cp "$root/LICENSE" "$root/THIRD_PARTY_NOTICES.md" "$folder/"
+  cp "$root/ANLEITUNG.txt" "$root/LICENSE" "$root/THIRD_PARTY_NOTICES.md" "$folder/"
   cp -r "$root/$project/LICENSES" "$folder/"
   if [[ -d "$root/$project/art" ]]; then
     find "$root/$project/art" -maxdepth 1 -type f \( -iname '*OFL*.txt' -o -iname '*license*.txt' \) -exec cp {} "$folder/LICENSES/" \;
   fi
-  printf '%s\n' "Development build $tag (unsigned). Extract the complete folder and start $product." > "$folder/START.txt"
+  printf '%s\n' "Heimweg $tag (unsigned alpha). Extract the complete folder and start $(basename "$exe"). See ANLEITUNG.txt for controls." > "$folder/START.txt"
   (cd "$temp"; zip -qr "$out/$product-$version-$platform-x64.zip" "$(basename "$folder")")
   unzip -tq "$out/$product-$version-$platform-x64.zip"
 done

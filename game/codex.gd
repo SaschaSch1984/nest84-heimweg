@@ -7,8 +7,8 @@ const TOTAL=1688
 const PRICE=[1,1,2,3,5,7,1,3,6,9,2,5,8,12,16]
 const KINDS=["Aktiv","Passiv","Reaktion","Ultimativ","Meister","Fusion"]
 const TRIGGERS=["LP unter 30 %","LP unter 60 %","Mana unter 40 %","Treffer erlitten","Gegner besiegt","Ausweichrolle","Feind in 4 m","3 Feinde in 8 m","Waffentreffer","Im Kampf","Nach Klassenkunst","Wenn bereit"]
-const PRESET=[KEY_3,KEY_4,KEY_5,KEY_6,KEY_7,KEY_8,KEY_9,KEY_0,KEY_MINUS,KEY_PLUS,KEY_COMMA,KEY_PERIOD,KEY_F5,KEY_F6,KEY_1,KEY_2,KEY_Q,KEY_R,KEY_E,KEY_SPACE,KEY_CTRL,KEY_SHIFT,KEY_W,KEY_S,KEY_A,KEY_D,KEY_X,KEY_K,KEY_Y,KEY_Z,KEY_F7,KEY_F2,KEY_F3,KEY_F4,KEY_F8,KEY_M,KEY_L,KEY_I,KEY_N,KEY_H,KEY_T,KEY_P,KEY_V,KEY_U,KEY_O,KEY_B,KEY_G,KEY_J,KEY_C,KEY_HOME]
-const KEYS=["Platz 1","Platz 2","Platz 3","Platz 4","Platz 5","Platz 6","Platz 7","Platz 8","Platz 9","Platz 10","Platz 11","Platz 12","Leiste wechseln","Grimoire","Hauptklasse","Nebenklasse","Eigene Kunst","Trank","Interagieren","Schlagen","Rollen","Sprinten","Vorwärts","Rückwärts","Links","Rechts","Klassen","Schmiede","Akademie","Berufe","Legendenkunst","Fotomodus","Anzeige","Spiegel","Details","Karte","Lina","Inventar","Spur","Leben","Zeit","Reich","Reiten","Ringe","Itembox","Personen","Expedition","Aufträge","Gilde","Nordblick"]
+const PRESET=[KEY_3,KEY_4,KEY_5,KEY_6,KEY_7,KEY_8,KEY_9,KEY_0,KEY_MINUS,KEY_PLUS,KEY_COMMA,KEY_PERIOD,KEY_F5,KEY_F6,KEY_1,KEY_2,KEY_Q,KEY_R,KEY_E,KEY_SPACE,KEY_CTRL,KEY_SHIFT,KEY_W,KEY_S,KEY_A,KEY_D,KEY_X,KEY_K,KEY_Y,KEY_Z,KEY_F7,KEY_F2,KEY_F3,KEY_F4,KEY_F8,KEY_M,KEY_L,KEY_I,KEY_N,KEY_H,KEY_T,KEY_P,KEY_V,KEY_U,KEY_O,KEY_B,KEY_G,KEY_J,KEY_C,KEY_HOME,KEY_F9,KEY_F10]
+const KEYS=["Platz 1","Platz 2","Platz 3","Platz 4","Platz 5","Platz 6","Platz 7","Platz 8","Platz 9","Platz 10","Platz 11","Platz 12","Leiste wechseln","Grimoire","Hauptklasse","Nebenklasse","Eigene Kunst","Trank","Interagieren","Schlagen","Rollen","Sprinten","Vorwärts","Rückwärts","Links","Rechts","Klassen","Schmiede","Akademie","Berufe","Legendenkunst","Fotomodus","Anzeige","Spiegel","Details","Karte","Lina","Inventar","Spur","Leben","Zeit","Reich","Reiten","Ringe","Itembox","Personen","Expedition","Aufträge","Gilde","Nordblick","Abenteuer","Simme fahren"]
 const FIRE=["Fünf Splitter","Durchschlag","Flammenfeld","Haftladung","Feuerorbit"]
 const PICKS=[["Kraft +25 %","Kraft +8 % • Weite +35 %","Kraft +8 % • Zeit +45 %","Mana −25 %","Wartezeit −20 %"],["Kraft +20 %","Kraft +12 % und Heilung +40 %","Kraft +12 % und Dauer +35 %"],["Kraft +30 %","Kraft +8 % und Zusatzwirkung","Kraft +15 % und Reichweite +40 %"]]
 const PSTATUS=[["Kraft +25 %","Kraft +15 % und Heilung +15 %","Kraft +10 % und Dauer +45 %"],["Kraft +20 %","Kraft +12 % und Heilung +40 %","Kraft +12 % und Dauer +35 %"],["Kraft +30 %","Kraft +18 % und Zusatzwirkung","Kraft +15 % und Reichweite +40 %"]]
@@ -112,6 +112,16 @@ func init_save():
 			if old.sets[i] is Dictionary:state.sets[i]=old.sets[i]
 	if old.get("crafted") is Dictionary:state.crafted=old.crafted
 	var keys=old.get("keys",[])
+	if keys is Array and keys.size()==50:
+		keys=keys.duplicate()
+		for n in [KEY_F9,KEY_F10]:
+			var free=n
+			if n in keys:
+				for fallback in PRESET:
+					if fallback not in keys:
+						free=fallback
+						break
+			keys.append(free)
 	if keys is Array and keys.size()==PRESET.size():
 		var seen={}
 		for key in keys:
@@ -198,7 +208,7 @@ func mods(id):
 func cost(id):
 	if trial() or kind(id)==1:return 0
 	var factor=1.-(.15 if level(id)>=20 else 0.)-(.25 if id!=1050 and choice(id,0)==3 else 0.)
-	return maxi(1,roundi(rows[id].mp*factor))
+	return maxi(1,roundi(rows[id].mp*factor*(.8 if g.saga.got(3) else 1.)))
 func delay(id):
 	var value=rows[id].cd*(.80 if id!=1050 and choice(id,0)==4 else 1.)
 	return maxf(.4,minf(1.25,value) if trial() else value)
@@ -256,6 +266,7 @@ func cast(id,auto=false):
 	g.snd("spell")
 	b._label(g.a,name_of(id),b.COLORS[rows[id].element])
 	forge.on_cast(id)
+	if c in [1,5] or id in [1681,1682]:g.saga.on_call(id)
 	return true
 func condition(n):
 	var b=g.battle

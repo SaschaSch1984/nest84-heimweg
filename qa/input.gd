@@ -40,7 +40,7 @@ func click(id,touch=false):
 	clicks+=1
 	await frames()
 func run():
-	if OS.get_environment("XDG_DATA_HOME")=="" or FileAccess.file_exists("user://heimweg_06_1.sav"):
+	if OS.get_environment("XDG_DATA_HOME")=="" or FileAccess.file_exists("user://heimweg_07_1.sav"):
 		quit(2)
 		return
 	g=load("res://main.tscn").instantiate()
@@ -181,6 +181,23 @@ func run():
 		await frames()
 	check(g.s.dog and g.inv.width(9)==3 and g.s.tempo==60 and g.s.box_lv==1 and g.s.welcome and g.s.build[2]==2 and g.s.lp==3 and g.s.rank==0,"Fortsetzen")
 	check(g.classes.slot(1)==10 and g.classes.label(10)=="Blitzmagier" and g.beruf.active(0)==0 and g.s.portrait.folk==6,"Klassen, Beruf und Volk nach Laden")
+	await key(KEY_F9)
+	check(g.menu=="saga","Abenteuer")
+	await click("saga:page:6")
+	await click("saga:iron:pick:1")
+	check(g.saga.forge.pick==1,"Rudelring")
+	await click("saga:page:1")
+	check(g.menu=="simme","Karl")
+	await key(KEY_ESCAPE)
+	g.show_screen("")
+	await key(KEY_F9)
+	await click("saga:page:2")
+	check(g.menu=="legion","Seelenbund")
+	await click("saga")
+	await click("saga:page:3")
+	check(g.menu=="domain","Sternenhort")
+	await key(KEY_ESCAPE)
+	g.show_screen("")
 	await key(KEY_F6)
 	check(g.menu=="codex","Grimoire")
 	await click("cx:grid")
