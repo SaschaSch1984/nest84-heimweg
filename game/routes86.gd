@@ -44,6 +44,7 @@ func stamp(t):
 func duration(h):return str(h).trim_suffix(".0").replace(".",",")+" Std."
 func dawn():
 	if d.is_empty():return
+	g.realms.tick(0.)
 	if d.case==2 and g.s.day>=d.due:
 		d.case=3
 		g.worldbook.record("Ein Brief am Westkai","Nela hat ihre Belege verglichen. Sie bittet dich, allein zum Kai zu kommen.")
@@ -163,7 +164,7 @@ func send(i):
 		g.save_game()
 func interact(k):
 	if k=="arch86" and g.room=="gilde":
-		if not archive():g.story.dialog("Gildenarchiv","Zwischen den Frachtbriefen liegt das Verzeichnis der Freilassungen. Abschriften werden nur mit Einverständnis ausgegeben.",[["Siegelrecht","worldbook:laws"],["Zurück","close"]],"Archiv")
+		if not archive():g.story.dialog("Gildenarchiv","Zwischen den Frachtbriefen liegt das Verzeichnis der Freilassungen. Abschriften werden nur mit Einverständnis ausgegeben.",[["Siegelrecht","worldbook:laws"],["Gildenbriefe","realms:news"],["Zurück","close"]],"Archiv")
 		return true
 	if k!="nela86":return false
 	meet()
@@ -292,7 +293,7 @@ func travel(h,x,y):
 		if dest!="haven":
 			h.para(u,y+341,"Goldene Rauten markieren freigeschaltete Wegsteine. Entdecke die übrigen Ziele mit E vor Ort. Während der Reise vergehen Stunden. Die Post und die Stadt arbeiten weiter.",624,16,h.sub,22)
 		h.text(u,y+444,"Auen & Lenz   ·   "+g.life86.status(),16,h.gold,h.bold,false,443)
-		h.btn(u+463,y+435,173,39,"Gildenpost","worldbook:post",3,16)
+		h.btn(u+463,y+435,173,39,"Paketdienst","worldbook:post",3,16)
 		h.text(u,y+487,report if report!="" else "Bei einem Zwischenfall entscheidest du, wie es weitergeht.",15,h.sub,h.body,false,632)
 	else:
 		h.para(u,y+109,"Gib in Aurecanto einen Frachtbrief auf. Die Gruppe fährt vom Südweg los, während du dein eigenes Abenteuer fortsetzt. Unwetter verzögern die Ankunft.",620,17,h.sub,24)
@@ -314,7 +315,8 @@ func atlas(h,x,y):
 	var realm=w[5][seat]
 	var office=lore.offices[atlas_id*2+seat]
 	h.text(x,y,"Atlas der Gilde",28,h.gold,h.serif)
-	h.text(x+230,y+9,"6 Kontinente   /   12 Reiche und Bünde   /   Weltentwurf",16,h.sub,h.bold)
+	h.text(x+230,y+9,"6 Kontinente   /   12 Reiche und Bünde",16,h.sub,h.bold)
+	h.btn(x+617,y,348,39,"Regierungen & Gildenbriefe","realms:seat:"+str(atlas_id*2+seat),3,16)
 	for i in 6:h.btn(x+i*161,y+51,155,38,lore.worlds[i][0],"routes86:map:"+str(i),1 if i==atlas_id else 0,16)
 	var box=Rect2(x,y+104,484,324)
 	h.draw_texture_rect(MAP,box,false)
@@ -324,19 +326,22 @@ func atlas(h,x,y):
 		var size=box.size*a.size
 		var hover=h.keyrect(pos.x,pos.y,size.x,size.y,"routes86:map:"+str(i))
 		if i==atlas_id or hover:h.draw_arc(pos+size*.5,minf(size.x,size.y)*.45,0,TAU,54,Color(1,.82,.5,.75 if hover else .47),2,true)
-	h.para(x,y+443,"Der Stern markiert Aurecanto. Spielbar ist bisher das Tal. Die Hauptstädte und Aufgebote sind Entwürfe. Aurecantos Zugehörigkeit bleibt offen.",479,16,h.sub,22)
+	h.para(x,y+443,"Der Stern markiert Aurecanto. Bespielbar ist bisher das Tal. Aus allen sechs Kontinenten kommen Karawanen und Nachrichten der Gilden.",479,16,h.sub,22)
 	var a=x+506
 	h.text(a,y+102,w[0]+"   ·   "+w[1],22,h.white,h.serif,false,466)
 	h.para(a,y+138,w[2],458,16,h.cyan,20)
 	for i in 2:h.btn(a+229*i,y+186,220,36,str(i+1)+"   "+w[5][i][0],"routes86:seat:"+str(i),1 if seat==i else 3,14)
 	h.text(a,y+230,realm[0],20,h.gold,h.bold,false,456)
-	h.text(a,y+260,realm[1]+"   ·   "+office[0],16,h.white,h.bold,false,457)
+	h.text(a,y+260,g.realms.ruler(atlas_id*2+seat)+"   ·   "+office[0],16,h.white,h.bold,false,457)
 	h.text(a,y+288,realm[2],15,h.sub,h.body,false,465)
 	for i in 2:h.btn(a+229*i,y+321,220,35,["Handel & Aufgebot","Recht & Herkunft"][i],"routes86:section:"+str(i),0 if i==section else 3,15)
 	if section==0:
 		var b=h.para(a,y+368,realm[3]+". "+realm[4],461,15,h.sub,19)
 		h.para(a,b+9,office[1],461,15,h.white,19)
-	else:h.para(a,y+368,realm[5],460,16,h.sub,21)
+	else:
+		var law_note=realm[5]
+		if atlas_id==0 and seat==0:law_note="Edric und Graustein sind der Spielkanon für den Beginn der Reise. Im Buch bleiben Name und Hauptstadt offen. Die Gilde schlägt eine Siegelregistratur mit Einspruchsrecht vor."
+		h.para(a,y+368,law_note,460,16,h.sub,21)
 func laws(h,x,y):
 	h.text(x,y,"Siegelrecht",28,h.gold,h.serif)
 	h.text(x+199,y+9,"Freiheit, Magie und ein Arbeitsvertrag sind drei eigene Entscheidungen.",16,h.sub,h.body)

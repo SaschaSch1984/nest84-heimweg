@@ -142,7 +142,9 @@ func act(id):
 			pick=posmod(pick+i,TYPES.size())
 			g.s.saga.focus_ring=pick
 		"craft":
-			if g.academy.trial():z.note="Verlasse erst die Akademie."
+			if i not in [1,5]:return
+			if not a.work.allowed(2):z.note=a.work.hint(2)
+			elif g.academy.trial():z.note="Verlasse erst die Akademie."
 			elif g.s.coins<12*i or a.ore_total()<i:z.note="Pro Ring brauchst du ein Erz und zwölf Kupfer."
 			else:
 				g.s.coins-=12*i
@@ -197,8 +199,10 @@ func draw_rings(h,x,y):
 	h.text(x+373,yy+12,str(g.inv.freeqty(ringid(pick)))+" frei im Gepäck",15,h.white,h.bold,false,173)
 	h.btn(x+542,yy,146,43,"Anlegen","saga:iron:wear:1",0,16)
 	h.btn(x+697,yy,153,43,"Alle anlegen","saga:iron:wear:30",3,16)
-	h.btn(x,yy+61,263,51,"1 Ring   ·   1 Erz + 12 K","saga:iron:craft:1",1,16)
-	h.btn(x+274,yy+61,263,51,"5 Ringe   ·   5 Erz + 60 K","saga:iron:craft:5",3,16)
+	if not g.inv.work.allowed(2):g.inv.work.button(h,x,yy+61,537,51,2)
+	else:
+		h.btn(x,yy+61,263,51,"1 Ring   ·   1 Erz + 12 K","saga:iron:craft:1" if g.inv.ore_total()>=1 and g.s.coins>=12 else "",1,16)
+		h.btn(x+274,yy+61,263,51,"5 Ringe   ·   5 Erz + 60 K","saga:iron:craft:5" if g.inv.ore_total()>=5 and g.s.coins>=60 else "",3,16)
 	h.btn(x+548,yy+61,302,51,"Finger und Ringe   U","packrings7",0,16)
 func draw_blade(h,x,y):
 	var d=data()

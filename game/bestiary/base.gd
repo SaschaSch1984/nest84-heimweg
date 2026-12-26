@@ -8,6 +8,7 @@ var food_kind:=""
 var food_species:=""
 var painting:=false
 func change_form(id:String):
+	if figures813!=null:figures813.release()
 	body.free()
 	rig.clear()
 	setup(id)
@@ -135,10 +136,18 @@ void fragment(){
 			var bounds:AABB=at*limb.mesh.get_aabb()
 			tag_height=maxf(tag_height,bounds.end.y+.16)
 
+var figures813
 func pose(delta:float,moving:bool,attack:float)->void:
+	if figures813!=null and delta>0.:
+		figures813.present(self,delta,moving,attack)
+	else:
+		_native_pose813(delta,moving,attack)
+
+func _native_pose813(delta:float,moving:bool,attack:float)->void:
 	clock+=delta
-	pace=move_toward(pace,1. if moving else 0.,delta*7.)
-	step+=delta*(2.+pace*9.)
+	if figures813==null or not figures813.driving:
+		pace=move_toward(pace,1. if moving else 0.,delta*7.)
+		step+=delta*(2.+pace*9.)
 	animate(species,clock,step,pace,sin(clampf(attack,0,1)*PI))
 
 	if food_kind!="" and not food_species in Diet.SLIME:

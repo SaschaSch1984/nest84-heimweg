@@ -57,6 +57,11 @@ var _tooltip: Label
 var _texture: TextureRect
 var _last_visual: Dictionary
 
+# Standalone workbench previews have no HUD and keep the original captions.
+func _ui814(value) -> String:
+	var hud=get_parent()
+	return hud.local814(value) if hud and hud.has_method("local814") else str(value)
+
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	z_index = 110
@@ -189,13 +194,13 @@ func _label(parent,x,y,w,h,caption,px:=15,color:=IVORY,font:=BODY,align:=0) -> L
 	c.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	c.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	c.clip_text = true
-	c.text = str(caption)
+	c.text = _ui814(caption)
 	return _add(parent,c,x,y,w,h)
 
 func _button(parent,id,x,y,w,h,caption,fn:Callable,active:=false,tone:=GOLD,px:=15) -> Button:
 	var c := Button.new()
 	c.name = id
-	c.text = str(caption)
+	c.text = _ui814(caption)
 	c.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	c.add_theme_font_override("font",BOLD)
 	c.add_theme_font_size_override("font_size",px)
@@ -226,8 +231,8 @@ func _edit(parent,id,x,y,w,h,value,placeholder,limit) -> LineEdit:
 		c.add_theme_stylebox_override(state,st)
 	c.max_length = limit
 	c.text = str(value)
-	c.placeholder_text = str(placeholder)
-	c.tooltip_text = placeholder+" · bis zu %d Zeichen"%limit
+	c.placeholder_text = _ui814(placeholder)
+	c.tooltip_text = _ui814(placeholder+" · bis zu %d Zeichen"%limit)
 	return _add(parent,c,x,y,w,h)
 
 func _header() -> void:
@@ -266,7 +271,7 @@ func _mode_panel() -> void:
 		var b := _button(_middle,"Mode"+str(j),14+144*j,14,140,38,TITLES[j],_set_mode.bind(j),_mode==j,RED if j==2 else GOLD)
 		if j==Mode.SALVAGE and _instance=="":
 			b.disabled = true
-			b.tooltip_text = "Nur eigene Einzelstücke mit nachgewiesenem Verbrauch."
+			b.tooltip_text = _ui814("Nur eigene Einzelstücke mit nachgewiesenem Verbrauch.")
 	_rule(_middle,14,64,428)
 	if _mode==Mode.SALVAGE: return
 	if _mode==Mode.PARTS:
@@ -285,7 +290,7 @@ func _mode_panel() -> void:
 	_search.text_changed.connect(_filter)
 	if _mode==Mode.PARTS:
 		var only := _button(_middle,"InStock",311,131,131,40,"Nur Vorrat",_toggle_stock,_stock_only,TEAL)
-		only.tooltip_text = "Zeige Werkstoffe, für die der Vorrat ausreicht."
+		only.tooltip_text = _ui814("Zeige Werkstoffe, für die der Vorrat ausreicht.")
 	else:
 		_button(_middle,"ResetSkin",311,131,131,40,"Original",_choose.bind(""))
 	_list = _area(_middle,14,182,428,328)
@@ -336,7 +341,7 @@ func _choose(key: String) -> void:
 
 func _hint(value: String) -> void:
 	if is_instance_valid(_tooltip):
-		_tooltip.text = value
+		_tooltip.text = _ui814(value)
 
 func _options() -> void:
 	_clear(_list)
@@ -410,7 +415,7 @@ func _options() -> void:
 			title = title.substr(detail.length()+3)
 		var b := _button(_list,"Option"+str(j),216*(j%2),63*(j/2),212,57,"",_choose.bind(data.key),active,tint)
 		b.set_meta("choice",data.key)
-		b.tooltip_text = hint
+		b.tooltip_text = _ui814(hint)
 		b.mouse_entered.connect(_hint.bind(hint))
 		b.focus_entered.connect(_hint.bind(hint))
 		if locked: b.disabled=true
@@ -434,7 +439,7 @@ func _refresh(changed: bool) -> void:
 		_draft.buy_tier2 = false
 		_arm_salvage = false
 		_warning = ""
-	_balance.text = _funds()
+	_balance.text = _ui814(_funds())
 	_clear(_summary)
 	_clear(_bottom)
 	if _mode == Mode.SALVAGE:
@@ -467,11 +472,11 @@ func _preview(visual: Dictionary, stats: Dictionary, previous: Dictionary, grade
 		_texture.texture = ImageTexture.create_from_image(picture) if picture!=null and not picture.is_empty() else null
 		_last_visual=v
 	var title_size := 21
-	while title_size>14 and SERIF.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,title_size).x>309:
+	while title_size>14 and SERIF.get_string_size(_ui814(caption),HORIZONTAL_ALIGNMENT_LEFT,-1,title_size).x>309:
 		title_size -= 1
 	_label(_left,12,12,316,24,str(_base.get("house",""))+"   ·   "+_base.type,14,GOLD,BOLD,1)
 	_label(_left,12,36,316,32,caption,title_size,IVORY,SERIF,1)
-	_texture.tooltip_text=caption
+	_texture.tooltip_text=_ui814(caption)
 	_texture.mouse_filter=Control.MOUSE_FILTER_STOP
 	if _texture.texture==null:
 		_label(_left,10,158,320,36,"Vorschau nicht verfügbar",14,SUB,BODY,1)
@@ -528,7 +533,7 @@ func _invoice() -> void:
 					quantity = "%d ×"%row.units
 					break
 		_label(b,315,3,37,25,quantity,13,IVORY,BOLD,2)
-		b.tooltip_text = str(part.name)+" · "+title+(" · feste Ausführung" if fixed else "")+(" · bereits verbaut" if retained else "")
+		b.tooltip_text = _ui814(str(part.name)+" · "+title+(" · feste Ausführung" if fixed else "")+(" · bereits verbaut" if retained else ""))
 	var skin: String = _draft.get("skin","")
 	var skin_name := "Original"
 	for row in _skins:
@@ -538,7 +543,7 @@ func _invoice() -> void:
 	var skin_button := _button(_summary,"Look",17,209,362,32,"",_set_mode.bind(Mode.SKIN),_mode==Mode.SKIN,TEAL)
 	_label(skin_button,10,3,109,25,"Optik",14,TEAL if _mode==Mode.SKIN else SUB,BOLD)
 	_label(skin_button,132,3,219,25,skin_name,14,IVORY)
-	skin_button.tooltip_text=skin_name
+	skin_button.tooltip_text=_ui814(skin_name)
 	_rule(_summary,18,251,360)
 	var caption := str(_quote.get("job","Handwerk"))+"  ·  Stufe "+str(_quote.get("required",0))
 	_label(_summary,18,260,360,21,caption,14,SUB)
@@ -556,14 +561,14 @@ func _invoice() -> void:
 	if buy.size()==1: subtext="Davon "+lines[0]
 	var extras := _label(_summary,18,314,360,22,subtext,14,SUB)
 	extras.mouse_filter = Control.MOUSE_FILTER_STOP
-	extras.tooltip_text = "\n".join(lines)
+	extras.tooltip_text = _ui814("\n".join(lines))
 	if _quote.get("confirm",false) or _draft.buy_tier2:
 		var accepted: bool = _draft.buy_tier2
 		var accept := _button(_summary,"BuyTier2",18,346,360,42,"",_toggle_purchase,accepted,TEAL)
 		_box(accept,10,12,18,18,TEAL if accepted else NIGHT,TEAL,3)
 		if accepted: _label(accept,10,8,18,26,"✓",14,NIGHT,BOLD,1)
 		_label(accept,39,7,310,28,"Zukauf von Stufe 2 bestätigen",15,TEAL if accepted else IVORY,BOLD)
-		accept.tooltip_text = "\n".join(lines)
+		accept.tooltip_text = _ui814("\n".join(lines))
 	else:
 		_label(_summary,18,345,360,42,"Stufe 3 und 4 nur aus eigenem Vorrat.",14,TEAL)
 
@@ -626,13 +631,13 @@ func _actions() -> void:
 	_label(_bottom,0,5,width,23,title,16,color,BOLD)
 	var line := _label(_bottom,0,31,width,29,status,15,SUB,BODY)
 	line.mouse_filter = Control.MOUSE_FILTER_STOP
-	line.tooltip_text = "\n".join(errors) if errors.size()>1 else status
+	line.tooltip_text = _ui814("\n".join(errors) if errors.size()>1 else status)
 	var tone := RED if _mode==Mode.SALVAGE else GOLD
 	# A second click at the original position cancels instead of destroying the item.
 	if confirm: _button(_bottom,"Cancel",919,5,297,56,"Abbrechen",_set_mode.bind(Mode.PARTS))
 	var send := _button(_bottom,"Submit",598 if confirm else 919,5,297,56,caption,_send,true,tone,17)
 	send.disabled=not valid
-	send.tooltip_text=caption if valid else line.tooltip_text
+	send.tooltip_text=_ui814(caption if valid else line.tooltip_text)
 	if valid:
 		send.add_theme_stylebox_override("normal",_style(tone,tone))
 		send.add_theme_color_override("font_color",NIGHT)

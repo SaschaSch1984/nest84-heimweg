@@ -391,6 +391,8 @@ func light(g,roots):
 	for i in roots:
 		var obj=roots[i]
 		obj.get_node("Mauerwerk").material_override=mat
+		var marker=obj.get_node_or_null("Stadtzeichen")
+		if marker!=null:marker.material_override=mat
 		var lamp=obj.get_node_or_null("Licht")
 		if lamp!=null:
 			lamp.visible=dusk>.05 and obj.position.distance_squared_to(g.hero.position)<1600.
@@ -399,3 +401,110 @@ func light(g,roots):
 		if ball!=null:
 			ball.material_override=mat
 			ball.rotation.y=g.s.hour*PI/3.
+
+# Council decorations share the house shader. One reusable batch per event,
+# placed beside the threshold so doors and navigation remain unchanged.
+func civic(roots,c,day):
+	for i in [1,2,5]:
+		var active=day<c.blocked if i==1 else c.guests>0 if i==2 else day<c.fair
+		var m=roots[i].get_node_or_null("Stadtzeichen")
+		if m==null and active:
+			var key=100+i
+			if not cache.has(key):
+				b=Batch.new()
+				b.rng.seed=820+i
+				if i==1:_warning()
+				elif i==2:_shelter()
+				else:_fair()
+				b._done("Stadtzeichen")
+				cache[key]=b.get_child(0).mesh
+				b.free()
+				b=null
+			m=MeshInstance3D.new()
+			m.mesh=cache[key]
+			m.name="Stadtzeichen"
+			m.visibility_range_end=57.
+			roots[i].add_child(m)
+		if m!=null:m.visible=active
+
+func _warning():
+	for side in [-1,1]:
+		var pole=X*side*2.39+Z*3.48
+		b._tube(pole,pole+Y*4.23,.071,.052,DARK)
+		b._tube(pole+Y*4.11,pole+Y*4.53,.129,0.,BRASS,6)
+		var bar=pole+Y*3.98
+		b._beam(bar+X*side*.17,bar-X*side*1.35,.085,BRONZE)
+		var center=bar-X*side*.72
+		var red=Color("ae2532")
+		b._box(center-Y*.78,Vector3(1.,1.62,.061),red)
+		for s in [-1,1]:
+			var p=center+X*s*.46
+			b._beam(p+Y*.018,p-Y*1.59,.07,BRASS)
+			b._beam(center-X*s*.27-Y*.43+Z*.057,center+X*s*.27-Y*1.16+Z*.057,.072,WHITE)
+		var f=center-Y*1.59+Z*.029
+		b._tri(f-X*.5,f-Y*.32,f+X*.5,red)
+		b._blob(center-Y*.806+Z*.105,Vector3(.158,.159,.079),BRASS)
+		for j in 6:
+			var post=X*side*(1.15+j*.29)+Z*3.64
+			var h=b._r(.88,1.12)
+			b._tube(post,post+Y*h,.15,.13,b._tone(OAK,.28),7)
+			b._tube(post+Y*h,post+Y*(h+.26),.132,0.,LIGHT,7)
+		for h in [.22,.74]:
+			b._b(side*1.91,h,3.8,1.85,.137,.112,DARK)
+			for k in [1.18,1.91,2.64]:b._b(side*k,h,3.863,.074,.071,.039,BRONZE)
+
+func _shelter():
+	var teal=Color("136560")
+	var canvas=Color("f7dfb3")
+	var ridge=Vector3(2.22,2.37,3.01)
+	for x in [1.12,3.32]:
+		b._b(x,.94,4.36,.091,1.88,.091,OAK)
+		b._blob(Vector3(x,1.9,4.36),Vector3.ONE*.115,BRASS)
+		b._beam(Vector3(x,1.78,4.32),ridge+Z*1.44,.075,OAK)
+	for s in [-1,1]:
+		var eave=ridge+X*1.21*s-Y*.54
+		b._beam(eave,eave+Z*1.52,.092,teal)
+		for j in 6:
+			var p=ridge+Z*j*.25
+			var q=eave+Z*j*.25
+			var col=canvas if j%3 else teal
+			b._quad(p,q,q+Z*.25,p+Z*.25,col)
+			b._quad(p,p+Z*.25,q+Z*.25,q,col)
+		var f=ridge+Z*1.51
+		var q=f+X*1.21*s-Y*.54
+		b._tri(f,q,f-Y*.54,teal)
+		b._tri(f,f-Y*.54,q,teal)
+		b._beam(q,f,.054,canvas)
+	b._beam(ridge,ridge+Z*1.62,.102,DARK)
+	b._b(2.22,2.03,4.545,.486,.075,.05,canvas)
+	b._b(2.22,2.03,4.548,.076,.416,.05,canvas)
+	b._b(2.22,.16,3.68,2.29,.31,1.4,DARK)
+	for j in 4:
+		b._b(2.22,.346,3.19+j*.316,2.23,.089,.302,LIGHT)
+	for j in 3:
+		var x=1.55+j*.64
+		b._b(x,.478,3.709,.61,.154,1.24,canvas)
+		b._b(x,.574,3.536,.575,.077,.79,teal if j!=1 else BLUE)
+		b._tube(Vector3(x-.29,.631,4.1),Vector3(x+.29,.631,4.1),.126,.126,WHITE)
+		for s in [-1,1]:
+			var p=Vector3(x+s*.205,.631,4.1)
+			b._tube(p-X*.019,p+X*.019,.134,.134,BRONZE)
+	for j in 2:
+		var p=Vector3(-1.68-j*.68,0,3.47)
+		b._tube(p,p+Y*.52,.24,.31,BRONZE,10)
+		for k in 6:
+			b._blob(p+Y*b._r(.45,.65)+X*b._r(-.15,.15)+Z*b._r(-.13,.13),Vector3(.18,.13,.115),BRASS if j else WHITE)
+
+func _fair():
+	for s in [-1,1]:
+		var pole=X*3.53*s+Z*4.48
+		b._tube(pole,pole+Y*3.56,.075,.053,DARK)
+		b._blob(pole+Y*3.59,Vector3.ONE*.152,BRASS)
+		for j in 7:
+			var p=Vector3(j*.504*s,2.55+j*j*.018,4.48)
+			var q=Vector3((j+1)*.504*s,2.55+(j+1)*(j+1)*.018,4.48)
+			b._beam(p,q,.038,BRONZE)
+			var end=(p+q)*.5-Y*.48
+			var col=[BRASS,Color("d15343"),Color("268974"),WHITE][j%4]
+			b._tri(p,end,q,col)
+			b._tri(q,end,p,col)

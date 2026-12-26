@@ -223,9 +223,7 @@ func act(id):
 		"iron":forge.act(id)
 	g.save_game()
 func overlay(h):
-	if g.s.compact and not h.touch:
-		h.btn(22,143,161,34,"Abenteuer   "+g.codex.key_name(50),"saga",3,14)
-	else:h.btn(28,202,174,37,"Abenteuer   "+g.codex.key_name(50),"saga",3,15)
+	if not g.s.compact or h.touch:h.btn(28,202,174,37,"Abenteuer   "+g.codex.key_name(50),"saga",3,15)
 	if toxic>0. and not got(0):h.text(33,248,"Gift   ·   "+str(ceili(toxic))+" s",16,h.green,h.bold)
 	nose.overlay(h)
 func emblem(h,p,i,r=17.):

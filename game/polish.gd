@@ -181,7 +181,10 @@ func apply():
 	if g.landscape.has_method("forest_weather"):g.landscape.forest_weather(snow,wet)
 	var ultra=view==3
 	g.light.directional_shadow_max_distance=87. if ultra else 56.
-	g.get_viewport().msaa_3d=Viewport.MSAA_8X if ultra else Viewport.MSAA_4X
+	var scale=g.get_viewport().scaling_3d_scale
+	var aa=Viewport.MSAA_8X if ultra else Viewport.MSAA_4X
+	if scale<.95:aa=Viewport.MSAA_2X if scale>.8 else Viewport.MSAA_DISABLED
+	if g.get_viewport().msaa_3d!=aa:g.get_viewport().msaa_3d=aa
 	if g.actor_pool.size()!=last_count or not is_instance_valid(last_body) or last_body!=g.hero.body:actors()
 	var l=g.light
 	var e=g.skyenv

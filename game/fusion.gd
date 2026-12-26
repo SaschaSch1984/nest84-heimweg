@@ -70,6 +70,9 @@ func done(i):
 	return i==5 and c.state.crafted.get("beast",false)
 func craft(i):
 	if c.trial():return "Verlasse zuerst den Übungssaal."
+	if i not in range(WORK.size()):return "Bauplan fehlt."
+	var job=g.inv.work.FUSION[i]
+	if not g.inv.work.allowed(job):return g.inv.work.hint(job)
 	if done(i):return "Schon hergestellt."
 	var d=c.state.crafted
 	if i>=4 and d.get(i,0)==0:

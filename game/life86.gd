@@ -417,7 +417,7 @@ func draw(h,x,y):
 	if person:
 		_person(h,x,y)
 		return
-	w.title(h,x,y,"Auen & Lenz","Gildenpost   /   Die Familien tragen ihre Briefe auch ohne deine Hilfe aus.")
+	w.title(h,x,y,"Auen & Lenz","Paketdienst   /   Die Familien tragen ihre Briefe auch ohne deine Hilfe aus.")
 	h.btn(x+737,y+5,230,43,"Zum Poststeg","life86:visit",3,16)
 	var a=x+18
 	var b=x+513
@@ -494,7 +494,7 @@ func _person(h,x,y):
 	h.btn(x+537,y+4,54,44,"‹","life86:previous",3,24)
 	h.btn(x+598,y+4,54,44,"›","life86:next",3,24)
 	h.btn(x+668,y+4,145,44,"Lebensweg","worldbook:folk",3,16)
-	h.btn(x+822,y+4,145,44,"Gildenpost","life86:post",3,16)
+	h.btn(x+822,y+4,145,44,"Paketdienst","life86:post",3,16)
 	var a=x+20
 	var b=x+517
 	h.box(x,y+80,478,435,h.panel,w.EDGE,12)

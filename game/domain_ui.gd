@@ -161,6 +161,9 @@ static func _food(m,h,x,y):
 	h.box(x,y,532,369,CARD,h.edge)
 	h.text(x+19,y+18,"Erons Basar",24,h.white,h.serif)
 	h.text(x+19,y+60,"Bis zu vier Stück auf einmal verkaufen." if m.present(7) else "Errichte ab Sichelsee den Wanderbasar.",16,h.sub,h.bold)
+	if active and m.present(7) and not m.at_counter(7):
+		h.btn(x+19,y+105,485,51,"Zum Wanderbasar","domain:walk:7",3,17)
+		return
 	for i in 5:
 		var z=y+94+i*52
 		h.text(x+20,z+12,["Korn","Eier","Forellen","Kräuter","Erz"][i],17,h.white,h.bold)
@@ -173,7 +176,9 @@ static func _work(m,h,x,y):
 		var yy=y+int(i/2)*95
 		var show=m.in_realm() and m.present(b)
 		h.text(xx+4,yy,m.SITES[b][0]+("   ·   fehlt" if not m.present(b) else ""),15,h.gold if show else h.sub,h.bold)
-		h.btn(xx,yy+25,522,53,labels[i],"domain:smith:"+str(i) if show else "",0,18)
+		if show and not m.at_counter(b):
+			h.btn(xx,yy+25,522,53,"Zu "+m.SITES[b][5]+"   ·   "+labels[i],"domain:walk:"+str(b),3,16)
+		else:h.btn(xx,yy+25,522,53,labels[i],"domain:smith:"+str(i) if show else "",0,18)
 	h.btn(x+537,y+310,522,53,"Bauplätze ansehen","domain:tab:1",3,18)
 static func _garage(m,h,x,y):
 	var d=m.d

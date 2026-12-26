@@ -30,7 +30,9 @@ func run():
 		ck(g.read_slot().coins==10101 and not g.s.has("forge810"),"create preview profile")
 	else:
 		var added=g.s.keys().filter(func(k):return k not in old)
-		ck(added.size()==2 and "forge810" in added and "wildlife810" in added,"exactly two new fields "+str(added))
+		var fields=["forge810","wildlife810","realms811","guild813","arts813","frontier813","rivals813","press813"]
+		ck(added.size()==fields.size(),"expected eight new fields "+str(added))
+		for k in fields:ck(k in added and g.s[k].v==1,"missing block "+k)
 		ck(g.s.name=="Abendstern" and g.s.coins==10101 and g.s.forge810.v==1 and g.s.wildlife810.v==1,"preview import")
 		ck(g.save_game() and g.save_game(),"backup rotation")
 		var file=FileAccess.open(g.FILE,FileAccess.WRITE)

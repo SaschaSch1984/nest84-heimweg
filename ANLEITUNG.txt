@@ -1,5 +1,5 @@
-HEIMWEG   /   LICHT ÜBER AURECANTO   /   ALPHA
-NEST84   ·   Aurecanto   ·   Spielbare Alpha 0.8.10   ·   Einzelspieler
+HEIMWEG   /   WEGE DURCH AURECANTO   /   ALPHA
+NEST84   ·   Aurecanto   ·   0.8.14   ·   Einzelspieler
 
 SCHNELLSTART
 
@@ -15,13 +15,111 @@ Linux x86_64    Starte Heimweg.x86_64 im entpackten Ordner Heimweg.
                 chmod +x Heimweg.x86_64
                 ./Heimweg.x86_64
 
-LICHT ÜBER AURECANTO   /   0.8.10 ALPHA
+WEGE DURCH AURECANTO   /   0.8.14
 
-Entpacke diese Version in einen eigenen Ordner. Ein leerer Spielplatz kann
-deinen 0.8.9-Spielstand übernehmen. Die alten Dateien bleiben erhalten.
-Falls du bereits eine Vorabversion von 0.8.10 gespielt hast, sichere vor
-dem Start deine Dateien heimweg_0810_N.sav und die zugehörigen .bak-Dateien.
-Die Alpha verwendet dieselben Plätze wie die Vorabversion.
+Hast du schon mit 0.8.13 gespielt? Sichere vor dem ersten Start deinen
+Profilordner. Die beiden Versionen verwenden dieselben drei Spielstände.
+Die Pfade stehen am Ende unter SPEICHERN UND ÜBERTRAGEN.
+
+SPRACHE
+
+Wähle im Titelbild oder unter Esc oben „Sprache“. Die Einstellung gilt für
+alle drei Plätze. Deutsch ist voreingestellt. Englisch ist teilweise übersetzt.
+Fehlende Texte erscheinen auf Deutsch. Für eine eigene Übersetzung legst du
+eine UTF-8-Datei mit der Endung .json in den Ordner Sprachen neben das Spiel.
+Starte Heimweg danach neu. Ein kurzes Beispiel findest du in SPRACHEN.md.
+
+DER WEGWEISER   /   ESC
+
+Unterwegs        Öffne dein Auftragsbuch mit J, wähle auf der Karte M ein
+                 Ziel und drücke „Zum Ziel laufen“. Hier findest du auch
+                 Gildenpost, Bote, Weltbuch und Weltatlas.
+Werkstätten      Wähle dein Handwerk oder den Markt. Von unterwegs läufst
+                 du zum Ziel. Vor Ort öffnet dieselbe Kachel die Werkbank
+                 oder den Handel. An einer Tür drückst du E zum Eintreten.
+Figur & Können   Inventar, Skillbaum, Klassen, Berufe und Gefährten
+Geschichten      Abenteuer, Rivalen, Abenteurer, Wildnis und Theos Spur
+Einstellungen    Bild, Ton, Grafikleistung, Pakete und Rückweg zum Südweg
+
+DEIN ERSTER WERKSTATTBESUCH
+
+Wähle Esc → Werkstätten → Schmieden. Betritt die Schmiede mit E und geh
+zu Silja. Sprich sie an oder öffne „Schmieden“ erneut. Unterwegs kannst
+du Rezepte und Kosten unter I → Werkstätten oder F6 → Baupläne prüfen.
+Zum Herstellen brauchst du den passenden Arbeitsplatz in deiner Nähe.
+
+Silja      Schmiede          Schmieden und Goldschmieden
+Runentisch Schmiede links    Runen, Verzaubern und Raummagie
+Elske      Seidenmarkt       Schneidern, Färben und Lederarbeiten
+Mirael     Gärtnerhof        Alchemie und Kochen
+Jorin      Markt             Kaufen, verkaufen, Gefährten und Pferd
+
+GILDENPOST UND PERSÖNLICHE BRIEFE
+
+Liegt neue Gildenpost bereit, wähle unter Esc → Unterwegs „Zum Gildenhaus“.
+Geh hinein und sprich mit Mira. Wähle „Post abholen“. Im Briefarchiv kannst
+du die abgeholten Nachrichten auch unterwegs lesen. Der Paketdienst am
+Poststeg ist eine eigene Aufgabe.
+
+Persönliche Geschichten zeigen dir, wann der nächste Brief eintrifft.
+Pro Erzähljahr wartest du gewöhnlich 90 Sekunden, höchstens fünf Minuten
+pro Abschnitt. So kannst du Linas ersten Brief nach fünf Minuten Spielzeit
+öffnen. Er erzählt von sechs Jahren. Erledige in der Zwischenzeit einen
+Auftrag oder folge einer anderen Geschichte. Die Fristen laufen parallel.
+
+Menüs und Gespräche pausieren die Fristen. Schlafen, Warten und Sprünge
+im Stadtkalender verkürzen sie nicht. Nach dem Laden läuft die gespeicherte
+Restzeit weiter. Beachte auch die übrigen Ziele. Bei Familienbesuchen muss
+der angezeigte Kalendertag erreicht sein. Für Solennes Studium brauchst du
+15 Jahre in einer Chronik oder im Stadtkalender und mindestens 22 Minuten
+30 Sekunden Spielzeit ab der Zahlung des Lehrgelds.
+
+DIE WELT VERGISST NICHT   /   0.8.13
+
+F               Der Bote von Aurecanto. Erneut drücken zum Schließen.
+Shift + F       Im Spiel das nächste geeignete Wesen analysieren.
+E               Reden, sammeln, Türen öffnen und Lagerplätze untersuchen.
+Esc             Unter „Unterwegs“ öffnest du die Gildenzeitung „Der Bote“.
+
+Nimm im Boten unter Abenteurer deinen ersten Kurierdienst an. Im Gildenhaus
+findest du Solenne am Fenster. Verfolge draußen die Spuren eines verletzten
+Gegners und sieh bei den Rivalen nach, wenn er entkommt. Wie das geht,
+steht in NEU-0813.md.
+
+Starte bei Falk an der Brücke. Sprich ihn auf seinem Wachgang an und
+beobachte, wie der Blick zu dir wandert. Bei der Karawane bewegt die
+Händlerin ihre Kiste, in der Schmiede arbeitet Silja am Amboss.
+
+F8              Details der Außenwelt wechseln
+Shift + F3      Bildrate und Bildzeiten anzeigen
+
+ZEICHEN DER GEFAHR   /   0.8.12
+
+Am Spiegel wählst du eine Klasse mit ihrer eigenen Startwaffe.
+I               Belegung beider Hände und Hinweise zur Schildreihe
+F12             Bestiarium mit Stufe, Gefahr und Kampfwerten
+Strg + F12      Feldbuch mit besonderen Gaben der Tiere in deiner Nähe
+F1              Bauviertel öffnen und den Stadtrat wählen
+
+Pro Stufe über 1 und Rang über F erhalten Gegner je 2 % mehr LP und 1 %
+mehr Angriff. Alle Startwaffen, Gaben und Hinweise stehen in NEU-0812.md.
+Dein Aufstieg in der Gilde bleibt freiwillig.
+
+ATLAS UND BEDIENUNG
+
+Die Herrschersitze der sechs Kontinente stehen in NEU-0811.md.
+
+Umschalt + F3   FPS, Bildzeiten und ausgeblendete Anzeige durchschalten
+Esc             3D-Auflösung wählen, bei Ruckeln zunächst 85 % testen
+F3              Neue kompakte oder große Ansicht
+Rechtsklick     Auf der Zwölferleiste eine gelernte Kunst belegen
+I               Gepäckraster und Ausrüstung
+Umschalt + F1   Atlas der sechs Kontinente
+C               Gildenkarte öffnen. Neue Post holst du bei Mira ab.
+E               Mit Wachen, Abenteurern und Händlern sprechen
+
+Der Planwagen steht von 8 bis 18 Uhr am Brückenmarkt. Wähle im Atlas
+die Handelskarawane und lasse dich während der Marktzeit hinführen.
 
 VOM SCHLEIM ZUM EIGENEN SCHWERT
 
@@ -35,8 +133,9 @@ VOM SCHLEIM ZUM EIGENEN SCHWERT
    Umschalt + F12 bietet auch eine kostenlose Vorschau ohne Fortschritt.
 3. Besiege den Eisenschleim selbst. Der Quarz der Grundart landet
    einmal in den Werkstoffen. Er ist eine Zutat für den Schwertknauf.
-4. Öffne I → Waffenkammer, wähle das Langschwert von Aurecanto und
-   gehe zur Feinschmiede. Blättere zum Knaufstein und setze Quarz ein.
+4. Geh zu Silja in die Schmiede. Öffne I → Waffenkammer, wähle das
+   Langschwert von Aurecanto und öffne die Feinschmiede. Blättere zum
+   Knaufstein und setze Quarz ein.
    Name und Zeichen kannst du selbst vergeben. Vergleiche Werte, Kosten
    und Materialverbrauch vor dem Auftrag. Bei Werkstoffen der Stufe 2
    bestätigst du den Zukauf extra. Ab Stufe 3 brauchst du eigene Vorräte.
@@ -46,9 +145,9 @@ VOM SCHLEIM ZUM EIGENEN SCHWERT
 
 PHÖNIXAMULETT
 
-Wähle das einfache Amulett von Aurecanto und schmiede einen echten Rubin
-in die Einlage. Trage es im Kampf. Ein tödlicher Treffer lässt dir einmal
-pro Spieltag ein Viertel deiner maximalen LP. Umziehen und Laden füllen die
+Geh zu Silja und wähle das einfache Amulett von Aurecanto. Schmiede einen
+echten Rubin in die Einlage. Trage es im Kampf. Ein tödlicher Treffer lässt
+dir einmal pro Spieltag ein Viertel deiner maximalen LP. Umziehen und Laden füllen die
 Rettung am selben Tag nicht auf. Eine andere Optik verleiht keine Rettung.
 
 DREI ORTE ZUM AUSPROBIEREN
@@ -181,7 +280,7 @@ schaltest du in der Welt mit F2 ein und aus.
 
 DIE JÄGER DES MONDHAINS   /   SEIT 0.8.7
 
-Esc → Pakete       Prüfe geladene Dateien, Gebiete und Chancen.
+Esc → Einstellungen → Pakete   Prüfe geladene Dateien, Gebiete und Chancen.
 F12 → Pakete       Sieh dir Frostwolf und Bernsteinschleim in 3D an.
 I → Waffenkammer   Wähle „Eigene“ für Winterzahn und Harzwams.
 
@@ -196,16 +295,15 @@ eigenen Wurf, im Anfängerwald 0,0001 %, im Feuertiegel 25 %. Jede Wache
 dauert sechs Spielstunden. Stadt, Questgruppen und Dungeons bleiben getrennt.
 
 Öffne Baukasten.html offline oder fordere in deinen beiden Chats JSON-Dateien
-mit den Vorlagen aus docs an. Ziehe neue JSON-Dateien auf Esc → Pakete
+mit den Vorlagen aus docs an. Ziehe JSON-Dateien auf Esc → Einstellungen → Pakete
 oder lege sie in den Ordner Pakete neben dem Spiel. Starte Heimweg neu.
 Zum Aktualisieren einer Datei bei geschlossenem Spiel die alte ersetzen.
 Die Beispieldatei mondhain.json ist bereits aktiv. Mitgeliefert sind außerdem
 zwei zusammengehörige Beispiele im Ordner docs/Beispiele.
 
 PACKFORMAT.md erklärt das Zusammenspiel der Pakete. GEGNER.md und
-AUSRUESTUNG.md erklären die Felder und die Werkbank. Ein freier Platz
-übernimmt normale Spielstände aus 0.8.9 oder früher als Kopie. Separate Testprofile
-der beiden Sonderfassungen bleiben eigenständig.
+AUSRUESTUNG.md erklären die Felder und die Werkbank. Hinweise für ältere
+Spielstände findest du unten unter SPEICHERN UND ÜBERTRAGEN.
 
 AURECANTO WÄCHST   /   NEU IN 0.8.6
 
@@ -216,7 +314,7 @@ DEINE ERSTEN FÜNF MINUTEN
    Nimm einen Stapel, schließe mit Esc und öffne die Truhe noch einmal.
    Der Rest liegt noch da. „Alles nehmen“ räumt sie mit einem Klick leer.
 
-2. Öffne F1 und wähle Gildenpost. Über „Zum Poststeg“ kommst du zum Anleger.
+2. Öffne F1 → Paketdienst. Über „Zum Poststeg“ kommst du zum Anleger.
    Ylvie möchte Briefe über das Wasser bringen, Jette spart auf einen Kahn.
    Hilf ihnen mit einer Zustellung oder schau zu, wie sich die Linie ohne
    dich entwickelt. Auf der Seite Stadtleben kannst du Zeit vergehen lassen.
@@ -243,7 +341,7 @@ DEINE ERSTEN FÜNF MINUTEN
 DIE STADT LEBT
 
 17 Bewohner planen ihren Alltag anhand ihrer Bedürfnisse, ihrer Beziehungen,
-des Wetters und verfügbarer Vorräte. In der Gildenpost kannst du nachlesen,
+des Wetters und verfügbarer Vorräte. Im Paketdienst kannst du nachlesen,
 warum jemand seinen Plan ändert. Eine versiegelte Nachricht bleibt privat.
 Die Entscheidungen entstehen auf deinem Rechner. Es gibt keine Online-KI,
 keinen Chatdienst und keine Zeitrechnung bei ausgeschaltetem Spiel.
@@ -462,9 +560,9 @@ MEISTER & SCHÜLER
 
 Öffne den ersten Treffpunkt unter F9. Rette den Jungen am Südweg vor
 dem Schleim und sprich mit ihm. Sieben Stationen führen vom ersten Jahr
-bis zum Jahr 25. An den Jahrestagen geht es weiter. Alternativ liest du
-die Briefe sofort und überspringst nur die Erzählzeit. Eine Nachtwache
-am Krankenbett verbraucht acht echte Stunden auf der Uhr im Spiel.
+bis zum Jahr 25. Bis zum nächsten Treffen kannst du andere Aufgaben lösen.
+Lies den Brief, sobald er da ist. Eine Nachtwache am Krankenbett kostet
+acht Stunden auf der Stadtuhr.
 
 Sechs Lehren führen zu verschiedenen Gruppen, Erinnerungen und dauerhaften
 Hilfen ab Jahr 17. Du kannst Gildenmeister begleiten, ohne selbst je Rang F
@@ -491,9 +589,10 @@ bis du losgehst. Streicheln funktioniert im Theomenü unter F9 oder N.
 
 RINGMAGIE, WAFFEN UND TALENTE
 
-Ein schmaler Sternring kostet ein Erz und zwölf Kupfer. Wähle mit den
-Pfeilen eine von 13 Fassungen. Die sechs Wechselwirkungen siehst du
-unter F9. Auch frühere legendäre Ringe zählen für die Sternenkrone.
+Geh zum Goldschmieden zu Silja. Öffne unter F9 die Ringmagie. Ein schmaler
+Sternring kostet ein Erz und zwölf Kupfer. Wähle mit den Pfeilen eine von
+13 Fassungen. Hier siehst du die sechs Wechselwirkungen.
+Auch frühere legendäre Ringe zählen für die Sternenkrone.
 Unter U belegst du jeden Finger einzeln. Zehn Raumringe bringen 120
 weitere Boxplätze. Überzählige Gegenstände bleiben beim Abnehmen erhalten.
 
@@ -587,8 +686,8 @@ zwei davon sind verborgen. In jedem der 16 Fächer kannst du einmal nach
 einer richtigen Antwort eine von sieben Künsten dauerhaft lernen.
 
 Unter „Legenden“ findest du drei Geschichten mit je fünf Kapiteln über
-vier Erzähljahre. Du kannst auf den Jahrestag warten oder nur innerhalb
-der Geschichte ein Jahr vorspringen. Das verändert die Weltuhr nicht.
+vier Erzähljahre. Bis ein Brief ankommt, vergehen jeweils 90 Sekunden
+Spielzeit außerhalb der Menüs. Deine Antwort beginnt das nächste Erzähljahr.
 Die folgenden Ziele brauchst du für den jeweiligen Abschluss.
 
 Schattenmonarch    Nekromant 40, Schurke 30, 1.000 besiegte Untote.
@@ -602,15 +701,15 @@ Bonus und die Kunst auf F7. Der Rosenritter-Umhang verlangt Freundschaft
 und den abgeschlossenen Eid. Der gewöhnliche Wappenmantel hat weiterhin
 seine eigene Geschichte.
 
-WERKBANK IM GRIMOIRE
+BAUPLÄNE IM GRIMOIRE
 
 Schmieden und Feuerball ergeben das Sengende Schwert. Goldschmieden und
 Verzaubern ergeben drei Varianten eines Runenrings. Das Raumhemd verbindet
 Schneidern mit Raummagie und bringt 24 zusätzliche Plätze, wenn du es trägst.
 Alchemie und Knochenrotte liefern Seelenessenz für zwölf Einsätze. Die
-Werkbank lehrt zusätzlich Kochen und Lederverarbeitung. Kombiniere diese
-mit Heilung oder Jagd für eine Sonnenbrühe oder einen Bestienharnisch.
-Die beiden Zusatzberufe lernst du direkt hier. Die sechs anderen unter Z.
+Baupläne zeigen auch Kochen und Lederverarbeitung. Kombiniere diese mit
+Heilung oder Jagd für eine Sonnenbrühe oder einen Bestienharnisch. Für die
+Küche gehst du zu Mirael, für Lederarbeiten zu Elske. Weitere Berufe unter Z.
 
 KLASSEN, TALENTE UND HERKUNFT   /   WEGE DER MEISTER
 
@@ -668,9 +767,9 @@ unter X zusammen. Die Lernpunkte dafür sind getrennt von den Talentpunkten.
 Z  /  BERUFE
 
 Schmieden, Schneidern, Goldschmieden, Raummagie, Verzaubern und Alchemie
-lassen sich parallel lernen. Der erste Unterricht pro Beruf ist gratis.
-Weitere Lektionen kosten jeweils 15 Kupfer. Alternativ sammelst du Erfahrung
-beim Herstellen und Bearbeiten von Gegenständen. Auf Stufe 1, 3 und 6
+lassen sich parallel lernen. Geh zum Unterricht an die passende Werkstatt.
+Die erste Lektion pro Beruf ist gratis, weitere kosten je 15 Kupfer.
+Du sammelst auch beim Herstellen und Bearbeiten Erfahrung. Auf Stufe 1, 3 und 6
 schaltest du je ein Fach frei. Wähle eines pro Beruf und wechsle jederzeit.
 Auf Stufe 10 erhältst du zusätzlich den Meisterbonus des Berufs, solange
 ein Fach aktiv ist. Nach Übernahme einer alten Reise wählst du selbst,
@@ -692,7 +791,7 @@ Drachenhörner. Alle Kombinationen sind rein optisch. Geschlossene Helme
 können Ohren oder Hörner verdecken. Beim Reiten wird der Schweif ausgeblendet.
 
 Neue Reise   Wähle einen freien Platz und deine Herkunft oder eine Vorlage.
-Fortsetzen   Drücke im Spiel F4 oder wähle unter Esc „Spiegel · Aussehen“.
+Fortsetzen   Drücke F4 oder wähle Esc → Einstellungen → Spiegel · Aussehen.
              Du kannst auch im laufenden Spiel das Gesicht und den Namen ändern.
 
 Klicke ins Namensfeld oder tippe direkt los. Unter „Gesicht“ änderst du
@@ -753,8 +852,8 @@ und in der Stadt. Wasser, Dachziegel, Mauerwerk, Pflaster, Berge und Himmel
 wurden überarbeitet. Bei Nacht leuchten Fenster und Brückenlaternen. Die
 Figuren bleiben stilisiert. Der Außenmodus gilt im Freien. Die umliegenden
 Orte bleiben spielbar, weitere Regionen kommen später. Bei niedriger Bildrate
-kannst du unter Esc die Schatten abschalten oder mit F8 die klassische
-Darstellung wählen. Die erste Erzeugung der Stadt kann etwas dauern.
+kannst du unter Esc → Einstellungen die Schatten abschalten oder mit F8
+die klassische Darstellung wählen. Die erste Erzeugung der Stadt kann etwas dauern.
 
 DEIN GEPÄCK
 
@@ -773,7 +872,7 @@ den dazugehörigen Ringen speichern. Mit O erlernst du kostenlos die Itembox.
 Drück nach der Suche H und wähle einen Lebensweg. Für den kleinen Schmied geht es
 ins Schmiededorf. Nimm dir Zeit für die Begegnungen unterwegs. Neue Briefe
 warten auf dich. Eine andere Geschichte anzufangen lässt keine Frist verfallen.
-Mit P findest du unter „Reisen“ ein Pferd für 60 Kupfer. V zum Absteigen.
+Bei Jorin am Markt kaufst du unter P → Reisen ein Pferd für 60 Kupfer.
 
 DIE ZEIT IN AURECANTO
 
@@ -835,13 +934,13 @@ Umschalt         Beim Laufen gedrückt halten, um zu rennen
 Rechts ziehen    Kamera drehen und neigen
 Mausrad          Kameraabstand ändern
 Pos1             Kamera nach Norden ausrichten
-E oder F         Ansprechen, untersuchen, aufheben, durch Türen gehen
+E                Ansprechen, untersuchen, aufheben, durch Türen gehen
 1 bis 4          Antwort im Dialog wählen
 1 und 2          Im Kampf Haupt- und Nebenklasse einsetzen
 3 bis 0, − + , . Zwölf Plätze der aktuellen Leiste
 F5               Nächste Leiste
 F1               Weltbuch, Menschen, Zeit und Bauviertel
-F6               Grimoire, Entwicklung, Fusionen, Werkbank, Sets, Tasten
+F6               Grimoire, Entwicklung, Fusionen, Baupläne, Sets, Tasten
 Y                Akademie, Unterricht, Übungsring und Legenden
 F7               Aktive Legendenkunst
 X                Klassen wechseln und Talentbäume öffnen
@@ -856,32 +955,33 @@ J                Acht Gildenaufträge mit Abgabe bei Mira
 G                Expeditionen mit drei Wegmarken
 Tab              Skillbaum, Suche, Lernplan und Fusionen
 K                Skill-Schmiede und Meisterschaft
-I                Ausrüstung, Beute, Werkstatt und Atelier
+I                Ausrüstung, Beute, Werkstätten und Anpassen
 U                Beide Hände und alle Ringe
 O                Itembox, Gildendepot und Gefährtentasche
 N                Der Spur folgen oder Theo streicheln
 H                Lebensbuch und Generationen der Familie Wester
 T                Kalender, Tageslänge und Warten
 P                Gruppe, Landgut, Markt, Reisen und Legion
-V                Auf- und absteigen, öffnet beim ersten Mal den Pferdekauf
+V                Auf- und absteigen, Pferd vorher bei Jorin kaufen
 C                Gildenkarte, Hausbuch und nächster Schritt bei den Rosen
 B                Persönlicher Ruf bei den 17 Bewohnern
-Esc              Zurück, Pause, Optionen und Speichern
+Esc              Zurück, Wegweiser, Sprache, Einstellungen und Speichern
 F2               Anzeigen für Fotos ein- und ausblenden
 F3               Kompakte und große Bedienung wechseln (Maus und Tastatur)
 F4               Spiegel öffnen (außerhalb von Menüs und Gesprächen)
 F8               Grafikdetails der Außenwelt wechseln
 F9               Abenteuer und neue Systeme
-F10              Werkstatt öffnen oder auf- und absteigen
+F10              Mopedwerkstatt öffnen oder auf- und absteigen
 F11              Vollbild wechseln
 
 AUSRÜSTUNG UND INVENTAR
 
 • 15 Plätze bestimmen das 3D-Aussehen. Ringe siehst du im Handmenü.
-  Du kannst den Helm ausblenden und seinen Bonus behalten. In der Werkstatt
-  gibt es sechs Handwerke. Im Atelier kannst du Stücke reparieren, verbessern,
-  färben, umbenennen oder verzaubern. Der Grundausrüstung bleiben Reiseschwert
-  und Reisekleidung erhalten. Bei einem Wechsel muss genug Platz frei sein.
+  Du kannst den Helm ausblenden und seinen Bonus behalten. Unter I →
+  Anpassen kannst du deine Stücke umbenennen. Reparaturen und Verbesserungen
+  erledigst du in der passenden Werkstatt. Zum Färben gehst du zu Elske,
+  zum Verzaubern an den Runentisch. Lass beim Ausrüstungswechsel Platz
+  für abgelegte Stücke.
 
 • Das Gepäck fasst 12 Stapel. Getragene Teile sind frei. Die sieben Größen
   von Rucksäcken schaffen 4 bis 100 Plätze, die sechs magischen Beutel
@@ -905,8 +1005,8 @@ AUSRÜSTUNG UND INVENTAR
 
 REICH UND REISE   /   P
 
-• Mika, Fen und Tilda kannst du einzeln anheuern und ausrüsten. Zwei von
-  ihnen begleiten dich draußen und im Dungeon. Wenn du sie heimschickst,
+• Bei Jorin am Markt kannst du Mika, Fen und Tilda einzeln anheuern. Zwei
+  von ihnen begleiten dich draußen und im Dungeon. Wenn du sie heimschickst,
   bleibt der Inhalt ihrer gemeinsamen Tasche erhalten. Eine eigene Legion
   kannst du für 80 Kupfer gründen. Jedes Mitglied bringt zwei Kupfer pro Tag.
 
@@ -914,8 +1014,8 @@ REICH UND REISE   /   P
   das kostenlose Depot am Schreibtisch der Gilde oder über O in der Halle.
   Nach deinem ersten abgerechneten Gildenauftrag kannst du an der Haustür
   das Stadthaus für 120 Kupfer kaufen. Du erhältst ein eigenes Bett und
-  Zugang zum selben Depot. Für weitere 125 Kupfer erhältst du über P ein
-  Landgut mit acht Möbelplätzen. Wähle eine Stelle, dann ein Möbelstück.
+  Zugang zum selben Depot. Kaufe im Stadthaus oder an seiner Tür über P
+  für 125 Kupfer ein Landgut. Es bietet acht Plätze für deine Möbel.
   Pro Möbel gibt es ein Exemplar gratis, weitere kosten 12 Kupfer. Ersetzte
   Möbel kehren in deinen Bestand zurück. Der Lagerraum der Itembox hat acht
   weitere Plätze. Beide Orte teilen sich den Bestand. Auf dem Hof kannst du
@@ -932,8 +1032,8 @@ TIPPS FÜR AURECANTO
 • Auf der Karte ein Ziel wählen und „Zum Ziel laufen“ anklicken. Auch ein
   Klick auf das Ziel unter der Lebensleiste startet den Lauf. Bei einem
   Treffer kann die Führung abbrechen. Besiege den Angreifer oder weiche
-  aus und klicke erneut. Mit Esc und „Zurück zum Südweg“ kommst du aus
-  einem festgefahrenen Winkel oder aus einem Gebäude zurück ins Freie.
+  aus und klicke erneut. Mit Esc → Einstellungen → Zurück zum Südweg
+  kommst du aus einem Gebäude oder einer Sackgasse zurück ins Freie.
 
 • Mira nimmt die acht Gildenaufträge parallel ab. Nach fünf bzw. acht
   abgegebenen Aufträgen sind die Prüfungen für E und D verfügbar.
@@ -965,8 +1065,8 @@ TIPPS FÜR AURECANTO
 
 • Schlafe in der Taverne oder im eigenen Haus, um acht Stunden zu überspringen.
   In der Küche kannst du einmal täglich einen Trank abfüllen. Jorin verkauft
-  am Markt Heiltränke und verstärkt deine Waffen. Besiegte Gegner hinterlassen
-  unter anderem Erz. Silja schmiedet dir daraus einen Spieß oder ein Wams.
+  am Markt Heiltränke. Besiegte Gegner hinterlassen unter anderem Erz.
+  Geh damit zu Silja, um deine Waffe zu verbessern oder etwas zu schmieden.
 
 • Die alte Nordruine mit dem Risswächter und der zehnstöckige Dungeon
   Sternentief sind zwei verschiedene Orte. Nimm für Sternentief Tränke mit.
@@ -984,17 +1084,24 @@ Für einen Wechsel über Esc zum Titelbild gehen und einen Platz wählen.
 
 Windows    %APPDATA%\NEST84\Heimweg\
 Linux      ~/.local/share/NEST84/Heimweg/
-Dateien    heimweg_0810_1.sav, heimweg_0810_2.sav, heimweg_0810_3.sav
+Dateien    heimweg_0813_1.sav, heimweg_0813_2.sav, heimweg_0813_3.sav
 Sicherung  .bak enthält jeweils die vorherige Fassung des Platzes.
 
-Spielstände aus 0.8.9, 0.8.8, 0.8.7, 0.8.6, 0.8.5, 0.7.5 und 0.7.6 werden auf freie Plätze übernommen.
-0.8.10 sucht pro leerem Platz nach 0.8.9, 0.8.8, 0.8.7, 0.8.6, 0.8.5, 0.7, 0.6, 0.5, 0.4, 0.3.1, 0.3.0 und 0.2.
-Platz 1 kann auch heimweg_01.sav lesen. Beim ersten Laden wird ein
-eigener 0.8.10-Spielstand im selben Benutzerordner angelegt.
+0.8.14 schreibt direkt in die Plätze von 0.8.13. Sichere bei geschlossenem
+Spiel zuerst den gesamten Profilordner, falls du später zurückwechseln willst.
+Eine ältere Version kennt die neuen Brieffristen und das Postfach noch nicht.
+Dein bisheriges Archiv der Gildenpost bleibt lesbar. Neue Nachrichten holst
+du bei Mira ab. Abgeschlossene Kapitel bleiben erhalten. Für persönliche
+Briefe, die noch unterwegs sind, beginnt die Wartezeit beim ersten Laden.
+
+Fehlt ein lesbarer Platz samt Sicherung, sucht das Spiel nach der passenden
+Nummer aus 0.8.12 und danach nach älteren Formaten bis zurück zu 0.2.
+Platz 1 kann auch heimweg_01.sav lesen. Die neue Kopie liegt unter dem
+oben genannten Dateinamen mit 0813. Benenne deine Dateien nicht um.
 Bei Spielständen vor 0.5 bestimmt die Q-Technik die erste Hauptklasse.
 Figuren ohne Herkunft starten als Mensch. Mit F4 kannst du ihre
 Herkunft wechseln. Heldenstufe und neue Klassenstufen laufen getrennt.
-Das Original bleibt erhalten. Bei einem Rechnerwechsel beide Spiele zuerst
+Ältere Dateien bis 0.8.12 bleiben erhalten. Bei einem Rechnerwechsel beide Spiele
 beenden und die Dateien in den passenden Benutzerordner kopieren. Vorhandene
 Dateien vorher sichern. Es gibt keine Cloud-Synchronisierung.
 
@@ -1013,7 +1120,7 @@ laufende Zauber und Abklingzeiten zurückgesetzt. Besiegte Dungeon-Gegner,
 Linas Kämpfe, Truhen, Entscheidungen und Ausrüstung bleiben gespeichert.
 Die vielen Künste teilen sich Animationen und Effektmuster. Eine vollständige
 Balance aller Kombinationen steht aus. Kleidung kann sich überschneiden.
-Wenn die Bildrate einbricht, deaktiviere unter Esc die Schatten.
+Wenn die Bildrate einbricht, deaktiviere unter Esc → Einstellungen die Schatten.
 
 TECHNIK UND MITWIRKENDE
 

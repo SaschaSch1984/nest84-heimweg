@@ -31,7 +31,7 @@ func next(r):return r.start+YEARS[r.phase]*365 if r.phase>0 and r.phase<5 else 0
 func dawn():
 	for i in 17:
 		var r=rows[i]
-		if g.s.day==next(r):w.record(TITLE[i]+"   ·   "+STEPS[r.phase],"Ein neues Kapitel wartet bei "+w.people.nm(i)+". Es verfällt nicht.")
+		if g.s.day==next(r):w.record(TITLE[i]+"   ·   "+STEPS[r.phase],"Ein Jahrestag für "+w.people.nm(i)+". Es verfällt nicht.")
 func refresh():
 	if g.room!="":return
 	var count=0
@@ -123,6 +123,10 @@ func act(id):
 		g.walk_to(w.people.key(i))
 		return
 	if r.phase>=5 or g.s.day<next(r):return
+	var key="tree"+str(i)
+	if g.clockwork.seconds_left(key)>0:
+		w.note=g.clockwork.chapter_hint(key)
+		return
 	if r.phase==0:
 		if p.trust<4:
 			w.note="Zuerst brauchst du 4 Vertrauen. Sprich mit "+p.name+" und hilf im Alltag."
@@ -141,6 +145,8 @@ func act(id):
 	r.last=line(i,r)
 	w.remember(TITLE[i]+"   ·   "+STEPS[r.phase],r.last)
 	r.phase+=1
+	if r.phase<5:g.clockwork.start_chapter(key,YEARS[r.phase]-YEARS[r.phase-1])
+	else:g.clockwork.close_chapter(key)
 	p.trust=mini(100,p.trust+5)
 	w.people.memory(i,"Du hast dein Wort gehalten. "+TITLE[i]+".")
 	if r.phase==5:
@@ -177,8 +183,13 @@ func draw(h,x,y):
 	h.text(x+350,y+108,("Seit Tag "+str(r.start)+"   ·   "+r.name) if r.phase else "Ab 4 Vertrauen   ·   Kein Zeitlimit",19,h.gold,h.bold,false,585)
 	h.para(x+350,y+154,line(i,r),575,19,h.white,28)
 	var msg="Der Stein am Südweg trägt einen goldenen Rand." if r.phase==5 else "Nächster Besuch ab Tag "+str(next(r)) if g.s.day<next(r) else "Sprich persönlich mit "+p.name+"."
+	var key="tree"+str(i)
+	var pending=g.clockwork.seconds_left(key)>0
+	if pending:msg=g.clockwork.chapter_hint(key)+(" Besuch ab Tag %d."%next(r) if g.s.day<next(r) else "")
 	h.para(x+350,y+272,msg,561,16,h.sub,21)
-	if r.phase==2 and g.s.day>=next(r) and w.people.is_here(i):
+	if pending or g.s.day<next(r):
+		h.btn(x+350,y+327,588,45,"Zurück ins Tal","close",3,16)
+	elif r.phase==2 and g.s.day>=next(r) and w.people.is_here(i):
 		h.btn(x+350,y+327,286,45,"Familie   ·   Wissen","worldbook:tree:home",1,16)
 		h.btn(x+651,y+327,287,45,"Stadt   ·   Vorräte","worldbook:tree:town",3,16)
 	elif r.phase<5:

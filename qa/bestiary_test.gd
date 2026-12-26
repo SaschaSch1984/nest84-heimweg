@@ -131,7 +131,7 @@ func combat_test():
 		if Catalog.extras.has(key):is_slime=Catalog.extras[key].get("family","other")=="slime"
 		if is_slime:slime_count+=1
 		elif Catalog.row(key)[1]=="Wölfe":wolf_count+=1
-		ck(battle._hostile(u) and not g.wild86.safe(u.p) and u.anger and u.hp==Catalog.stats(key)[0],key+" hostile")
+		ck(battle._hostile(u) and not g.wild86.safe(u.p) and u.anger and u.hp==battle.Threat.health(Catalog.stats(key)[0],battle.Threat.profile(key)),key+" hostile")
 		ck(u.species==Catalog.row(key) and u.tag_y>0. and u.ob in g.actor_pool,key+" actor")
 		var before=g.s.hp
 		# Stand in reach at the start, then dodge perpendicular to the recorded aim.

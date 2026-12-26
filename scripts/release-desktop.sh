@@ -32,8 +32,8 @@ for platform in Windows Linux; do
   else
     file "$exe" | grep -q 'PE32+'
   fi
-  cp "$root/NEU-0810.md" "$root/PROJEKTSTAND.md" "$root/ANLEITUNG.txt" "$root/LICENSE" "$root/THIRD_PARTY_NOTICES.md" "$folder/"
-  cp -r "$root/$project/LICENSES" "$root/Pakete" "$root/docs" "$folder/"
+  cp "$root/NEU-0810.md" "$root/NEU-0811.md" "$root/NEU-0812.md" "$root/NEU-0813.md" "$root/NEU-0814.md" "$root/SPRACHEN.md" "$root/PROJEKTSTAND.md" "$root/ANLEITUNG.txt" "$root/LICENSE" "$root/THIRD_PARTY_NOTICES.md" "$folder/"
+  cp -r "$root/$project/LICENSES" "$root/Pakete" "$root/Sprachen" "$root/docs" "$folder/"
   cp "$root/Baukasten.html" "$root/PACKFORMAT.md" "$root/GEGNER.md" "$root/AUSRUESTUNG.md" "$root/BESTIARIUM.txt" "$folder/"
   cp "$root/docs/Weltentwurf.html" "$folder/"
   if [[ -d "$root/$project/art" ]]; then

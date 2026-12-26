@@ -227,6 +227,7 @@ func label(x,y,t,col=SUN,w=0):
 func mid(p,t,size,col,w=0):
 	h.text(p.x,p.y,t,size,col,h.bold,true,w)
 func ellipsis(text,w,fs):
+	text=h.local814(text)
 	if h.bold.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,fs).x<=w:return text
 	while text.length()>3 and h.bold.get_string_size(text+"…",HORIZONTAL_ALIGNMENT_LEFT,-1,fs).x>w:text=text.left(-1)
 	return text+"…"
@@ -382,7 +383,7 @@ func draw_tree(x,y):
 		h.draw_arc(dot,10,0,TAU,25,col,1.0,true)
 		mid(dot-Vector2(0,7),"✓" if b.in_book(id) else str(b.PRICE[i]),12,col)
 		var nm=b.name_of(id)
-		var tw=minf(w-3,h.bold.get_string_size(nm,HORIZONTAL_ALIGNMENT_LEFT,-1,14).x+11)
+		var tw=minf(w-3,h.bold.get_string_size(h.local814(nm),HORIZONTAL_ALIGNMENT_LEFT,-1,14).x+11)
 		h.box(p.x-tw*.5,p.y+23,tw,21,CANVAS,Color.TRANSPARENT,5)
 		mid(p+Vector2(0,24),ellipsis(nm,tw-6,13),14,PEARL if active else (col if luminous else DUST),tw-5)
 	for i in 3:

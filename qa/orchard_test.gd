@@ -30,6 +30,12 @@ func run():
 	for stage in 5:
 		while g.s.day<1+t.YEARS[stage]*365:
 			g.clockwork.advance(24.)
+		if stage>0:
+			w.people.focus=0
+			g.a=g.npcs[w.people.key(0)].p
+			t.act("home" if stage==2 else "pledge")
+			check(t.rows[0].phase==stage,"calendar spam cannot finish a project")
+			g.playtime+=g.clockwork.wait_length(t.YEARS[stage]-t.YEARS[stage-1])
 		print("Day ",g.s.day," city ",g.city.prosperity()," heap ",OS.get_static_memory_usage())
 		for i in 17:
 			w.people.focus=i

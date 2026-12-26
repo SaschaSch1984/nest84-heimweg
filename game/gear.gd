@@ -19,6 +19,7 @@ const COLORS=[Color("d8dfe2"),Color("80e9ab"),Color("6cc6ff"),Color("dc9eff"),Co
 # Rows preserve the first eleven IDs across versions. Fields after the description:
 # slot, appearance, statistic, width (ring), trade.
 var ITEMS=[]
+var work=preload("res://work814.gd").new()
 var arsenal=preload("res://arsenal/arsenal.gd").new()
 const SLOTS=["weapon","offhand","head","necklace","shoulder","shirt","armor","gloves","belt","legs","boots","cloak","pack","quiver","pouch"]
 const SLOTNAMES=["Hauptwaffe","Nebenhand","Kopf","Hals","Schultern","Hemd","Brust","Hände","Gürtel","Hose","Stiefel","Mantel","Rucksack","Köcher","Raumbeutel"]
@@ -40,6 +41,7 @@ var ritter=-1
 var provisions=0
 var total={}
 var notice=""
+var hand_notice=""
 var ready=false
 func _init():
 	for i in 11:
@@ -113,6 +115,7 @@ func find(k,v):
 		if ITEMS[i][4]==k and ITEMS[i][5]==v and i!=12:return i
 	return -1
 func init_save():
+	work.g=g
 	var s=g.s
 	ready=false
 	notice=""
@@ -142,6 +145,7 @@ func init_save():
 			if carried()<capacity():deposit(id,1)
 			else:store_in(s.chest_items,id,1)
 	else:_return_crest()
+	_restore_hands()
 	ready=true
 	recount()
 
@@ -157,7 +161,10 @@ func _return_crest():
 		if not k in s.worn or not locked(s.worn[k]):continue
 		removed.append(s.worn[k])
 		s.worn.erase(k)
-		# Switch back to plain cloth or the largest unmarked pack at hand.
+		# Use only unmarked replacements actually carried by the player.
+		if k=="offhand":
+			var shield=find("offhand",1)
+			if freeqty(shield)>0 and fits_offhand(s.worn.get("weapon",0),shield):s.worn.offhand=shield
 		if k=="cloak" and freeqty(find("cloak",1))>0:s.worn.cloak=find("cloak",1)
 		if k=="pack":
 			for i in s.bag_items:
@@ -233,7 +240,7 @@ func value(id):
 	if g.s.tough.get(id,100)<=0:return 0
 	return base+g.s.upgrades.get(id,0)
 func recount():
-	if g!=null and "smith" in g and g.smith!=null:g.smith.refresh()
+	if g!=null and "smith" in g and g.smith!=null:g.smith.refresh_equipment()
 	total={"attack":0,"guard":0,"mana":0,"life":0,"speed":0,"magic":0,"space":0,"work":0,"use":0}
 	var s=g.s
 	s.weapon=variant("weapon")
@@ -357,21 +364,98 @@ func transfer(id,where,to_store,all=false):
 	if id>=arsenal.start and "smith" in g and g.smith!=null:g.smith.refresh()
 	return "Umgelagert   ·   "+label(id)
 func home_access():return g.room in ["gilde","pocket","hof"] or g.room=="haus" and g.s.get("house",false) or g.s.box_lv>=75 or variant("pouch")==6
+# Weapon size follows the original design, never a dye, nickname, skin,
+# durability or material. Armour weight classes are unrelated to grip.
+const TWO_HANDS=["greatsword","twin","greataxe","hammer","spear","halberd","scythe","bow","longbow","crossbow","repeater","staff"]
+const LEGACY_WEAPONS=["sword","axe","spear","saber","sword","greatsword"]
+const SHIELD_ROW=8*105+4*15+1 # Speerkämpfer / Phalanx / Schildreihe
+
+func _weapon_kind(id):
+	if id>=arsenal.start:return arsenal.get_item(id).get("kind","")
+	return LEGACY_WEAPONS[ITEMS[id][5]]
+
+func hand_count(id):
+	if id<0 or id>=ITEMS.size():return 0
+	match ITEMS[id][4]:
+		"weapon":return 2 if _weapon_kind(id) in TWO_HANDS else 1
+		"offhand":return 1
+	return 0
+
+func is_spear(id):
+	return hand_count(id)==2 and _weapon_kind(id)=="spear"
+
+func is_shield(id):
+	return id>=0 and id<ITEMS.size() and ITEMS[id][4]=="offhand" and ITEMS[id][5] in [1,3,6]
+
+func shield_row():
+	# A temporary academy trial must not unlock an illegal saved outfit.
+	return g.codex.in_book(SHIELD_ROW)
+
+func fits_offhand(main,off):
+	if main<0 or main>=ITEMS.size() or ITEMS[main][4]!="weapon":return false
+	if off==-1:return true
+	if off<0 or off>=ITEMS.size() or ITEMS[off][4]!="offhand":return false
+	return hand_count(main)==1 or (is_spear(main) and is_shield(off) and shield_row())
+
+func offhand_blocked(id):
+	return ITEMS[id][4]=="offhand" and not fits_offhand(g.s.worn.get("weapon",0),id)
+
+func hand_hint(id):
+	var main=g.s.worn.get("weapon",0)
+	if ITEMS[id][4]=="offhand":
+		if offhand_blocked(id):
+			if is_spear(main):
+				if is_shield(id):return "Für Speer und Schild fehlt die Kunst Schildreihe (Phalanx)."
+				return "Ein Speer erlaubt mit Schildreihe nur einen Schild."
+			return "Beide Hände belegt. Wechsle zuerst zum Einhänder."
+		if is_spear(main):return "Schildreihe   ·   Speer und Schild"
+		return "Nebenhand   ·   Passt zu deiner Hauptwaffe"
+	if ITEMS[id][4]!="weapon":return ""
+	if hand_count(id)==1:return "Einhändig   ·   Schild oder andere Nebenhand möglich"
+	if not fits_offhand(id,g.s.worn.get("offhand",-1)):
+		return "Beidhändig   ·   Die Nebenhand wandert ins Gepäck."
+	if is_spear(id):
+		return "Schildreihe   ·   Ein Schild ist zusätzlich möglich." if shield_row() else "Beidhändig   ·   Mit Schildreihe (Phalanx) auch mit Schild"
+	return "Beidhändig   ·   Keine zusätzliche Nebenhand"
+
+func _restore_hands():
+	hand_notice=""
+	var s=g.s
+	var off=s.worn.get("offhand",-1)
+	if off<0 or fits_offhand(s.worn.get("weapon",0),off):return
+	# Worn items are references into the bag. Clearing the reference frees
+	# that same instance. Only an old full bag needs a physical transfer.
+	s.worn.erase("offhand")
+	if off>=ITEMS.size() or freeqty(off)<=0:return
+	var target="Gepäck"
+	if carried()>capacity():
+		var count=freeqty(off)
+		if subtract(off,count):
+			store_in(s.chest_items,off,count)
+			target="Gildendepot"
+	hand_notice="Beide Hände belegt   ·   "+label(off)+" liegt jetzt im "+target+"."
+
 func equip(id):
+	if id<0 or id>=ITEMS.size():return "Unbekanntes Stück."
 	if locked(id):return PERMISSION
 	if not id in g.s.bag_items:return "Das Stück fehlt im Gepäck."
 	var slot=ITEMS[id][4]
 	if slot not in SLOTS:return "Wähle dafür die passende Rubrik."
+	if offhand_blocked(id):return hand_hint(id)
 	var backup=g.s.worn.duplicate()
 	var previous_capacity=capacity()
+	var off=backup.get("offhand",-1)
+	var stow=slot=="weapon" and off>=0 and not fits_offhand(id,off)
 	g.s.worn[slot]=id
+	if stow:g.s.worn.erase("offhand")
 	if carried()>capacity() and capacity()<=previous_capacity:
 		g.s.worn=backup
+		if stow:return "Schaffe zuerst Platz im Gepäck für die Nebenhand."
 		return "Lege zuerst Stücke ins Lager oder in die Box."
 	dress()
 	g.snd("loot")
 	g.save_game()
-	return "Angelegt   ·   "+label(id)
+	return "Angelegt   ·   "+label(id)+("   ·   "+label(off)+" im Gepäck" if stow else "")
 func remove(id):
 	var k=ITEMS[id][4]
 	if g.s.worn.get(k,-1)!=id:return ""
@@ -402,13 +486,22 @@ func unring(f,j):
 func preset(i,save):
 	var s=g.s
 	if save:
+		if not fits_offhand(s.worn.get("weapon",0),s.worn.get("offhand",-1)):return "Die Nebenhand passt nicht zur Hauptwaffe."
 		s.gearsets[i]={"worn":s.worn.duplicate(),"rings":s.rings.duplicate(true),"shown":s.shown}
 		g.save_game()
 		return "Set %d gespeichert."%(i+1)
 	var setdata=s.gearsets[i]
 	if setdata.is_empty():return "Speichere hier zuerst ein Set."
-	for id in setdata.worn.values():
+	if not setdata.worn.has("weapon"):return "Im Set fehlt die Hauptwaffe."
+	for slot in setdata.worn:
+		var id=setdata.worn[slot]
+		if slot not in SLOTS or not id is int or id<0 or id>=ITEMS.size() or ITEMS[id][4]!=slot:return "Ein Teil passt nicht zum Ausrüstungsplatz."
 		if locked(id):return PERMISSION
+	if not fits_offhand(setdata.worn.get("weapon",0),setdata.worn.get("offhand",-1)):
+		return "Unpassende Nebenhand. Speichere das Set ohne Nebenhand neu."
+	for hand in setdata.rings:
+		for id in hand:
+			if not id is int or id<0 or id>=ITEMS.size() or ITEMS[id][4]!="ring":return "An den Fingern sind nur Ringe erlaubt."
 	var old=s.worn
 	var rings=s.rings
 	s.worn=setdata.worn.duplicate()
@@ -545,11 +638,31 @@ func send_ore():
 func craft_amount(id):
 	return 2 if ITEMS[id][4]=="food" and g.beruf.is_on(5,2) else 1
 func craft(id):
+	if id<0 or id>=ITEMS.size():return "Bauplan fehlt."
+	if locked(id):return PERMISSION
+	var j=ITEMS[id][8]
+	if not work.allowed(j):return work.hint(j)
+	var blocked=craft_blocked(id)
+	if blocked!="":return blocked
+	var s=g.s
+	var amount=craft_amount(id)
+	if not Coins.debit(s,price(id)):return "Der Preis ist ungültig."
+	use_ore(materials(id))
+	if arsenal.is_variant(id):arsenal.consume(id)
+	s.forged+=1
+	trade_point(j)
+	train(5 if j==3 else 2)
+	award(id,amount)
+	g.save_game()
+	return "Gefertigt   ·   "+("2 × " if amount==2 else "")+notice
+func craft_blocked(id):
+	if id<0 or id>=ITEMS.size():return "Bauplan fehlt."
 	if locked(id):return PERMISSION
 	if arsenal.get_item(id).get("archived",false):return "Dieser Bauplan gehört zu einem fehlenden oder geänderten Paket."
 	var r=ITEMS[id]
 	var s=g.s
 	var job=r[8]
+	if job not in range(6):return "Dieses Einzelstück wird auf Reisen gefunden."
 	if id>=arsenal.start:
 		var original=arsenal.get_item(id).get("legacy",-1)
 		if original>=0 and have(original)<1:return "Du brauchst das Original als Vorlage."
@@ -562,15 +675,7 @@ func craft(id):
 	if not Coins.affordable(s.coins,cost):return "Dir fehlen "+Coins.full(cost-s.coins)+"."
 	var amount=craft_amount(id)
 	if freeqty(id)==0 and carried()>=capacity() and not can_box(id,amount):return "Schaffe etwas Platz im Gepäck."
-	if not Coins.debit(s,cost):return "Der Preis ist ungültig."
-	use_ore(ore)
-	if arsenal.is_variant(id):arsenal.consume(id)
-	s.forged+=1
-	trade_point(job)
-	train(5 if job==3 else 2)
-	award(id,amount)
-	g.save_game()
-	return "Gefertigt   ·   "+("2 × " if amount==2 else "")+notice
+	return ""
 func trade_point(j):
 	var s=g.s
 	s.trade[j]+=1
@@ -580,6 +685,7 @@ func practice_cost(j):
 	return 0 if g.s.trade[j]==0 else 15
 func practice(j):
 	if j<0 or j>=JOBS.size():return ""
+	if not work.allowed(j):return work.hint(j)
 	if g.s.trade[j]>=10:return "Meisterstufe erreicht."
 	var cost=practice_cost(j)
 	if not Coins.debit(g.s,cost):return "Dir fehlen "+Coins.full(cost-g.s.coins)+"."
@@ -593,6 +699,9 @@ func practice(j):
 	if lv==10:info+="   ·   Meisterstufe"
 	return JOBS[j]+"   ·   "+info
 func forge(index):
+	if index not in [2,7] or not work.allowed(0):
+		g.toast(work.hint(0))
+		return
 	var s=g.s
 	if have(index):
 		g.story.dialog("Meisterin Silja","Du besitzt das Stück schon. Schau auch in deine Lager.")
@@ -615,6 +724,10 @@ func dye_price():
 func enchant_price():
 	return 15 if g.beruf.master(4) else 25
 func modify(i,verb,num=0):
+	if i<0 or i>=ITEMS.size():return "Im Gepäck fehlt dieses Stück."
+	var j=1 if verb=="dye" else 4 if verb=="enchant" else work.job(i)
+	if not work.allowed(j):return work.hint(j)
+	if verb=="dye" and num not in range(DYE.size()) or verb=="enchant" and num not in range(3):return "Unbekannte Auswahl."
 	if i>=arsenal.start and verb=="improve" and ITEMS[i][4] in ["pack","pouch","ring"]:return "Nutze für dieses Stück Runen oder Magie."
 	var s=g.s
 	if not i in s.bag_items:return "Im Gepäck fehlt dieses Stück."
@@ -645,7 +758,7 @@ func modify(i,verb,num=0):
 			g.saga.s.repairs+=1
 		"improve":
 			s.upgrades[i]=s.upgrades.get(i,0)+1
-			trade_point(0)
+			trade_point(j)
 		"enchant":
 			s.enchanted[i]=num
 			trade_point(4)

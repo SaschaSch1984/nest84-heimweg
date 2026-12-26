@@ -15,7 +15,7 @@ func all_counts(a):
 func cloth(actor):return actor.rig.cape.mesh.surface_get_array_len(0)
 func run():
 	var path=OS.get_environment("XDG_DATA_HOME").simplify_path()
-	if not path.begins_with("/tmp/") or not OS.get_user_data_dir().begins_with(path+"/") or FileAccess.file_exists("user://heimweg_0810_1.sav"):
+	if not path.begins_with("/tmp/") or not OS.get_user_data_dir().begins_with(path+"/") or FileAccess.file_exists("user://heimweg_0813_1.sav"):
 		printerr("Use a fresh XDG_DATA_HOME below /tmp.")
 		quit(2)
 		return
@@ -67,6 +67,7 @@ func run():
 	a.rose_changed()
 	ck(a.award(cloak) and a.award(pack),"public mantle and pack granted")
 	ck(shield in a.recipes(0),"recipe after friendship")
+	g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(shield)]].p
 	a.craft(shield)
 	for id in insignia:
 		a.equip(id)

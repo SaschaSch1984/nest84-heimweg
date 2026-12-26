@@ -104,16 +104,21 @@ func run():
 	g.hud.action("i:ars:mode:4")
 	check(g.hud.doll.outfit_data.arsenal.weapon.metal=="457460" and a.have(blade)==0,"free 3D preview")
 	g.hud.action("i:ars:mode:0")
+	g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(blade)]].p
 	g.hud.action("i:ars:craft")
 	g.hud.action("i:ars:wear")
 	check(a.worn(blade)==1 and ar.current().key=="user/probe.blade" and a.value(blade)==7,"workbench to player")
 	check(g.saga.forge.voice()=="Erlenspitze","custom weapon voice")
+	g.a=g.npcs[g.inv.work.OUTSIDE[4]].p
 	ar.inscribe(blade,1)
 	ar.spoil(blade,42)
+	g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(coat)]].p
 	a.craft(coat)
 	a.equip(coat)
+	g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(ring)]].p
 	a.craft(ring)
 	a.ring(ring,3)
+	g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(pack)]].p
 	a.craft(pack)
 	var old_capacity=a.capacity()-a.storage_bonus("pack")
 	a.equip(pack)
@@ -132,6 +137,7 @@ func run():
 	check(cache not in ar.buckets[0] and hidden not in ar.buckets[0],"missing designs leave loot")
 	g.closet.open_custom()
 	check(hidden not in g.closet.workshop.rows and coat in g.closet.workshop.rows,"no missing blueprints")
+	g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(hidden)]].p
 	a.craft(hidden)
 	check(a.have(hidden)==0,"missing cannot craft")
 	g.loot86.open("probe","Probe",[])

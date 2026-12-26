@@ -33,6 +33,9 @@ func choose(id):
 func year(i):
 	var day=g.s.day
 	ck(a.waiting(i),'anniversary '+str(i))
+	a.act('acad:year:'+str(i))
+	ck(a.waiting(i) and a.pending(i),'letter cannot be forced '+str(i))
+	g.playtime+=g.clockwork.STORY_SECOND
 	a.act('acad:arc:'+str(i))
 	choose('acad:year:'+str(i))
 	ck(not a.waiting(i) and g.s.day==day,'personal clock '+str(i))
@@ -119,7 +122,9 @@ func run():
 	choose('acad:step:0')
 	ck(a.waiting(0),'waiting for year')
 	g.s.day+=365
-	ck(not a.waiting(0),'natural anniversary')
+	ck(a.waiting(0),'calendar cannot bypass the letter')
+	g.playtime+=g.clockwork.STORY_SECOND
+	ck(not a.waiting(0),'natural anniversary after normal play')
 	g.leave()
 	visit('academy_gate')
 	visit('schleier')

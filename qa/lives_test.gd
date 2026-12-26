@@ -91,6 +91,11 @@ func episode(i,branch):
 	if not reply("v:choose:"+str(j)):return false
 	if not ck(st.done or st.waiting,"post chapter"):return false
 	if st.waiting:
+		var old=st.chapter
+		l.act("v:jump")
+		if not ck(st.chapter==old and st.waiting and l.delayed(i),"no immediate jump"):return false
+		g.playtime+=g.clockwork.wait_length(l.interval_years(i))
+		l.next_dialog(i)
 		if not reply("v:jump"):return false
 	stages+=1
 	return true
@@ -128,7 +133,7 @@ func interrupt_quest():
 	return ck(remaining==2 and l.path(3).hits==1 and l.target(3) in g.npcs,"restored guard count")
 func run():
 	var temp=OS.get_environment("XDG_DATA_HOME").simplify_path()
-	if not temp.begins_with("/tmp/") or not OS.get_user_data_dir().begins_with(temp+"/") or FileAccess.file_exists("user://heimweg_0810_1.sav"):
+	if not temp.begins_with("/tmp/") or not OS.get_user_data_dir().begins_with(temp+"/") or FileAccess.file_exists("user://heimweg_0813_1.sav"):
 		printerr("Use a fresh disposable XDG_DATA_HOME under /tmp.")
 		quit(2)
 		return

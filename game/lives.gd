@@ -100,13 +100,17 @@ func number(i):
 func phase(i):
 	var st=path(i)
 	if st.done:return "Vollendet"
-	if st.waiting:return "Neuer Brief"
+	if st.waiting:return "Brief unterwegs" if delayed(i) else "Neuer Brief"
 	if st.work==1:return work(i)[1]
 	if st.work==2:return "Zurück zu "+current_name(i)
 	return scene(i)[1]
 func lifespan(i):
 	var b=book(i)
 	return "%d Jahre"%int(b.scenes[-1][0]-b.scenes[0][0])
+func interval_years(i):
+	return book(i).scenes[path(i).chapter+1][0]-scene(i)[0]
+func delayed(i):
+	return g.clockwork.seconds_left("life"+str(i))>0
 func advance_label(i):
 	var b=book(i)
 	var old=scene(i)[0]
@@ -297,12 +301,20 @@ func finish_task(i,show):
 	if show:talk(i,work(i)[1],work(i)[4],[["Zurück zu "+current_name(i),"v:go"],["Später","v:close"]])
 func next_dialog(i,note=""):
 	if not path(i).waiting:return
+	if delayed(i):
+		var pending=g.clockwork.chapter_hint("life"+str(i))+" Unter H findest du den Brief, sobald er ankommt."
+		talk(i,"Brief unterwegs",(note+" "+pending).strip_edges(),[["Weiterziehen","v:close"],["Lebensbuch","v:book"]])
+		return
 	var help="Nur dieses Blatt rückt vor. In Aurecanto läuft die Uhr normal weiter."
 	if note!="":help=note+" "+help
 	talk(i,"Ein Brief aus der Zukunft",help,[[advance_label(i),"v:jump"],["Jetzt noch nicht","v:close"],["Lebensbuch","v:book"]])
 func jump(i):
 	var st=path(i)
 	if not st.waiting or st.done:return
+	if delayed(i):
+		g.toast(g.clockwork.chapter_hint("life"+str(i)))
+		return
+	g.clockwork.close_chapter("life"+str(i))
 	if g.room!="":g.leave()
 	g.show_screen("")
 	g.near=""
@@ -408,6 +420,7 @@ func choose(i,j):
 	st.bond=mini(100,st.bond+int(100./book(i).scenes.size())+int(j==0)*3)
 	st.done=st.chapter+1>=book(i).scenes.size()
 	st.waiting=not st.done
+	if st.waiting:g.clockwork.start_chapter("life"+str(i),interval_years(i))
 	if i==9 and st.chapter==3:decorate(i)
 	if i==N:
 		family=Family.book(person(),st.answers)
@@ -544,7 +557,8 @@ func directions(i):
 		return book(i).after
 	if st.waiting:
 		var j=book(i).scenes[st.chapter+1]
-		return "„"+j[1]+"“ wartet auf dich. Du entscheidest, wann du vorblätterst. Die Zeit in Aurecanto bleibt unabhängig."
+		if delayed(i):return "„"+j[1]+"“ ist unterwegs. "+g.clockwork.chapter_hint("life"+str(i))+" Wandere weiter oder hilf inzwischen jemand anderem."
+		return "„"+j[1]+"“ ist angekommen. Nur diese Geschichte schreitet beim Lesen voran."
 	if st.work==2:return "Das ist geschafft. Kehre zu "+current_name(i)+" zurück und sprich mit E."
 	if st.work==1:
 		var j=work(i)
@@ -614,7 +628,9 @@ func draw_path(i,x,y):
 	if st.waiting:label="Brief öffnen   ·   "+advance_label(i)
 	if i==N and st.done:label="Zur nächsten Generation"
 	var action="v:jump" if st.waiting else "v:heir" if i==N and st.done else "v:go"
-	h.btn(x,y+419,427,59,label,action,1,18)
+	if st.waiting and delayed(i):
+		h.bar(x,y+441,415,10,1.-float(g.clockwork.seconds_left("life"+str(i)))/g.clockwork.wait_length(interval_years(i)),h.gold)
+	else:h.btn(x,y+419,427,59,label,action,1,18)
 	h.btn(x+439,y+419,208,59,"Zurück","v:close",3,18)
 func draw_album(i,x,y):
 	var h=g.hud

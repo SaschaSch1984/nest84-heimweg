@@ -73,7 +73,8 @@ func tick(dt):
 	now=10.
 	if benefit()==1:g.battle._heal(g.maxhp()*.08)
 	elif g.battle.spirits.size()<8:g.battle._summon([1,0,0,1],7.)
-func waiting(r):return r.n<7 and r.n>0 and r.due>g.s.day and r.year<YEARS[r.n]
+func delayed():return g.clockwork.seconds_left("pupil"+str(cur))>0
+func waiting(r):return r.n<7 and r.n>0 and r.year<YEARS[r.n] and (r.due>g.s.day or delayed())
 func visit():
 	var r=person(cur)
 	if g.room!="":g.leave()
@@ -87,9 +88,13 @@ func interact(k):
 	var r=person(cur)
 	var pupil=who(cur)
 	if waiting(r):
-		speak("Ein Brief aus Jahr "+str(YEARS[r.n]),"Das Siegel ist unversehrt. Du kannst bis zum Jahrestag warten oder nur diese Geschichte weiterlesen. Deine Weltuhr, Tiere und Vorräte bleiben beim Lesen unverändert.",[["Brief jetzt lesen","saga:pupil:later"],["Warten","close"]])
+		if delayed():
+			speak("Bis zum Wiedersehen",g.clockwork.chapter_hint("pupil"+str(cur))+" Komm später zurück oder lies den Brief unter Abenteuer.",[["Weiterziehen","close"]])
+		else:speak("Ein Brief aus Jahr "+str(YEARS[r.n]),"Das Siegel ist unversehrt. Die Geschichte ist bereit. In Aurecanto bleibt heute alles beim Alten.",[["Brief jetzt lesen","saga:pupil:later"],["Später","close"]])
 		return true
-	if r.n<7:r.year=YEARS[r.n]
+	if r.n<7:
+		r.year=YEARS[r.n]
+		g.clockwork.close_chapter("pupil"+str(cur))
 	var job=maxi(0,r.job)
 	match r.n:
 		0:
@@ -105,6 +110,7 @@ func interact(k):
 	return true
 func finish(v):
 	var r=person(cur)
+	if waiting(r) or r.n>=7 or r.year!=YEARS[r.n]:return
 	match r.n:
 		0:
 			if not r.safe:return
@@ -127,12 +133,14 @@ func finish(v):
 	r.n+=1
 	g.s.saga.years=maxi(g.s.saga.years,r.year-1)
 	if g.s.rank==0:g.s.saga.rank_years=maxi(g.s.saga.rank_years,r.year-1)
-	if r.n<7:r.due=g.s.day+365*(YEARS[r.n]-r.year)
+	if r.n<7:
+		r.due=g.s.day+365*(YEARS[r.n]-r.year)
+		g.clockwork.start_chapter("pupil"+str(cur),YEARS[r.n]-r.year)
 	g.show_screen("")
 	populate()
 	choice=0
 	g.saga.open(4)
-	g.saga.note="Neuer Brief verfügbar. Die Weltuhr bleibt beim Weiterlesen stehen." if r.n<7 else "Zwei Generationen verbunden   ·   Kupfer und zwei Lernpunkte erhalten."
+	g.saga.note="Dein Schüler schreibt dir. "+g.clockwork.chapter_hint("pupil"+str(cur)) if r.n<7 else "Zwei Generationen verbunden   ·   Kupfer und zwei Lernpunkte erhalten."
 	g.snd("level")
 func act(id):
 	var cmd=id.get_slice(":",2)
@@ -141,15 +149,22 @@ func act(id):
 	match cmd:
 		"visit":visit()
 		"later":
-			if r.n>0 and r.n<7:
+			if delayed():
+				g.saga.note=g.clockwork.chapter_hint("pupil"+str(cur))
+				return
+			if waiting(r):
+				g.clockwork.close_chapter("pupil"+str(cur))
 				r.due=g.s.day
 				r.year=YEARS[r.n]
 				if g.room=="" and "pupil" in g.npcs and g.a.distance_to(g.npcs.pupil.p)<3.15:interact("pupil")
 				else:visit()
 		"teach":
+			if r.n!=1 or waiting(r):return
 			choice=1
 			g.saga.open(4)
 		"step","aid","job":
+			if r.n>=7 or waiting(r) or r.year!=YEARS[r.n]:return
+			if cmd!=("aid" if r.n==4 else "job" if r.n==1 else "step"):return
 			if g.room!="" or not "pupil" in g.npcs or g.a.distance_to(g.npcs.pupil.p)>3.15:return
 			if r.n==4:
 				if i==1:
@@ -195,8 +210,11 @@ func draw(h,x,y):
 		h.text(xx,y+284,"Jahr "+str(YEARS[i]),15,h.gold if i<=r.n else h.sub,h.bold,true)
 	h.text(x+3,y+340,TITLE[r.n] if r.n<7 else "Ein neues Haus",25,h.white,h.serif)
 	var line=["Rette den Jungen vor dem Schleim und rede danach mit ihm.","Wähle eine von sechs Lehren. Sie bestimmt, welchen Weg dein Schüler einschlägt.","Begleite ihn bei seinem ersten Besuch in der Gilde.","Entscheide über die erste Expedition seiner neuen Gruppe.","Er ist schwer verletzt. Bring einen Trank mit oder bleibe acht Stunden bei ihm.","Hilf ihm bei der Entscheidung über das Gildenamt.","Triff seine Tochter und höre dir ihren Wunsch an.","Über den Pfeil oben kannst du das nächste Haus öffnen. Die sieben Stationen wiederholen sich mit einer neuen Familie und deiner Wahl der Lehre."][r.n]
-	if waiting(r):line+=" Der Brief nimmt nur diese Geschichte vorweg. Jahrestag an Tag %d."%r.due
+	if waiting(r):
+		if delayed():line="Ein Brief ist unterwegs. "+g.clockwork.chapter_hint("pupil"+str(cur))+" Erkunde das Tal oder kümmere dich um eine andere Geschichte."
+		else:line+=" Der Brief ist da. Jahrestag an Tag %d."%r.due
 	h.para(x+3,y+387,line,833,17,h.sub,24)
-	h.btn(x,y+473,403,51,"Brief aus Jahr "+str(YEARS[r.n])+" lesen" if waiting(r) else "Zur Familie" if r.n==7 else "Zum Treffpunkt","saga:pupil:later" if waiting(r) else "saga:pupil:visit",1,17)
+	if waiting(r) and delayed():h.btn(x,y+473,403,51,"Zurück ins Tal","close",3,17)
+	else:h.btn(x,y+473,403,51,"Brief aus Jahr "+str(YEARS[r.n])+" lesen" if waiting(r) else "Zur Familie" if r.n==7 else "Zum Treffpunkt","saga:pupil:later" if waiting(r) else "saga:pupil:visit",1,17)
 	if r.n==7:h.btn(x+419,y+473,421,51,"Nächstes Haus","saga:pupil:select:1",3,16)
 	else:h.text(x+436,y+489,"Unterstützung ab Jahr 17   ·   Rang frei wählbar",15,h.gold,h.bold,false,385)

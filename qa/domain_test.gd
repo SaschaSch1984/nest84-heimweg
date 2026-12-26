@@ -12,6 +12,9 @@ func ck(value,text):
 		failures+=1
 		printerr("FAIL ",text)
 func step(cmd):
+	if cmd.begins_with("smith:") or cmd.begins_with("sell:"):
+		var place=7 if cmd.begins_with("sell:") else [1,4,3,1,5,5,8][int(cmd.get_slice(":",1))]
+		if "dom"+str(place) in g.npcs:g.a=g.npcs["dom"+str(place)].p
 	m.act("domain:"+cmd)
 func actions():
 	var d=m.d

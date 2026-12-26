@@ -64,7 +64,7 @@ func cave():
 	h.action("feed:iron")
 	ck(u.form=="hw001/iron" and u.species[0]=="Eisenschleim" and u.ob.kind=="hw001/iron","live transformation")
 	ck(u.wind==0 and not u.warning.visible and g.s.metal==before and g.s.hw_stock.get("iron",0)==0,"no stale attack and exact iron deduction")
-	ck(u.maxhp==B.stats(u.form)[0] and absf(float(u.hp)/u.maxhp-20./39.)<.02,"health fraction preserved")
+	ck(u.maxhp==g.battle.Threat.health(B.stats(u.form)[0],g.battle.Threat.profile(u.form)) and absf(float(u.hp)/u.maxhp-20./39.)<.02,"health fraction preserved")
 	h.action("feed:book")
 	ck(g.menu=="fauna" and h.fauna.selected=="hw001/iron","feeding to 3D")
 	press(KEY_UP)
@@ -133,7 +133,7 @@ func field():
 			if count%12==0:await process_frame
 	ck(count==448,"every subtype lured")
 func ck_spawn(u,parent,id):
-	var valid=u.has("lured") and u.id==parent and u.get("form","")==id and u.ob.kind==id and u.hp==B.stats(id)[0] and u.species==B.row(id)
+	var valid=u.has("lured") and u.id==parent and u.get("form","")==id and u.ob.kind==id and u.hp==g.battle.Threat.health(B.stats(id)[0],g.battle.Threat.profile(id)) and u.species==B.row(id)
 	ck(valid,"spawn "+id)
 	return valid
 func run():

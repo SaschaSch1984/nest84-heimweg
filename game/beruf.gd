@@ -177,8 +177,7 @@ func act(id):
 			if j in range(3):note=select(selected,-1 if j==active(selected) else j)
 		"learn":note=g.inv.practice(selected)
 		"craft":
-			g.closet.job=selected
-			g.closet.open(4)
+			g.closet.act("i:desk:"+str(selected))
 		"pairs":mode=1
 		"page":mode=0
 
@@ -235,7 +234,8 @@ func _buttons(h,x,y):
 	var price=g.inv.practice_cost(selected)
 	var label="Kostenlos erlernen" if price==0 else "Üben   ·   %d Kupfer"%price
 	var done=lv>=10
-	h.btn(x,y,273,47,"Meisterstufe erreicht" if done else label,"" if done else "job:learn",1 if not done else 3,18)
+	if not g.inv.work.allowed(selected):g.inv.work.button(h,x,y,273,47,selected)
+	else:h.btn(x,y,273,47,"Meisterstufe erreicht" if done else label,"" if done or g.s.coins<price else "job:learn",1 if not done else 3,18)
 	h.btn(x+285,y,213,47,"Rezepte","job:craft",0,17)
 	var count=0
 	for i in 3:
@@ -261,7 +261,7 @@ func _details(h,x,y):
 		var row=y+80+i*83
 		var on=current==i
 		var avail=lv>=LEVELS[i]
-		var hover=h.keyrect(x,row,731,75,"job:focus:"+str(i))
+		var hover=avail and h.keyrect(x,row,731,75,"job:focus:"+str(i))
 		var tone=c if on else h.white if avail else DIM
 		h.box(x,row,731,75,ACTIVE if on else h.tint if hover else WELL,c if on else LINE,9)
 		var line=Vector2(x+36,row+37)

@@ -42,11 +42,13 @@ func exercise():
 	g.s.metal=99
 	g.s.box_lv=60
 	g.s.hw_stock={"mithril":6,"dragonleather":1,"ruby":2,"gold":1}
+	g.a=g.npcs[g.inv.work.OUTSIDE[0]].p
 	ck(not smith.can_open(mond),"pack requires first acquisition on standard bench")
 	ck(g.inv.award(mond),"pack ownership")
 	ck(smith.can_open(mond),"owned active pack may be modified")
 	ck(g.inv.award(neck),"amulet ownership")
 	g.inv.equip(neck)
+	g.a=g.npcs[g.inv.work.OUTSIDE[4]].p
 	ar.inscribe(mond,2)
 	var order=g.s.gear87.duplicate(true)
 	var front=g.s.hw_front
@@ -55,6 +57,7 @@ func exercise():
 	var f=smith.forge
 	var rename=f.current_request(WINTER)
 	rename.name="Eisblüte"
+	g.a=g.npcs[g.inv.work.OUTSIDE[0]].p
 	if not apply_quote(f.plan_craft(rename)):return
 	var mid=f.instance_for(WINTER)
 	var c=g.s.coins
@@ -86,13 +89,16 @@ func exercise():
 		smith.refresh()
 		ck(make.costs.ore>f.plan_craft(request).costs.ore,"hammer discount")
 	make=f.plan_craft(request)
+	g.a=g.npcs[g.inv.work.OUTSIDE[0]].p
 	if not apply_quote(make):return
 	var iid=f.instance_for(SWORD)
 	ck(g.inv.have(blade)==1 and g.s.coins==c-make.costs.coins and g.inv.ore_total()==ore-make.costs.ore and g.s.hw_stock.mithril==4 and g.s.hw_stock.ruby==1,"single debit")
 	print("Sword price ",make.costs.coins," copper, ore ",make.costs.ore," stock ",make.costs.stock)
 	g.inv.equip(blade)
 	ck(ar.current().power==make.stats.power and ar.current().delay==make.stats.delay and g.inv.value(blade)==make.stats.value,"effective combat profile")
+	g.a=g.npcs[g.inv.work.OUTSIDE[4]].p
 	ar.inscribe(blade,1)
+	g.a=g.npcs[g.inv.work.OUTSIDE[4]].p
 	g.inv.modify(blade,"enchant",1)
 	g.s.saga.weapons[blade]={"xp":53,"path":-1,"visits":0,"bond":0,"dream":0}
 	g.battle._weapon_contact()
@@ -109,10 +115,12 @@ func exercise():
 	req.parts["guard"]="gold"
 	var change=f.plan_craft(req)
 	if not ck(change.ok and change.costs.used=={"gold":1},"new gold guard "+str(change.errors)):return
+	g.a=g.npcs[g.inv.work.OUTSIDE[0]].p
 	if not apply_quote(change):return
 	ck(g.inv.have(blade)==1 and g.s.worn.weapon==blade and f.instance_for(SWORD)==iid,"same worn sword")
 	ck(g.s.saga.weapons[blade]==history and f.visual_state(iid).name=="Nachtzorn","reforge retention")
 	g.inv.remove(blade)
+	g.a=g.npcs[g.inv.work.OUTSIDE[6]].p
 	ck(not smith.sell(blade) and blade not in g.company.tradable(),"sale respects binding")
 	g.inv.transfer(blade,"box",true)
 	ck(g.s.box.get(blade,0)==1 and not f.plan_craft({"key":SWORD,"instance_id":iid,"mark":"Caja"}).ok,"stored item protected")
@@ -129,14 +137,20 @@ func exercise():
 	if not ck(other!="","another sword exists"):return
 	var other_id=ar.lookup[other]
 	var spare={"key":other,"parts":{"blade":"mithril"},"mark":"H"}
+	g.a=g.npcs[g.inv.work.OUTSIDE[0]].p
 	if not apply_quote(f.plan_craft(spare)):return
 	var melt=f.plan_salvage({"instance_id":f.instance_for(other)})
 	ck(not smith.transact(melt).ok and g.inv.have(other_id)==1,"confirmation required")
 	var n=g.s.hw_stock.mithril
+	g.a=g.npcs[g.inv.work.OUTSIDE[0]].p
 	if not apply_quote(melt,true):return
 	ck(g.s.hw_stock.mithril==n+1 and g.inv.have(other_id)==0 and not g.s.forge810.instances.has(other),"salvage credits once")
+	g.a=g.npcs[g.inv.work.OUTSIDE[0]].p
 	if not apply_quote(f.plan_craft(spare)):return
 	c=g.s.coins
+	g.company.act("p:sell:"+str(other_id))
+	ck(g.inv.have(other_id)==1 and g.s.coins==c,"sale refused while still at the forge")
+	g.a=g.npcs.jorin.p
 	g.company.act("p:sell:"+str(other_id))
 	ck(g.inv.have(other_id)==0 and g.s.coins==c+int(g.inv.price(other_id)*.5) and not g.s.forge810.instances.has(other),"vendor transaction")
 	g.s.hp=0
@@ -144,6 +158,7 @@ func exercise():
 	g.s.hp=1
 	g.closet.open(6)
 	g.closet.item=neck
+	g.a=g.npcs[g.inv.work.OUTSIDE[0]].p
 	g.closet.act("i:ars:forge")
 	if not ck(smith.active(),"workshop entry opens actual modal"):return
 	var bench=smith.bench
@@ -172,6 +187,7 @@ func exercise():
 		await start(-1)
 		f=smith.forge
 		if not ck(smith.refresh().ok,"reloaded"):return
+		g.a=g.npcs[g.inv.work.OUTSIDE[0]].p
 		ck(smith.can_open(mond)==enabled,"UI package gate")
 		ck(g.s.gear87==order and g.s.hw_front==front,"frozen order")
 		ck(ar.lookup[SWORD]==blade and ar.lookup["user/"+WINTER]==mond,"stable numeric ids")
@@ -193,7 +209,7 @@ func exercise():
 
 func run():
 	var temp=OS.get_environment("XDG_DATA_HOME").simplify_path()
-	if not temp.begins_with("/tmp/heim-test.") or not OS.get_user_data_dir().begins_with(temp+"/") or ProjectSettings.get_setting("application/config/version")!="0.8.10":
+	if not temp.begins_with("/tmp/heim-test.") or not OS.get_user_data_dir().begins_with(temp+"/") or ProjectSettings.get_setting("application/config/version")!="0.8.14":
 		quit(3)
 		return
 	g=load("res://main.tscn").instantiate()

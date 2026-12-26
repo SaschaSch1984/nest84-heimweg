@@ -1,6 +1,6 @@
 extends RefCounted
 const Coins=preload("res://coins810.gd")
-const TABS=["Künste","Entwicklung","Fusionen","Werkbank","Sets","Tasten"]
+const TABS=["Künste","Entwicklung","Fusionen","Baupläne","Sets","Tasten"]
 const FILTER=["Pfad","Gelernt","Favoriten","Lernbar","Alle"]
 const STYLES=[Color("88d9ee"),Color("ade7b4"),Color("ffb28e"),Color("deb7fc"),Color("f4d284"),Color("ffd785")]
 const FOOT=["Leiste I","Leiste II","Leiste III","Passiv","Reaktionen"]
@@ -518,7 +518,12 @@ func atelier(x,y):
 	elif shop==3:h.text(xx,y+211,"Vorrat   ·   %d Anwendungen"%d.get("soul",0),17,h.gold,h.bold)
 	h.line(xx,y+270,774,EDGE)
 	h.text(xx,y+287,"Im Übungssaal ruht die Werkbank." if c.trial() else ("Erste Lektion kostenlos" if start else (reason if reason!="" else "Alle Kenntnisse vorhanden.")),16,h.sub,h.bold,false,765)
-	h.btn(xx,y+339,404,54,label,"cx:craft" if not c.trial() and not f.done(shop) and (reason=="" or start) else "",1 if not f.done(shop) else 0,17)
+	var desk=g.inv.work.FUSION[shop]
+	if not f.done(shop) and not g.inv.work.allowed(desk):
+		g.inv.work.button(h,xx,y+339,404,54,desk)
+	else:
+		var afford=g.inv.ore_total()>=cost[0] and g.s.coins>=cost[1]
+		h.btn(xx,y+339,404,54,label,"cx:craft" if not c.trial() and not f.done(shop) and (reason=="" or start) and afford else "",1 if afford and not f.done(shop) else 0,17)
 	if r[5]>=0:h.btn(xx+415,y+339,218,54,c.name_of(r[5]),"cx:goto:"+str(r[5]),3,16)
 	h.btn(xx+644,y+339,130,54,"Berufe","profession",0,16)
 func sets(x,y):

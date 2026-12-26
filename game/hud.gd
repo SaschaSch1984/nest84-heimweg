@@ -1,4 +1,6 @@
 extends Control
+var rose=preload("res://rose811.gd").new()
+var box_styles={}
 var fieldbook=preload("res://fieldbook810.gd").new()
 const Coins=preload("res://coins810.gd")
 const title_pic=preload("res://title.png")
@@ -6,21 +8,22 @@ const logo=preload("res://icon.svg")
 const body=preload("res://Inter_400Regular.ttf")
 const bold=preload("res://Inter_700Bold.ttf")
 const serif=preload("res://Lora_700Bold.ttf")
-const ink=Color("0a1823")
-const dark=Color("0b1926f2")
-const panel=Color("132634")
+const ink=Color("0d0b10")
+const dark=Color("100f16fa")
+const panel=Color("211f29")
 const gold=Color("f4c778")
-const edge=Color("756247")
+const edge=Color("866743")
 const white=Color("fff3dc")
 const sub=Color("b8cbd3")
 const muted=Color("85a6b0")
 const cyan=Color("7ed9f3")
 const green=Color("94e6b5")
 const red=Color("ff907c")
-const tint=Color("213c4e")
+const tint=Color("352935")
 const titles=["Technik","Magie","Auslöser","Verstärkung"]
 var feeding=preload("res://ecology/feeding.gd").new()
 var fauna=preload("res://bestiary/book.gd").new()
+var guide=preload("res://guide814.gd").new()
 var tree88=preload("res://tree88.gd").new()
 var school=preload("res://class_ui.gd").new()
 var cart=preload("res://map.gd").new()
@@ -56,6 +59,7 @@ var licenses
 func _ready():
 	touch=OS.has_feature("mobile") or DisplayServer.is_touchscreen_available()
 	mouse_filter=Control.MOUSE_FILTER_IGNORE
+	rose.restore(self)
 func reset_input():
 	joy=-2
 	look=-2
@@ -94,7 +98,7 @@ func back():
 		"profession":action("classes")
 		"tree88":tree88.back()
 		"classes":school.back()
-		"help","credits","packs87":g.show_screen("pause" if g.started else "title")
+		"help","credits","packs87","languages":g.show_screen("pause" if g.started else "title")
 		_:g.show_screen("")
 func window_mode():
 	if DisplayServer.window_get_mode() in [DisplayServer.WINDOW_MODE_FULLSCREEN,DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]:
@@ -103,6 +107,26 @@ func window_mode():
 func _input(e):
 	if g==null or g.loading or g.smith.active():return
 	if g.started and e is InputEventKey and e.pressed and not e.echo:
+		if g.menu=="pause" and e.keycode in [KEY_LEFT,KEY_RIGHT,KEY_UP,KEY_DOWN]:
+			action("guide:"+str(posmod(guide.page+(-1 if e.keycode in [KEY_UP,KEY_LEFT] else 1),guide.TABS.size())))
+			return
+		if e.keycode==KEY_F and g.menu=="press813":
+			back()
+			return
+		if e.keycode==KEY_F and g.menu in ["","pause"] and e.shift_pressed:
+			if g.menu=="":g.arts813.observe()
+			else:g.press813.open(4)
+			return
+		if e.keycode==KEY_F and g.menu=="pause":
+			g.press813.open()
+			return
+		if e.shift_pressed and e.keycode==KEY_F3 and g.menu in ["","pause"]:
+			rose.cycle()
+			return
+		if e.shift_pressed and e.keycode==KEY_F1 and g.menu in ["","card","realms","worldbook","map"]:
+			if g.menu=="realms":back()
+			else:g.realms.open()
+			return
 		if e.keycode==KEY_F12 and g.menu=="fieldbook":
 			g.show_screen("")
 			return
@@ -172,6 +196,7 @@ func _input(e):
 		elif e.keycode==KEY_ESCAPE:back()
 		elif g.menu=="":
 			match e.keycode:
+				KEY_F:action("press813")
 				KEY_M:action("map")
 				KEY_F2:photo=not photo
 				KEY_F3:g.s.compact=not g.s.compact
@@ -200,7 +225,7 @@ func _input(e):
 				KEY_TAB:action("tree88")
 				KEY_C:action("card")
 				KEY_R:g.battle.potion()
-				KEY_E,KEY_F:g.interact()
+				KEY_E:g.interact()
 				KEY_Q:g.battle.cast()
 				KEY_CTRL,KEY_ALT:g.battle.dodge()
 				KEY_HOME:g.yaw=0.
@@ -234,7 +259,9 @@ func _input(e):
 			if e.pressed:down(-1,e.position)
 			else:up(-1)
 		elif e.button_index==MOUSE_BUTTON_RIGHT:
-			if e.pressed and g.menu=="":look=-1
+			if e.pressed and g.menu=="":
+				if rose.quick(self,e.position):return
+				look=-1
 			else:look=-2
 		elif e.pressed and g.menu=="" and e.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
 			var inward=e.button_index==MOUSE_BUTTON_WHEEL_UP
@@ -290,6 +317,22 @@ func action(id):
 	var key=id.get_slice(":",0)
 	var i=int(id.get_slice(":",1))
 	match key:
+		"guide","guidework","languages","langpage","language","read814":guide.act(self,id)
+		"press813":
+			if id=="press813":g.press813.open()
+			elif id=="press813:guild" and g.menu=="dialog":g.press813.open(2)
+			elif g.menu=="press813":g.press813.act(id)
+		"riv813","guild813","front813","arts813":
+			if g.menu=="press813":
+				var index=["riv813","guild813","front813","arts813"].find(key)
+				if index==g.press813.tab-1:[g.rivals813,g.guild813,g.frontier813,g.arts813][index].act(id)
+		"focus813":g.arts813.observe()
+		"pick811":rose.change(id)
+		"frames":rose.cycle()
+		"resolution":rose.resolution(self)
+		"realms":
+			if id=="realms":g.realms.open()
+			else:g.realms.act(self,id)
 		"packs87":g.packs87.action(self,id.get_slice(":",1))
 		"dialog":
 			if i<g.story.options.size():g.story.act(g.story.options[i][1])
@@ -377,6 +420,11 @@ func action(id):
 		"classes":school.enter(self)
 		"cl":school.act(id)
 		"art":g.classes.cast(i)
+		"trackjob":
+			if i in range(g.story.JOBS.size()):
+				qi=i
+				g.show_screen("jobs")
+			else:action("jobs")
 		"jobs":
 			qi=-1
 			for j in 8:
@@ -471,14 +519,24 @@ func action(id):
 			licenses.show()
 		_:g.show_screen(key)
 func box(x,y,w,h,fill,border=Color.TRANSPARENT,r=10,thick=1):
-	var s=StyleBoxFlat.new()
-	s.bg_color=fill
-	s.border_color=border
-	s.set_corner_radius_all(r)
-	s.set_border_width_all(thick if border.a>0 else 0)
+	# Reuse native style resources across identical frames. Animated colours
+	# use a bounded cache and never mutate a resource already queued to draw.
+	var key=[fill,border,r,thick]
+	var s=box_styles.get(key)
+	if s==null:
+		if box_styles.size()>=256:box_styles.clear()
+		s=StyleBoxFlat.new()
+		s.bg_color=fill
+		s.border_color=border
+		s.set_corner_radius_all(r)
+		s.set_border_width_all(thick if border.a>0 else 0)
+		box_styles[key]=s
 	draw_style_box(s,Rect2(x,y,w,h))
-func text(x,y,t,sz=21,col=white,f=body,mid=false,maxw=0):
-	t=str(t)
+func local814(value) -> String:
+	var s=str(value)
+	return g.lang814.line(s) if g!=null else s
+func text(x,y,t,sz=21,col=white,f=body,mid=false,maxw=0,raw=false):
+	t=str(t) if raw else local814(t)
 	var length=f.get_string_size(t,HORIZONTAL_ALIGNMENT_LEFT,-1,sz).x
 	if maxw>0 and length>maxw:
 		sz=maxi(12,int(sz*maxw/length))
@@ -486,14 +544,15 @@ func text(x,y,t,sz=21,col=white,f=body,mid=false,maxw=0):
 	var p=Vector2(roundf(x-(length*.5 if mid else 0)),roundf(y+f.get_ascent(sz)))
 	draw_string(f,p,t,HORIZONTAL_ALIGNMENT_LEFT,-1,sz,col)
 func para(x,y,t,width,sz=22,col=sub,lh=31):
+	t=local814(t)
 	var ln=""
 	for wd in t.split(" "):
 		if body.get_string_size(ln+" "+wd,HORIZONTAL_ALIGNMENT_LEFT,-1,sz).x>width and ln!="":
-			text(x,y,ln,sz,col)
+			text(x,y,ln,sz,col,body,false,0,true)
 			ln=""
 			y+=lh
 		ln+=(" " if ln!="" else "")+wd
-	if ln!="":text(x,y,ln,sz,col)
+	if ln!="":text(x,y,ln,sz,col,body,false,0,true)
 	return y+lh
 func keyrect(x,y,w,h,id):
 	var r=Rect2(x,y,w,h)
@@ -502,9 +561,12 @@ func keyrect(x,y,w,h,id):
 func btn(x,y,w,h,t,id,style=0,fs=21):
 	var hi=keyrect(x,y,w,h,id)
 	var fill=[tint,gold,Color("552d33"),panel][style]
-	var border=[Color("436273"),Color("ffe2aa"),Color("bf6466"),edge][style]
+	var border=[Color("8c704a"),Color("ffe2aa"),Color("bf6466"),edge][style]
 	if hi:fill=fill.lightened(.12)
-	box(x,y,w,h,fill,border,9)
+	box(x,y,w,h,fill,border,4)
+	if w>=50 and h>=26:
+		line(x+4,y+2,w-8,Color(white,.18 if hi or style==1 else .08))
+		line(x+4,y+h-3,w-8,Color(ink,.3))
 	text(x+w*.5,y+(h-fs*1.25)*.5,t,fs,[white,ink,Color("ffd4c7"),gold][style] if id!="" else muted,bold,true,w-18)
 func line(x,y,w,col=edge):
 	draw_line(Vector2(x,y),Vector2(x+w,y),col,1,true)
@@ -517,7 +579,16 @@ func bar(x,y,w,h,ratio,col):
 func pane(title,subtitle):
 	var x=cx-565
 	var y=cy-322
-	box(x,y,1130,644,dark,edge,18,2)
+	box(x-5,y-5,1140,654,Color("09060bde"),Color("614634"),10)
+	box(x,y,1130,644,dark,edge,7,2)
+	line(x+9,y+6,1112,Color(gold,.27))
+	line(x+9,y+637,1112,Color(gold,.27))
+	for side in [-1,1]:
+		var px=x+565+side*563
+		for pole in [-1,1]:
+			var py=y+322+pole*320
+			draw_texture_rect(rose.BRIAR,Rect2(px-(33 if side>0 else 0),py-(45 if pole>0 else 0),-side*33,-pole*45),false)
+	draw_texture_rect(logo,Rect2(cx-22,y-20,44,44),false)
 	text(x+34,y+19,title,35,white,serif)
 	text(x+35,y+68,subtitle,18,gold,bold,false,657 if g.menu=="pack" else 965)
 	btn(x+1038,y+26,61,56,"×","back",3,31)
@@ -546,13 +617,14 @@ func _draw():
 	if g.menu=="" and g.started:
 		play()
 		if not photo:
-			g.codex.ui.hotbar(self,g.s.compact and not touch)
+			if not g.s.compact or touch:g.codex.ui.hotbar(self,false)
 			if g.academy.trial():g.academy.overlay(self)
 			g.saga.overlay(self)
 			g.moped.overlay(self)
 			g.worldbook.hud(self)
 			g.change.hud(self)
 			tree88.tracker(self)
+			rose.monitor(self)
 	elif g.menu not in ["title","load"]:
 		draw_rect(Rect2(Vector2.ZERO,size),Color(.01,.045,.085,.09 if g.menu=="dialog" else .48))
 		match g.menu:
@@ -574,6 +646,9 @@ func _draw():
 			"tree88":tree88.draw(self)
 			"skills":skills()
 			"map":cart.draw()
+			"realms":g.realms.draw(self)
+			"quick811":rose.picker()
+			"press813":g.press813.draw(self)
 			"slots":slots()
 			"pack":g.closet.draw()
 			"purse":purse.draw(self)
@@ -589,14 +664,15 @@ func _draw():
 			"choose":school.draw(self,true)
 			"classes":school.draw(self)
 			"pause":pause()
+			"languages":guide.languages(self)
 			"packs87":g.packs87.draw(self)
 			"reset","quit":confirm()
 			"licenses":
 				licenses.position=pane("Lizenzen","Godot   /   Schriften und Bibliotheken")
 				licenses.size=Vector2(1062,490)
-	if g.msgtime>0 and (g.menu!="" or not photo) and g.menu in ["","pause","skills","title","time","lives","company","map"]:
-		var w=clampf(bold.get_string_size(g.msg,HORIZONTAL_ALIGNMENT_LEFT,-1,19).x+46,180,630)
-		var y=(H-294 if touch or not g.s.compact else (H-236 if g.near!="" else H-180)) if g.menu=="" else H-62
+	if g.msgtime>0 and (g.menu!="" or not photo) and g.menu in ["","pause","skills","title","time","lives","company","map","press813"]:
+		var w=clampf(bold.get_string_size(local814(g.msg),HORIZONTAL_ALIGNMENT_LEFT,-1,19).x+46,180,630)
+		var y=(H-294 if touch or not g.s.compact else (H-236 if g.near!="" else H-180)) if g.menu=="" else (H-55 if g.menu=="press813" else H-62)
 		box(cx-w/2.,y,w,46,dark,edge,22)
 		text(cx,y+10,g.msg,19,gold,bold,true,w-20)
 
@@ -607,12 +683,13 @@ func home():
 	text(x,y+30,"HEIMWEG",83,white,serif,false,W*.38)
 	line(x+3,y+145,382,gold)
 	gem(x+194,y+145,8,gold)
-	text(x+3,y+163,"Wege der freien Lehre",28,gold,serif)
+	text(x+3,y+163,"Wege durch Aurecanto",28,gold,serif)
+	btn(W-pad-290,26,290,50,"Sprache  ·  "+g.lang814.label(),"languages",3,18)
 	btn(x+3,y+245,355,66,"Weiterspielen" if g.saved else "Reise beginnen","continue" if g.saved else "choose",1,25)
 	if g.saved:btn(x+3,y+325,355,57,"Neue Reise","again",3)
 	btn(x+3,y+397 if g.saved else y+325,172,54,"Steuerung","help",0,19)
 	btn(x+186,y+397 if g.saved else y+325,172,54,"Beenden","quit",0,19)
-	text(x+4,H-45,"0.8.10 · Alpha    /    TAB   SKILLBAUM    /    F12   BESTIARIUM",15,sub,bold)
+	text(x+4,H-45,"0.8.14 · Alpha    /    ESC   WEGWEISER    /    F   GILDENZEITUNG    /    TAB   SKILLBAUM",15,sub,bold)
 	btn(W-pad-148,H-68,148,48,"Mitwirkende","credits",3,16)
 func confirm():
 	var reset=g.menu=="reset"
@@ -656,7 +733,7 @@ func tag_at(p,height,title,col,health=-1.):
 	if g.cam.is_position_behind(v):return
 	var pt=g.cam.unproject_position(v)
 	if pt.x<20 or pt.x>W-20 or pt.y<88 or pt.y>H-25:return
-	var w=bold.get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,17).x+23
+	var w=bold.get_string_size(local814(title),HORIZONTAL_ALIGNMENT_LEFT,-1,17).x+23
 	pt.x=clampf(pt.x,w*.5+4,W-w*.5-4)
 	var r=Rect2(pt.x-w/2.,pt.y-30,w,38)
 	for i in 4:
@@ -673,13 +750,52 @@ func tag_at(p,height,title,col,health=-1.):
 	box(pt.x-w/2.,pt.y-30,w,31,dark,Color.TRANSPARENT,8)
 	text(pt.x,pt.y-26,title,17,col,bold,true)
 	if health>=0:bar(pt.x-w/2.,pt.y,w,6,health,Color("d24145"))
+func _opponent_panel(compact):
+	# A visible enemy near the crosshair. Neither map detection nor lock-on.
+	if g.academy.trial():return null
+	var cost=INF
+	var focus=null
+	for u in g.units:
+		if not u.has("threat812") or u.hp<=0 or u.has("dummy") or not u.ob.visible:continue
+		var dist=u.p.distance_to(g.a)
+		if dist>14 or not g.battle._hostile(u):continue
+		var pt=g.v3(u.p,1.)
+		if not g.cam.is_position_in_frustum(pt):continue
+		var dx=absf(g.cam.unproject_position(pt).x-cx)
+		var score=dist+dx*.022-(2. if u.anger else 0.)
+		if score<cost:
+			cost=score
+			focus=u
+	if focus==null:return null
+	var meta=focus.threat812
+	var gift=focus.gift812
+	var y=(69 if compact else 140)+(35 if g.change.below() else 0)
+	var w=minf(W-635,518)
+	if w<350:return null
+	var x=cx-w*.5
+	var height=91 if gift!="" else 64
+	nameboxes.append(Rect2(x-2,y-2,w+4,height+4))
+	box(x,y,w,height,rose.VEIL,rose.BRASS,5)
+	var tint=red if meta.tag=="Boss" else (gold if meta.tag=="Elite" else white)
+	draw_texture_rect(rose.CROWN,Rect2(x+5,y+5,53,53),false)
+	text(x+31,y+16,meta.rank,23,tint,serif,true)
+	text(x+63,y+5,focus.get("label",g.Names.get(focus.id,focus.id)),19,white,serif,false,w-212)
+	text(x+w-76,y+8,"%s   ·   St. %d"%[meta.tag,meta.level],14,tint,bold,true,141)
+	bar(x+64,y+32,w-79,6,float(focus.hp)/focus.maxhp,Color("d24145"))
+	text(x+64,y+42,"%d / %d LP"%[focus.hp,focus.maxhp],13,sub,bold,false,130)
+	text(x+w-139,y+42,"Gefahr %s   ·   LP +%d %%   ·   Angriff +%d %%"%[meta.rank,meta.hp_pct,meta.hit_pct],13,gold,bold,true,251)
+	if gift!="":
+		line(x+13,y+63,w-26,rose.BRASS)
+		text(cx,y+68,gift+"    ·    "+g.battle.Threat.SKILLS[gift],14,rose.PALE,bold,true,w-23)
+	return focus
+
 func play():
 	if photo:return
 	var condensed=g.s.compact and not touch
 	nameboxes=[Rect2(0,0,pad+338,193),Rect2(W-pad-480,0,500,83),Rect2(W-pad-164,80,170,170)]
 	var s=g.s
 	var b=g.battle
-	if condensed:nameboxes=[Rect2(0,0,pad+277,142),Rect2(cx-358,0,716,67),Rect2(W-pad-165,0,180,185),Rect2(cx-206,H-143,412,150)]
+	if condensed:nameboxes=[Rect2(0,0,303,185),Rect2(cx-338,0,730,67),Rect2(W-275,0,275,350),Rect2(0,H-119,W,119)]
 	for k in g.npcs:
 		var n=g.npcs[k]
 		var d=g.a.distance_to(n.p)
@@ -688,10 +804,21 @@ func play():
 		if g.room=="" and g.POP.has_point(n.p) and (not g.gate_open or g.a.y>11.5 or g.a.x<14):continue
 		if n.item and d>6. and k!=g.track:continue
 		tag_at(n.p,1.54 if n.item else (1.20 if k=="lostfriend" else 2.45),n.title,gold if k==g.near or k==g.track else white)
+	var focus=_opponent_panel(condensed)
 	for u in g.units:
 		if u.hp<=0 or u.p.distance_to(g.a)>14:continue
 		if u.id in ["armor","crossbow"] and s.rose!=-1:continue
-		tag_at(u.p,u.get("tag_y",5.44 if u.id=="titan" else 3.87 if u.id in ["boss","dragon"] else (2.40 if u.id in ["armor","crossbow"] else 1.65)),("Nachschuss" if u.get("repeat_move",false) and u.move_name=="bolt" else u.species[5]) if u.has("species") and u.wind>0 else u.get("label",g.Names[u.id]),red if u.wind>0 else white,float(u.hp)/u.maxhp)
+		if is_same(u,focus) and u.wind<=0.:continue
+		var title=u.get("label",g.Names.get(u.id,u.id))
+		var tint=white
+		if u.has("species") and u.wind>0:
+			title="Donnerhall" if u.gift812=="Donnerhall" and u.move_name=="ring" else ("Nachschuss" if u.get("repeat_move",false) and u.move_name=="bolt" else u.species[5])
+		elif u.has("threat812") and not u.has("dummy"):
+			title+="  ·  %s %d"%[u.threat812.rank,u.threat812.level]
+			if u.gift812!="":
+				title+="  ✦"
+				tint=gold
+		tag_at(u.p,u.get("tag_y",5.44 if u.id=="titan" else 3.87 if u.id in ["boss","dragon"] else (2.40 if u.id in ["armor","crossbow"] else 1.65)),title,red if u.wind>0 else tint,float(u.hp)/u.maxhp)
 	for f in b.floats:
 		var v=g.v3(f.p,2.08+(1.-f.time)*1.3)
 		if not g.cam.is_position_behind(v):
@@ -700,7 +827,8 @@ func play():
 			text(pos.x,pos.y,f.text,25,f.color,bold,true)
 	if b.hurts>0:draw_rect(Rect2(Vector2.ZERO,size),Color(.94,.15,.06,b.hurts*.43))
 	if condensed:
-		compact_play(s,b)
+		rose.draw(self)
+		g.press813.hud(self)
 		return
 	box(pad,24,333,102,dark,edge,15)
 	keyrect(pad,24,333,102,"card")
@@ -759,80 +887,33 @@ func play():
 	box(cx-171,H-129,342,44,dark,edge,18)
 	text(cx,H-119,"%s    ·    %d / %d Mana"%[b.skill_name(),s.mp,g.maxmp()],17,cyan,bold,true,315)
 
-func compact_play(s,b):
-	var left=pad-6
-	var glass=Color("08151ee0")
-	var brass=Color("ad925fbd")
-	var r=W-pad+6
-	var pos=Vector2(left+33,55)
-	box(left,19,269,72,glass,brass,11)
-	keyrect(left,19,269,72,"card")
-	draw_circle(pos,25,Color("101c25"))
-	draw_arc(pos,25,0,TAU,56,gold,1.3,true)
-	text(pos.x,pos.y-17,g.RANKS[s.rank],26,gold,serif,true)
-	text(left+70,27,s.name,17,white,bold,false,96)
-	text(left+169,29,"%d / %d LP"%[s.hp,g.maxhp()],14,white,bold,false,88)
-	bar(left+70,53,185,9,float(s.hp)/g.maxhp(),Color("d6554b"))
-	bar(left+70,67,185,7,float(s.mp)/g.maxmp(),Color("4f99b7"))
-	bar(left+70,79,185,3,float(s.xp)/g.needxp(),gold)
-	var place=g.track
-	var dist=roundi(g.a.distance_to(g.target(place))) if place!="" else 0
-	var goal="Ziel wählen" if place=="" else g.title_for(place)+"   ·   "+str(dist)+" m"
-	var hover=keyrect(left,97,269,36,"follow")
-	box(left,97,269,36,tint if hover else glass,brass,8)
-	gem(left+18,115,7,gold)
-	text(left+32,105,("Stopp    /    " if not g.route.is_empty() else "")+goal,16,gold,bold,false,225)
-	var nav=[["Inventar","I","pack"],["Leben","H","lives"] if s.theo_found else ["Spur","N","trail"],["Lina","L","chronicle"] if s.theo_found else ["Gilde","C","card"],["Aufträge","J","jobs"],["Baum","Tab","tree88"],["Karte","M","map"],["Reich","P","company"],["II","Esc","pause"]]
-	var widths=[99,81,78,106,82,83,85,69]
-	var x=cx-307
-	box(x,19,683,41,glass,brass,9)
-	for i in nav.size():
-		var w=widths[i]
-		var at=x+w*.5
-		var focused=keyrect(x,19,w,41,nav[i][2])
-		if focused:box(x+1,20,w-2,39,tint,Color.TRANSPARENT,8)
-		if i>0:draw_line(Vector2(x,30),Vector2(x,49),brass,1.)
-		text(at-9,30,nav[i][0],15,gold if nav[i][2]=="trail" and not s.done.is_empty() else white,bold,true,w-23)
-		text(x+w-13 if i<7 else x+w-20,31,nav[i][1],13,gold,bold,true)
-		x+=w
-	var mp=Vector2(r-76,96)
-	minimap(mp)
-	if place!="" and dist>3:
-		var dp=mp+g.a.direction_to(g.target(place)).rotated(g.yaw)*68
-		gem(dp.x,dp.y,10,gold)
-	if g.near!="":btn(cx-173,H-181,346,45,"E    ·    "+g.npcs[g.near].title,"interact",1,19)
-	box(left,H-66,311,45,glass,brass,9)
-	keyrect(left,H-66,311,45,"time")
-	text(left+155,H-53,g.atlas.title()+"   /   "+g.clockwork.time_label(),15,white,bold,true,285)
-	if g.playtime<28 and g.room=="" and s.done.is_empty():
-		box(left,H-103,289,32,glass,Color.TRANSPARENT,7)
-		text(left+144,H-96,"WASD laufen   ·   Rechts ziehen   ·   F3 HUD",14,sub,bold,true,273)
-	school.hotbar(self,true)
-	for j in 4:
-		var pt=Vector2(r-32-71*j,H-51)
-		var k=["hit","cast","roll","drink"][j]
-		var col=[gold,cyan,white,green][j]
-		var cooldown=[0.,b.cd,b.dashcd,0.][j]
-		var hi=keyrect(pt.x-32,pt.y-32,64,64,k)
-		draw_circle(pt,32,tint if hi else glass,true,-1,true)
-		draw_arc(pt,31,0,TAU,50,col,1.4,true)
-		if cooldown>0:text(pt.x,pt.y-19,"%.1f"%cooldown,18,sub,bold,true)
-		else:icon(["sword","spell","roll","potion"][j],pt-Vector2(0,7),col,.58)
-		text(pt.x,pt.y+8,["Klick","Q","Strg","R · "+str(s.pots)][j],13,white,bold,true,43)
+func _map_line(p,offset,along,across,origin,lo,hi,width):
+	var d=offset*2.85
+	if absf(d)>65.:return
+	var span=sqrt(4225.-d*d)
+	var begin=maxf(-span,(lo-origin)*2.85)
+	var end=minf(span,(hi-origin)*2.85)
+	if begin>=end:return
+	var center=p+across*d
+	draw_line(center+along*begin,center+along*end,Color("387591") if width>2. else Color("8a8356"),width*2.85*1.65)
 
 func minimap(p):
 	keyrect(p.x-79,p.y-78,158,156,"map")
-	draw_circle(p,77,dark)
+	if g.s.compact and not touch:draw_texture_rect(rose.CROWN,Rect2(p-Vector2.ONE*90,Vector2.ONE*180),false)
+	else:draw_circle(p,77,dark)
 	draw_circle(p,70,Color("23493f"))
 	var scale_factor=2.85
 	for j in 5:
 		draw_arc(p,68-j*13,0,TAU,42,Color(white,.1),1,true)
-	for j in range(-65,67,1) if g.room=="" else []:
-		for item in [[Vector2(0,j),1.6],[Vector2(j,0),1.3],[Vector2(j,22),4.6]]:
-			var delta=(item[0]-g.a).rotated(g.yaw)*scale_factor
-			if delta.length()<65:
-				if item[1]>2 and abs(j)<3:continue
-				draw_line(p+delta,p+delta+(Vector2.RIGHT if item[1]!=1.6 else Vector2.DOWN).rotated(g.yaw)*scale_factor,Color("387591") if item[1]>2 else Color("8a8356"),item[1]*scale_factor*1.65)
+	# Clip three long streets and the two river banks analytically to the
+	# compass. Avoid ~400 projected samples and array allocations per redraw.
+	if g.room=="":
+		var down=Vector2.DOWN.rotated(g.yaw)
+		var right=Vector2.RIGHT.rotated(g.yaw)
+		_map_line(p,-g.a.x,down,right,g.a.y,-65.,66.,1.6)
+		_map_line(p,-g.a.y,right,down,g.a.x,-65.,66.,1.3)
+		_map_line(p,22.-g.a.y,right,down,g.a.x,-65.,-2.,4.6)
+		_map_line(p,22.-g.a.y,right,down,g.a.x,3.,66.,4.6)
 	if not g.route.is_empty():
 		var prev=Vector2.ZERO
 		for step in g.route:
@@ -872,29 +953,19 @@ func dialogue():
 		btn(x+30+i*(width+12),y+241,width,62,lab,"dialog:"+str(i),2 if danger else (1 if i==0 else 0),20)
 
 func pause():
-	var p=pane("Lagerfeuer","Spiel pausiert   /   Automatisches Speichern aktiv")
-	var colw=520
-	for row in [[["Weiterspielen","close"],["Jetzt speichern","save"]],[["Steuerung & Hilfe","help"],["Meine Gildenkarte","card"]],[["Ton   ·   "+("An" if g.optsound else "Aus"),"sound"],["Schatten   ·   "+("An" if g.s.shadow else "Aus"),"shadows"]],[["Zurück zum Südweg","warp"],["Mitwirkende","credits"]],[["Zum Titelbild","home"],["Vollbild   ·   F11","screen"] if not OS.has_feature("mobile") else ["Zur Karte","map"]]]:
-		for i in 2:
-			btn(p.x+i*(colw+18),p.y+11,colw,66,row[i][0],row[i][1],1 if row[i][1]=="close" else 0)
-		p.y+=82
-	btn(p.x,p.y+16,192,47,"F12  ·  Bestiarium","fauna",3,16)
-	btn(p.x+204,p.y+16,217,47,"F8  ·  Details "+("an" if g.s.outdoor_detail else "aus"),"polish",3,17)
-	btn(p.x+433,p.y+16,179,47,"T  ·  Zeit einstellen","time",3,16)
-	btn(p.x+624,p.y+16,218,47,"Spiegel  ·  Aussehen","mirror",3,16)
-	btn(p.x+854,p.y+16,204,47,"Pakete"+("  (!) " if not g.packs87.notes.is_empty() else ""),"packs87",1,18)
+	guide.draw(self)
 func info():
 	var help=g.menu=="help"
-	var p=pane("Steuerung" if help else "Mitwirkende","Aurecanto   /   Prolog   /   Heimweg  0.8.10 · Alpha")
+	var p=pane("Steuerung" if help else "Mitwirkende","Aurecanto   /   Prolog   /   Heimweg  0.8.14 · Alpha")
 	if help:
 		var lines=[
 			["Laufen","W A S D   ·   Umschalt zum Rennen","Pos1  Nordblick"],
-			["Kamera","Rechts ziehen   ·   Mausrad zoomt","F2 Bild  ·  F3 HUD"],
+			["Kamera","Rechts ziehen   ·   Mausrad zoomt","F3 HUD   ·   Shift+F3 FPS"],
 			["Angriff","Linksklick oder Leertaste halten","M  Wegführung"],
 			["Kunst / Ausweichen","Q   /   Strg oder Alt","Rote Kreise meiden"],
-			["Reden / Sammeln","E oder F   ·   Antwort 1 bis 4","Auch an Türen"],
+			["Reden / Sammeln","E   ·   Antwort 1 bis 4","Auch an Türen"],
 			["Trank / Inventar","R   /   I   ·   Im Inventar öffnet M die Münzen","L  Linas Chronik"],
-			["Menüs","M Karte   ·   J Aufträge   ·   Tab Skillbaum","F1 Weltbuch  ·  G Reisen"],
+			["Menüs","M Karte   ·   J Aufträge   ·   Tab Skillbaum","F1 Welt   ·   Shift+F1 Atlas"],
 			["Pause / Gildenkarte","Esc   /   C     ·     F11 Vollbild","B  Persönlicher Ruf"]]
 		for i in lines.size():
 			var y=p.y+51*i
@@ -913,6 +984,7 @@ func info():
 func card():
 	var s=g.s
 	var p=pane("Meine Gildenkarte","Abenteurergilde   /   Aurecanto   /   Fähigkeit „Grenzenlos“")
+	btn(p.x+742,p.y-89,236,48,"Post bei Mira  ·  "+str(g.realms.d.unread) if g.realms.d.unread else "Briefarchiv","realms:news",3,18)
 	var x=p.x
 	var y=p.y+15
 	box(x,y,396,432,panel,edge,14)
@@ -1147,7 +1219,7 @@ func chronicle():
 	text(x,p.y+54,q.line(),31,white,serif,false,510)
 	bar(x,p.y+115,509,6,s.lina/14.,thread)
 	para(x,p.y+149,q.instruction(),504,21,white,30)
-	var hint="Der nächste Brief wartet auf dich. Du bestimmst, wann die Geschichte weitergeht." if jump else "Die rote Schnur am Halstuch erinnert Theo an Lina."
+	var hint="Schließe die Chronik und erkunde das Tal. Mit L kannst du später nachsehen." if q.waiting() else "Der Brief ist da. Nur Linas Geschichte schreitet voran." if jump else "Die rote Schnur am Halstuch erinnert Theo an Lina."
 	if s.lina==0:hint="Klicke unten, um zum Lager zu laufen. Die drei Goblins liegen auf der Lauer."
 	if s.lina==12:hint="Die Talschüler halbieren erlittenen Schaden." if s.opening==1 else "Die Wanderer verstärken deinen Angriff um 50 %."
 	if s.lina==14:hint="Der vierte Knoten sitzt. Der Platz neben ihr bleibt frei für euch."
@@ -1155,7 +1227,8 @@ func chronicle():
 	var label="Zum Ziel laufen"
 	if jump:label="Brief öffnen   ·   +%d Jahre"%(6 if s.lina==2 else 7)
 	elif s.lina==14:label="Lina besuchen"
-	btn(x,p.y+362,510,62,label,"thread",1)
+	if q.waiting():btn(x,p.y+362,510,62,"Zurück ins Tal","close",3)
+	else:btn(x,p.y+362,510,62,label,"thread",1)
 	text(p.x,p.y+456,"Du kannst jederzeit mit L zu dieser Seite zurückkehren. Dein Gildenrang bleibt davon unberührt.",18,sub)
 func relations():
 	var p=pane("Die Schwarzen Rosen","Persönlicher Ruf   /   "+g.story.rel()+"   /   Wähle eine Person als Ziel. Wer im Haus lebt, erwartet dich hinter der Tür.")

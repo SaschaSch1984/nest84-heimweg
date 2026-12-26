@@ -527,10 +527,12 @@ func interact(k):
 		return true
 	return false
 
+func pending(i):
+	return g.clockwork.seconds_left("academy"+str(i))>0
 func waiting(i):
 	var step=book.progress[i]
 	if step>=5:return false
-	return YEARS[i][step]>0 and g.s.day<book.days[i]
+	return YEARS[i][step]>0 and (g.s.day<book.days[i] or pending(i))
 func _path(id):
 	page=2
 	legend=id
@@ -554,9 +556,12 @@ func _read(i,j):
 
 func _letter(i):
 	if i not in range(3) or not waiting(i):return
+	if pending(i):
+		_say("Brief unterwegs",g.clockwork.chapter_hint("academy"+str(i))+" In der Zwischenzeit kannst du andere Aufgaben übernehmen.",[["Weiterziehen","close"]],LORE[i])
+		return
 	var step=book.progress[i]
 	var mail=_mail_text(i,step-2)
-	_say(mail[0],mail[1],[["Nur im Brief ein Jahr vor","acad:year:"+str(i)],["Auf den Jahrestag warten","close"]],LORE[i]+"   /   Erzählzeit   /   Die Weltzeit bleibt unverändert")
+	_say(mail[0],mail[1],[["Brief annehmen","acad:year:"+str(i)],["Später","close"]],LORE[i]+"   /   Erzählzeit   /   Die Weltzeit bleibt unverändert")
 
 func _conditions(i):
 	match i:
@@ -690,7 +695,10 @@ func _advance(choice):
 	if n in [2,3] and n==(3 if i==2 else 2):book.decisions[i]=1+choice
 	book.progress[i]+=1
 	if n==1 and i==2:book.private=true
-	if n in [1,2,3]:book.days[i]=g.s.day+365
+	g.clockwork.close_chapter("academy"+str(i))
+	if n in [1,2,3]:
+		book.days[i]=g.s.day+365
+		g.clockwork.start_chapter("academy"+str(i))
 	if i==0 and n==0:_secrets()
 	if i==1 and n==1:g.npcs.emberwing.title="Fia am Bach"
 	if i==1 and n==2:
@@ -764,7 +772,8 @@ func act(id):
 		"step":_advance(i)
 		"path":_path(i)
 		"year":
-			if i in range(3) and waiting(i):
+			if i in range(3) and waiting(i) and not pending(i):
+				g.clockwork.close_chapter("academy"+str(i))
 				book.days[i]=g.s.day
 				g.save_game()
 				_path(i)
@@ -994,7 +1003,8 @@ func _legends(h,x,y):
 	h.text(xx+20,y+17,"JAHR %d   /   "%(1+count)+ANTHOLOGY[n].to_upper(),13,col,h.bold,false,400)
 	h.text(xx+20,y+47,LORE[i],26,h.white,h.serif,false,398)
 	var goal=AIMS[i][n] if not ready else "Alle fünf Kapitel abgeschlossen. Du kannst diese Legende unabhängig von deinen Klassen aktivieren."
-	if waiting(i):goal="Ein Brief ist unterwegs. Lies das nächste Jahr jetzt oder warte bis Tag %d im Tal."%book.days[i]
+	if waiting(i):
+		goal="Ein Brief ist unterwegs. "+g.clockwork.chapter_hint("academy"+str(i)) if pending(i) else "Der Brief ist da. Das nächste Erzähljahr beginnt mit deiner Antwort."
 	if i==2 and g.s.rose!=1 and not waiting(i):goal="Die Freundschaft mit den Schwarzen Rosen ist erforderlich. Wende dich an die Wache am Südtor."
 	if i==0 and n==3 and not waiting(i):goal="Am namenlosen Grab besiegte Untote    %d / 8. Kehre auf Etage 1 an das Grab zurück."%book.graves
 	h.para(xx+20,y+96,goal,401,17,h.white,23)
@@ -1009,6 +1019,9 @@ func _legends(h,x,y):
 	if ready:
 		action="acad:equip:"+str(i) if can_use else "acad:to:brannok"
 		label=("Legende ablegen" if enabled()==i else "Legende aktivieren") if can_use else "Zum Südtor"
+	elif waiting(i) and pending(i):
+		label="Zurück ins Tal"
+		action="close"
 	elif waiting(i):label="Brief öffnen"
 	elif i==2 and g.s.rose!=1:label="Zum Südtor"
 	elif _near(TRACK[i][n]):label="Geschichte fortsetzen"

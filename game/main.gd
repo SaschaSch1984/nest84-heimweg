@@ -1,9 +1,16 @@
 extends Node3D
 ## Heimweg – Aurecanto. X/Z ground positions are represented as Vector2.
+const Figure813=preload("res://figures813/motion.gd")
 const Beasts=preload("res://bestiary/catalog.gd")
 const HUD=preload("res://hud.gd")
 const Story=preload("res://story.gd")
 const Fight=preload("res://fight.gd")
+var lang814=preload("res://language814.gd").new()
+var press813=preload("res://press813.gd").new()
+var frontier813=preload("res://frontier813.gd").new()
+var guild813=preload("res://guild813.gd").new()
+var rivals813=preload("res://rivals813.gd").new()
+var arts813=preload("res://arts813.gd").new()
 var city=preload("res://city.gd").new()
 var change=preload("res://change.gd").new()
 var hound=preload("res://hound.gd").new()
@@ -12,6 +19,8 @@ var world86=preload("res://world86.gd").new()
 var life86=preload("res://life86.gd").new()
 var packs87=preload("res://packs87.gd").new()
 var fauna=preload("res://fauna_link.gd").new()
+var roadfolk=preload("res://roadfolk811.gd").new()
+var realms=preload("res://realms811.gd").new()
 var smith=preload("res://smith.gd").new()
 var forge_style=preload("res://forge_style.gd").new()
 var reward_depth=0
@@ -30,7 +39,7 @@ var company=preload("res://company.gd").new()
 var closet=preload("res://wardrobe.gd").new()
 var contracts=preload("res://contracts.gd").new()
 var slot=1
-var FILE="user://heimweg_0810_1.sav"
+var FILE="user://heimweg_0813_1.sav"
 var academy=preload("res://academy.gd").new()
 var arts=preload("res://arts.gd").new()
 var pacts=preload("res://pacts.gd").new()
@@ -133,20 +142,21 @@ func _ready():
 		get_viewport().scaling_3d_scale=0.68
 		get_viewport().msaa_3d=Viewport.MSAA_DISABLED
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	lang814.setup()
 	hud=HUD.new()
 	add_child(hud)
 	hud.g=self
 	hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	story.g=self
 	battle.g=self
-	for system in [smith,fauna,forge_style,world86,life86,wild86,routes86,loot86,worldbook,city,change,hound,moped,legion,domain,saga,codex,academy,arts,pacts,classes,beruf,trail,lives,company,closet,contracts,atlas,clockwork,inv,quest]:system.g=self
+	for system in [press813,frontier813,guild813,rivals813,arts813,roadfolk,realms,smith,fauna,forge_style,world86,life86,wild86,routes86,loot86,worldbook,city,change,hound,moped,legion,domain,saga,codex,academy,arts,pacts,classes,beruf,trail,lives,company,closet,contracts,atlas,clockwork,inv,quest]:system.g=self
 	Names.merge(atlas.LABELS,true)
 	Names["titan"]="Ewiger Titan"
 	get_window().files_dropped.connect(packs87.install.bind(self))
 	packs87.scan(Names.keys()+battle.FOES.keys())
 	Beasts.load_extras(packs87)
 	inv.arsenal.read_packs(packs87)
-	print("Heimweg 0.8.10 · Alpha | Pakete ",packs87.included.size()," | Gegner +",Beasts.extras.size()," | Ausrüstung +",inv.arsenal.custom.definitions.size()," | Hinweise ",packs87.notes.size())
+	print("Heimweg 0.8.14 · Alpha | Pakete ",packs87.included.size()," | Gegner +",Beasts.extras.size()," | Ausrüstung +",inv.arsenal.custom.definitions.size()," | Hinweise ",packs87.notes.size())
 	battle.register_book()
 	for j in Beasts.count():Names[Beasts.id(j)]=Beasts.row(Beasts.id(j))[0]
 	saved=not slots_empty()
@@ -165,7 +175,7 @@ func _notification(what):
 
 func choose_slot(index):
 	slot=index
-	FILE="user://heimweg_0810_%d.sav"%slot
+	FILE="user://heimweg_0813_%d.sav"%slot
 func slots_empty():
 	for j in range(1,4):
 		if not inspect_slot(j).is_empty():return false
@@ -185,7 +195,7 @@ func valid_slot(data):
 		if typeof(data.skin)!=TYPE_ARRAY or data.skin.size()!=4:return false
 	return true
 func inspect_slot(index):
-	var path="user://heimweg_0810_%d.sav"%index
+	var path="user://heimweg_0813_%d.sav"%index
 	var old_path="user://heimweg_02_%d.sav"%index
 	var prior="user://heimweg_03_%d.sav"%index
 	var last="user://heimweg_031_%d.sav"%index
@@ -198,7 +208,10 @@ func inspect_slot(index):
 	var prior87="user://heimweg_087_%d.sav"%index
 	var prior89="user://heimweg_089_%d.sav"%index
 	var prior88="user://heimweg_088_%d.sav"%index
-	var names=[path,path+".bak",prior89,prior89+".bak",prior88,prior88+".bak",prior87,prior87+".bak",prior86,prior86+".bak",previous,previous+".bak",seventh,seventh+".bak",sixth,sixth+".bak",fifth,fifth+".bak",fourth,fourth+".bak",last,last+".bak",prior,prior+".bak",old_path,old_path+".bak"]
+	var prior812="user://heimweg_0812_%d.sav"%index
+	var prior811="user://heimweg_0811_%d.sav"%index
+	var prior810="user://heimweg_0810_%d.sav"%index
+	var names=[path,path+".bak",prior812,prior812+".bak",prior811,prior811+".bak",prior810,prior810+".bak",prior89,prior89+".bak",prior88,prior88+".bak",prior87,prior87+".bak",prior86,prior86+".bak",previous,previous+".bak",seventh,seventh+".bak",sixth,sixth+".bak",fifth,fifth+".bak",fourth,fourth+".bak",last,last+".bak",prior,prior+".bak",old_path,old_path+".bak"]
 	if index==1:names.append_array(["user://heimweg_01.sav","user://heimweg_01.sav.bak"])
 	for file in names:
 		if not FileAccess.file_exists(file):continue
@@ -320,17 +333,20 @@ func begin(which:int):
 	hud.tree88.reset(self)
 	beruf.init_save()
 	inv.init_save()
+	if which>=0:preload("res://starters812.gd").grant(self,which)
 	packs87.link_rewards(inv.arsenal)
 	lives.init_save()
 	company.init_save()
 	closet.init_save()
-	for mod in [saga,legion,moped,domain,city,worldbook,change,hound,world86,life86,wild86,routes86,loot86]:mod.init_save()
+	for mod in [saga,legion,moped,domain,city,worldbook,change,hound,world86,life86,wild86,routes86,loot86,realms]:mod.init_save()
 	fauna.init_save()
 	smith.init_save()
+	for mod in [press813,frontier813,guild813,rivals813,arts813]:mod.init_save()
 	if world:world.visible=true
 	story=Story.new()
 	story.g=self
 	playtime=s.clock
+	clockwork.load_chapters()
 	optsound=s.fx
 	age=0.
 	msgtime=0
@@ -346,10 +362,12 @@ func begin(which:int):
 	save_game()
 
 func clear_scene():
+	frontier813.clear()
+	arts813.clear()
 	smith.close()
 	forge_style.clear()
 	fauna.clear()
-	for mod in [saga,legion,moped,domain,worldbook,city,change,hound,world86,life86,wild86,routes86,loot86]:mod.clear()
+	for mod in [saga,legion,moped,domain,worldbook,city,change,hound,world86,life86,wild86,routes86,loot86,roadfolk]:mod.clear()
 	academy.clear()
 	codex.clear()
 	company.clear_scene()
@@ -406,7 +424,7 @@ func transition(id,at=null,goal="",facing=0.):
 		landscape.stream(a)
 	else:atlas.populate_room()
 	company.spawn()
-	for mod in [domain,legion,moped,saga,city,hound,worldbook,change,world86,life86,wild86,routes86,loot86]:mod.spawn()
+	for mod in [domain,legion,moped,saga,city,hound,worldbook,change,world86,life86,wild86,routes86,loot86,roadfolk,frontier813,guild813]:mod.spawn()
 	polish.tracks.reset()
 	polish.set_enabled(s.outdoor_detail)
 	polish.actors()
@@ -482,6 +500,7 @@ func show_screen(id):
 		theo.visible=s.theo_found
 		trail.resume()
 		update_cam(.1,true)
+	if id=="pause" and menu=="":hud.guide.page=0
 	menu=id
 	if started and id=="dialog":portrait()
 	if is_instance_valid(hud):
@@ -687,6 +706,8 @@ func make_actor(id,p,scale_factor=1.):
 	u.setup(id)
 	u.position=v3(p)
 	u.scale=Vector3.ONE*scale_factor
+	u.figures813=Figure813.new()
+	u.figures813.attach(self,u)
 	var sh=MeshInstance3D.new()
 	sh.mesh=soft_shadow
 	sh.position.y=.045
@@ -770,6 +791,7 @@ func new_npc(id,p,model="",label=""):
 	var m=make_actor(model,p) if model!="" else make_marker(id,p)
 	m.rotation.y=PI
 	m.visible=available(id)
+	if model!="":m.figures813.tag(id,label)
 	npcs[id]={"p":p,"ob":m,"item":model=="","title":label if label!="" else Names.get(id,id.capitalize())}
 func title_for(k):return npcs[k].title if k in npcs else Names.get(k,"Südweg" if k=="start" else "Reiseziele")
 
@@ -848,6 +870,8 @@ func _process(d):
 	if not is_instance_valid(hud):return
 	var dt=minf(d,.07)
 	if menu=="fauna":hud.fauna.tick(hud,dt)
+	if started and menu=="" and not hud.photo:hud.rose.sample_frame()
+	else:hud.rose.reset()
 	if msgtime>0:msgtime-=dt
 	hud.queue_redraw()
 	if menu!="" or not started:
@@ -925,7 +949,7 @@ func _process(d):
 	battle.tick(dt)
 	academy.tick(dt)
 	codex.tick(dt)
-	for mod in [domain,legion,moped,saga,city,hound,worldbook,change,world86,life86,wild86,routes86,loot86]:mod.tick(dt)
+	for mod in [domain,legion,moped,saga,city,hound,worldbook,change,world86,life86,wild86,routes86,loot86,realms,roadfolk,frontier813,guild813,arts813]:mod.tick(dt)
 	fauna.tick(dt)
 	forge_style.tick(dt)
 	update_cam(dt)
@@ -942,9 +966,9 @@ func _process(d):
 		elif n.item:
 			n.ob.rotation.y+=dt*1.9
 			n.ob.position.y=height(n.p)+.79+.13*sin(age*2.7+n.p.x)
-		elif dist<22:
-			if dist<5:n.ob.rotation.y=lerp_angle(n.ob.rotation.y,angle(n.p.direction_to(a)),1-exp(-4*dt))
-			if n.ob.has_method("notice"):n.ob.notice(dt,a-n.p)
+		elif dist<38. or n.get("moving",false):
+			if dist<5 and not n.get("moving",false):n.ob.rotation.y=lerp_angle(n.ob.rotation.y,angle(n.p.direction_to(a)),1-exp(-4*dt))
+			if n.ob.has_method("notice") and (dist<6. or n.ob.noticed):n.ob.notice(dt,a-n.p)
 			n.ob.pose(dt,n.get("moving",false),0.)
 		if dist<closest:
 			closest=dist
@@ -955,7 +979,7 @@ func _process(d):
 			if id in npcs and available(id) and a.distance_to(npcs[id].p)<1.9:
 				near=id
 				break
-	if track in npcs and npcs[track].ob.visible and a.distance_to(npcs[track].p)<1.9 and (closest>1.0 or near.begins_with("citizen") or track.begins_with("sniff")):near=track
+	if track in npcs and npcs[track].ob.visible and a.distance_to(npcs[track].p)<1.9 and (closest>1.0 or near.begins_with("citizen") or (near in npcs and npcs[near].get("road811",false)) or track.begins_with("sniff")):near=track
 	if room=="" and near in ["tree","academy","observatory","pier","rift"] and "lina" in npcs and a.distance_to(npcs.lina.p)<2.9:near="lina"
 	for i in bridge.size():
 		var b=bridge[i]
@@ -977,7 +1001,8 @@ func interact():
 func dispatch(k):
 	if not k in npcs:return
 	near=k
-	if loot86.interact(k) or life86.interact(k) or world86.interact(k) or routes86.interact(k):return
+	if guild813.interact(k) or frontier813.interact(k):return
+	if roadfolk.interact(k) or loot86.interact(k) or life86.interact(k) or world86.interact(k) or routes86.interact(k):return
 	if hound.interact(k) or city.interact(k) or change.interact(k) or worldbook.interact(k):return
 	if saga.interact(k) or moped.interact(k) or domain.interact(k) or legion.interact(k):return
 	if near in trail.KEYS:trail.meet()

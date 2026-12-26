@@ -57,7 +57,7 @@ func pier_lesson():
 		g._process(dt)
 
 func run():
-	if OS.get_environment("XDG_DATA_HOME")=="" or FileAccess.file_exists("user://heimweg_0810_1.sav"):
+	if OS.get_environment("XDG_DATA_HOME")=="" or FileAccess.file_exists("user://heimweg_0813_1.sav"):
 		quit(12)
 		return
 	seed(810)
@@ -91,6 +91,9 @@ func run():
 		choose("walk:lina")
 		arrive()
 		choose("l:ring")
+		g.hud.action("thread")
+		ck(g.s.lina==2 and g.quest.waiting(),"letter 2 cannot be clicked through")
+		g.playtime+=g.clockwork.MAX_CHAPTER_WAIT
 		ck(g.menu=="chronicle" and g.s.lina==2,"first jump")
 		g.hud.action("thread")
 		choose("walk:lina")
@@ -104,6 +107,9 @@ func run():
 		g.interact()
 		choose("l:sign")
 		g.hud.action("thread")
+		ck(g.s.lina==6 and g.quest.waiting(),"letter 6 cannot be clicked through")
+		g.playtime+=g.clockwork.MAX_CHAPTER_WAIT
+		g.hud.action("thread")
 		choose("walk:lina")
 		arrive()
 		choose(["l:valley","l:roads"][j])
@@ -116,6 +122,9 @@ func run():
 		ck(g.s.lina==9 and g.s.heart==j+1 and g.s.lesson==j and g.s.opening==j+1,"resume book")
 		arrive()
 		choose("l:bell")
+		g.hud.action("thread")
+		ck(g.s.lina==10 and g.quest.waiting(),"letter 10 cannot be clicked through")
+		g.playtime+=g.clockwork.MAX_CHAPTER_WAIT
 		g.hud.action("thread")
 		choose("walk:lina")
 		arrive()

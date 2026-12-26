@@ -40,7 +40,7 @@ func click(id,touch=false):
 	clicks+=1
 	await frames()
 func run():
-	if OS.get_environment("XDG_DATA_HOME")=="" or FileAccess.file_exists("user://heimweg_0810_1.sav"):
+	if OS.get_environment("XDG_DATA_HOME")=="" or FileAccess.file_exists("user://heimweg_0813_1.sav"):
 		quit(2)
 		return
 	g=load("res://main.tscn").instantiate()
@@ -117,12 +117,22 @@ func run():
 	await click("cl:learn")
 	check(g.classes.label(10)=="Blitzmagier","Spezialisierung")
 	await key(KEY_ESCAPE)
+	await key(KEY_ESCAPE)
+	check(g.menu=="","Klassenfenster geschlossen")
+	# Arrive in the live world first so normal NPC culling sees the blacksmith.
+	var before_work=g.a
+	g.a=g.npcs[g.inv.work.OUTSIDE[0]].p+Vector2(0,1.3)
+	g._process(.01)
+	check(g.inv.work.allowed(0),"Schmiedin vor Ort")
+	await key(KEY_X)
 	await click("profession")
 	await click("job:choose:0")
 	await click("job:learn")
 	await click("job:pairs")
 	check(g.beruf.active(0)==0 and g.beruf.mode==1,"Berufsfach")
 	await key(KEY_Z)
+	g.a=before_work
+	g._process(.01)
 	await key(KEY_1)
 	await key(KEY_2)
 	check(g.battle.art_cd[0]>0 and g.battle.art_cd[1]>0 and g.battle.link_source==10,"Klassenkombo")
@@ -133,6 +143,7 @@ func run():
 	await key(KEY_F8)
 	check(g.polish.active,"outdoor mode")
 	await key(KEY_ESCAPE)
+	await click("guide:4")
 	await click("polish")
 	check(not g.s.outdoor_detail and not g.polish.active,"classic")
 	await key(KEY_ESCAPE)
@@ -150,7 +161,10 @@ func run():
 	check(g.s.tempo==60 and g.s.hour>11.9 and g.s.hour<12.5,"Warten")
 	await key(KEY_P)
 	await click("p:tab:3")
+	before_work=g.a
+	g.a=g.npcs[g.inv.work.OUTSIDE[6]].p
 	await click("p:horse")
+	g.a=before_work
 	check(g.company.riding,"Reiten")
 	await key(KEY_V)
 	await key(KEY_N)

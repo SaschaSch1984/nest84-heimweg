@@ -183,6 +183,9 @@ func _steed(stage):
 	var horse=Soldier.new()
 	stage.add_child(horse)
 	horse.setup("horse")
+	if stage==g.world:
+		horse.figures813=preload("res://figures813/motion.gd").new()
+		horse.figures813.attach(g,horse)
 	return horse
 func _seat(ob,move):
 	for side in [-1,1]:

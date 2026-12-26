@@ -10,7 +10,7 @@ func check(b,name):
 func _initialize():call_deferred("run")
 func run():
 	var temp=OS.get_environment("XDG_DATA_HOME").simplify_path()
-	if not temp.begins_with("/tmp/") or not OS.get_user_data_dir().begins_with(temp+"/") or FileAccess.file_exists("user://heimweg_0810_1.sav"):
+	if not temp.begins_with("/tmp/") or not OS.get_user_data_dir().begins_with(temp+"/") or FileAccess.file_exists("user://heimweg_0813_1.sav"):
 		quit(3)
 		return
 	var g=load("res://main.tscn").instantiate()
@@ -90,13 +90,16 @@ func run():
 	s.box_lv=60
 	var prev=s.coins
 	var stock=s.hw_stock.duplicate()
+	g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(metal)]].p
 	a.craft(metal)
 	check(a.have(metal)==0 and s.coins==prev and s.hw_stock==stock,"level gate")
 	s.trade.fill(10)
 	var final_id=a.ITEMS.size()-1
 	check(ar.get_item(final_id).legacy==a.ritter+1,"legacy slot")
+	g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(final_id)]].p
 	a.craft(final_id)
 	check(a.have(final_id)==0 and s.coins==prev,"original required")
+	g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(wood)]].p
 	a.craft(wood)
 	check(a.qty(wood)==1 and ar.stock(wood)==4 and s.coins==prev-8,"stock")
 	var full=ar.surcharge(metal)
@@ -105,20 +108,27 @@ func run():
 	prev=s.coins
 	var price=a.price(metal)
 	s.coins=price-1
+	g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(metal)]].p
 	a.craft(metal)
 	check(a.have(metal)==0 and ar.stock(metal)==1 and s.coins==price-1,"failed trade atomic")
 	s.coins=prev
+	g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(metal)]].p
 	a.craft(metal)
 	check(a.qty(metal)==1 and s.coins==prev-price and ar.stock(metal)==0 and a.qty(wood)==1,"half sourced")
 	for id in [leather,dragon,ring,other]:
+		g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(id)]].p
 		a.craft(id)
 		check(a.qty(id)==1,"craft "+str(id))
 	a.equip(metal)
 	a.equip(dragon)
 	a.ring(ring,3)
+	g.a=g.npcs[g.inv.work.OUTSIDE[4]].p
 	ar.inscribe(metal,0)
+	g.a=g.npcs[g.inv.work.OUTSIDE[4]].p
 	ar.inscribe(ring,2)
+	g.a=g.npcs[g.inv.work.OUTSIDE[4]].p
 	a.modify(metal,"enchant",1)
+	g.a=g.npcs[g.inv.work.OUTSIDE[4]].p
 	a.modify(ring,"enchant",2)
 	check(g.hero.outfit_data.ring_models[3][0].mat=="ruby","ring model")
 	check(ar.runes(metal)==[0] and ar.runes(wood)==[] and ar.runes(other)==[] and ar.runes(ring)==[2] and s.enchanted[metal]==1 and s.enchanted[ring]==2,"instance effects")
@@ -132,9 +142,11 @@ func run():
 	check(s.tough[wood]==2 and s.tough[metal]==75,"wear accumulation")
 	ar.spoil(wood,1)
 	check(s.tough[wood]==0 and a.value(wood)==0,"broken")
+	g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(wood)]].p
 	a.modify(wood,"repair")
 	check(s.tough[wood]==100 and not s.hw_abrasion.has(wood),"repair")
 	a.award(a.ritter+1)
+	g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(final_id)]].p
 	a.craft(final_id)
 	check(a.have(final_id)==1 and a.have(a.ritter+1)==1,"last id and precursor")
 	a.preset(0,true)
@@ -149,6 +161,7 @@ func run():
 	check(s.tough[metal]==75 and s.hw_abrasion[metal]==100 and s.enchanted[metal]==1 and ar.runes(metal)==[0],"residual wear and enchant")
 	ar.spoil(metal,167)
 	check(s.tough[metal]==0 and ar.current().is_empty(),"mithril lasts 224")
+	g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(metal)]].p
 	a.modify(metal,"repair")
 	check(ar.current().mat=="mithril" and ar.runes(metal)==[0],"magic restored")
 	if a.carried()>=a.capacity():

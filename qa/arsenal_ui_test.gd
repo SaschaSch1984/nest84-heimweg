@@ -48,7 +48,7 @@ func type_word(query):
 
 func run():
 	var temp=OS.get_environment("XDG_DATA_HOME").simplify_path()
-	if not temp.begins_with("/tmp/") or not OS.get_user_data_dir().begins_with(temp+"/") or FileAccess.file_exists("user://heimweg_0810_1.sav"):
+	if not temp.begins_with("/tmp/") or not OS.get_user_data_dir().begins_with(temp+"/") or FileAccess.file_exists("user://heimweg_0813_1.sav"):
 		quit(3)
 		return
 	g=load("res://main.tscn").instantiate()
@@ -122,6 +122,8 @@ func run():
 	g.s.coins=2500
 	g.s.metal=99
 	g.s.trade.fill(10)
+	g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(w.item)]].p
+	await draw("station")
 	tap("i:ars:craft")
 	await draw("owned")
 	ck(a.qty(sword)==1,"craft")
@@ -130,11 +132,15 @@ func run():
 	ck(a.worn(sword)==1,"equip")
 	tap("i:ars:mode:1")
 	await draw("runes")
+	g.a=g.npcs[g.inv.work.OUTSIDE[4]].p
+	await draw("station")
 	tap("i:ars:rune:0")
 	await draw("installed")
 	ck(0 in ar.runes(sword),"rune")
 	tap("i:ars:mode:2")
 	await draw("magic")
+	g.a=g.npcs[g.inv.work.OUTSIDE[4]].p
+	await draw("station")
 	tap("i:ars:enchant:1")
 	await draw("charmed")
 	ck(g.s.enchanted.get(sword,-1)==1 and 0 in ar.runes(sword),"enchant + rune")
@@ -146,6 +152,8 @@ func run():
 	for row in ws.rows:ck(ar.get_item(row).house==ar.get_item(sword).house,"set family")
 	a.wear("weapon",100)
 	await draw("broken")
+	g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(w.item)]].p
+	await draw("station")
 	tap("i:ars:repair")
 	await draw("repaired")
 	ck(g.s.tough[sword]==100,"repair")
@@ -193,6 +201,8 @@ func run():
 	await draw("ring_wear")
 	tap("i:ars:mode:0")
 	await draw("ring_again")
+	g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(w.item)]].p
+	await draw("station")
 	tap("i:ars:craft")
 	await draw("ring")
 	ck(a.have(ring)==1,"craft ring")
@@ -294,6 +304,8 @@ func materials(sword):
 	g.s.metal=99
 	g.s.trade.fill(10)
 	var price=a.price(id)
+	g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(w.item)]].p
+	await draw("station")
 	tap("i:ars:craft")
 	await draw("forged")
 	ck(a.qty(id)==1 and g.s.coins==100000-price,"craft including materials")
@@ -302,10 +314,14 @@ func materials(sword):
 	ck(a.worn(id)==1 and a.worn(sword)==0 and a.qty(sword)==1,"switch material")
 	tap("i:ars:mode:1")
 	await draw("variant_runes")
+	g.a=g.npcs[g.inv.work.OUTSIDE[4]].p
+	await draw("station")
 	tap("i:ars:rune:1")
 	await draw("variant_inscribed")
 	tap("i:ars:mode:2")
 	await draw("variant_magic")
+	g.a=g.npcs[g.inv.work.OUTSIDE[4]].p
+	await draw("station")
 	tap("i:ars:enchant:2")
 	await draw("variant_enchanted")
 	ck(ar.runes(id)==[1] and ar.runes(sword)==[0] and g.s.enchanted.get(id)==2 and g.s.enchanted[sword]==1,"independent upgrades")

@@ -11,7 +11,7 @@ func check(b,name):
 func _initialize():call_deferred("run")
 func run():
 	var temp=OS.get_environment("XDG_DATA_HOME").simplify_path()
-	if not temp.begins_with("/tmp/") or not OS.get_user_data_dir().begins_with(temp+"/") or FileAccess.file_exists("user://heimweg_0810_1.sav"):
+	if not temp.begins_with("/tmp/") or not OS.get_user_data_dir().begins_with(temp+"/") or FileAccess.file_exists("user://heimweg_0813_1.sav"):
 		quit(3)
 		return
 	g=load("res://main.tscn").instantiate()
@@ -64,6 +64,7 @@ func run():
 	var ring=ar.lookup["hw1_ring_0_1"]
 	var setids=[blade,ring,ar.lookup["hw1_head_0_1"],ar.lookup["hw1_armor_0_1"],ar.lookup["hw1_legs_0_1"],ar.lookup["hw1_boots_0_1"]]
 	var coins=s.coins
+	g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(blade)]].p
 	a.craft(blade)
 	check(a.qty(blade)==0 and s.coins==coins,"block high tier")
 	s.coins=5000
@@ -72,9 +73,11 @@ func run():
 	s.box_lv=50
 	var extras=[shield]
 	for id in setids+extras:
+		g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(id)]].p
 		a.craft(id)
 		check(a.qty(id)==1,a.label(id)+" crafted")
 		var price=s.coins
+		g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(id)]].p
 		a.craft(id)
 		check(a.qty(id)==1 and price==s.coins,"unique")
 		if id!=ring:a.equip(id)
@@ -88,28 +91,37 @@ func run():
 	ar.recount(setids+extras,alone)
 	check(alone.life==8 and alone.attack==3 and alone.magic==5 and alone.guard==2,"six parts and cross-set shield combo")
 	coins=s.coins
+	g.a=g.npcs[g.inv.work.OUTSIDE[4]].p
 	for j in 3:ar.inscribe(blade,j)
 	check(s.coins==coins-24 and ar.runes(blade).size()==3,"three sockets")
+	g.a=g.npcs[g.inv.work.OUTSIDE[4]].p
 	ar.inscribe(blade,3)
 	check(s.coins==coins-24 and ar.runes(blade).size()==3,"full rune")
+	g.a=g.npcs[g.inv.work.OUTSIDE[4]].p
 	ar.inscribe(blade,2)
+	g.a=g.npcs[g.inv.work.OUTSIDE[4]].p
 	ar.inscribe(blade,5)
 	check(ar.runes(blade)==[0,1,5] and s.coins==coins-32,"toggle and change")
+	g.a=g.npcs[g.inv.work.OUTSIDE[4]].p
 	a.modify(blade,"enchant",1)
 	check(s.enchanted[blade]==1 and a.total.magic==sum0.magic+7 and a.total.attack==sum0.attack+1 and a.total.guard==sum0.guard+1,"stack spells and runes")
 	for hp in [70,69,35,34,1,0]:
 		a.wear("weapon",s.tough.get(blade,100)-hp)
 		check(g.hero.outfit_data.arsenal.weapon.wear==[0,1,1,2,2,3][[70,69,35,34,1,0].find(hp)],"wear "+str(hp))
 	check(ar.current().is_empty() and ar.count_set(blade)==5 and a.value(blade)==0 and a.total.magic==sum0.magic-5,"broken removes all")
+	g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(blade)]].p
 	a.modify(blade,"repair")
 	check(ar.current().key=="hw1_sword_0_4" and s.tough[blade]==100 and a.total.magic==sum0.magic+7,"repair and restore")
+	g.a=g.npcs[g.inv.work.OUTSIDE[4]].p
 	ar.inscribe(ring,3)
+	g.a=g.npcs[g.inv.work.OUTSIDE[4]].p
 	a.modify(ring,"enchant",2)
 	check(ar.runes(ring)==[3] and s.enchanted[ring]==2,"ring enchantment")
 	for j in 3:a.wear("armor",1)
 	check(s.tough.get(ring,100)==99,"ring wears")
 	ar.spoil(ring,99)
 	check(ar.count_set(blade)==5 and a.value(ring)==0,"broken ring")
+	g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(ring)]].p
 	a.modify(ring,"repair")
 	a.wear("weapon",70)
 	a.preset(0,true)

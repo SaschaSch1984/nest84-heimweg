@@ -301,7 +301,7 @@ func overlay(h):
 	if not driving:return
 	var w=196
 	var x=h.W-225
-	var y=205 if g.s.compact and not h.touch else 268
+	var y=275 if g.s.compact and not h.touch else 268
 	var height=106 if state.stage==5 else 77
 	h.box(x,y,w,height,h.dark,Color("947451"),10)
 	h.text(x+13,y+8,"Moped  /  "+("N" if gearbox==0 else "Gang "+str(gearbox)),14,h.gold,h.bold)

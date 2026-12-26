@@ -106,6 +106,64 @@ func apply():
 	sun.light_color=Color("b6c4ff").lerp(Color("fff1d4"),intensity).lerp(Color("ff9856"),sunset*.56)
 	sun.rotation_degrees=Vector3(-22.-intensity*31.,-35.+(g.s.hour-9.)*8,0)
 	g.polish.apply()
+# The slot's active play clock advances only during gameplay. Neither the world
+# calendar nor a different story's time skips can finish these personal waits.
+const STORY_SECOND=90
+const MAX_CHAPTER_WAIT=300
+const STUDY_WAIT=15*STORY_SECOND
+var chapter_deadlines={}
+func wait_length(years):
+	return clampi(int(years)*STORY_SECOND,STORY_SECOND,MAX_CHAPTER_WAIT)
+func start_chapter(key,years=1):
+	chapter_deadlines[key]=g.playtime+wait_length(years)
+func close_chapter(key):
+	chapter_deadlines.erase(key)
+func seconds_left(key):
+	return maxi(0,ceili(chapter_deadlines.get(key,0.)-g.playtime-.000001))
+func duration(seconds):
+	return "%d Min. %02d Sek."%[int(seconds)/60,int(seconds)%60]
+func chapter_hint(key):
+	return "Noch "+duration(seconds_left(key))+" Spielzeit außerhalb der Menüs."
+func _restore_chapter(saved,key,limit):
+	var deadline=saved.get(key)
+	var end=g.playtime+limit
+	if (deadline is float or deadline is int) and is_finite(float(deadline)) and deadline>=0.:
+		end=minf(end,float(deadline))
+	chapter_deadlines[key]=end
+func load_chapters():
+	# Only rebuild pending waits. Old profiles keep completed milestones and
+	# receive a fresh interval for every letter still in transit.
+	var old=g.s.get("chapter814",{})
+	var known=old is Dictionary and old.get("v",1)==1
+	var saved=old.get("until",{}) if known else {}
+	if not saved is Dictionary:saved={}
+	chapter_deadlines={}
+	if known:g.s.chapter814={"v":1,"until":chapter_deadlines}
+	if g.s.lina in [2,6,10]:_restore_chapter(saved,"lina",MAX_CHAPTER_WAIT)
+	for i in g.lives.N+1:
+		if g.lives.path(i).waiting:
+			_restore_chapter(saved,"life"+str(i),wait_length(g.lives.interval_years(i)))
+	var mentor=g.saga.mentor
+	for i in mentor.s.all:
+		var r=mentor.s.all[i]
+		if r.n>0 and r.n<7 and r.year<mentor.YEARS[r.n]:
+			_restore_chapter(saved,"pupil"+str(i),wait_length(mentor.YEARS[r.n]-r.year))
+	for i in 3:
+		var academy=g.academy.book
+		var key="academy"+str(i)
+		if academy.progress[i] in [2,3,4] and (academy.days[i]>g.s.day or saved.has(key)):
+			_restore_chapter(saved,key,STORY_SECOND)
+	for r in g.legion.book.spirits.values():
+		if r.anniversary>0:_restore_chapter(saved,"oath"+str(r.id),STORY_SECOND)
+	var tree=g.worldbook.tree
+	for i in 17:
+		var phase=tree.rows[i].phase
+		if phase in [1,2,3,4]:
+			_restore_chapter(saved,"tree"+str(i),wait_length(tree.YEARS[phase]-tree.YEARS[phase-1]))
+	var d=g.guild813.d
+	if d.paid and d.years<15:
+		_restore_chapter(saved,"solenne",STUDY_WAIT-d.years*STORY_SECOND)
+
 func tick(dt):
 	advance(dt*24./(60.*g.s.tempo))
 	interval-=dt
@@ -159,6 +217,7 @@ func advance(hours):
 		g.worldbook.dawn()
 		g.routes86.dawn()
 		g.hound.new_day(s.day)
+		if "press813" in g:g.press813.dawn(s.day)
 	s.weather_epoch+=hours
 	while s.weather_epoch>=4.:
 		s.weather=(s.weather+1)%WEATHER.size()
@@ -222,7 +281,7 @@ func panel_time():
 	for i in 4:h.btn(x+133+i*151,y+251,143,50,["1 Stunde","3 Stunden","6 Stunden","12 Stunden"][i],"t:wait:"+str([1,3,6,12][i]),3,17)
 	h.line(p.x,y+325,1060)
 	h.text(p.x,y+346,"Gebunden an die Zeit   ·   "+str(experienced())+" erlebte Jahre",24,col,h.serif)
-	h.para(p.x,y+393,"Ein Stadtjahr hat 365 Tage. Briefe überspringen Jahre nur in ihrer Geschichte. Alle zehn Jahre auf deinem längsten Weg alterst du um ein Jahr. Einmal wieder vereint, bleibt Theo für immer bei dir.",765,18,h.white,26)
+	h.para(p.x,y+393,"Ein Stadtjahr hat 365 Tage. Briefe brauchen Spielzeit außerhalb der Menüs. Schlafen, Warten und Zeitsprünge verkürzen sie nicht. Mehrere Geschichten können gleichzeitig weiterlaufen.",765,18,h.white,26)
 	h.btn(p.x+822,y+374,232,54,"Lebenswege   H","lives",1,18)
 	h.text(p.x+938,y+446,"Gealtert  +%d Jahre"%(experienced()/10),17,h.cyan,h.bold,true)
 

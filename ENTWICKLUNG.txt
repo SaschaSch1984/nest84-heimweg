@@ -1,4 +1,4 @@
-HEIMWEG   /   Projektstand 0.8.9
+HEIMWEG   /   Projektstand 0.8.14
 
 Öffne game/project.godot in Godot 4.8 Standard. Der erste Import legt
 den Cache an. Drücke F5 für das Spiel. Es sind keine Add-ons nötig.
@@ -8,7 +8,7 @@ Sichere deine Dateien, bevor du mit dem Projekt experimentierst.
 Für eigene Builds wähle in Godot die Exportvorlagen für 4.8 stable und
 exportiere die vorhandenen Profile Windows oder Linux in einen separaten
 Ordner. Im Release liegen die ausführbare Datei und Heimweg.pck nebeneinander.
-Lege ANLEITUNG.txt und game/LICENSES dazu. Die Vorlagen selbst sind im
+Lege Sprachen, Pakete, ANLEITUNG.txt und game/LICENSES dazu. Die Vorlagen selbst sind im
 Projektarchiv ausgelassen. Es enthält keine Signaturschlüssel.
 
 WO GEHÖRT WAS HIN?

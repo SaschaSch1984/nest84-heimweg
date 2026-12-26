@@ -79,7 +79,12 @@ func pupils():
 		var r=a.person(j)
 		ck(r.safe,"saved")
 		for i in 7:
-			if i>0:a.act("saga:pupil:later")
+			if i>0:
+				var previous=r.year
+				a.act("saga:pupil:later")
+				ck(r.year==previous and a.waiting(r),"letter still travelling")
+				g.playtime+=g.clockwork.wait_length(a.YEARS[i]-previous)
+				a.act("saga:pupil:later")
 			visit("pupil")
 			var cmd=g.story.options[0][1]
 			if i==1:
@@ -102,6 +107,7 @@ func rings():
 	var old=a.boxsize()
 	for i in [0,1,1,2,2,3]:
 		f.pick=i
+		g.a=g.npcs[g.inv.work.OUTSIDE[2]].p
 		f.act("saga:iron:craft:5")
 		f.act("saga:iron:wear:30")
 	ck(f.has(0) and f.has(1) and f.has(2) and f.has(5),"four active bonuses")

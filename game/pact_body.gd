@@ -12,6 +12,7 @@ const ASPECT={
  "mage":"372867","fairy":"3d8d85","bard":"6c2b49","queen":"542359","angel":"9c7d55","imp":"942d26","demon":"792b27","skeleton":"8c7752","ghoul":"5a715a","wraith":"393964","reaper":"372746","lich":"283752","archer":"3e5449","knight":"2d3542","spear":"58462e","guard":"455467",
  "golem":"465675","rock":"675848","tree":"644632","titan":"3a4055","cannon":"594331","ice":"4986bb","water":"2370a1","air":"7299ac","flame":"b3481f","plant":"478644","eye":"512468","skull":"736450","orb":"243e60","jelly":"467090","sword":"415472","shield":"4b3b58","snake":"276149","wyrm":"386470","spider":"45344f","scorpion":"482939"}
 static var _cached_oaths=[]
+var gait813
 var form_id=""
 var oath=0
 var rank=0
@@ -39,6 +40,7 @@ func create(shape:String,id:int,color:Color,tier:int,aura:bool,blob:Mesh,evo:int
 	if affinity:
 		var tint=Color(preload("res://evolution89.gd").TINT[affinity])
 		color=tint.lerp(color,.28 if phase else 0.)
+	gait813=preload("res://figures813/formation.gd").new() if blob!=null else null
 	form_id=shape
 	oath=id
 	rank=tier
@@ -950,8 +952,10 @@ func attack_height()->float:
 
 func animate(dt:float,moved:bool,attack:float,age:float,life:float)->void:
 	clock+=dt
-	pace=move_toward(pace,1. if moved else 0.,dt*7.)
-	step+=dt*(14.7 if form_id in BEASTS else 11.5)*pace
+	if gait813!=null and dt>0.:gait813.apply(self,dt,form_id in BEASTS)
+	else:
+		pace=move_toward(pace,1. if moved else 0.,dt*7.)
+		step+=dt*(14.7 if form_id in BEASTS else 11.5)*pace
 	var beat=sin(clock*2.88)
 	var fly=sin(clock*9.74+step*.28)
 	var walk=sin(step)*pace

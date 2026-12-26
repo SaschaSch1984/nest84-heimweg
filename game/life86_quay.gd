@@ -141,6 +141,9 @@ func spawn(g):
 	boat.add_child(pilot)
 	pilot.setup("father")
 	pilot.life_style(8)
+	pilot.figures813=preload("res://figures813/motion.gd").new()
+	pilot.figures813.attach(g,pilot)
+	pilot.figures813.tag("postkahn","Fährmann")
 	pilot.position=Vector3(0,.29,0)
 	b.free()
 func show_post(built,active,hour):

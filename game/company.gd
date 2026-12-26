@@ -169,11 +169,25 @@ func act(id):
 	var arg=id.get_slice(":",2)
 	var n=int(arg)
 	message=""
+	var work=g.inv.work
+	if verb in ["exchange","sell","hire","car","mana"] or verb=="horse" and not s.mount:
+		if not work.allowed(6):
+			message=work.hint(6)
+			return
+	if verb=="train" and not work.allowed(0):
+		message=work.hint(0)
+		return
+	if verb in ["plant","hens","cook"] and (g.room!="hof" or not s.estate):
+		message="Besuche dein Landgut."
+		return
+	if verb=="estate" and g.room!="haus" and not g.atlas.at_house():
+		message="Der Kaufvertrag liegt im Stadthaus."
+		return
 	if verb!="name" and verb!="found":active_name=false
 	match verb:
 		"tab":open(n)
 		"hire":
-			if n not in s.friends and spend(45):
+			if n in range(3) and n not in s.friends and spend(45):
 				s.friends.append(n)
 				if s.team.size()<2:s.team.append(n)
 				refresh()
@@ -187,7 +201,7 @@ func act(id):
 			else:message="Zwei Gefährten sind schon dabei. Schicke zuerst jemanden nach Hause."
 			refresh()
 		"train":
-			if n in s.friends and s.mate_gear[n]<5 and spend(18+s.mate_gear[n]*8,2):s.mate_gear[n]+=1
+			if n in range(3) and n in s.friends and s.mate_gear[n]<5 and spend(18+s.mate_gear[n]*8,2):s.mate_gear[n]+=1
 		"dragon":
 			s.dragon_follow=not s.dragon_follow
 			refresh()
@@ -221,7 +235,7 @@ func act(id):
 				s.animals=true
 				if g.room=="hof":reload_room()
 		"cook":
-			if s.harvest<1 or s.eggs<1:message="Ein Bündel Korn und ein Ei für ein Honigbrot."
+			if not s.animals or s.harvest<1 or s.eggs<1:message="Ein Bündel Korn und ein Ei für ein Honigbrot."
 			else:
 				s.harvest-=1
 				s.eggs-=1
@@ -229,6 +243,7 @@ func act(id):
 				g.inv.trade_point(5)
 				message=g.inv.notice
 		"exchange":
+			if n not in range(6):return
 			var cost=rates()[n]
 			match n:
 				0:
@@ -310,8 +325,10 @@ func draw():
 				h.text(x+20,sy+41,["Bindet Feinde im Nahkampf","Heilt dich im Gefecht","Schießt aus der Entfernung"][i],16,h.sub)
 				h.text(x+340,sy+12,"Stufe %d   ·   Ausrüstung %d / 5"%[1+s.mate_xp[i]/6,level],16,h.cyan,h.bold)
 				h.text(x+340,sy+41,"%d / 6 Siege bis zum Aufstieg"%(s.mate_xp[i]%6),15,h.sub)
-				if hired and level<5:h.btn(x+615,sy+14,225,47,"Rüsten · %d K + 2 Erz"%(18+8*level),"p:train:"+str(i),0,16)
-				h.btn(x+850,sy+14,188,47,("Heimschicken" if with_you else "Mitnehmen") if hired else "Anheuern · 45 K",("p:party:" if hired else "p:hire:")+str(i),3 if with_you else 1,16)
+				if hired and level<5 and not a.work.allowed(0):a.work.button(h,x+615,sy+14,225,47,0)
+				elif hired and level<5:h.btn(x+615,sy+14,225,47,"Rüsten · %d K + 2 Erz"%(18+8*level),"p:train:"+str(i),0,16)
+				if not hired and not a.work.allowed(6):a.work.button(h,x+850,sy+14,188,47,6)
+				else:h.btn(x+850,sy+14,188,47,("Heimschicken" if with_you else "Mitnehmen") if hired else "Anheuern · 45 K",("p:party:" if hired else "p:hire:")+str(i),3 if with_you else 1,16)
 			h.text(x,y+311,"Theo bleibt immer bei dir. Er braucht keinen Gruppenplatz." if s.theo_found else "Jedes aktive Gruppenmitglied sammelt Kampferfahrung.",18,h.gold,h.bold)
 			if s.hatchling:h.btn(x+680,y+305,374,47,"Drachen heimschicken" if s.dragon_follow else "Drachen mitnehmen","p:dragon",0,16)
 			h.text(x,y+354,"Deine Begleiter kämpfen draußen und im Dungeon an deiner Seite.",17,h.sub)
@@ -328,16 +345,20 @@ func draw():
 				h.btn(x+708,y+321,345,48,"Zur Taverne","walkdirect:taverne",3,16)
 				return
 			h.para(x,y+47,"Das Stadthaus gehört dir. Auf deinem eigenen Hof kannst du Möbel aufstellen, Getreide anbauen und Hühner halten.",670,19,h.sub,27)
-			h.btn(x+714,y+40,340,56,"Landgut besuchen" if s.estate else "Landgut kaufen   ·   %s"%Coins.short(Coins.ESTATE),"p:hof" if s.estate else "p:estate",1,18)
+			if not s.estate and g.room!="haus" and not g.atlas.at_house():
+				h.btn(x+714,y+40,340,56,"Zum Stadthaus","walkdirect:haus",3,17)
+			else:h.btn(x+714,y+40,340,56,"Landgut besuchen" if s.estate else "Landgut kaufen   ·   %s"%Coins.short(Coins.ESTATE),"p:hof" if s.estate else "p:estate",1,18)
 			h.line(x,y+148,1055)
 			h.text(x,y+170,"Feld    /    "+["Brache","Saat","Ähren","Erntereif"][s.crop],21,h.white,h.bold)
 			h.text(x+548,y+170,"Hühnerstall    /    %d Eier"%s.eggs,21,h.white,h.bold)
 			h.text(x,y+210,"Zwei Tageswechsel bis zur Ernte. Bestand  %d"%s.harvest,17,h.sub)
 			h.text(x+548,y+210,"Zwei Eier pro Tag, Platz für 50.",17,h.sub)
-			if s.estate:
-				h.btn(x,y+252,490,48,["Säen   ·   4 K","Morgen sprießen Ähren","Morgen ernten","6 Bündel Korn ernten"][s.crop],"p:plant",0,17)
+			if s.estate and g.room!="hof":
+				h.text(x,y+257,"Auf dem Hof kannst du säen, ernten und Honigbrot backen.",17,h.gold,h.bold)
+			elif s.estate:
+				h.btn(x,y+252,490,48,["Säen   ·   4 K","Morgen sprießen Ähren","Morgen ernten","6 Bündel Korn ernten"][s.crop],"p:plant" if s.crop in [0,3] else "",0,17)
 				if not s.animals:h.btn(x+548,y+252,505,48,"Hühner kaufen   ·   36 K","p:hens",0,17)
-				else:h.btn(x+548,y+252,505,48,"1 Korn + 1 Ei   ·   Honigbrot backen","p:cook",0,17)
+				else:h.btn(x+548,y+252,505,48,"1 Korn + 1 Ei   ·   Honigbrot backen","p:cook" if s.eggs>0 and s.harvest>0 else "",0,17)
 			h.btn(x,y+328,490,43,"Zeit und Kalender    T","time",3,16)
 			h.btn(x+548,y+328,505,43,"Zum Wochenmarkt","p:tab:2",3,16)
 		2:
@@ -347,7 +368,15 @@ func draw():
 				var dy=y+(i/2)*79
 				h.box(dx,dy,515,68,h.panel,h.edge)
 				h.text(dx+13,dy+20,["Erz","Erz  ×%d"%s.metal,"Korn  ×%d"%s.harvest,"Eier  ×%d"%s.eggs,a.label(a.provisions+(s.day-1)%2),"Heiltrank  ×%d"%s.pots][i],18,h.white,h.bold)
-				h.btn(dx+288,dy+10,215,48,("Verkaufen" if i in [1,2,3] else "Kaufen")+"   ·   %d K"%rates_now[i],"p:exchange:"+str(i),0,16)
+				if not a.work.allowed(6):
+					h.text(dx+380,dy+22,Coins.short(rates_now[i]),18,h.cyan,h.bold,true,205)
+					continue
+				var payable=s.coins>=rates_now[i] if i in [0,4,5] else s[["","metal","harvest","eggs"][i]]>0
+				h.btn(dx+288,dy+10,215,48,("Verkaufen" if i in [1,2,3] else "Kaufen")+"   ·   %d K"%rates_now[i],"p:exchange:"+str(i) if payable else "",0,16)
+			if not a.work.allowed(6):
+				h.text(x,y+250,"Tagespreise   ·   Kaufe und verkaufe direkt bei Jorin am Markt.",18,h.gold,h.bold)
+				a.work.button(h,x,y+294,511,51,6)
+				return
 			h.text(x,y+249,"Schmuck und Proviant",21,h.gold,h.serif)
 			var list=tradable()
 			if list.size()>0:
@@ -359,9 +388,14 @@ func draw():
 				h.btn(x+690,y+294,364,51,"1 verkaufen   ·   %s"%Coins.short(int(a.price(item)*.5)),"p:sell:"+str(item),1,18)
 			h.text(x,y+359,"Die Preise ändern sich mit dem Tageswechsel. Angelegte Ringe bleiben bei dir.",16,h.sub)
 		3:
-			h.btn(x,y,328,52,("Absteigen" if riding else "Aufsteigen    V") if s.mount else "Pferd kaufen   ·   %s"%Coins.short(Coins.HORSE),"p:horse",1,17)
-			h.btn(x+342,y,325,52,"In der Sternenremise" if s.get("domain",{}).get("cart",false) else "Kutsche aktiv" if s.carriage else "Kutschenpass   ·   95 K","p:car",0,17)
-			h.btn(x+681,y,372,52,("Manawagen aktiv" if s.rose==1 else "Fahrpass gesperrt") if s.manapass else "Rosen-Fahrpass   ·   1 S 60 K","p:mana",0,17)
+			if not s.mount and not a.work.allowed(6):a.work.button(h,x,y,328,52,6)
+			else:h.btn(x,y,328,52,("Absteigen" if riding else "Aufsteigen    V") if s.mount else "Pferd kaufen   ·   %s"%Coins.short(Coins.HORSE),"p:horse",1,17)
+			if not a.work.allowed(6):
+				h.text(x+353,y+17,"Pässe und Reittiere   ·   Jorin am Markt",17,h.gold,h.bold)
+				if s.mount:a.work.button(h,x+818,y,235,52,6)
+			else:
+				h.btn(x+342,y,325,52,"In der Sternenremise" if s.get("domain",{}).get("cart",false) else "Kutsche aktiv" if s.carriage else "Kutschenpass   ·   95 K","p:car" if not s.carriage and not s.get("domain",{}).get("cart",false) else "",0,17)
+				h.btn(x+681,y,372,52,("Manawagen aktiv" if s.rose==1 else "Fahrpass gesperrt") if s.manapass else "Rosen-Fahrpass   ·   1 S 60 K","p:mana" if s.rose==1 and not s.manapass else "",0,17)
 			h.para(x,y+68,"Wege kosten Zeit. Die Kutsche halbiert deine Reisezeit ungefähr. Mit dem Fahrpass der Schwarzen Rosen erreichst du jeden entdeckten Wegstein in einer Stunde.",1051,18,h.sub,26)
 			for i in 9:
 				var k=(["start"]+g.landscape.SITES.keys())[i]

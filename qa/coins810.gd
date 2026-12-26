@@ -57,6 +57,7 @@ func run():
 	g.show_screen("")
 	s.coins=10000
 	var before=s.pots
+	g.a=g.npcs[g.inv.work.OUTSIDE[6]].p
 	g.story.shop()
 	g.story.act("buy")
 	ck(s.pots==before+1 and s.coins==10000-Coins.POTION and "99 Silber 88 Kupfer" in g.story.words,"merchant breaks gold")
@@ -68,12 +69,14 @@ func run():
 	g.story.act("blade")
 	ck(s.power==3 and s.coins==0,"merchant exact silver and copper")
 	g.show_screen("")
+	g.a=g.npcs[g.inv.work.OUTSIDE[0]].p
 	s.trade[0]=1
 	s.coins=14
 	ck("1 Kupfer" in g.inv.practice(0) and s.trade[0]==1 and s.coins==14,"training denied")
 	s.coins=10000
 	g.inv.practice(0)
 	ck(s.coins==9985 and s.trade[0]==2,"training breaks gold")
+	g.a=g.npcs[g.inv.work.OUTSIDE[0]].p
 	s.trade[0]=10
 	s.metal=99
 	var sword=g.inv.arsenal.lookup.hw1_sword_0_4
@@ -81,11 +84,14 @@ func run():
 	s.coins=price-1
 	ck(price>=100 and "1 Kupfer" in g.inv.craft(sword) and s.metal==99 and s.coins==price-1,"craft denied")
 	s.coins=10000
+	g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(sword)]].p
 	g.inv.craft(sword)
 	ck(s.coins==10000-price and g.inv.have(sword)==1,"craft charge once")
 	s.coins=100
+	g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(sword)]].p
 	g.inv.modify(sword,"improve")
 	ck(s.coins==85,"improve breaks silver")
+	g.a=g.npcs.haus.p
 	s.house=true
 	s.coins=124
 	g.company.act("p:estate")
@@ -93,6 +99,7 @@ func run():
 	s.coins=10000
 	g.company.act("p:estate")
 	ck(s.estate and s.coins==10000-Coins.ESTATE,"estate price")
+	g.a=g.npcs[g.inv.work.OUTSIDE[6]].p
 	g.company.act("p:horse")
 	ck(s.mount and s.coins==10000-Coins.ESTATE-Coins.HORSE,"horse price")
 	s.coins=9999

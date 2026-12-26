@@ -54,12 +54,14 @@ func run():
 	if not ck(plan.ok,str(plan.get("errors",[]))):
 		quit(1)
 		return
+	g.a=g.npcs[g.inv.work.OUTSIDE[0]].p
 	var result=g.smith.transact(plan)
 	if not ck(result.ok,str(result.get("errors",[]))):
 		quit(1)
 		return
 	var id=g.inv.arsenal.lookup[KEY]
 	g.inv.equip(id)
+	g.a=g.npcs[g.inv.work.OUTSIDE[4]].p
 	g.inv.arsenal.inscribe(id,1)
 	g.s.saga.weapons[id]={"xp":53,"path":0,"visits":4,"bond":2,"dream":1}
 	g.inv.dress()

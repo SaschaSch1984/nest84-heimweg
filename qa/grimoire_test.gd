@@ -53,6 +53,7 @@ func work():
 	g.s.metal=99
 	g.s.coins=2500
 	for i in 6:
+		g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.FUSION[i]]].p
 		if i>=4:f.craft(i)
 		var k=f.WORK[i][5]
 		if k>=0:c.grant(k)

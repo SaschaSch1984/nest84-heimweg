@@ -37,6 +37,10 @@ static var sentries:Dictionary={}
 static var mat:StandardMaterial3D
 static var moonlight:StandardMaterial3D
 static var silk:ShaderMaterial
+static var portrait812:ShaderMaterial
+static var tailoring812:ShaderMaterial
+var tailored_rig:=false
+var portrait_uv:=PackedVector2Array()
 static var jelly:ShaderMaterial
 var kind:String
 var mounted:=false
@@ -153,6 +157,7 @@ func outfit(config:Dictionary)->void:
 	_refresh()
 
 func _refresh()->void:
+	if figures813!=null:figures813.release()
 	body.visible=false
 	body.queue_free()
 	rig.clear()
@@ -187,9 +192,14 @@ func _build()->void:
 			n.mesh=t[3]
 			n.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			rig[t[0]]=n
+		_adjust_portrait()
 		pose(0.,false,0.)
 		return
 	if mat==null:
+		tailoring812=ShaderMaterial.new()
+		tailoring812.shader=preload("res://tailoring812.gdshader")
+		portrait812=ShaderMaterial.new()
+		portrait812.shader=preload("res://portrait812.gdshader")
 		mat=StandardMaterial3D.new()
 		mat.vertex_color_use_as_albedo=true
 		mat.vertex_color_is_srgb=true
@@ -278,7 +288,17 @@ void fragment(){
 		_person()
 	_finish()
 	active=null
+	_adjust_portrait()
 	pose(0.,false,0.)
+
+func _adjust_portrait()->void:
+	# Propagate to cached duplicates as well. The helmet and ornaments
+	# remain in the head's local space. Children's silhouettes stay distinct.
+	if kind in ["hero","lina1","boy","girl"] or not rig.has("head"):return
+	var head=rig.head
+	if head is MeshInstance3D and head.mesh and head.mesh.surface_get_material(0)==portrait812:
+		head.scale=Vector3(.899,.913,.907)
+		head.position.y=.647
 
 func _part(label:String,at:Vector3=O,parent:String="base")->void:
 	_finish()
@@ -309,13 +329,20 @@ func _finish()->void:
 	arrays[Mesh.ARRAY_VERTEX]=a
 	arrays[Mesh.ARRAY_NORMAL]=ns
 	arrays[Mesh.ARRAY_COLOR]=cs
+	var detailed:=not portrait_uv.is_empty() and not has_runes and not (kind=="hero" and has_finish and _kit("head"))
+	if detailed:
+		portrait_uv.resize(a.size())
+		arrays[Mesh.ARRAY_TEX_UV]=portrait_uv
+	portrait_uv=PackedVector2Array()
 	var m:=ArrayMesh.new()
 	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
 	m.surface_set_material(0,moonlight if kind=="spirit" else mat)
+	if tailored_rig:m.surface_set_material(0,tailoring812)
 	if has_runes:m.surface_set_material(0,runes)
 	if kind=="slime" and rig.get("trunk")==active:m.surface_set_material(0,jelly)
 	if rig.get("cape")==active:m.surface_set_material(0,silk)
 	if has_finish:m.surface_set_material(0,ArsenalModels.material_for(rig.get("cape")==active))
+	if detailed:m.surface_set_material(0,portrait812)
 	has_runes=false
 	active.mesh=m
 	stored[mesh_key][-1][3]=m
@@ -599,11 +626,82 @@ func _tincture(p:Vector3,colour:Color,k:float)->void:
 	_rod(p-Z*.066*k-Y*.007*k,p-Z*.071*k-Y*.007*k,.017*k,.015*k,Color("7c2d30"),8)
 	_rod(p+Vector3(.022,.019,-.059)*k,p+Vector3(.017,.041,-.041)*k,.007*k,.003*k,Color("ffc594"),6)
 
+# A neckerchief with a diagonal overlap. Designed for the normal town
+# silhouettes as well as merchants. The lower edge follows the collarbones.
+func _folded_mantle(h:Vector3,cloth:Color,chest:Color,metal:Color)->void:
+	var pts:=PackedVector3Array()
+	var colors:=PackedColorArray()
+	var count:=16 if kind in VILLAGERS else 24
+	var dark:=cloth.darkened(.238)
+	for row:Array in [[1.301,.268,.195,.014,dark],[1.318,.291,.211,.009,metal],[1.333,.297,.211,.009,cloth],[1.373,.298,.188,.021,cloth],[1.404,.227,.177,.019,dark],[1.433,.181,.174,.017,cloth],[1.462,.144,.139,.007,cloth],[1.477,.084,.085,.003,dark]]:
+		for i in count+1:
+			var u:=float(i)*TAU/count
+			var wave:=.009*sin(3.*u+.67)+.016*cos(u)
+			var fold:float=maxf(0.,-sin(u))*row[3]
+			var y:float=row[0]+wave+sin(u)*fold
+			pts.append(h+Vector3(row[1]*cos(u),y,row[2]*sin(u)))
+			colors.append(row[4].darkened(.047+.046*sin(5.*u)))
+	_sew(pts,colors,count+1,Color.TRANSPARENT,true)
+	var pin:=h+Vector3(-.078,1.326,-.209)
+	_rod(pin+Z*.013,pin-Z*.012,.042,.037,metal,8)
+	_rod(pin-Z*.012,pin-Z*.016,.029,.028,chest.darkened(.44),8)
+	_gem(pin-Z*.022,.019,.027,.014,Color(LIFE_PALETTE[heritage]) if kind in VILLAGERS else metal)
+
+func _daily_sleeve(arm:Vector3,elbow:Vector3,hand:Vector3,side:Vector3,jacket:Color,cloth:Color,metal:Color,glove:Color,robe:bool,work:bool)->void:
+	var sample:=8 if kind in VILLAGERS else 10
+	var hem:=cloth.darkened(.131) if robe else LEATHER
+	# Rounded shoulder and overlapping cuff, with shadows baked at the seams.
+	_sleeve(arm,elbow,[[-.31,.034,.242],[-.19,.084,.101],[.073,.115,.021],[.389,.112,.057],[.549,.094,.231],[.731,.096,.019],[.91,.083,.163],[1.08,.067,.137]],jacket,sample)
+	_sleeve(elbow,hand,[[-.089,.061,.2],[.077,.083,.108],[.238,.087,.01],[.659,.069,.063],[.859,.073,.116],[1.,.049,.23]],hem,sample)
+	_rod(elbow.lerp(hand,.703),elbow.lerp(hand,.877),.078,.072,jacket.darkened(.253),sample)
+	_rod(elbow.lerp(hand,.814),elbow.lerp(hand,.862),.081,.081,metal,sample)
+	if (robe or work) and kind!="grandma":
+		_rod(arm.lerp(elbow,.248),arm.lerp(elbow,.339),.125,.126,cloth,sample)
+	_egg(hand,.052,.066,.059,glove,7)
+	if kind not in VILLAGERS:
+		for i in 4:
+			var mid:=hand+side*.022-Y*(.047-.004*i)+Z*(.035-.024*i)
+			_rod(mid+Y*.037,mid-side*.012-Y*.014,.016,.013,glove,6)
+			_rod(mid-side*.012-Y*.014,mid-side*.054,.013,.01,glove,6)
+
+func _daily_boot(knee:Vector3,ankle:Vector3,metal:Color,side:String)->void:
+	var suede:=Color("663c30")
+	var welt:=Color("37222a")
+	_sleeve(knee,ankle,[[-.024,.084,.263],[.154,.093,.069],[.46,.089,.057],[.687,.071,.203],[.738,.08,.063],[.84,.069,.119],[1.,.071,.038]],suede,8)
+	_rod(knee,knee.lerp(ankle,.161),.108,.104,welt,9)
+	_rod(knee.lerp(ankle,.124),knee.lerp(ankle,.156),.109,.109,metal,9)
+	_part(side+"foot",ankle,side+"shin")
+	_form(ankle,[[-.081,.092,.157,-.057],[-.037,.092,.155,-.057],[-.01,.087,.149,-.052],[.036,.084,.121,-.029],[.067,.073,.078]],suede,9)
+	_form(ankle,[[-.094,.093,.157,-.057],[-.066,.097,.161,-.057]],welt,9)
+	_rod(ankle+Y*.044,ankle+Y*.078,.099,.094,welt,8)
+	_square(ankle+Y*.054-Z*.094,.054,.032,.011,metal)
+
+func _wayfarer_seams(h:Vector3,chest:Color,cloth:Color,trim:Color,robe:bool)->void:
+	var lapel:=chest.lerp(cloth,.34).darkened(.24)
+	for d:int in [-1,1]:
+		var seam:=PackedVector3Array([h+Vector3(.158*d,1.318,-.137),h+Vector3(.124*d,1.253,-.175),h+Vector3(.084*d,1.132,-.164),h+Vector3(.071*d,1.04,-.158),h+Vector3(.074*d,.941,-.162)])
+		_strop(seam,.021,lapel)
+		for j in 4:
+			var pin:=seam[j].lerp(seam[j+1],.46)-Z*.006
+			_rod(pin,pin-Z*.008,.009,.009,trim,7)
+		var buckle:=h+Vector3(.074*d,.897,-.188)
+		_rod(buckle+Z*.015,buckle-Z*.012,.009,.009,trim,7)
+		if robe:
+			for i in 4:
+				var p:=h+Vector3(.007*d,1.002+i*.064,-.174-i*.01)
+				var q:=p+Vector3(.043*d,.031,-.001)
+				_rod(p,q,.005,.005,trim,5)
+				_gem(q,.009,.011,.007,trim)
+	_form(h,[[.841,.249,.19],[.853,.249,.19]],trim,14)
+	_form(h,[[.935,.242,.185],[.946,.242,.185]],trim,14)
+	_gem(h+Vector3(0,.889,-.212),.025,.024,.016,trim)
+
 func _person()->void:
 	var magic:=kind=="oskar"
 	var steel:=kind in ["armor","crossbow"]
 	var lina:=kind in LINA
 	var enemy:=kind=="goblin"
+	tailored_rig=not (enemy or ghoul or bulky)
 	var fem:=kind in ["liora","yuna","tavia","mira","ravna","elou","sabela","mareva","rike","elin","ally2"] or lina or kind in ["girl","maid","woman","mother","grandma"]
 	var robe:=fem and kind not in ["ravna","ally2"] or magic or kind in ["asgard","asgardfight","ally1"]
 	var tailored:=kind in ["smith","hasko","innkeeper","rike","elin"]
@@ -734,12 +832,18 @@ func _person()->void:
 		chest=town.lightened(.10) if size<.8 else town.darkened(.24 if adult or old else .05)
 		cloth=Color("f7d2a2") if old or heritage%2==0 else town.lightened(.46)
 		trim=Color("f9d689") if not old else SILVER
+	# Mark exposed skin in the unused top interval above magic colours.
+	# Opaque shaders skip woven fabric on necks and hands.
+	if tailored_rig:sk.a=.99
 	if kind in ["mira","jorin"]:
 		_counter_outfit(chest,cloth,hair,eyes,sk)
 		return
 	var h:=Vector3(0,y,0)
 	_part("trunk",h+Y*.81)
-	_form(h,[[.711,.258,.191],[.855,.223,.171],[1.047,.195,.15],[1.27,.266,.185],[1.368,.297,.155],[1.44,.101,.122]],chest)
+	if tailored_rig:
+		_cloth_shell(h,[[.709,.255,.19,0.,.012,.094],[.736,.249,.188,0.,.013,.044],[.841,.224,.172,0.,.006,.209],[.921,.221,.162,0.,.005,.228],[1.019,.202,.149,0.,.009,.05],[1.093,.204,.154,0.,.007,.071],[1.248,.257,.182,0.,.006,.011],[1.341,.281,.164,0.,.004,.172],[1.425,.106,.114,0.,.003,.264]],chest,6,14 if kind in VILLAGERS else 20)
+	else:
+		_form(h,[[.711,.258,.191],[.855,.223,.171],[1.047,.195,.15],[1.27,.266,.185],[1.368,.297,.155],[1.44,.101,.122]],chest)
 	if robe and not seated:
 		var leny:=.104 if magic or fem else .4
 		_form(h,[[leny,.353,.287],[.51,.303,.235],[.94,.213,.16]],chest,12)
@@ -753,12 +857,15 @@ func _person()->void:
 			_rod(mid,bottom,.007,.007,trim,5)
 			_gem(h+Vector3(side*.035,leny+.129,-.298),.014,.042,.011,trim)
 		_gem(h+Vector3(0,leny+.169,-.301),.024,.071,.021,trim)
-	_rod(h+Y*1.35,h+Y*1.52,.092,.083,sk)
+	_rod(h+Y*1.35,h+Y*1.576,.088,.071,sk.darkened(.115),9)
 	_form(h,[[.848,.242,.182],[.939,.233,.177]],LEATHER,10)
 	_square(h+Vector3(0,.889,-.18),.138,.082,.025,trim)
 	_square(h+Vector3(0,.889,-.197),.089,.046,.017,BROWN)
-	_form(h,[[1.31,.297,.193],[1.41,.281,.191],[1.472,.134,.15]],cloth,10)
-	_gem(h+Vector3(0,1.323,-.186),.049,.059,.03,trim)
+	if tailored_rig:
+		_folded_mantle(h,cloth,chest,trim)
+	else:
+		_form(h,[[1.31,.297,.193],[1.41,.281,.191],[1.472,.134,.15]],cloth,10)
+		_gem(h+Vector3(0,1.323,-.186),.049,.059,.03,trim)
 	if kind in ["ravna","teren","goblin","hasko","ally2"] or ghoul:
 		_rod(h+Vector3(-.2,.909,-.079),h+Vector3(.188,1.359,-.121),.044,.045,BROWN,4)
 		_rod(h+Vector3(.14,1.298,-.165),h+Vector3(-.17,.958,-.152),.041,.039,BROWN,4)
@@ -794,6 +901,8 @@ func _person()->void:
 		_battle_coat(steel,enemy,cloth,trim)
 	if ghoul:_ghoul_gear()
 	if kind in VILLAGERS:_villager_costume(chest,cloth,trim)
+	elif kind in ["ally1","ally2","ally0","liora","yuna","ravna","teren","mareva","sabela","elou","tavia","lina2","lina3","lina4"]:
+		_wayfarer_seams(h,chest,cloth,trim,robe)
 	_part("head",h+Y*1.428,"trunk")
 	var p:=h+Y*1.618
 	if bulky:
@@ -838,10 +947,14 @@ func _person()->void:
 		var hand:=elbow-Y*.244-Z*.16
 		if seated:hand=elbow-Y*.04-Z*.24
 		_part("rarm" if right else "larm",a0,"trunk")
-		_rod(a0,elbow,.1,.078,chest)
-		_rod(elbow,hand,.083,.059,cloth if robe else LEATHER)
-		_rod(elbow.lerp(hand,.76),elbow.lerp(hand,.88),.083,.076,trim)
-		_egg(hand,.069,.081,.079,sk if robe and not magic or enemy or tailored else LEATHER)
+		var glove:=sk if robe and not magic or enemy or tailored else LEATHER
+		if tailored_rig:
+			_daily_sleeve(a0,elbow,hand,s,chest,cloth,trim,glove,robe,tailored)
+		else:
+			_rod(a0,elbow,.1,.078,chest)
+			_rod(elbow,hand,.083,.059,cloth if robe else LEATHER)
+			_rod(elbow.lerp(hand,.76),elbow.lerp(hand,.88),.083,.076,trim)
+			_egg(hand,.069,.081,.079,glove)
 		if not robe:
 			var plate:=Color("546074") if steel or bulky else BROWN
 			if ghoul:plate=Color("40353b")
@@ -850,7 +963,7 @@ func _person()->void:
 			_form(a0,[[-.146,.146,.147],[-.079,.148,.154],[.048,.125,.129],[.095,.071,.073]],plate.darkened(.24))
 			_form(a0,[[-.157,.151,.152],[-.133,.154,.157]],trim)
 			_rod(a0+s*.129-Y*.084,a0+s*.129-Y*.065,.023,.023,trim)
-		_egg(hand-s*.045+Y*.022-Z*.035,.035,.043,.039,sk if robe and not magic or enemy or tailored else LEATHER,6)
+		_egg(hand-s*.037+Y*.015-Z*.041,.023,.039,.024,glove,6)
 		if steel or enemy or kind in ["asgard","asgardfight"]:
 			_battle_arm(a0,elbow,hand,s,steel,enemy,right)
 		if kind in ["hasko","smith","innkeeper","rike","elou","elin","sabela","lina2","lina3","lina4","mareva","goblin"] or ghoul:
@@ -924,21 +1037,28 @@ func _person()->void:
 			var knee:=s*.138+Y*.429-Z*.045
 			var ankle:=s*.14+Y*.094
 			_part("rleg" if right else "lleg",hip)
-			_rod(hip,knee,.121,.092,INK)
-			_rod(hip.lerp(knee,.539),hip.lerp(knee,.637),.114,.112,BROWN)
+			if tailored_rig:
+				_sleeve(hip,knee,[[0.,.117,.19],[.32,.118,.023],[.63,.105,.099],[.79,.101,.017],[.9,.088,.162],[1.,.092,.107]],INK.lightened(.041),8)
+			else:_rod(hip,knee,.121,.092,INK)
+			_rod(hip.lerp(knee,.539),hip.lerp(knee,.637),.123,.12,BROWN,8)
 			_part("rshin" if right else "lshin",knee,"rleg" if right else "lleg")
-			_rod(knee,ankle,.095,.067,LEATHER)
-			_rod(knee,knee.lerp(ankle,.158),.109,.112,LEATHER)
-			_egg(knee-Z*.067,.085,.09,.024,LEATHER)
-			_rod(ankle+Y*.055,ankle+Y*.087,.087,.09,trim)
-			_egg(ankle-Z*.058,.092,.086,.16,LEATHER)
-			_square(ankle-Y*.068-Z*.052,.16,.054,.252,INK)
 			if steel or kind in ["asgard","asgardfight"]:
 				var iron:=Color("39455b") if steel else Color("26263e")
 				_rod(knee-Y*.032,ankle,.111,.084,iron,8)
 				_gem(knee-Z*.091,.104,.128,.045,iron.lightened(.19))
 				_gem(knee-Z*.121,.064,.091,.024,iron)
 				_rod(knee-Z*.12-Y*.04,ankle-Z*.078+Y*.036,.013,.008,SILVER,4)
+			if tailored_rig:
+				_daily_boot(knee,ankle,trim,"r" if right else "l")
+			else:
+				_rod(knee,ankle,.095,.067,LEATHER)
+				_rod(knee,knee.lerp(ankle,.158),.109,.112,LEATHER)
+				_egg(knee-Z*.067,.085,.09,.024,LEATHER)
+				_rod(ankle+Y*.055,ankle+Y*.087,.087,.09,trim)
+				_egg(ankle-Z*.058,.092,.086,.16,LEATHER)
+				_square(ankle-Y*.068-Z*.052,.16,.054,.252,INK)
+			if steel or kind in ["asgard","asgardfight"]:
+				var iron:=Color("39455b") if steel else Color("26263e")
 				_egg(ankle-Z*.117,.096,.073,.121,iron,10)
 	if seated:_chair()
 
@@ -1084,6 +1204,47 @@ func _drape(u:float,v:float,outer:float=0)->Vector3:
 func _embroider(p:Vector2,q:Vector2,r:float,c:Color)->void:
 	_rod(_drape(p.x,p.y,.018),_drape(q.x,q.y,.018),r,r,c,5)
 
+# A traveller's wind rose. Short flat segments follow every pleat and
+# the existing wind shader without adding a separate mesh or render pass.
+func _stitch(p:Vector2,q:Vector2,width:float,tone:Color)->void:
+	var v:=(q-p)*Vector2(.44,.9)
+	var side:=Vector2(v.y,-v.x).normalized()*width/Vector2(.44,.9)
+	var pa:=_drape(p.x+side.x,p.y+side.y,.013)
+	var pb:=_drape(p.x-side.x,p.y-side.y,.013)
+	var qa:=_drape(q.x+side.x,q.y+side.y,.013)
+	var qb:=_drape(q.x-side.x,q.y-side.y,.013)
+	_quad(pa,qa,qb,pb,tone)
+	_quad(pa,pb,qb,qa,tone)
+
+func _compass_thread(edge:Color,cloth:Color)->void:
+	var glint:=edge.lightened(.233)
+	var thread:=edge.lerp(cloth,.34)
+	var center:=Vector2(0.,.741 if _item("pack")>0 or _item("quiver")>0 else .569)
+	var radius:=.155 if center.y>.7 else .227
+	var scale_uv:=Vector2(1.86,1.)
+	for i in 32:
+		var u:=i*TAU/32.
+		var v:=(i+1)*TAU/32.
+		var start:=Vector2(sin(u),cos(u))*scale_uv
+		var to:=Vector2(sin(v),cos(v))*scale_uv
+		if i%8 not in [0,7]:
+			_stitch(center+start*radius*.746,center+to*radius*.746,.0028,thread)
+		if i%4!=0:continue
+		var side:=Vector2(cos(u),-sin(u))*scale_uv
+		var tip:=1. if i%8==0 else .586
+		for d:int in [-1,1]:
+			var elbow:=center+(start*.224+side*.173*d)*radius
+			_stitch(center+start*.098*radius,elbow,.0041,glint)
+			var end:=center+start*tip*radius
+			for j in 5:
+				_stitch(elbow.lerp(end,j*.2),elbow.lerp(end,(j+1)*.2),.003,edge if d==1 else thread)
+	for d:int in [-1,1]:
+		for i in 12:
+			var p:=Vector2(.863*d,.232+i*.056)
+			var q:=p+Vector2(.063*d,.028)
+			_stitch(p,q,.0034,thread)
+			_stitch(q,p+Vector2(0.,.056),.0034,thread)
+
 func _cloak(hero:bool,chest:Color,cloth:Color,trim:Color)->void:
 	_part("cape",Vector3(0,1.395,.134),"trunk")
 	var cols:=48
@@ -1110,7 +1271,8 @@ func _cloak(hero:bool,chest:Color,cloth:Color,trim:Color)->void:
 		for j in 14:
 			_rod(_drape(d,float(j)/14.),_drape(d,(j+1.)/14.),.005,.005,trim,5)
 	_sew(points,tones,cols+1,lining)
-	# A traveller and the character preview wear plain, hemmed cloth.
+	if (hero and _item("cloak")==1) or (not hero and kind not in HOUSE):_compass_thread(trim,chest)
+	# A traveller's navigation motif is distinct from the House insignia.
 	# Only the house mantle and members of the house carry the embroidered rose.
 	if (hero and _item("cloak")==1) or (not hero and kind not in HOUSE):return
 	var stroke:=_magic("cloak",trim) if hero else SILVER
@@ -1589,9 +1751,16 @@ func notice(dt:float,offset:Vector2)->void:
 	look_yaw=lerpf(look_yaw,clampf(angle,-.53,.53),response)
 	eye_contact=lerpf(eye_contact,1.-smoothstep(2.1,5.1,sqrt(d2)),response)
 
+var figures813
 func pose(delta:float,moving:bool,attack:float)->void:
+	if figures813!=null and delta>0.:
+		figures813.present(self,delta,moving,attack)
+	else:
+		_native_pose813(delta,moving,attack)
+
+func _native_pose813(delta:float,moving:bool,attack:float)->void:
 	clock+=delta
-	pace=move_toward(pace,1.0 if moving else 0.0,delta*8)
+	if figures813==null or not figures813.driving:pace=move_toward(pace,1.0 if moving else 0.0,delta*8)
 	body.position.z=0.
 	var hero:=kind=="hero"
 	var boss:=kind in ["boss","titan"]
@@ -1604,7 +1773,7 @@ func pose(delta:float,moving:bool,attack:float)->void:
 		# One stride spans 2.45 m at jogging speed. Faster gaits open up.
 		step+=stride_distance*TAU/lerpf(1.58,2.95,smoothstep(.35,7.25,stride_speed))
 		stride_distance=-1.
-	else:
+	elif figures813==null or not figures813.driving:
 		step+=delta*pace*rate
 	var walk:=pace*sin(step)
 	var breath:=sin(clock*2.7)
@@ -2908,10 +3077,21 @@ func _gorget(cloth:Color,edge:Color)->void:
 			var p:=Vector3(x,y,z)
 			if j>0:_rod(prev,p,.011,.011,sky.darkened(.08*i),6)
 			prev=p
-	var pin:=Vector3(-.092,1.352,-.214)
+	# A twisted edge and brass fastening sit on top of the scarf.
+	for i in 32:
+		var u:=-.882+1.764*i/32.
+		var v:=-.882+1.764*(i+1)/32.
+		var p:=Vector3(.284*u,1.327+.004*sin(i*1.41),-.229*sqrt(1.-u*u*.817))
+		var q:=Vector3(.284*v,1.327+.004*sin((i+1)*1.41),-.229*sqrt(1.-v*v*.817))
+		_rod(p,q,.0033,.0033,edge.darkened(.11),4)
+	var pin:=Vector3(-.092,1.352,-.226)
 	_rod(pin,pin-Z*.013,.034,.033,edge,12)
 	_rod(pin-Z*.013,pin-Z*.021,.024,.023,cloth.darkened(.4),10)
 	_gem(pin-Z*.026,.013,.022,.013,edge)
+	for d:int in [-1,1]:
+		for j in 3:
+			var root:=pin+X*(.023+j*.018)*d-Z*.013
+			_rod(root,root+X*.028*d+Y*(.014+.008*j),.006,.001,edge,5)
 
 func _pack_straps(mid:Vector3,half:float,leather:Color,trim:Color)->void:
 	for d:int in [-1,1]:
@@ -2938,11 +3118,13 @@ func _pack_straps(mid:Vector3,half:float,leather:Color,trim:Color)->void:
 		_rod(tail,tail-Z*.007,.008,.009,trim,6)
 
 func _avatar()->void:
+	tailored_rig=true
 	var head:Vector3=Y*1.618
 	var appearance:Dictionary=outfit_data.get("portrait",{})
 	var folk:int=appearance.get("folk",0)
 	var female:bool=appearance.get("sex",1 if costume[3]==1 else 0)==1
 	var skin:Color=Identity.complexion(costume[1],folk)
+	skin.a=.99
 	var hair:Color=HAIR[costume[0]]
 	var base:Color=_tone("shirt") if _item("shirt")!=1 else _dye("shirt",Color("273650"))
 	var tabard:Color=_dye("cloak",CLOAKS[costume[2]] if _item("cloak")==1 else DYE[_item("cloak")])
@@ -3684,8 +3866,6 @@ func _villager_costume(jacket:Color,lining:Color,thread:Color)->void:
 	var grown:=kind in ["man","woman","father","mother","grandpa","grandma"]
 	var stage:=VILLAGERS.find(kind)%5
 	# Front closure, hem stitching and rolled collar, all sewn to the torso.
-	_form(O,[[1.389,.299,.204],[1.41,.295,.206],[1.478,.138,.147]],lining.darkened(.115),14)
-	_form(O,[[1.384,.303,.209],[1.398,.302,.211]],thread,14)
 	if stage<3:
 		for j in 4:
 			var clasp:=Vector3(0,1.03+j*.071,-.167-j*.011)
@@ -3693,23 +3873,19 @@ func _villager_costume(jacket:Color,lining:Color,thread:Color)->void:
 				_rod(clasp+X*side*.043,clasp-X*side*.043+Y*.05-Z*.01,.005,.005,lining,4)
 	else:
 		_rod(Vector3(.015,1.,-.162),Vector3(.015,1.29,-.197),.014,.015,jacket.darkened(.34),5)
-	var p:=Vector3(-.129,1.305,-.19)
-	_gem(p,.048,.057,.024,thread)
-	_gem(p-Z*.016,.03,.044,.022,Color(LIFE_PALETTE[heritage]))
 	for d:int in [-1,1]:
-		var shoulder:=Vector3(.191*d,1.374,-.143)
+		var shoulder:=Vector3(.183*d,1.367,-.151)
 		var waist:=Vector3(.096*d,.942,-.159)
-		_rod(shoulder,waist,.022,.021,LEATHER if grown else lining)
+		if kind!="grandma":
+			_rod(shoulder-Z*.014-Y*.042,waist,.018,.018,LEATHER if grown else lining)
 		if stage==0:
 			_square(waist,.054,.072,.054,thread)
 			_square(Vector3(.121*d,.754,-.15),.139,.137,.075,jacket.lightened(.155))
 		if stage==1:
 			_rod(shoulder,shoulder+Vector3(.029*d,-.143,-.019),.044,.034,BROWN)
 			_egg(shoulder-Y*.126-Z*.054,.021,.022,.016,thread,5)
-		if stage==2:
-			_form(Vector3(.276*d,1.31,0),[[-.138,.118,.128],[.017,.142,.133],[.072,.075,.069]],lining,7)
-		if stage>=3:
-			_rod(shoulder,Vector3(d*.19,1.264,-.172),.045,.036,lining)
+		if stage>=3 and kind!="grandma":
+			_rod(shoulder-Z*.024,Vector3(d*.19,1.264,-.172),.034,.029,lining,7)
 	if kind in ["girl","maid","woman","mother","grandma"]:
 		_cloth_shell(O,[[.143,.36,.285,0.,.019,.03],[.509,.303,.236,0.,.016,.03],[.851,.224,.182,0.,.005,.12]],jacket,9,28)
 	var bag:=Vector3(.163,.809,-.127)
@@ -3735,17 +3911,12 @@ func _villager_costume(jacket:Color,lining:Color,thread:Color)->void:
 		_form(O,[[.186,.235,.127,-.185],[.593,.145,.096,-.153],[.85,.118,.084,-.127]],lining.lightened(.103),10)
 		_form(O,[[.186,.237,.129,-.187],[.214,.239,.131,-.19]],thread,10)
 		if kind=="grandma":
-			_form(O,[[1.133,.399,.224],[1.339,.364,.214],[1.422,.214,.172]],jacket.lightened(.076),11)
-			_form(O,[[1.129,.404,.228],[1.167,.402,.228]],thread,11)
+			_form(O,[[1.133,.408,.233],[1.337,.391,.216],[1.393,.248,.18],[1.444,.138,.123]],jacket.lightened(.076),11)
+			_form(O,[[1.129,.412,.237],[1.16,.411,.237]],thread,11)
 
 func _villager_face(p:Vector3,hair:Color,trim:Color,cloth:Color)->void:
 	var tone:=Color(LIFE_PALETTE[heritage])
 	var phase:=VILLAGERS.find(kind)%5
-	if kind in ["father","grandpa"]:
-		_form(p,[[-.254 if kind=="grandpa" else -.211,.048,.052,-.094],[-.166,.104,.087,-.072],[-.122,.132,.095,-.05]],hair)
-		for d:int in [-1,1]:
-			_rod(p-Y*.091-Z*.155,p+X*d*.076-Y*.117-Z*.134,.011,.021,hair,7)
-			_rod(p+X*d*.133-Y*.029-Z*.058,p+X*d*.099-Y*.141-Z*.103,.016,.028,hair,7)
 	if phase==4:
 		for d:int in [-1,1]:
 			var lens:=p+Vector3(d*.059,-.023,-.178)
@@ -3764,7 +3935,8 @@ func _villager_face(p:Vector3,hair:Color,trim:Color,cloth:Color)->void:
 		_egg(left-Z*.028,.022,.028,.021,trim,6)
 		if phase>=3:
 			_egg(p+Vector3(0,.149,.141),.153,.125,.133,hair)
-			_form(p,[[.039,.225,.231],[.082,.222,.234]],tone,12)
+			_form(p,[[.054,.166,.178],[.078,.172,.181],[.096,.163,.173]],tone,12)
+			_form(p,[[.054,.169,.181],[.06,.171,.183]],trim,12)
 	if kind in ["boy","youth"] and heritage%2==0:
 		_form(p,[[.056,.236,.239],[.147,.233,.233],[.248,.15,.166,-.012,.076],[.257,.032,.066,.003,.121]],tone,10)
 		_form(p,[[.033,.237,.248],[.077,.238,.253]],cloth,10)

@@ -1,5 +1,6 @@
 extends RefCounted
 ## Active combat only. No guild rank is required or changed here.
+const Threat=preload("res://threat812.gd")
 const Coins=preload("res://coins810.gd")
 const Motion=preload("res://motion810.gd")
 const ArsenalCombat=preload("res://arsenal/combat.gd")
@@ -156,11 +157,12 @@ func spawn(id,p,code=""):
 	var stats=combat_stats[id]
 	# Deep floors keep the same enemies but change health, speed and rewards per encounter.
 	var depth=clampi(g.atlas.floor_no()-5,0,5) if g.dungeon() and id!="titan" else 0
-	var life=roundi(stats[0]*(1.+depth*.41))
+	var info=Threat.profile(id,depth)
+	var life=Threat.health(stats[0],info,depth)
 	var ob=g.make_actor(id,p,stats[7]*(1.+depth*.028))
 	ob.rotation.y=PI
 	g.units.append({"id":id,"code":code,"p":p,"home":p,"ob":ob,"hp":life,"maxhp":life,"dead":0.,
-		"depth":depth,"stars":[],"omens":[],"blinded":0.,"fragile":0.,"venom":0,"toxic":0,"venom_cd":0.,
+		"depth":depth,"threat812":info,"gift812":"","stars":[],"omens":[],"blinded":0.,"fragile":0.,"venom":0,"toxic":0,"venom_cd":0.,
 		"wind":0.,"r":0.,"aim":p,"warning":null,"duration":0.,"recover":.3,"strike":0.,
 		"anger":false,"slow":0.,"ice":0.,"rooted":0.,"fire":0,"burn_cd":0.,"turn":0,"heavy":false})
 
@@ -176,20 +178,21 @@ func spawn(id,p,code=""):
 			unit.feed_cd=32.
 			for j in 5:unit.meals.append(Beasts.Eco.profile(id))
 		unit.species=Beasts.row(id)
-		unit.label=unit.species[0]+"  ·  "+str(unit.species[3])
+		unit.label=unit.species[0]
 		unit.tag_y=ob.tag_height*ob.scale.y
+	if g.s.has("wild_seed"):Threat.bind(g.units.back(),g.s.wild_seed)
 
 func adapt(u,key):
 	if not u.has("meals") or u.hp<=0 or u.form==key:return
 	if not Beasts.matches(key) or Beasts.Eco.base(key)!=u.id:return
 	if not combat_stats.has(key):combat_stats[key]=Beasts.stats(key)
 	_cancel(u)
-	var life=roundi(combat_stats[key][0]*(1.+u.depth*.41))
+	var life=Threat.health(combat_stats[key][0],u.threat812,u.depth)
 	u.hp=clampi(roundi(life*float(u.hp)/u.maxhp),1,life)
 	u.maxhp=life
 	u.form=key
 	u.species=Beasts.row(key)
-	u.label=u.species[0]+"  ·  "+str(u.species[3])
+	u.label=u.species[0]
 	u.ob.change_form(key)
 	u.tag_y=u.ob.tag_height*u.ob.scale.y
 	u.recover=maxf(u.recover,.72)
@@ -200,7 +203,7 @@ func _defender(u):
 	return u.id in ["armor","crossbow","asgardfight"] or u.code.begins_with("shade")
 
 func _hostile(u):
-	if u.hp<=0:return false
+	if u.hp<=0 or u.get("peace813",false):return false
 	if g.room=="" and (g.wild86.safe(g.a) or g.wild86.safe(u.p)):return false
 	if not _defender(u):return true
 	return g.s.rose==-1 and g.wild86.FIELD.has_point(g.a) and g.wild86.FIELD.has_point(u.p)
@@ -401,17 +404,22 @@ func wild_hurt(u,amount,cause="wildlife"):
 	if u.hp==0:_finish_down(u,"environment" if cause=="environment" else "wildlife")
 	return true
 
-func _damage(u,n,col):
+func _damage(u,n,col,element=-1,periodic=false):
 	if not _hostile(u):return
+	if u.has("fauna_id"):n*=g.rivals813.incoming(u,element)
 	n*=g.classes.damage_factor(u)
 	if _rift(u,2):n*=1.5
 	if u.fragile>0.:n*=1.25
+	elif u.get("gift812","")=="Panzerhaut" and u.hp>u.maxhp*.5:n*=.80
 	n*=g.academy.factor(u)*g.saga.factor(u)
 	var dealt=maxi(1,roundi(n*(1.25 if g.s.rose==1 else 1.)))
 	if g.academy.damage(u,dealt):return
 	var before_hp=u.hp
 	u.hp=maxi(0,u.hp-dealt)
-	if u.has("fauna_id"):g.fauna.hurt(u)
+	if u.has("fauna_id"):
+		g.fauna.hurt(u)
+		if u.hp>0:g.rivals813.wounded(u)
+	if not periodic and "arts813" in g:g.arts813.strike(u,mini(dealt,before_hp),element)
 	if u.id=="titan" and u.hp>0:
 		for threshold in [.70,.35]:
 			if before_hp>=u.maxhp*threshold and u.hp<u.maxhp*threshold:
@@ -466,7 +474,9 @@ func _finish_down(u,cause):
 		var result=g.fauna.end_defeat(report,grant)
 		grant=grant and result.get("recorded",false)
 		if u.has("fauna_id"):g.fauna.release(u)
-	if grant:_reward(u)
+	if grant:
+		if not linked and "frontier813" in g:g.frontier813.defeat(u)
+		_reward(u)
 	g.reward_depth-=1
 	if g.reward_depth==0:g.save_game()
 
@@ -690,7 +700,7 @@ func _magic(u,b,n):
 	if b[3]==8:n*=1.35
 	if b[3]==10 and u.p.distance_to(g.a)>=7.:n*=1.50
 	if b[3]==13 and u.id in MAJOR:n*=1.40
-	_damage(u,n,col)
+	_damage(u,n,col,b[1])
 	if b[3]==3:g.s.mp=minf(g.maxmp(),g.s.mp+4)
 	match b[1]:
 		0:u.ice=.45 if u.id in MAJOR else 1.3
@@ -702,7 +712,7 @@ func _magic(u,b,n):
 			var t=_nearest(u.p,5.,[u])
 			if t!=null:
 				g.beam(u.p,t.p,col)
-				_damage(t,n*.52,col)
+				_damage(t,n*.52,col,3)
 		4:hidden=maxf(hidden,.87)
 		5:u.rooted=1.2 if u.id in MAJOR else 2.65
 		6:u.slow=3.8
@@ -726,7 +736,7 @@ func _magic(u,b,n):
 			g.pulse(u.p,col,2.8,.29,.45)
 			for other in g.units:
 				if other!=u and _hostile(other) and u.p.distance_to(other.p)<=2.8:
-					_damage(other,n*.30,col)
+					_damage(other,n*.30,col,15)
 
 func _formation(side,rank):
 	var at=g.face.orthogonal()*(side*1.36)+g.face*(.45-rank*1.42)
@@ -894,7 +904,7 @@ const BestiaryHits=preload("res://bestiary/hits.gd")
 func _warn(u):
 	u.turn+=1
 	if u.has("species"):
-		BestiaryHits.warn(self,u,u.species[4])
+		BestiaryHits.warn(self,u,"ring" if u.get("gift812","")=="Donnerhall" and u.turn%3==0 else u.species[4])
 		return
 	u.aim=u.p
 	u.heavy=false
@@ -1000,10 +1010,13 @@ func _deliver(u):
 		return
 	if hidden>0. or hurts>.17:return
 	var hurt=combat_stats[u.get("form",u.id)][4]*(1.32 if u.heavy else 1.)*(.5 if shield>0. else 1.)*g.inv.defense()
-	hurt*=(1.+.18*u.depth)*g.classes.protection(u.heavy)
+	hurt*=Threat.factor(u)*(1.+.18*u.depth)*g.classes.protection(u.heavy)
 	if u.has("fauna_id"):hurt*=g.fauna.power(u)
 	cd=maxf(0.,cd-g.classes.amount("counter")*.45)
 	if u.blinded>0.:hurt*=.65
+	if "arts813" in g:
+		hurt=g.arts813.reduce(hurt)
+		if hurt<=0.:return
 	if _rift(u,1):hurt*=.5
 	if u.has("species"):
 		if u.move_name=="twin":hurt*=.65
@@ -1014,6 +1027,13 @@ func _deliver(u):
 				if u.has("fauna_id"):g.fauna.hurt(u,"heal")
 				g.beam(g.a,u.p,g.GREEN)
 				_label(u.p,"+%d"%gain,g.GREEN)
+	if u.get("gift812","")=="Blutdurst":
+		var heal=mini(u.maxhp-u.hp,roundi(minf(g.s.hp,roundi(hurt))*.30))
+		if heal>0:
+			u.hp+=heal
+			if u.has("fauna_id"):g.fauna.hurt(u,"heal")
+			g.beam(g.a,u.p,g.GREEN)
+			_label(u.p,"+%d"%heal,g.GREEN)
 	hurts=.35
 	if u.id=="slime":g.saga.poison()
 	g.s.hp-=roundi(hurt)
@@ -1029,6 +1049,7 @@ func _deliver(u):
 	if g.s.hp<=0:
 		fatal_serial+=1
 		var rescued=g.smith.rescue("hero/%d/%d/%d"%[g.s.day,blows_taken,fatal_serial])
+		if not rescued and "guild813" in g and g.guild813.rescue():return
 		g.fauna.player_down(u,rescued)
 		if rescued:
 			g.pulse(g.a,g.GOLD,2.,.66)
@@ -1133,14 +1154,14 @@ func _ai(u,dt):
 		if u.burn_cd<=0.:
 			u.fire-=1
 			u.burn_cd=.92
-			_damage(u,6+g.s.lv,Color("ff8c35"))
+			_damage(u,6+g.s.lv,Color("ff8c35"),1,true)
 			if u.hp<=0:return
 	if u.venom>0:
 		u.venom_cd-=dt
 		if u.venom_cd<=0.:
 			u.venom-=1
 			u.venom_cd+=1.
-			_damage(u,(4+g.s.lv*.55)*u.toxic,COLORS[8])
+			_damage(u,(4+g.s.lv*.55)*u.toxic,COLORS[8],8,true)
 			if u.venom==0:u.toxic=0
 			if u.hp<=0:return
 	u.blinded=maxf(0.,u.blinded-dt)
@@ -1148,9 +1169,10 @@ func _ai(u,dt):
 	if d<stats[2] and u.home.distance_to(g.a)<=stats[2]+9.:u.anger=true
 	var moved=false
 	u.strike=maxf(0.,u.strike-dt)
-	u.slow=maxf(0.,u.slow-dt)
+	var thaw=dt*2. if u.get("gift812","")=="Frostherz" else dt
+	u.slow=maxf(0.,u.slow-thaw)
 	u.rooted=maxf(0.,u.rooted-dt)
-	u.ice=maxf(0.,u.ice-dt)
+	u.ice=maxf(0.,u.ice-thaw)
 	if u.get("dummy",false):return
 	if u.anger and (u.home.distance_to(g.a)>stats[2]+9. or d>21.):
 		_cancel(u)
@@ -1186,7 +1208,7 @@ func _ai(u,dt):
 				_warn(u)
 			elif d>stats[3] and u.rooted<=0. and u.strike<.20:
 				var previous=u.p
-				_move(u,g.a,stats[1]*(1.+.043*u.depth)*step)
+				_move(u,g.a,stats[1]*(1.+.043*u.depth)*step*(1.25 if u.get("gift812","")=="Windschritt" else 1.))
 				moved=u.p!=previous
 	elif u.has("fauna_id") and g.fauna.roaming(u):return
 	elif u.p.distance_to(u.home)>.1:

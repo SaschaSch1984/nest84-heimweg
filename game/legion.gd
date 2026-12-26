@@ -425,14 +425,19 @@ func _chapter(h,x,y,r):
 		0:hint="Vertrauen %d/40    ·    Siege %d/3"%[r.trust,r.wins]
 		1,2:hint="Versprechen eingelöst" if r.done else "Versprechen offen"
 		3:hint="Vollendet   ·   Wähle die siebte Gestalt."
-	if r.anniversary>0:hint="Dein Brief kommt an Tag "+str(r.anniversary)+" im Tal an."
+	var key="oath"+str(r.id)
+	var pending=r.anniversary>0 and g.clockwork.seconds_left(key)>0
+	if r.anniversary>0:hint=g.clockwork.chapter_hint(key) if pending else "Ein Brief ist eingetroffen."
 	h.text(x+20,y+192,hint,15,h.green,h.bold,false,485)
 	h.line(x+20,y+229,495)
 	h.text(x+20,y+249,"Brief aus dem %d. Winter"%r.letter if r.letter else "Drei Winter",20,h.gold,h.serif)
-	h.para(x+21,y+287,LETTERS[r.letter-1] if r.letter else "Mit jedem erfüllten Versprechen geht ein Brief auf die Reise. Du kannst im Tal warten oder nur diese Geschichte um ein Jahr vorziehen.",486,16,h.sub,22)
+	h.para(x+21,y+287,LETTERS[r.letter-1] if r.letter else "Erfülle dein Versprechen und schick einen Brief los. Spiele dann weiter. Bei deiner Rückkehr kannst du die Antwort hier lesen.",486,16,h.sub,22)
 	var title="Zur Wandlung" if r.saga>=3 else "Versprechen offen"
 	if r.saga<3 and _steps(r):
-		title="Brief abschicken" if not r.anniversary else ("Brief lesen" if g.s.day>=r.anniversary else "Ein Erzähljahr überspringen" if confirm!="letter" else "Zeitsprung bestätigen")
+		title="Brief abschicken" if not r.anniversary else "Brief lesen"
+	if pending:
+		h.btn(x+20,y+434,495,54,"Zurück ins Tal","close",3,17)
+		return
 	h.btn(x+20,y+434,495,54,title,"legion:story" if r.saga>=3 else "legion:chapter" if _steps(r) else "",1 if _steps(r) or r.saga>=3 else 0,17)
 func _army(h,x,y):
 	h.text(x+17,y+14,"Deine Truppen",24,h.white,h.serif)

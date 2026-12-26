@@ -448,7 +448,7 @@ func search_box(w,x,y,term,hint):
 		while field.length()>1 and h.body.get_string_size("…"+field,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x>205:
 			field=field.substr(1)
 		field="…"+field
-	h.text(x+337,y-143,field if field!="" else hint,16,h.white if field!="" else h.muted,h.body,false,205)
+	h.text(x+337,y-143,field if field!="" else hint,16,h.white if field!="" else h.muted,h.body,false,205,field!="")
 
 func draw_browser(w,x,y):
 	search_box(w,x,y,query,"Name, Set, ID, Werkstoff")
@@ -520,7 +520,7 @@ func draw_detail(w,x,y):
 	h.text(xx,y+11,d.type+"   ·   "+a.RARITY[d.rank],15,col,h.bold,false,220)
 	h.text(xx+277,y+11,status,15,h.sub,h.bold,true,98)
 	var title=g.s.aliases.get(id,d.design)
-	if h.serif.get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,22).x>323 and " · " in title:title=title.get_slice(" · ",1)
+	if h.serif.get_string_size(h.local814(title),HORIZONTAL_ALIGNMENT_LEFT,-1,22).x>323 and " · " in title:title=title.get_slice(" · ",1)
 	h.text(xx,y+32,title,24,h.white,h.serif,false,327)
 	h.text(xx,y+66,a.describe(id),17,TEAL,h.bold,false,217)
 	h.text(xx+278,y+67,"Defekt" if hp==0 else "%d / 100"%hp,15,h.red if hp<35 else h.sub,h.bold,true,95)
@@ -528,7 +528,8 @@ func draw_detail(w,x,y):
 	var spec="Set "+d.house
 	var profile=g.smith.profile(id)
 	if d.slot=="weapon":
-		spec=("%.1f m   ·   %.2f s   ·   %d %% Schaden"%[d.reach,profile.get("delay",d.delay),roundi(profile.get("power",d.power)*100.)]).replace(".",",")
+		var hands="2 Hände" if a.hand_count(id)==2 else "1 Hand"
+		spec=("%s  ·  %.1f m  ·  %.2f s  ·  %d %% Schaden"%[hands,d.reach,profile.get("delay",d.delay),roundi(profile.get("power",d.power)*100.)]).replace(".",",")
 	elif d.weight:spec+="   ·   "+WEIGHTS[d.weight]
 	h.text(xx,y+100,spec,15,h.sub,h.body,false,327)
 	var hover=h.keyrect(xx,y+123,327,40,"i:ars:materials")
@@ -545,17 +546,18 @@ func draw_detail(w,x,y):
 		elif a.have(id)>0:caption="Zuerst ins Gepäck"
 		elif d.has("archived"):caption="Erst herstellen"
 		else:caption="Vorlage fehlt"
-	h.btn(x+349,y+167,159,33,caption,"i:ars:forge" if allowed else "",1 if allowed else 0,16)
+	if not a.work.allowed(d.job):a.work.button(h,x+349,y+167,159,33,d.job)
+	else:h.btn(x+349,y+167,159,33,caption,"i:ars:forge" if allowed else "",1 if allowed else 0,16)
 	for j in MODES.size():
 		h.btn(x+14+j*100,y+205,94,35,MODES[j],"i:ars:mode:"+str(j),1 if j==mode else 0,16)
 	match mode:
-		0:bench(x+14,y+250,id,d,in_bag,hp)
+		0:bench(w,x+14,y+250,id,d,in_bag,hp)
 		1:rune_panel(x+14,y+250,id,in_bag)
 		2:magic_panel(x+14,y+250,id,in_bag)
 		3:set_panel(x+14,y+250,id,d)
 		4:preview_panel(x+14,y+250)
 
-func bench(x,y,id,d,in_bag,hp):
+func bench(w,x,y,id,d,in_bag,hp):
 	var have=a.have(id)
 	if not have and d.get("archived",false):
 		h.text(x,y+3,"Dieser Bauplan ist hier bereits vergeben.",16,h.gold,h.bold,false,487)
@@ -580,8 +582,11 @@ func bench(x,y,id,d,in_bag,hp):
 			h.text(x,y+50,info,14,h.gold if extra>0 else TEAL,h.bold,false,489)
 		elif ar.reward_sources.has(id):h.text(x,y+50,ar.reward_hint(id),14,TEAL,h.body,false,490)
 		var cost=a.practice_cost(d.job)
-		h.btn(x,y+76,245,52,"Herstellen","i:ars:craft",1,18)
-		h.btn(x+252,y+76,242,52,"Meisterstufe" if level==10 else "Üben   ·   %d Kupfer"%cost if cost else "Kostenlos üben","i:ars:train" if level<10 else "",0,16)
+		if a.work.allowed(d.job):
+			var reason=a.craft_blocked(id)
+			h.btn(x,y+76,245,52,"Herstellen" if reason=="" else reason,"i:ars:craft" if reason=="" else "",1 if reason=="" else 3,16)
+			h.btn(x+252,y+76,242,52,"Meisterstufe" if level==10 else "Üben   ·   %d Kupfer"%cost if cost else "Kostenlos üben","i:ars:train" if level<10 and g.s.coins>=cost else "",0,16)
+		else:h.text(x,y+87,a.work.hint(d.job),17,h.gold,h.bold,false,491)
 	elif not in_bag:
 		var loc="der Itembox" if id in g.s.box else "der Gefährtentasche" if id in g.s.vault else "dem Gildendepot"
 		h.text(x,y+14,"Dieses Stück liegt in "+loc+".",16,h.sub,h.bold,false,487)
@@ -591,33 +596,46 @@ func bench(x,y,id,d,in_bag,hp):
 		var held=a.worn(id)>0
 		var action="Finger wählen" if d.slot=="ring" else "Ablegen" if held else "Anlegen"
 		var status="Zustand %d / 100   ·   Haltbarkeit %d %%"%[hp,g.smith.profile(id).get("hardness",d.hardness)]
+		if d.slot in ["weapon","offhand"]:status=a.hand_hint(id)
 		if hp==0:status="Defekt. Der Stauraum bleibt erhalten." if d.slot in ["pack","pouch"] else "Defekt. Repariere das Stück für seine Boni."
 		h.text(x,y+3,status,16,h.red if hp==0 else h.white,h.bold,false,490)
-		h.btn(x,y+35,240,41,action,"i:ars:wear",1,17)
-		h.btn(x+248,y+35,246,41,"Reparieren   ·   %d Kupfer"%cost if hp<100 else "Intakt","i:ars:repair" if hp<100 else "",0,16)
+		if a.offhand_blocked(id):w.hand_button(x,y+35,240,41,id)
+		else:h.btn(x,y+35,240,41,action,"i:ars:wear",1,17)
+		if hp<100 and not a.work.allowed(d.job):a.work.button(h,x+248,y+35,246,41,d.job)
+		else:h.btn(x+248,y+35,246,41,"Reparieren   ·   %d Kupfer"%cost if hp<100 else "Intakt","i:ars:repair" if hp<100 and g.s.coins>=cost else "",0,16)
 		h.btn(x,y+84,494,44,"Zur Figur" if d.slot=="ring" else "Im Atelier bearbeiten","i:tab:0" if d.slot=="ring" else "i:ars:fit",3,16)
 
 func rune_panel(x,y,id,in_bag):
 	var active=ar.runes(id)
+	if not a.work.allowed(4):
+		var names=[]
+		for r in active:names.append(ar.RUNE_NAMES[r])
+		h.text(x,y+9,"Runen   ·   "+(" / ".join(names) if not names.is_empty() else "Keine eingesetzt"),17,h.white,h.bold,false,485)
+		a.work.button(h,x,y+51,490,53,4)
+		return
 	h.text(x,y,"Einsetzen für 8 Kupfer   ·   Erneut wählen zum Entfernen" if in_bag else "Nimm das Stück ins Gepäck, um Runen einzusetzen.",15,h.sub,h.bold,false,493)
 	for j in ar.RUNE_NAMES.size():
 		var xx=x+(j%3)*167
 		var yy=y+27+(j/3)*53
 		var on=j in active
-		var over=in_bag and h.keyrect(xx,yy,160,47,"i:ars:rune:"+str(j))
+		var over=in_bag and (on or (active.size()<ar.get_item(id).sockets and g.s.coins>=8)) and h.keyrect(xx,yy,160,47,"i:ars:rune:"+str(j))
 		h.box(xx,yy,160,47,h.tint if over else BUTTON if on else NIGHT,TEAL if on else RIM,8,2 if on else 1)
 		h.text(xx+80,yy+3,ar.RUNE_NAMES[j],15,Color(ar.RUNE_COLOR[j]),h.bold,true,134)
 		h.text(xx+80,yy+24,ar.RUNE_BONUS[j],14,h.sub,h.body,true,147)
 		if on:h.gem(xx+13,yy+14,6,TEAL)
 
 func magic_panel(x,y,id,in_bag):
+	if not a.work.allowed(4):
+		h.text(x,y+9,"Verzaubern   ·   %d Kupfer + 1 Erz"%a.enchant_price(),17,h.white,h.bold,false,485)
+		a.work.button(h,x,y+51,490,53,4)
+		return
 	var active=g.s.enchanted.get(id,-1)
 	h.text(x,y,"Verzaubern   ·   %d Kupfer + 1 Erz"%a.enchant_price() if in_bag else "Nimm das Stück zum Verzaubern ins Gepäck.",16,h.white,h.bold,false,493)
 	h.text(x,y+29,"Eine neue Magie ersetzt die alte. Runen bleiben erhalten.",15,h.sub,h.body,false,493)
 	for j in 3:
 		var xx=x+j*167
 		var on=j==active
-		var over=in_bag and not on and h.keyrect(xx,y+62,160,65,"i:ars:enchant:"+str(j))
+		var over=in_bag and not on and g.s.coins>=a.enchant_price() and a.ore_total()>0 and h.keyrect(xx,y+62,160,65,"i:ars:enchant:"+str(j))
 		var tone=[Color("ffa77e"),h.cyan,h.green][j]
 		h.box(xx,y+62,160,65,h.tint if over else BUTTON if on else NIGHT,tone if on else RIM,8,2 if on else 1)
 		h.text(xx+80,y+70,SIGILS[j],17,tone,h.bold,true)
@@ -652,6 +670,16 @@ func preview(id):
 	if not is_instance_valid(h.preview):h.show_doll()
 	var cfg=a.config()
 	if not cfg.has("arsenal"):cfg.arsenal={}
+	# Preview the same legal pair as an equipment switch. A shield preview
+	# uses the travel sword if the real main hand cannot carry it.
+	var clear_slot=""
+	if d.slot=="weapon" and not a.fits_offhand(id,g.s.worn.get("offhand",-1)):clear_slot="offhand"
+	if a.offhand_blocked(id):clear_slot="weapon"
+	if clear_slot!="":
+		cfg.arsenal.erase(clear_slot)
+		cfg[clear_slot]=0
+		cfg.dyes.erase(clear_slot)
+		cfg.glow.erase(clear_slot)
 	d.wear=stage
 	var list=ar.runes(id)
 	d.rune_color=ar.RUNE_COLOR[list[0]] if list and stage<3 else ""

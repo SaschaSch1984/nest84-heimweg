@@ -5,7 +5,7 @@ const BOOK=preload("res://bestiary/catalog.gd")
 const KEY="mondhain.winterzahn"
 const BLADE="user/"+KEY
 const SOURCE="user://heimweg_089_1.sav"
-const TARGET="user://heimweg_0810_1.sav"
+const TARGET="user://heimweg_0813_1.sav"
 const REFERENCE="user://after-forge.bin"
 var stage=""
 var g
@@ -71,6 +71,7 @@ func exercise():
 		if not ck(not original.is_empty() and original.coins==10000,"source preserved"):return
 		common(original,blade)
 		ck(s.forge810.v==1 and s.wildlife810.v==1,"v1 blocks initialized")
+		if "work" in g.inv:g.a=g.npcs[g.inv.work.OUTSIDE[0]].p
 		var f=g.smith.forge
 		if migrate:
 			ck(before==original and s.coins==original.coins and s.forge810.instances.is_empty(),"first migration")
@@ -111,7 +112,7 @@ func run():
 		quit(3)
 		return
 	stage=args[0]
-	var version="0.8.9" if stage=="legacy" else "0.8.10"
+	var version="0.8.9" if stage=="legacy" else "0.8.14"
 	if ProjectSettings.get_setting("application/config/version")!=version:
 		quit(3)
 		return

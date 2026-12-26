@@ -235,6 +235,7 @@ func runes(id):
 	return a.g.s.hw_runes.get(get_item(id).key,[]) if id>=start and id<start+rows.size() else []
 
 func inscribe(id,index):
+	if not a.work.allowed(4):return a.work.hint(4)
 	var d=get_item(id)
 	if d.is_empty() or index<0 or index>=RUNE_NAMES.size():return "Unbekannte Rune."
 	if a.qty(id)==0:return "Nimm das Stück zuerst ins Gepäck."

@@ -509,3 +509,17 @@ func returning(base:String,biome:String,period:int)->Array:
 			candidates.append(a.entity_id)
 	candidates.sort()
 	return candidates
+
+# Only surviving, confirmed opponents can be remembered through this path.
+# This is not a player death or a loot event. The existing stable identity,
+# record codec and same-species return rules remain the sole authority.
+func remember_escape813(event:Dictionary)->Dictionary:
+	if not _approved(event):return {}
+	var a=_current(event)
+	if a.is_empty() or a.tamed or a.rival or a.trust>0 or a.story!="" or a.outcome!="":return {}
+	if a.hp_ratio<=0 or a.hp_ratio>.35 or not a.scar or a.hit_log.is_empty():return {}
+	a.rival=true
+	a.rival_rank=1
+	a.rival_until=_period+1
+	a.name=T.rival_name(a)
+	return describe(a.entity_id)

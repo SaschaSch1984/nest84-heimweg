@@ -34,6 +34,8 @@ var journal=-1
 var note=""
 var ui=UI.new()
 var builder=Build.new()
+var council=preload("res://municipal812.gd").new()
+var meeting=false
 var scene
 var elapsed=0.
 var roots={}
@@ -56,6 +58,8 @@ func init_save():
 	d.focus=clampi(d.focus,-1,5)
 	d.stock=clampi(d.stock,0,99)
 	d.history=d.history.filter(func(v):return v is String).slice(0,40)
+	d.council812=council.read(raw.get("council812") if raw is Dictionary else null,g.s.day)
+	meeting=false
 	g.s.city_life=d
 	selected=0
 	note=""
@@ -186,6 +190,7 @@ func new_day(day,workers,supplies):
 		if d.sites[i]>=92:break
 		d.stock-=1
 		d.sites[i]=mini(100,d.sites[i]+5+int(d.focus==i and j==0))
+	council.dawn(self,day)
 	_settle(old)
 func after_build():
 	if g.room!="" or g.landscape.has_meta(&"civic_sites"):return
@@ -224,6 +229,7 @@ func _refresh():
 		roots[i]=base
 		rendered[i]=stage
 		g.npcs["city"+str(i)].title=NAMES[i]+" · "+PHASE[stage]
+	builder.civic(roots,d.council812,d.last)
 	dirty=false
 	builder.light(g,roots)
 func tick(dt):
@@ -238,6 +244,7 @@ func interact(k):
 	var i=int(k.substr(4))
 	if i not in range(6):return false
 	selected=i
+	meeting=false
 	journal=-1
 	note=""
 	g.worldbook.open("city")
@@ -268,13 +275,20 @@ func act(id):
 	note=""
 	var i=selected
 	match key:
+		"council":
+			meeting=not meeting if g.menu=="worldbook" else true
+			journal=-1
+			g.worldbook.open("city")
+			return
 		"journal":
+			meeting=false
 			journal=0 if journal<0 else -1
 			return
 		"older","newer":
 			journal=clampi(journal+(1 if key=="older" else -1),0,(d.history.size()-1)/10)
 			return
 		"select":
+			meeting=false
 			if p.size()>=2 and int(p[1]) in range(6):selected=int(p[1])
 			journal=-1
 			return

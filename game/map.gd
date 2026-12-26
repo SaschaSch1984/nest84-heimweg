@@ -379,7 +379,8 @@ func draw():
 		h.text(x,p.y+276,"Höhe  %d m     ·     Ost  %d     ·     Süd  %d" % [roundi(g.landscape.height_at(g.a)),roundi(g.a.x),roundi(g.a.y)],18,h.muted,h.body,false,545)
 	if sheet!=3:
 		for i in TABS.size():
-			h.btn(x+112*i,p.y,108,43,["Welt","Tal","Stadt","Rosenhof","Leben"][i],"cart:sheet:"+str(TABS[i]),1 if TABS[i]==sheet else 0,17)
+			h.btn(x+93*i,p.y,89,43,["Umland","Tal","Stadt","Rosenhof","Leben"][i],"cart:sheet:"+str(TABS[i]),1 if TABS[i]==sheet else 0,16)
+		h.btn(x+465,p.y,92,43,"Atlas","realms:map",3,16)
 	else:
 		h.btn(x,p.y,256,43,"Zur Oberfläche" if g.dungeon() else "Nach draußen","cart:out",3,18)
 	if sheet==4 and places.size()>10:

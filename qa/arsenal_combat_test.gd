@@ -112,7 +112,7 @@ func all_weapons():
 	print("ATTACKS ",count)
 
 func run():
-	if not OS.get_environment("XDG_DATA_HOME").begins_with("/tmp/") or FileAccess.file_exists("user://heimweg_0810_1.sav") or FileAccess.file_exists("user://heimweg_08_1.sav"):
+	if not OS.get_environment("XDG_DATA_HOME").begins_with("/tmp/") or FileAccess.file_exists("user://heimweg_0813_1.sav") or FileAccess.file_exists("user://heimweg_08_1.sav"):
 		printerr("Bitte leeres Testprofil in /tmp verwenden.")
 		quit(2)
 		return

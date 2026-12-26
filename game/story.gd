@@ -48,6 +48,8 @@ func dialog(person,line,acts=[],small="Aurecanto"):
 	who=person
 	words=line
 	options=acts.duplicate()
+	if person=="Mira West" and g.realms.at_desk() and g.realms.d.unread>0 and small.begins_with("Abenteurergilde"):
+		options.insert(maxi(0,options.size()-1),[g.realms.post_label(),"realms:collect"])
 	if options.size()==0:options.append(["Weiter","close"])
 	tag=small
 	g.show_screen("dialog")
@@ -169,6 +171,9 @@ func talk(k):
 			dialog("Herr Oskar","Der Lich streckt eine Hand nach deinem Mantel aus. Dann hält er dir eine hölzerne Garderobenmarke hin. Theo setzt sich schweigend neben ihn. Einen Augenblick lang scheinen die beiden sich ausgezeichnet zu verstehen.",[["Mich verbeugen","bow"],["Weiter","close"]],"Schwarze Rosen   /   Garderobe")
 
 func shop(extra=""):
+	if g.room!="" or not g.inv.work.allowed(6):
+		g.toast(g.inv.work.hint(6))
+		return
 	var s=g.s
 	var price=45+35*s.power
 	var acts=[["Heiltrank · %s"%Coins.short(Coins.POTION),"buy"]]
@@ -205,7 +210,7 @@ func turn_in(i):
 	dialog("Auftrag abgeschlossen","„%s“ bringt dir %s, %d Erfahrung und einen Lernpunkt.%s Aktueller Rang %s."%[JOBS[i][0],Coins.full(JOBS[i][3]),JOBS[i][4],bonus,g.RANKS[s.rank]],[["Weitere Aufträge","jobs"],["Mit Mira sprechen","mira"],["Weiter","close"]],"Gilde   /   %d von 8 Aufträgen"%s.done.size())
 
 func act(id):
-	if id.get_slice(":",0) in ["life86","world86","routes86","loot86","saga","moped","legion","domain","worldbook","city","hound","change"]:
+	if id.get_slice(":",0) in ["press813","realms","life86","world86","routes86","loot86","saga","moped","legion","domain","worldbook","city","hound","change"]:
 		g.hud.action(id)
 		return
 	if id.begins_with("acad:"):
@@ -240,10 +245,11 @@ func act(id):
 		g.walk_to(id.get_slice(":",1))
 		return
 	match id:
-		"help","jobs","skills","people","pack","chronicle","lives":g.hud.action(id)
+		"help","jobs","skills","people","pack","chronicle","lives","codex":g.hud.action(id)
 		"mira":talk("mira")
 		"shop":shop()
 		"buy","blade":
+			if g.room!="" or not g.inv.work.allowed(6) or id=="blade" and s.power>=5:return
 			var price=12 if id=="buy" else 45+35*s.power
 			if price>s.coins:shop("Dir fehlen %s. "%Coins.full(price-s.coins))
 			else:

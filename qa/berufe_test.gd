@@ -40,6 +40,7 @@ func run():
 		h.action("job:choose:"+str(j))
 		h.action("job:focus:0")
 		ck(b.active(j)==-1 and b.selected==j,"unlock required "+str(j))
+		g.a=g.npcs[g.inv.work.OUTSIDE[j]].p
 		h.action("job:learn")
 		ck(b.active(j)==0 and b.level(j)==1 and s.coins==purse,"first lesson "+str(j))
 		h.action("job:focus:1")
@@ -58,16 +59,21 @@ func run():
 	a.study()
 	a.train(4)
 	ck(s.box_lv==1 and s.box_xp==6,"itembox training")
+	g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(meal)]].p
 	a.craft(meal)
 	ck(a.have(meal)==1 and s.coins==2996 and b.level(5)==2,"recipe progression")
 	s.hp=1
 	a.use_food(meal)
 	ck(s.hp==1+roundi(a.ITEMS[meal][2]*1.5),"food bonus")
+	g.a=g.npcs[g.inv.work.OUTSIDE[4]].p
 	a.modify(0,"enchant",1)
+	g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(0)]].p
 	a.modify(0,"improve")
+	g.a=g.npcs[g.inv.work.OUTSIDE[1]].p
 	a.modify(s.worn.shirt,"dye",2)
 	ck(s.trade==[2,2,1,1,2,2] and not b.pair_bonus(0),"atelier progression")
 	for j in 6:
+		g.a=g.npcs[g.inv.work.OUTSIDE[j]].p
 		for step in range(b.level(j),3):a.practice(j)
 		ck(b.level(j)==3,"level "+str(j))
 		b.select(j,2)
@@ -77,11 +83,15 @@ func run():
 	b.select(0,1)
 	s.tough[0]=50
 	var coins=s.coins
+	g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(0)]].p
 	a.modify(0,"repair")
 	ck(s.coins==coins-5 and s.tough[0]==100 and is_equal_approx(a.defense(),dmg-.05),"defense and repairs")
 	b.select(1,1)
 	ck(g.maxhp()==maxlife+18,"padding")
 	b.select(3,1)
+	# The warrior starts with a buckler equipped and only eight free stacks.
+	if a.carried()<=8:a.award(a.find("head",1))
+	ck(a.carried()>8,"load fixture")
 	var loaded=a.speed()
 	b.select(3,0)
 	ck(loaded>a.speed(),"load")
@@ -99,16 +109,20 @@ func run():
 	b.select(2,1)
 	ck(b.bonuses().attack==6+4,"finger cap")
 	for j in 6:
+		g.a=g.npcs[g.inv.work.OUTSIDE[j]].p
 		for i in 7:a.practice(j)
 		ck(b.level(j)==10 and b.master(j),"mastery "+str(j))
 		coins=s.coins
+		g.a=g.npcs[g.inv.work.OUTSIDE[j]].p
 		a.practice(j)
 		ck(coins==s.coins,"paid practice limit "+str(j))
 		b.select(j,2)
 		ck(b.is_on(j,2),"third unlocked "+str(j))
 	coins=s.coins
+	g.a=g.npcs[g.inv.work.OUTSIDE[1]].p
 	a.modify(s.worn.boots,"dye",1)
 	ck(s.coins==coins and b.bonuses().magic==4+5,"color and goldsmith master")
+	g.a=g.npcs[g.inv.work.OUTSIDE[4]].p
 	a.modify(s.worn.boots,"enchant",2)
 	ck(s.coins==coins-15 and b.bonuses().attack==1+4+4,"enchant discount and combat runes")
 	ck(b.bonuses().life==40+10,"ring life and master alchemy")
@@ -120,6 +134,7 @@ func run():
 	a.train(a.xp_need())
 	ck(g.maxmp()==oldmp+1 and a.total.magic==oldmagic+7,"box threshold refresh")
 	coins=s.coins
+	g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(meal)]].p
 	a.craft(meal)
 	ck(a.have(meal)==2 and s.coins==coins-4,"double food")
 	a.wear("boots",100)

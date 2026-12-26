@@ -80,6 +80,7 @@ func populate_world():
 	hostility()
 	g.quest.update()
 	g.academy.populate_world()
+	g.inv.work.spawn()
 func hostility():
 	g.npcs.asgard.ob.visible=g.s.rose>=0
 	# The private guard musters outside the city for a feud. Leave the courtyard peaceful.
@@ -110,6 +111,7 @@ func populate_room():
 		var k="mira" if key=="clerk" else key
 		var model=k if k in ["mira","innkeeper","smith"] or k in HOUSE else ""
 		g.new_npc(k,g.indoor.points[key],model)
+	if r=="schmiede":g.inv.work.spawn()
 	if not g.dungeon():return
 	var n=floor_no()
 	var types=[["goblin","skeleton"],["wolf","skeleton"],["skeleton","wraith"],["wraith","skeleton"],["wraith","wraith"],["skeleton","wolf"],["wraith","wolf"],["skeleton","wraith"],["wraith","wraith"],["wraith","skeleton"]][n-1]
@@ -148,6 +150,7 @@ func house_door():
 		say("Der Schlüssel zum Stadthaus","Die Gilde hat für dich gebürgt. Für %s bekommst du den Schlüssel, ein Bett und Zugang zum Gildendepot. Danach bleiben dir %s."%[Coins.full(HOUSE_PRICE),Coins.full(s.coins-HOUSE_PRICE)],[["Für %s kaufen"%Coins.full(HOUSE_PRICE),"a:buy_house"],["Später","close"]])
 
 func interact(k):
+	if g.inv.work.interact(k):return true
 	if g.academy.interact(k):return true
 	var s=g.s
 	if not s.theo_found and (k in HOUSE or k in ["rosen","lina","rift","phone"]):
@@ -195,12 +198,6 @@ func interact(k):
 		"innkeeper","bed","bunk":
 			var price=6 if g.room=="taverne" else 0
 			say("Eine ruhige Nacht","Schlaf füllt Leben und Mana auf. Die Welt wacht in acht Stunden wieder auf. "+("Ein Zimmer kostet sechs Kupfer." if price else ("Theo hat es sich schon bequem gemacht." if s.theo_found else "Du kannst hier kostenlos übernachten.")),[["Übernachten","a:sleep"],["Weiter","close"]])
-		"smith","rack","anvil":
-			var acts=[]
-			if 2 not in s.bag_items:acts.append(["Spieß · 3 Erz","a:forge2"])
-			if 7 not in s.bag_items:acts.append(["Wams · 2 Erz","a:forge7"])
-			acts.append_array([["Werkstatt","i:tab:4"],["Zurück","close"]])
-			say("Meisterin Silja","„Ich schlag dir was aus dem Erz, das du mitbringst. Gute Arbeit braucht ihre Zeit.“ Im Beutel sind %d Erzstücke."%s.metal,acts)
 		"board":g.show_screen("jobs")
 		"maptable":g.hud.action("map")
 		"hearth","kitchen","stove":

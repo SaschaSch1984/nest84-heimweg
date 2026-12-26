@@ -1,4 +1,4 @@
-# Heimweg 0.8.9 · Pakete für Aurecanto
+# Heimweg 0.8.14 · Pakete für Aurecanto
 
 ## Erst spielen, dann umbauen
 
@@ -16,9 +16,9 @@ Bei einem schreibgeschützten Installationsordner kannst du `Pakete` auch im Ben
 
 ## Wann ein Drache kommt
 
-In der Wildnis unterteilt das Spiel das Gelände in Felder mit 46 m Kantenlänge. Alle sechs Spielstunden beginnt eine neue Wache. Pro Feld bestimmt das Spiel einen möglichen Ort, rund 72 % werden vor den weiteren Platzprüfungen berücksichtigt. Plätze in der Stadt, im Rosenfeld, direkt bei Bewohnern oder auf unpassierbarem Gelände scheiden aus. Neue Gruppen erscheinen beim Erkunden in einem Umkreis von 18 bis 78 m.
+In der Wildnis unterteilt das Spiel das Gelände in Felder mit 46 m Kantenlänge. Alle sechs Spielstunden beginnt eine neue Wache. Pro Feld bestimmt das Spiel einen möglichen Ort, rund 72 % werden vor den weiteren Platzprüfungen berücksichtigt. Plätze in der Stadt, im Rosenfeld, direkt bei Bewohnern oder auf unpassierbarem Gelände scheiden aus. Die Begegnungspunkte werden beim Erkunden in einem Umkreis von 18 bis 78 m geprüft. Mitglieder eines Rudels können ein paar Meter näher stehen.
 
-Pro geeignetem Begegnungsort gibt es einen eigenen Wurf je Familie. **100 % Schleime** ergibt einen Schleim aus den verfügbaren Varianten. Ein zusätzlicher Drache ist möglich. Der Drachenwurf gilt für die ganze Familie und umfasst auch die beiden Drachen des Bestiariums. Die 100 % garantieren keine bestimmte Schleimart. Im Anfängerwald entspricht der Drachenwurf einer Chance von 1 zu 1.000.000. Eine Million Versuche garantieren keinen Treffer.
+Pro geeignetem Begegnungsort gibt es einen eigenen Wurf je Familie. **100 % Schleime** ergibt einen Treffer für die Schleimfamilie. Anschließend wird die Art ausgewählt. Ein zusätzlicher Drache ist möglich. Der Drachenwurf gilt für die ganze Familie und umfasst auch die beiden Drachen des Bestiariums. Die 100 % garantieren keine bestimmte Schleimart. Im Anfängerwald entspricht der Drachenwurf einer Chance von 1 zu 1.000.000. Eine Million Versuche garantieren keinen Treffer.
 
 | Gebiet | Schlüssel | Schleime | Drachen |
 | --- | --- | ---: | ---: |
@@ -37,6 +37,14 @@ Der Anfängerwald umfasst für Familienwürfe das ungeschützte Umland im Radius
 Weitere Gegner kommen aus der gebietsabhängigen Auswahl nach Stufe und Rang. Der Schwellenwert für die Stufe steigt von 2 auf 4, 6 und 10 bei 202, 390 und 560 m. Gegner mit einer eigenen `chance` erhalten stattdessen ihren eigenen Wurf im passenden Lebensraum. Einträge mit `family` gleich `dragon` oder `slime` verwenden ausschließlich die Familienregel. Wer selbst Drachen entwirft, setzt ausdrücklich `"family": "dragon"`.
 
 Die Ergebnisse hängen vom Spielstand, Ort und der Wache ab. Ein Neuladen erzeugt keinen weiteren Versuch. Feste Questgruppen, Dungeons und der freiwillige Testkampf über F12 sind getrennt. Es sind höchstens 24 dynamische Wildnisgegner gleichzeitig aktiv. Bei vielen gleichzeitigen Erfolgen zählt der verfügbare Platz. Drachen und Schleime werden zuerst platziert, dann seltene Zusatzeinträge und schließlich die normale Auswahl.
+
+## Rudel und Einzelgänger
+
+Ab 0.8.11 gilt für einheimische Arten eine eigene Gruppenstärke. Mittlere Größen sind häufiger. Normale Schleime und Wölfe ziehen mit 1–5 Tieren durch die Welt, Goblins bilden Trupps von 2–6 und Orks Rotten von 2–4. Elite-Goblins und Elite-Orks erscheinen mit 1–3 Mitgliedern. Gelände und freie Plätze können eine Gruppe verkleinern. Drachen, Bosse und Paketgegner erhalten keine zusätzlichen Exemplare durch diese Regel.
+
+Verschiedene Gruppen können dasselbe Gelände nutzen. Orks nehmen keine Fremden in ihr Lager auf. Goblins teilen ihr Lager mit Schleimen in 14 % der passenden Fälle, wenn der Platz reicht. Sonst suchen die Gruppen getrennte Stellen mit Abstand. Wer einen Wächter trifft, kann seine Nachbarn derselben Art im Lager alarmieren.
+
+Die alten Kennungen der ersten Mitglieder bleiben gültig. Weitere Mitglieder haben je einen eigenen Platz mit eigener Nahrung, Gesundheit und Erledigt-Markierung pro Wache. Die JSON-Dateien verwenden weiterhin `heimweg.pack/1`.
 
 ## Beispiel für eine eigene Regel
 

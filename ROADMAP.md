@@ -1,4 +1,16 @@
-# Heimweg development roadmap
+# Heimweg · Entwicklung
+
+## Alpha 0.8.14
+
+- [x] Add an in-game guide, local workstations and guild collection.
+- [x] Add story intervals and importable JSON language packs.
+- [ ] Extend the English glossary to remaining dialogues, descriptions and late quests.
+- [ ] Review long labels and additional writing systems with translators.
+- [ ] Playtest the pacing of overlapping long-term stories.
+
+## Alpha 0.8.11 through 0.8.13
+
+- [x] Introduce the world atlas, city events, dynamic packs, class weapons, rivals and character animations.
 
 ## Alpha 0.8.9
 

@@ -8,7 +8,7 @@ var people=preload("res://citizens.gd").new()
 var arch=preload("res://memoryroad.gd").new()
 var craft=preload("res://assembly.gd").new()
 const TAB=["home","folk","city","change","hound","breach","origin","guild","research","army","log","view","post","routes","atlas","laws"]
-const CAP=["Stadtleben","Menschen","Bauviertel","Tiefenwandel","Theos Wege","Weltenbruch","Vorleben","Eigene Gilde","Zauberlabor","Totenwerk","Stadtchronik","Bild & Sicht","Gildenpost","Reisen","Weltatlas","Siegelrecht"]
+const CAP=["Stadtleben","Menschen","Bauviertel","Tiefenwandel","Theos Wege","Weltenbruch","Vorleben","Eigene Gilde","Zauberlabor","Totenwerk","Stadtchronik","Bild & Sicht","Paketdienst","Reisen","Weltatlas","Siegelrecht"]
 const HUES=["f6cb82","ffb696","a7d988","91d7fb","ffc687","c1a8ff","70d9da","ff9584","bbb7fc","92d8c6","f0d7b4","9cd8f7","c7e38e","f0b879","89d7dd","d4acf7"]
 const EDGE=Color("314e5b")
 const BASE=Color("0d202f")
@@ -189,7 +189,7 @@ func hud(h):
 	var compact=g.s.compact and not h.touch
 	var x=190 if compact else 209
 	var y=143 if compact else 202
-	h.btn(x,y,107 if compact else 144,34 if compact else 37,"Welt   F1","worldbook:home",3,14 if compact else 15)
+	if not compact:h.btn(x,y,144,37,"Welt   F1","worldbook:home",3,15)
 	if not compact or g.room!="":return
 	if g.track.begins_with("citizen") and g.track in g.npcs:
 		var i=people.idx(g.track)
@@ -300,7 +300,7 @@ func home(h,x,y):
 		h.btn(x+325*j,y+330,316,52,["Stadt verändern","Zum Weltenbruch","Höhlen erkunden"][j],"worldbook:"+["city","breach","change"][j],1 if j==0 else 0,17)
 	if ask==0:
 		h.text(x,y+404,"Zeit verstreichen lassen",22,h.white,h.serif)
-		h.text(x+302,y+411,"Die Stadt, Ernten und Zusagen entwickeln sich weiter.",15,h.sub)
+		h.text(x+302,y+411,"Die Stadt wächst weiter. Brieffristen brauchen aktive Spielzeit.",15,h.sub)
 		for j in 5:
 			h.btn(x+195*j,y+452,186,52,["6 Stunden","1 Tag","7 Tage","30 Tage","1 Jahr"][j],"worldbook:wait:"+str([0,1,7,30,365][j]),3,17)
 	else:

@@ -104,7 +104,7 @@ func draw(h):
 	var x:float=p.x
 	var y:float=p.y
 	var amount:=Coins.digits(balance)+" Kupfer"
-	var width:=minf(367,h.bold.get_string_size(amount,HORIZONTAL_ALIGNMENT_LEFT,-1,21).x)
+	var width:=minf(367,h.bold.get_string_size(h.local814(amount),HORIZONTAL_ALIGNMENT_LEFT,-1,21).x)
 	h.text(x+916-width,y-91,"Gesamtwert",17,h.sub,h.body,true)
 	h.text(x+974-width*.5,y-95,amount,21,h.gold,h.bold,true,367)
 	for i in 3:

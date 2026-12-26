@@ -52,13 +52,16 @@ func choose(id:String)->bool:
 func collect_reward(id:int)->bool:
 	var inventory=g.inv
 	if inventory.have(id)!=1:return fail("Missing unique chronicle reward "+str(id))
-	if id in g.s.bag_items:return true
+	var bag=id in g.s.bag_items
+	var needed=int(not bag)+int(inventory.hand_count(id)==2 and g.s.worn.has("offhand"))
+	var limit=inventory.capacity()-needed
+	if bag and inventory.carried()<=limit:return true
 	var where="chest_items" if g.s.chest_items.get(id,0)>0 else "box"
-	if g.s[where].get(id,0)!=1:return fail("No reward in depot or itembox")
+	if not bag and g.s[where].get(id,0)!=1:return fail("No reward in depot or itembox")
 	if not visit("gilde") or g.room!="gilde":return fail("Cannot reach guild depot")
 	if not visit("depot") or g.menu!="loot86" or g.loot86.depot!="chest_items":
 		return fail("Guild storage unavailable")
-	if inventory.carried()>=inventory.capacity():
+	if inventory.carried()>limit:
 		for other in g.s.bag_items.duplicate():
 			if other in [0,1,2,3,4,5,6,7,8,9,10] or inventory.freeqty(other)<1:continue
 			var owned=inventory.have(other)
@@ -67,9 +70,10 @@ func collect_reward(id:int)->bool:
 			g.hud.action("loot86:in:%d:1"%other)
 			if inventory.have(other)!=owned or g.s.chest_items.get(other,0)!=stored+moved:
 				return fail("Depot swap lost a stack")
-			if inventory.carried()<inventory.capacity():break
-	if inventory.carried()>=inventory.capacity():return fail("No free bag slot after swap")
-	if where=="chest_items":g.hud.action("loot86:out:"+str(id))
+			if inventory.carried()<=limit:break
+	if inventory.carried()>limit:return fail("No free bag slot after swap")
+	if bag:pass
+	elif where=="chest_items":g.hud.action("loot86:out:"+str(id))
 	else:
 		g.closet.open(3,"box")
 		inventory.transfer(id,where,false)

@@ -172,8 +172,7 @@ func overview(x,y):
 	h.line(x,y+473,1156)
 	if newgame:
 		h.btn(x,y+488,189,49,"Zum Spiegel","back",3,17)
-		h.text(x+215,y+489,"Nach der Ankunft",16,h.gold,h.bold)
-		h.text(x+215,y+513,"Mit X eine zweite Klasse wählen. F6 öffnet dein Grimoire.",16,h.sub,h.body,false,560)
+		preload("res://starters812.gd").preview(h,pick,x+205,y+488)
 		h.btn(q,y+488,408,49,"Als "+row[0]+" beginnen","begin:"+str(pick),1,19)
 	else:
 		var main=r.slot(0)==pick
@@ -276,7 +275,7 @@ func constellation(x,y):
 			h.draw_circle(bead,9,trail,true,-1,true)
 			h.text(bead.x,bead.y-7,route_index+1,12,h.ink,h.bold,true)
 		var label=node_label(i)
-		var width=clampf(h.bold.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,14).x+14,60,142)
+		var width=clampf(h.bold.get_string_size(h.local814(label),HORIZONTAL_ALIGNMENT_LEFT,-1,14).x+14,60,142)
 		h.box(p.x-width*.5,p.y+18,width,21,Color("0c202c"),Color.TRANSPARENT,4)
 		h.text(p.x,p.y+19,label,14,h.white if n==i or hover else col,h.bold,true,width-6)
 	var right=x+853

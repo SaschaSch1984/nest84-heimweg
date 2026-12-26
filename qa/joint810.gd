@@ -38,7 +38,8 @@ func fatal(u):
 	print("Incoming fatal hit, day ",g.s.day," hp ",g.s.hp," / ",g.maxhp()," rescue stamp ",g.s.forge810.get("phoenix_day"))
 
 func exercise():
-	await g.begin(1)
+	# Krieger hat den Nahkampfstart, der Beschwörer startet mit einem Grimoire.
+	await g.begin(0)
 	g.set_process(false)
 	g.optsound=false
 	g.show_screen("")
@@ -114,6 +115,7 @@ func exercise():
 	if not ck(smith.refresh().ok and not g.inv.have(sword),"fresh order"):return
 	var plan=f.plan_craft({"key":SWORD,"parts":{"pommel":"quartz"},"name":"Windklang","mark":"N84"})
 	if not ck(plan.ok,"quartz recipe "+str(plan.errors)):return
+	g.a=g.npcs[g.inv.work.OUTSIDE[0]].p
 	if not ck(smith.transact(plan).ok,"commit"):return
 	var iid=f.instance_for(SWORD)
 	var paid=9999-plan.costs.coins

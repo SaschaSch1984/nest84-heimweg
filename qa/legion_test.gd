@@ -67,15 +67,22 @@ func _pack():
 	ck(r.anniversary==day+365,"mail")
 	g.s.day+=365
 	l.act("legion:chapter")
+	ck(r.saga==0,"calendar alone cannot force the first letter")
+	g.playtime+=g.clockwork.STORY_SECOND
+	l.act("legion:chapter")
 	ck(r.saga==1 and r.letter==1,"natural year")
 	l.kill(t)
 	l.act("legion:chapter")
 	l.act("legion:chapter")
-	ck(r.saga==1,"confirm skip")
+	ck(r.saga==1,"no confirm skip")
+	g.playtime+=g.clockwork.STORY_SECOND
 	l.act("legion:chapter")
 	ck(r.saga==2 and r.letter==2 and g.s.day==day+365,"letter")
 	for i in 3:l.kill({"id":"wraith","p":g.a})
 	for i in 3:l.act("legion:chapter")
+	ck(r.saga==2 and not l.evolve_ready(r,6),"repeated clicks cannot unlock evolution")
+	g.playtime+=g.clockwork.STORY_SECOND
+	l.act("legion:chapter")
 	ck(r.saga==3 and l.evolve_ready(r,6),"celestial")
 	g.codex.grant(720)
 	g.codex.grant(525)

@@ -36,6 +36,7 @@ func prepare():
 	g.inv.equip(1576)
 	g.inv.equip(1577)
 	g.inv.ring(1584,3)
+	if "work" in g.inv:g.a=g.npcs[g.inv.work.OUTSIDE[4]].p
 	ar.inscribe(1576,2)
 	ar.spoil(1576,25)
 	g.s.treasures86["probe89"]=[[1583,1]]
@@ -77,7 +78,7 @@ func run():
 	var original=PackedByteArray()
 	if g.slots_empty():
 		await prepare()
-	elif real and version!="0.8.8" and FileAccess.file_exists(old_path) and not FileAccess.file_exists("user://heimweg_0810_1.sav"):
+	elif real and version!="0.8.8" and FileAccess.file_exists(old_path) and not FileAccess.file_exists("user://heimweg_0813_1.sav"):
 		original=FileAccess.get_file_as_bytes(old_path)
 	else:
 		quit(3)
@@ -90,6 +91,7 @@ func run():
 		var late=ar.lookup[NEW_ITEM]
 		g.inv.award(steel)
 		g.inv.award(late)
+		if "work" in g.inv:g.a=g.npcs[g.inv.work.OUTSIDE[4]].p
 		ar.inscribe(steel,1)
 		ar.spoil(steel,27)
 		var hp=g.s.tough[steel]

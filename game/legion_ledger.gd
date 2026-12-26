@@ -213,12 +213,13 @@ func _steps(r):
 	return (r.saga==0 and r.trust>=40 and r.wins>=3) or r.done==1
 func _advance(r):
 	if r.saga>=3 or not _steps(r):return "Unser nächster Weg liegt noch vor uns."
+	var key="oath"+str(r.id)
 	if r.anniversary==0:
 		r.anniversary=g.s.day+365
-		return "Ein Brief ist unterwegs. Warte im Tal oder spring nur in dieser Geschichte vor."
-	if g.s.day<r.anniversary and confirm!="letter":
-		confirm="letter"
-		return "Zum Überspringen eines Erzähljahres ein zweites Mal bestätigen."
+		g.clockwork.start_chapter(key)
+		return "Dein Brief reist mit dem Boten. "+g.clockwork.chapter_hint(key)
+	if g.clockwork.seconds_left(key)>0:return g.clockwork.chapter_hint(key)
+	g.clockwork.close_chapter(key)
 	r.saga+=1
 	r.letter=r.saga
 	r.done=0

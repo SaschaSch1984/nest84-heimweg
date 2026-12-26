@@ -8,6 +8,8 @@ const WEST=Rect2(-106,64,126,16)
 const GOALS={"slime":Vector2(-46,104),"wolf":Vector2(-132,-89),"boss":Vector2(0,-115)}
 const FIELD=Rect2(161,-113,52,54)
 const EDGE=46.
+const Groups=preload("res://groups811.gd")
+var pending=[]
 var seen={}
 var step=0.
 var last=Vector2.INF
@@ -20,6 +22,7 @@ func init_save():
 	for field in ["wild_meals","cave_meals"]:
 		if not g.s[field] is Dictionary:g.s[field]={}
 func clear():
+	pending.clear()
 	seen.clear()
 	step=0.
 	last=Vector2.INF
@@ -60,11 +63,17 @@ func tick(dt):
 	step-=dt
 	if step<=0.:
 		step=.6
-		if last.distance_squared_to(g.a)>121 or watch!=period():scout()
+		if last.distance_squared_to(g.a)>121 or watch!=period():scout(true)
+	if not pending.is_empty():
+		if watch!=period():pending.clear()
+		else:
+			var job=pending.pop_front()
+			var dist=job.at.distance_squared_to(g.a)
+			if dist>=12.*12. and dist<112.*112.:_arrive(job)
 
 func period():return g.s.day*4+int(g.s.hour/6.)
 func down(u):
-	if u.has("pack86") and watch==period():g.s.wild_taken[u.pack86]=true
+	if u.has("pack86") and u.get("period",-1)==period():g.s.wild_taken[u.pack86]=true
 
 ## Independent tickets for families and explicit pack chances. Neither catalog
 ## order nor adding a new species changes a dragon's ticket in an existing cell.
@@ -154,24 +163,146 @@ func encounters(cell,p):
 
 func valid_site(p):
 	if not g.bound.grow(-6).has_point(p) or safe(p) or FIELD.has_point(p) or not g.passable(p):return false
-	return not g.npcs.values().any(func(n):return n.p.distance_squared_to(p)<110)
-func scatter(p,points,n):
-	if n==0:return p
-	for k in range(24):
-		var aim=p+Vector2.from_angle(2.4*(k+n))*(2.9+k*.23)
-		if region(aim)!=region(p) or Beasts.habitat(aim)!=Beasts.habitat(p) or aim.distance_to(g.a)<16:continue
-		if valid_site(aim) and not points.any(func(v):return v.distance_squared_to(aim)<5.):return aim
+	return not g.npcs.values().any(func(n):return not n.get("road811",false) and n.p.distance_squared_to(p)<110)
+# Find an actual camp in the same habitat. Passing predators, dragons and
+# incompatible parties keep a gap. Additional members stay close together.
+func _site(origin,center,points,rng,apart,viewer):
+	var angle=rng.randf()*TAU
+	for i in 20:
+		var r=rng.randf_range(18.,26.) if apart else rng.randf_range(2.6,5.75)
+		var aim=center+Vector2.from_angle(angle+2.4*i)*r
+		if aim.distance_squared_to(viewer)<16.*16. or aim.distance_squared_to(viewer)>75.*75.:continue
+		if region(aim)!=region(origin) or Beasts.habitat(aim)!=Beasts.habitat(origin):continue
+		var gap=16.*16. if apart else 2.4*2.4
+		if points.any(func(v):return v.distance_squared_to(aim)<gap):continue
+		if valid_site(aim):return aim
 	return Vector2.INF
 
-func scout():
+# All heads retain their pre-0.8.11 tokens. Reserve them before the
+# siblings so no ordinary litter can crowd out a rarer ticket in its cell.
+func plans(cell,p,choices,limit,viewer):
+	var points=[]
+	var camps=[]
+	var heads=[]
+	var jobs=[]
+	for pair in choices:
+		if jobs.size()>=limit or points.size()>=CAP:break
+		var token="%d/%d/%s"%[cell.x,cell.y,pair[0]]
+		var key=pair[1]
+		var at=p
+		var camp=token
+		if not camps.is_empty():
+			var shared=false
+			for c in camps:
+				var roll=stream(cell,pair[0]+"/meet/"+c.token).randi_range(0,99)
+				if not c.people.all(func(k):return roll<Groups.acceptance(k,key)):continue
+				at=_site(p,c.at,points,stream(cell,token+"/guest"),false,viewer)
+				if not at.is_finite():continue
+				shared=true
+				camp=c.token
+				c.people.append(key)
+				break
+			if not shared:
+				at=_site(p,p,points,stream(cell,token+"/camp"),true,viewer)
+				if not at.is_finite():continue
+		if camp==token:camps.append({"token":token,"at":at,"people":[key]})
+		points.append(at)
+		var head={"viewer":viewer,"species":key,"token":token,"at":at,"cell":cell,"camp":camp}
+		if token not in g.s.wild_taken:jobs.append(head)
+		# A slain leader does not resurrect or make its siblings disappear.
+		var size=Groups.size_at(key,stream(cell,pair[0]+"/size").randi_range(0,99))
+		if size>1:heads.append([head,size])
+	for seat in range(1,6):
+		for h in heads:
+			if jobs.size()>=limit:return jobs
+			if seat>=h[1]:continue
+			var head=h[0]
+			var token=head.token+"/"+str(seat)
+			var at=_site(p,head.at,points,stream(cell,token+"/seat"),false,viewer)
+			if not at.is_finite():continue
+			points.append(at)
+			if token not in g.s.wild_taken:
+				jobs.append({"viewer":viewer,"species":head.species,"token":token,"at":at,"cell":cell,"camp":head.camp})
+	return jobs
+
+func _arrive(job):
+	var at=job.at
+	var token=job.token
+	if token in g.s.wild_taken or not valid_site(at):return
+	var before=g.units.size()
+	var species=job.species
+	if Beasts._built_in(species):
+		var seed_value=hash([g.s.wild_seed,token,watch,species])
+		var biome=Beasts.habitat(at)
+		birth(species,at,"",token,Eco.born(species,biome,seed_value),seed_value)
+	else:g.battle.spawn(species,at)
+	if before==g.units.size():return
+	var u=g.units.back()
+	u.merge({"cell86":job.cell,"pack86":token,"period":watch,"approach811":job.viewer,"camp811":job.camp,"social811":Groups.kind(species)})
+	g.fauna.bind(u)
+	u.ob.visible=u.p.distance_to(g.a)<75
+
+# Remember where the player was when each live cell was first explored.
+# Replaying the same plans avoids empty camps when saving beside a creature.
+# Only old tokens confirmed by a fresh map/pack check are admitted.
+func camp_snapshot():
+	if g.room!="" or watch!=period():return {}
+	var camps={}
+	for u in g.units:
+		if not u.has("pack86") or u.hp<=0 or u.period!=watch or not u.has("approach811"):continue
+		if not camps.has(u.cell86):camps[u.cell86]={"viewer":u.approach811,"tokens":{}}
+		camps[u.cell86].tokens[u.pack86]=u.id
+	for job in pending:
+		if not camps.has(job.cell):camps[job.cell]={"viewer":job.viewer,"tokens":{}}
+		camps[job.cell].tokens[job.token]=job.species
+	return camps
+
+func _survey(cell,viewer):
+	var rng=RandomNumberGenerator.new()
+	rng.seed=hash([g.s.wild_seed,cell,watch])
+	var raw=Vector2(cell)*EDGE+Vector2(rng.randf_range(6,40),rng.randf_range(6,40))
+	var dist=raw.distance_squared_to(viewer)
+	if dist>78.*78. or dist<18.*18.:return []
+	if not g.bound.grow(-6).has_point(raw) or safe(raw) or FIELD.has_point(raw) or rng.randf()>.72:return []
+	var p=g.freepoint(raw)
+	if raw.distance_to(p)>9 or p.distance_to(viewer)<18 or not valid_site(p):return []
+	# One independent draw per eligible cell. Preserve the existing
+	# priority for dragon tickets before filling open space with siblings.
+	var choices=encounters(cell,p)
+	var priority=p.distance_squared_to(viewer)
+	if choices.front()[0]=="dragon":priority-=10000
+	return [priority,cell,p,choices]
+
+func _resume(camps):
+	if not camps is Dictionary or camps.size()>CAP:return
+	for cell in camps:
+		if not cell is Vector2i or absi(cell.x)>23 or absi(cell.y)>23:continue
+		var c=camps[cell]
+		if not c is Dictionary or not c.get("tokens") is Dictionary or c.tokens.size()>CAP:continue
+		if not c.get("viewer") is Vector2 or not c.viewer.is_finite():continue
+		var site=_survey(cell,c.viewer)
+		if site.is_empty():continue
+		for job in plans(cell,site[2],site[3],CAP,c.viewer):
+			if pending.size()>=CAP:return
+			if job.at.distance_squared_to(g.a)>112.*112. or c.tokens.get(job.token)!=job.species:continue
+			pending.append(job)
+			seen[cell]=true
+
+func scout(progressive=false):
+	if g.room!="":return
 	last=g.a
 	if watch!=period():
 		watch=period()
+		pending.clear()
 		if g.s.wild_watch!=watch:
 			g.s.wild_watch=watch
 			g.s.wild_taken.clear()
 			g.s.wild_meals.clear()
+			g.fauna.resume_camps.clear()
 		seen.clear()
+		if not g.fauna.resume_camps.is_empty():
+			_resume(g.fauna.resume_camps)
+			g.fauna.resume_camps.clear()
 	var pop=0
 	var held={}
 	for u in g.units.duplicate():
@@ -185,44 +316,32 @@ func scout():
 		else:
 			held[u.cell86]=true
 			pop+=1
+	for job in pending:
+		held[job.cell]=true
+		pop+=1
 	var here=Vector2i((g.a/EDGE).floor())
 	for cell in seen.keys():
 		if cell not in held and (Vector2(cell)*EDGE+Vector2.ONE*EDGE*.5).distance_to(g.a)>95:seen.erase(cell)
-	for i in range(-2,3):
-		for j in range(-2,3):
-			if pop>CAP-3:return
-			var cell=here+Vector2i(i,j)
-			if cell in seen or cell in held:continue
-			var rng=RandomNumberGenerator.new()
-			rng.seed=hash([g.s.wild_seed,cell,watch])
-			var raw=Vector2(cell)*EDGE+Vector2(rng.randf_range(6,40),rng.randf_range(6,40))
-			if raw.distance_to(g.a)>78 or raw.distance_to(g.a)<18:continue
-			if not g.bound.grow(-6).has_point(raw) or safe(raw) or FIELD.has_point(raw) or rng.randf()>.72:continue
-			var p=g.freepoint(raw)
-			if raw.distance_to(p)>9 or p.distance_to(g.a)<18 or not valid_site(p):continue
-			seen[cell]=true
-			var choices=encounters(cell,p)
-			var points=[]
-			for pair in choices:
-				if pop>=CAP:break
-				var token="%d/%d/%s"%[cell.x,cell.y,pair[0]]
-				var at=scatter(p,points,points.size())
-				if not at.is_finite():continue
-				points.append(at)
-				if token in g.s.wild_taken:continue
-				var before=g.units.size()
-				var species=pair[1]
-				if Beasts._built_in(species):
-					var seed_value=hash([g.s.wild_seed,token,watch,species])
-					var biome=Beasts.habitat(at)
-					birth(species,at,"",token,Eco.born(species,biome,seed_value),seed_value)
-				else:g.battle.spawn(species,at)
-				if before==g.units.size():continue
-				var u=g.units.back()
-				u.merge({"cell86":cell,"pack86":token,"period":watch})
-				g.fauna.bind(u)
-				u.ob.visible=u.p.distance_to(g.a)<75
-				pop+=1
+	var sites=[]
+	if pop<CAP:
+		for i in range(-2,3):
+			for j in range(-2,3):
+				var cell=here+Vector2i(i,j)
+				if cell in seen or cell in held:continue
+				var site=_survey(cell,g.a)
+				if not site.is_empty():sites.append(site)
+	sites.sort_custom(func(a,b):return a[0]<b[0])
+	for site in sites:
+		if pop>=CAP:break
+		seen[site[1]]=true
+		var jobs=plans(site[1],site[2],site[3],CAP-pop,g.a)
+		pending.append_array(jobs)
+		pop+=jobs.size()
+	# Loading a scene can fill the field synchronously. When exploring it,
+	# the tick drains this bounded queue instead of building 24 models at once.
+	if not progressive:
+		for job in pending:_arrive(job)
+		pending.clear()
 
 # F12 provides one optional test encounter. The wilderness generator and
 # the protected story encounters keep their own slots.
@@ -237,7 +356,7 @@ func lure(key):
 		var dir=Vector2.UP.rotated(-g.yaw+PI/8.*k)
 		var aim=g.a+dir*6.75
 		if safe(aim) or FIELD.has_point(aim) or not g.passable(aim):continue
-		if g.npcs.values().any(func(n):return n.p.distance_squared_to(aim)<25.):continue
+		if g.npcs.values().any(func(n):return not n.get("road811",false) and n.p.distance_squared_to(aim)<25.):continue
 		var ok=true
 		for j in range(1,14):
 			var step_at=g.a+dir*j*.5

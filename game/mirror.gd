@@ -263,7 +263,7 @@ func button(px,py,w,ht,t,id,selected=false,sz=17):
 	var hover=h.keyrect(px,py,w,ht,id)
 	var c=FACE.lightened(.07) if hover else FACE
 	h.box(px,py,w,ht,Color("3c3b31") if selected else c,GOLD if selected else LINE,7)
-	h.text(px+w/2.,py+(ht-sz*1.24)*.5,t,sz,PALE.darkened(.38) if id=="" else GOLD if selected else WHITE,h.bold,true,w-10)
+	h.text(px+w/2.,py+(ht-sz*1.24)*.5,t,sz,PALE.darkened(.38) if id=="" else GOLD if selected else WHITE,h.bold,true,w-10,id=="rename" and g.new_name!="")
 
 func row(key,label,top):
 	var v=get_field(key)

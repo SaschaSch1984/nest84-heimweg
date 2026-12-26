@@ -4,11 +4,11 @@ var g
 const STEPS=[
 	["Ein roter Faden","Rette Lina am Goblinlager südöstlich von Aurecanto. Besiege die drei Goblins und sprich mit ihr.","lina"],
 	["Der erste Knoten","Unter dem alten Baum hat Lina etwas für Theo. Triff sie dort und verabschiede dich.","lina"],
-	["Ein Brief aus der Zukunft","Du kannst im Atlas sechs Jahre vorblättern. Aurecanto bleibt in seiner Gegenwart.","tree"],
+	["Ein Brief aus der Zukunft","Lina übt sechs Jahre am alten Baum. Ihr Brief setzt nur diese Geschichte fort.","tree"],
 	["Die erste Schülerin","Lina hat auf dich gewartet. Besuche sie unter dem alten Baum und wähle, was du sie lehrst.","lina"],
 	["Stille auf dem Wasser","Gehe zum Steg am See. Wirke dort mit Q die Frost- oder Feuermagie, die du mit Lina gewählt hast.","pier"],
 	["Vier nasse Pfoten","Sprich am See mit Lina über ihre erste eigene Zauberformel.","lina"],
-	["Die Einladung","Blättere sieben Jahre vor. Eine Lehrstelle ist frei geworden.","academy"],
+	["Die Einladung","Sieben Jahre vergehen auf dem Blatt. Lina hat Neuigkeiten aus der Schule.","academy"],
 	["Die erste Klasse","Triff Lina an ihrer Schule und entscheide, wem sie ihre Türen öffnet.","lina"],
 	["Ein Platz am Fenster","Mache dich auf den Weg zur Windmühle. Dort liegt Linas erstes Klassenbuch.","mill"],
 	["Der erste Schultag","Bring das Klassenbuch zur Akademie. Wer wird die erste Zeile schreiben?","lina"],
@@ -27,8 +27,11 @@ const TOWER=Vector2(152,-118)
 func year():return YEARS[g.s.lina]
 func goal():return STEPS[g.s.lina][2]
 func line():return STEPS[g.s.lina][0]
+func waiting():
+	return g.s.lina in [2,6,10] and g.clockwork.seconds_left("lina")>0
 func instruction():
 	var l=g.s.lina
+	if waiting():return "Lina schreibt dir. "+g.clockwork.chapter_hint("lina")
 	var label=STEPS[l][1]
 	if l==4:label="Rüste unter K die Magie „%s“ aus. Am Steg beim See drückst du Q und sprichst danach mit Lina."%["Frost","Feuer"][g.s.lesson]
 	if l in [0,12]:label+="   %d / 3"%progress()
@@ -85,7 +88,10 @@ func knots():
 		m.position=Vector3(-.043+i*.026,.184-i*.003,-.173+i*.038)
 		body.add_child(m)
 func advance(k,xp=0):
+	if k!=g.s.lina+1 or waiting():return
 	g.s.lina=k
+	if k in [2,6,10]:g.clockwork.start_chapter("lina",YEARS[k+1]-YEARS[k])
+	else:g.clockwork.close_chapter("lina")
 	knots()
 	if xp:g.gain(xp,20+6*k,1)
 	g.track=goal()
@@ -145,6 +151,12 @@ func use_magic(b):
 		g.toast("Der Funke springt über! Sprich mit Lina am Steg.")
 func act(id):
 	var s=g.s
+	# Stale dialogue IDs must never replay a reward or skip an assignment.
+	var expected={"truth":0,"courage":0,"ring":1,"frost":3,"fire":3,"sign":5,
+		"roads":7,"valley":7,"bell":9,"rift":11,"cut":12,"knot":12,"end":13,"tea":14}
+	if id in expected:
+		if s.lina!=expected[id] or not s.theo_found or g.room!="" or g.a.distance_to(locate())>7.:return
+		if s.lina in [0,12] and progress()<3:return
 	match id:
 		"truth","courage":
 			s.heart=1 if id=="truth" else 2
@@ -187,6 +199,9 @@ func act(id):
 			g.show_screen("")
 		"jump":
 			if not s.lina in [2,6,10]:return
+			if waiting():
+				g.toast(g.clockwork.chapter_hint("lina"))
+				return
 			if g.room!="":g.leave()
 			advance(s.lina+1)
 			var letter=[

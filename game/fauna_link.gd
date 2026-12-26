@@ -19,6 +19,7 @@ var threats={}
 var locations={}
 var plan_time=0.
 var previous_env={}
+var resume_camps={}
 var buddy={}
 var buddy_look=Look.new()
 var follower=""
@@ -26,6 +27,7 @@ var follower=""
 func init_save():
 	clear()
 	locations.clear()
+	resume_camps={}
 	serial=0
 	seed_value=g.s.wild_seed
 	var data=g.s.get("wildlife810")
@@ -37,6 +39,7 @@ func init_save():
 	if data is Dictionary:
 		follower=data.get("follower","") if data.get("follower") is String else ""
 		if not animals.describe(follower).get("active",false):follower=""
+		if data.get("camps811") is Dictionary:resume_camps=data.camps811.duplicate()
 		var previous=data.get("locations",{})
 		if previous is Dictionary:
 			for id in previous:
@@ -59,6 +62,7 @@ func sync_save():
 		var row=block.animals.get(id,{})
 		if row.get("period",-1)!=g.wild86.period() or row.get("outcome","")!="" or row.get("tamed",false):locations.erase(id)
 	block.locations=locations.duplicate()
+	block.camps811=g.wild86.camp_snapshot()
 	g.s.wildlife810=block
 
 func clear():
@@ -103,17 +107,21 @@ func bind(u):
 			u.p=old
 			u.ob.position=g.v3(u.p)
 	u.fauna_id=id
+	u.ob.figures813.fauna(row)
 	u.fauna_power=row.power_multiplier
+	if u.has("threat812"):preload("res://threat812.gd").bind(u,seed_value,row)
 	if row.rival:u.label=row.label
+	g.rivals813.bind(u,row)
 	if u.has("tag_y"):u.tag_y=u.ob.tag_height*u.ob.scale.y*row.scale
-	plan_time=0.
-	previous_env.clear()
+	if previous_env.has("lod_by_id"):previous_env.lod_by_id.erase(id)
 
 func release(u):
 	var id=u.get("fauna_id","")
 	if not live.has(id):return
+	if u.hp>0:g.rivals813.depart(u)
 	if u.hp>0:locations[id]=u.p
 	else:locations.erase(id)
+	u.ob.figures813.release(true)
 	views.release(animals,u)
 	live.erase(id)
 	moves.erase(id)
@@ -123,9 +131,10 @@ func release(u):
 	u.erase("fauna_power")
 	u.erase("noticed810")
 	u.erase("behavior810")
+	u.erase("shown813")
 
 func power(u):
-	return u.get("fauna_power",1.) if u is Dictionary else 1.
+	return u.get("fauna_power",1.)*u.get("career813",1.) if u is Dictionary else 1.
 
 func hurt(u,cause="player"):
 	if not u is Dictionary or not u.has("fauna_id"):return
@@ -133,9 +142,13 @@ func hurt(u,cause="player"):
 	e.hp_ratio=clampf(float(u.hp)/maxi(1,u.maxhp),0.,1.)
 	e.cause=cause
 	if not animals.on_hit(e).is_empty():
-		if cause=="player":threats[e.entity_id]="player"
+		if cause=="player":
+			threats[e.entity_id]="player"
+			_alarm(u)
 		if cause=="heal":threats.erase(e.entity_id)
-		if u.hp>0:views.refresh(animals,u)
+		if u.hp>0:
+			u.ob.figures813.fauna(animals.visual_state(e.entity_id))
+			views.refresh(animals,u)
 
 func player_down(u,rescued):
 	if not u is Dictionary or not u.has("fauna_id"):return {}
@@ -143,8 +156,10 @@ func player_down(u,rescued):
 	e.merge({"cause":"creature","outcome":"player_down","rescued":rescued})
 	var r=animals.on_defeat(e)
 	if not r.is_empty():
+		u.ob.figures813.fauna(animals.describe(r.entity_id))
 		u.label=r.name
 		u.fauna_power=animals.describe(r.entity_id).power_multiplier
+		g.rivals813.victory(u)
 	return r
 
 func begin_defeat(u,cause:String)->Dictionary:
@@ -164,7 +179,10 @@ func end_defeat(report:Dictionary,credited:bool):
 		if result.get("recorded",false) and a.mark!="" and e.cause=="player":
 			e.merge({"biome":a.biome,"story":a.mark,"action":"defeat"})
 			animals.story_action(e)
-	if live.has(report.entity_id):release(live[report.entity_id])
+	g.rivals813.defeat(report,result.get("recorded",false))
+	if live.has(report.entity_id):
+		if result.get("recorded",false) and credited:g.frontier813.defeat(live[report.entity_id])
+		release(live[report.entity_id])
 	return result
 
 func food_changed(u):
@@ -174,8 +192,10 @@ func food_changed(u):
 	if not animals.sync_food(e).is_empty():
 		views.refresh(animals,u)
 		var row=animals.describe(u.fauna_id)
+		u.ob.figures813.fauna(row)
 		u.tag_y=u.ob.tag_height*u.ob.scale.y*row.scale
 		if row.rival:u.label=row.label
+		g.rivals813.bind(u,row)
 
 func roaming(u):
 	return u.has("fauna_id") and (moves.has(u.fauna_id) or blows.has(u.fauna_id))
@@ -211,6 +231,7 @@ func _follower(dt):
 			animals.detach(follower)
 			return
 		var ob=g.make_actor(row.form,spot,stats[7])
+		ob.figures813.fauna(row)
 		buddy={"id":follower,"p":spot,"ob":ob}
 		buddy_look.apply(ob,animals.visual_state(follower))
 	var old=buddy.p
@@ -232,10 +253,34 @@ func _weather():
 		var d=g.a.distance_squared_to(live[id].p)
 		s.lod_by_id[id]=2 if d>2500. or (s.detail==0 and d>400.) else (1 if d>529. else s.lod)
 	if s==previous_env:return
+	# A single actor crossing the LOD boundary must not refresh all 24 coats.
+	var old_lod=previous_env.get("lod_by_id",{})
+	var climate=false
+	for key in ["night","wetness","snow","mud","lod"]:
+		if s.get(key)!=previous_env.get(key):climate=true
 	previous_env=s
 	animals.apply_environment(s)
-	for id in live:views.refresh(animals,live[id])
-	if not buddy.is_empty():buddy_look.apply(buddy.ob,animals.visual_state(follower))
+	for id in live:
+		if climate or old_lod.get(id)!=s.lod_by_id[id]:views.refresh(animals,live[id])
+	if climate and not buddy.is_empty():buddy_look.apply(buddy.ob,animals.visual_state(follower))
+
+# Only a direct hit alarms fellow sentries, not simply walking nearby.
+# Respect the existing leash, line of sight and safe zone rules. A visitor
+# may share the clearing without swearing to defend the whole camp.
+func _alarm(u):
+	if u.get("social811","") not in g.wild86.Groups.SENTRIES:return
+	if g.wild86.safe(g.a) or g.room!="":return
+	for ally in live.values():
+		if ally==u or ally.anger or ally.hp<=0 or ally.get("camp811")!=u.camp811 or ally.id!=u.id:continue
+		if ally.p.distance_squared_to(u.p)>64. or ally.p.distance_squared_to(g.a)>16.*16.:continue
+		var stats=_stats(ally.get("form",ally.id))
+		if stats.size()<3 or ally.home.distance_to(g.a)>stats[2]+9.:continue
+		var clear=true
+		for step in range(1,9):
+			if not _open(ally.p.lerp(u.p,step/9.)):
+				clear=false
+				break
+		if clear:ally.anger=true
 
 func _think(delta):
 	var positions={}
@@ -296,7 +341,7 @@ func _act(u,dt):
 		var stats=_stats(u.get("form",u.id))
 		if stats.size()<5:return
 		threats[hit.target]=id
-		g.battle.wild_hurt(prey,maxi(1,roundi(stats[4]*power(u))),"wildlife")
+		g.battle.wild_hurt(prey,maxi(1,roundi(stats[4]*power(u)*g.battle.Threat.factor(u))),"wildlife")
 		return
 	if a.is_empty():return
 	a.ttl-=dt
@@ -323,6 +368,14 @@ func tick(dt):
 	if plan_time>=.2:
 		_weather()
 		_think(plan_time)
+		g.rivals813.tick(plan_time)
+		# A flight ordered by a rival takes precedence over the earlier wildlife plan.
+		for id in live:
+			var u=live[id]
+			var mode=moves.get(id,{}).get("mode",u.get("behavior810",""))
+			if u.get("shown813","")!=mode:
+				u.shown813=mode
+				u.ob.figures813.fauna({"mode":mode})
 		plan_time=0.
 	for id in live.keys():
 		if not live.has(id):continue
@@ -386,6 +439,9 @@ func nearby()->Array:
 		var n=animals.field_notes(id)
 		if n.is_empty():continue
 		n.distance=distance
+		if u.has("threat812"):
+			n.danger="Stufe %d  ·  Gefahr %s"%[u.threat812.level,u.threat812.rank]
+			if u.gift812!="":n.danger+="  ·  "+u.gift812
 		rows.append(n)
 	rows.sort_custom(func(a,b):return a.distance<b.distance)
 	return rows

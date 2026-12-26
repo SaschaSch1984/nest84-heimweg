@@ -20,7 +20,7 @@ class Bench extends "res://forge810/workbench.gd":
 		var costs=_quote.get("costs",{})
 		for line in _summary.get_children():
 			if line is Label and line.position==Vector2(98,285):
-				line.text="%s   +   %d Erz"%[Money.short(costs.get("coins",0)),costs.get("ore",0)]
+				line.text=_ui814("%s   +   %d Erz"%[Money.short(costs.get("coins",0)),costs.get("ore",0)])
 				line.tooltip_text=Money.full(costs.get("coins",0))
 
 var g
@@ -85,6 +85,21 @@ func _snapshot():
 	current.revision=_revision
 	return current
 
+# Changes in basic attributes and mundane clothing do not require inspecting
+# every stored item. A trade, a forge action or any personalised item still
+# takes the full path, including validation on rollback.
+func refresh_equipment():
+	if _busy or active() or not _status.ok or not is_same(g.s,_session):return refresh()
+	var state=g.s.get("forge810")
+	if not state is Dictionary or state.get("v")!=1 or not state.get("instances") is Dictionary or not state.instances.is_empty() or not _profiles.is_empty():return refresh()
+	var first=g.inv.arsenal.start
+	for id in g.s.worn.values():
+		if id>=first:return refresh()
+	for row in g.s.rings:
+		for id in row:
+			if id>=first:return refresh()
+	return _status
+
 func refresh():
 	if not is_same(g.s,_session):return _no("Bitte zuerst den Spielstand laden.")
 	var ctx=_snapshot()
@@ -106,6 +121,7 @@ func active()->bool:
 	return is_instance_valid(bench) and bench.visible
 
 func can_open(id):
+	if not g.inv.work.allowed(g.inv.work.job(id)):return false
 	if not is_same(g.s,_session) or id<g.inv.arsenal.start or id>=g.inv.ITEMS.size():return false
 	var d=g.inv.arsenal.get_item(id)
 	if d.is_empty() or d.get("archived",false) or d.get("conflict",false) or _id(key_for(id))!=id:return false
@@ -176,7 +192,7 @@ func _allowed_to_remove(id):
 	return true
 
 func can_sell(id):
-	return _allowed_to_remove(id)
+	return g.inv.work.allowed(6) and _allowed_to_remove(id)
 
 func _backup():
 	var b={}
@@ -225,7 +241,7 @@ func _apply(p,next):
 		s.hp=maxf(1.,ceilf(g.maxhp()*p.restore_pct*.01))
 		return true
 	var id=_id(p.key)
-	if id<a.arsenal.start or a.locked(id):return false
+	if id<a.arsenal.start or a.locked(id) or not a.work.allowed(a.work.job(id)):return false
 	if p.action=="salvage":
 		if not _remove(id,next):return false
 		for mat in p.returns:
@@ -290,6 +306,9 @@ func transact(plan,confirm=false):
 	return _accept(plan,confirm)
 
 func _accept(plan,confirm):
+	if plan.get("action")!="phoenix":
+		var j=g.inv.work.job(_id(plan.get("key","")))
+		if not g.inv.work.allowed(j):return _no(g.inv.work.hint(j))
 	_busy=true
 	var live=_snapshot()
 	var staged=forge.stage_transaction(plan,g.s.get("forge810"),live,confirm)

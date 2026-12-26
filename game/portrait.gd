@@ -44,6 +44,14 @@ var rows:=PackedVector3Array()
 var verts:=PackedVector3Array()
 var norms:=PackedVector3Array()
 var cols:=PackedColorArray()
+var details:=PackedVector2Array()
+
+func _assign()->void:
+	# Jaw/ear ornaments are authored through the main mesh builder.
+	# Pad the neutral area separately so they never blink with the lids.
+	details.resize(verts.size())
+	bat.portrait_uv.resize(bat.a.size())
+	bat.portrait_uv.append_array(details)
 
 func make(actor,p:Vector3,eyes:Color,sk:Color,h:Color,fem:bool)->void:
 	bat=actor
@@ -92,6 +100,8 @@ func make(actor,p:Vector3,eyes:Color,sk:Color,h:Color,fem:bool)->void:
 			actor.a.append_array(record[0])
 			actor.ns.append_array(record[1])
 			actor.cs.append_array(record[2])
+			actor.portrait_uv.resize(start)
+			actor.portrait_uv.append_array(record[3])
 			return
 	width=[-3,3,9,-7][shape]
 	jaw=[-1,18,11,-7][shape]
@@ -123,16 +133,18 @@ func make(actor,p:Vector3,eyes:Color,sk:Color,h:Color,fem:bool)->void:
 	_mouth()
 	_marks()
 	if beard>=2:_whiskers()
+	elif id in ["father","grandpa"]:_village_beard(id=="grandpa")
 	_coif(covered)
 	if hero and (folk>0 or aspect>0):_heritage(head_mode)
+	_assign()
 	actor.a.append_array(verts)
 	actor.ns.append_array(norms)
 	actor.cs.append_array(cols)
 	if hero:
 		if _recent.size()>=4:_recent.erase(_recent.keys()[0])
-		_recent[key]=[actor.a.slice(start),actor.ns.slice(start),actor.cs.slice(start)]
+		_recent[key]=[actor.a.slice(start),actor.ns.slice(start),actor.cs.slice(start),actor.portrait_uv.slice(start)]
 
-func _sheet(v:PackedVector3Array,c:PackedColorArray,w:int,dir:Vector3,flip:bool=false,dermis:bool=false)->void:
+func _sheet(v:PackedVector3Array,c:PackedColorArray,w:int,dir:Vector3,flip:bool=false,dermis:bool=false,fiber:float=0.)->void:
 	# Two central differences produce smooth normals on curved surfaces.
 	var n:=PackedVector3Array()
 	var center:=(v.size()/w/2)*w+w/2
@@ -152,6 +164,13 @@ func _sheet(v:PackedVector3Array,c:PackedColorArray,w:int,dir:Vector3,flip:bool=
 			normal=normal.lerp(facial,falloff*(.12+.32*tip+.265*cheeks)).normalized()
 		n.append(normal)
 		if i==center and dir!=O:flip=dir.dot(normal)<0.
+	var old:bool=bat.kind in ["grandpa","grandma","innkeeper"]
+	var patch:=Vector2(1.25 if old else 1.,offset.y)
+	var section:=PackedVector2Array()
+	if fiber>0.:
+		for i:int in v.size():
+			section.append(Vector2(fiber+float(i%w)/(w-1),float(i/w)/(v.size()/w-1)))
+	if dermis or fiber>0.:details.resize(verts.size())
 	var step1:=w if flip else 1
 	var step2:=1 if flip else w
 	var s:= -1. if flip else 1.
@@ -164,6 +183,8 @@ func _sheet(v:PackedVector3Array,c:PackedColorArray,w:int,dir:Vector3,flip:bool=
 			verts.append(v[j])
 			norms.append(n[j])
 			cols.append(c[j])
+			if dermis:details.append(patch)
+			elif fiber>0.:details.append(section[j])
 
 func curve(x:float)->float:
 	return exp(-x*x)
@@ -198,14 +219,18 @@ func _at(x:float,y:float,rise:float=0.)->Vector3:
 func _tint(x:float,y:float)->Color:
 	var ax:=absf(x)
 	var blush:=curve((ax-eye-18.)/34)*curve((y+49)/22)
-	var tint:=skin.lerp(Color("b6403b"),blush*.235)
+	var tint:=skin.lerp(Color("bf4142"),blush*.296)
+	tint=tint.darkened(.127*smoothstep(.58,1.,ax/131.)+.082*curve((ax-86.)/39.)*curve((y+83.)/26.))
+	tint=tint.darkened(.138*curve((y+74.)/6.)*curve(ax/25.)+.111*curve((ax-20.)/7.)*curve((y+53.)/18.))
+	tint=tint.lerp(Color("78403d"),.158*curve((ax-eye)/32.)*curve((y+27.)/7.))
+	tint=tint.lightened(.053*curve((ax-eye-11.)/27.)*curve((y+41.)/10.))
 	tint=tint.lerp(Color("a84236"),curve((y+64)/14.)*curve(ax/26.)*.19)
 	tint=tint.darkened(.08*curve((y+72.)/7.)*curve(ax/27.))
 	tint=tint.lightened(.044*curve((y+53.)/10.)*curve(ax/11.))
 	tint=tint.darkened(.18*curve((ax-eye)/37.)*curve((y+6.)/18.))
 	tint=tint.darkened(.17*curve((y+125)/10.)*curve(ax/33.))
 	tint=tint.darkened(.16*smoothstep(32.,95.,y))
-	if not town:
+	if not town or bat.kind in bat.VILLAGERS:
 		var browline:=curve((y+29.)/5.)*curve((ax-eye)/21.)
 		var lid:=curve((y-1.)/8.)*curve((ax-eye)/25.)
 		tint=tint.lerp(Color("8e4653") if build else Color("81472f"),.221*lid+.102*browline)
@@ -231,12 +256,12 @@ func _tint(x:float,y:float)->Color:
 func _skull()->void:
 	var v:=PackedVector3Array()
 	var c:=PackedColorArray()
-	var seg:=16 if town else 48 if hero else 30
+	var seg:=18 if town else 48 if hero else 34
 	var ys:Array=range(-178,62,5 if hero else 7)
 	ys.push_front(-184)
 	ys.push_front(-187)
 	ys.append_array([69,84,108,132,150,167,177,183])
-	if town:ys=[-187,-173,-158,-135,-117,-105,-85,-71,-59,-44,-28,-14,0,21,48,93,135,166,183]
+	if town:ys=[-187,-173,-158,-135,-117,-105,-85,-71,-65,-59,-44,-28,-14,0,21,48,93,135,166,183]
 	var back:=6 if town else 12
 	for y:int in ys:
 		var row:Vector3=rows[y+187]
@@ -278,6 +303,7 @@ func _ear(side:int)->void:
 	bat._egg(root,.015,.013,.012,skin,8)
 
 func _eye(side:int)->void:
+	var start:=verts.size()
 	var v:=PackedVector3Array()
 	var c:=PackedColorArray()
 	var shadow:=hair.lerp(Color("1d1011"),.85)
@@ -315,10 +341,10 @@ func _eye(side:int)->void:
 	_spot(eye*side-3.8,-7.,2.38,2.4,Color("fff6df"),11.2)
 	_spot(eye*side+5.,-15.,1.05,1.1,Color("cbe4ef"),10.9)
 
-	if hero:
+	if not town:
 		# A wing of individual lashes follows the lifted outer corner.
-		for i in 8:
-			var u:float=.36+.079*i
+		for i in (8 if hero else 4):
+			var u:float=.36+(.079 if hero else .16)*i
 			var x:float=side*(eye+u*float([28.,29.,30.,27.5][shape]))
 			var f:float=pow(maxf(0.,1.-u*u),.86)
 			var y:float=-14.+u*float([2.35,1.3,1.55,3.8][shape])+f*(12.7 if build else 11.)*float([1.,.92,1.11,.98][shape])
@@ -326,6 +352,18 @@ func _eye(side:int)->void:
 			var b:=a+Vector3(side*3.,1.,-2.)
 			var d:=a+Vector3(side*(4.+4.1*u),4.+1.8*sin(i*7.),-4.)*(1. if build else .56)
 			_lock(a,b,d-U*3.,d,1.14,1.11,shadow,F,.072,4)
+
+	# Compress all eye geometry, including lashes and corneal highlights,
+	# toward a slightly curved resting eyelid. Phase is stable per appearance.
+	var phase:=float(absi((str(bat.kind)+str(bat.heritage)+str(shape)+str(cut)).hash())%997)/997.
+	var slope:float=[2.35,1.3,1.55,3.8][shape]
+	var radius:float=[28.,29.,30.,27.5][shape]
+	details.resize(verts.size())
+	for i:int in range(start,verts.size()):
+		var point:Vector3=(verts[i]-offset)*1000.
+		var u:float=clampf((absf(point.x)-eye)/radius,-1.,1.)
+		var shut:float=-14.+slope*u-4.9*(1.-u*u)
+		details[i]=Vector2(6.+(shut-point.y)*.000907,phase)
 
 func _brow(side:int)->void:
 	var v:=PackedVector3Array()
@@ -437,7 +475,22 @@ func _lock(a:Vector3,b:Vector3,c:Vector3,d:Vector3,wide:float,depth:float,col:Co
 			var shine:=.076*curve((t-.36)/.15)+.025*curve((t-.69)/.09)
 			if hero and wide>12.:shine+=.056*curve((t-.31+.09*cos(u))/.095)+.021*sin(3.*u+t*.6)
 			palette.append(col.lightened(shine).darkened(.1*(1.-cos(u))+.12*t*t))
-	_sheet(v,palette,m+1,O,false)
+	_sheet(v,palette,m+1,O,false,false,2.)
+
+# Sideburns, moustache and beard follow the individual's cheek/jaw profile.
+# Three short curves on either side leave room within the town mesh budget.
+func _village_beard(old:bool)->void:
+	var tone:=whiskers.darkened(.124)
+	for side:int in [-1,1]:
+		var apex:=_at(side*8.,-89.,7.)
+		var tip:=_at(side*66.,-123.,12.)
+		_lock(apex,apex+R*side*15.+F*6.,tip+U*28.+F*17.,tip,10.,11.,tone,F,.172,4)
+		_lock(_at(side*119.,-42.,3.),_at(side*126.,-87.,9.),_at(side*86.,-129.,17.),_at(side*54.,-184.,17.),21.,12.,tone,F+R*side,.23,4)
+		for j in 3:
+			var x:=side*(9.+j*23.)
+			var end:=Vector3(x*.61,(-241. if old else -205.)+j*11.,-124.)
+			var point:=_at(x,-124.+j*3.1,-3.)
+			_lock(point,point+Vector3(x*.26,-41.,-36.),end+Vector3(x*.36,21.,-43.),end,23.,19.,tone.lightened(.037*j),F,.18,4)
 
 func _whiskers()->void:
 	var tone:=whiskers.lerp(Color("291b1c"),.16)
@@ -501,7 +554,7 @@ func _coif(covered:bool)->void:
 			if covered:pos.y=minf(pos.y,85.)
 			v.append(pos)
 			c.append(special.lightened((.042+ridge*.028)*(1.-t*.72)).darkened(t*.22))
-	_sheet(v,c,ring+1,O,true)
+	_sheet(v,c,ring+1,O,true,false,4.)
 	if covered:
 		for s:int in [-1,1]:
 			_lock(Vector3(s*124.,32,-70),Vector3(s*132.,26,-62),Vector3(s*137.,-38,-54),Vector3(s*136.,-71,-59),27,10,hair,R*s,.04)
@@ -571,7 +624,19 @@ func _coif(covered:bool)->void:
 		_lock(a,b,c1,d,width0,thick,body,facing,.08,9)
 		if cut!=1 and hero:
 			_lock(a+R*5,b+tan*6.+U*8,c1+facing*12.+tan*4,d+tan*6.-U*4,4.,3.,body.lightened(.041),facing,.02,10)
+	# Loose wisps break up the temple silhouette, following the parting.
 	for side:int in [-1,1]:
+		var strands:=1 if town else 6 if hero else 2
+		for i:int in strands:
+			var a:=Vector3(side*(54.+12.*i),126.,-97.)
+			var b:=Vector3(side*(123.+width-i*3.),133.-i*4.,-151.)
+			var c1:=Vector3(side*(153.+width-i*4.),26.+i*8.,-118.)
+			var d:=Vector3(side*(116.+width+i*2.),-17.+i*4.,-97.)
+			if cut==3:
+				d+=Vector3(side*15.,-48.-i*11.,-8.)
+				b+=Vector3(0.,38.,-6.)
+			if cut==1:d.y+=33.
+			_lock(a,b,c1,d,5.6 if i==0 else 2.8,3.8,hair.lightened(.042),F+R*side,.025,4 if town else 7)
 		var root:=Vector3(side*(118.+width),51.,-65.)
 		var tip:=Vector3(side*(137.+width),-54.,-62.)
 		if cut in [3,4,5]:tip+=Vector3(side*6.,-83.,-11.)

@@ -117,7 +117,7 @@ func _story(h,x,y,r):
 		h.btn(x+322*(j%2),y+312+(j/2)*45,312,40,c.label,"fieldbook:story:"+c.action if available else "",3,16)
 
 func _animal(h,x,y,r):
-	h.text(x,y+120,r.form+"   ·   "+r.region,18,h.white,h.bold,false,636)
+	h.text(x,y+120,r.form+"   ·   "+r.region+("    ·    "+r.danger if r.has("danger") else ""),17,h.white,h.bold,false,636)
 	h.text(x,y+156,"  ·  ".join(r.features) if not r.features.is_empty() else "Keine auffälligen Merkmale",16,h.sub,h.body,false,630)
 	if tab==2:
 		h.text(x,y+209,"Rivalenrang %d   ·   "%r.rival_rank+("Besiegt" if r.outcome!="" else "Noch unterwegs"),20,h.cyan,h.bold)

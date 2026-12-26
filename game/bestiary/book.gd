@@ -1,4 +1,5 @@
 extends RefCounted
+const Threat=preload("res://threat812.gd")
 const Coins=preload("res://coins810.gd")
 ## Gildenbestie im eigenen 3D-Raum. Die Vorschau gehört nicht zur Kampfgruppe.
 const Book=preload("res://bestiary/catalog.gd")
@@ -265,7 +266,7 @@ func _index(h,x:float,y:float):
 		else:
 			h.line(x+3,top+37,243,Color("263e4d"))
 		h.text(x+7,top+9,"MOD" if Book.extras.has(key) else key.right(3),14,color,h.bold)
-		h.text(x+46,top+7,_shorten(r[0],h.bold,179),17,h.white if chosen or hover else h.sub,h.bold if chosen else h.body,false,179)
+		h.text(x+46,top+7,_shorten(h.local814(r[0]),h.bold,179),17,h.white if chosen or hover else h.sub,h.bold if chosen else h.body,false,179)
 		if int(trophies.get(key,0))>0:h.gem(x+236,top+18,6,h.green)
 		elif chosen:h.gem(x+236,top+18,5,h.gold)
 	var pages:=_page_count()
@@ -311,7 +312,7 @@ func _pack_plate(h,x:float,y:float,r:Array):
 	if Book.extras.has(selected):
 		badge="Modell "+Book.extras[selected].model.right(3)+"  ·  ×"+String.num(actor.scale.x,2).replace(".",",")
 	h.text(x+19,y+14,badge,16,h.sub,h.bold,false,175)
-	h.text(x+279,y+14,Book.rank(selected)+"  ·  Stufe "+str(r[3]),16,rank,h.bold,true,163)
+	h.text(x+279,y+14,Threat.badge(selected),16,rank,h.bold,true,163)
 	if is_instance_valid(viewport):
 		var contact:=y+47+_lower*343.
 		for j in 8:
@@ -391,7 +392,7 @@ func _portrait(h,x:float,y:float,r:Array):
 		else:h.draw_line(center+ray*141.,center+ray*(148. if j%3==0 else 145.),Color(color,.37),1.,true)
 	h.text(x+15,y+10,"Nr. "+_base().right(3),15,h.sub,h.bold)
 	h.text(x+131,y+10,r[8],15,color,h.bold,true,92)
-	h.text(x+280,y+10,Book.rank(selected)+"  ·  Stufe "+str(r[3]),15,rank,h.bold,true,156)
+	h.text(x+280,y+10,Threat.badge(selected),15,rank,h.bold,true,156)
 	if is_instance_valid(viewport):
 		var contact:=y+34+_lower*311.
 		for j in 8:
@@ -410,6 +411,7 @@ func _portrait(h,x:float,y:float,r:Array):
 		h.text(x+187,y+348,"%s   ·   %d von 5 Portionen"%[food,Eco.required(profile)],16,color,h.bold,true,348)
 
 func _fit_note(h,x:float,y:float,w:float,t:String,lines:int):
+	t=h.local814(t)
 	var font_size:=17
 	var parts:Array[String]=[]
 	while font_size>=13:
@@ -427,13 +429,16 @@ func _fit_note(h,x:float,y:float,w:float,t:String,lines:int):
 	if parts.size()>lines:
 		parts[lines-1]=_shorten(parts[lines-1]+"…",h.body,w,font_size)
 	for j in mini(lines,parts.size()):
-		h.text(x,y+j*21,parts[j],font_size,h.sub)
+		h.text(x,y+j*21,parts[j],font_size,h.sub,h.body,false,0,true)
 
 func _details(h,x:float,y:float,r:Array):
 	var values:=Book.stats(selected)
+	var info=Threat.profile(selected)
+	values[0]=Threat.health(values[0],info)
+	values[4]=roundi(values[4]*(1.+info.hit_pct*.01))
 	var qty:=int(h.g.s.get("trophies",{}).get(selected,0))
-	h.text(x,y-2,_shorten(r[0],h.serif,406),30,h.white,h.serif,false,406)
-	var habitat:String=_shorten(r[1],h.bold,228)+"   /   "+Book.ZONE[r[2]] if _profile()=="" else Eco.areas(_profile())
+	h.text(x,y-2,_shorten(h.local814(r[0]),h.serif,406),30,h.white,h.serif,false,406)
+	var habitat:String=_shorten(h.local814(r[1]),h.bold,228)+"   /   "+Book.ZONE[r[2]] if _profile()=="" else Eco.areas(_profile())
 	h.text(x,y+40,habitat,17,h.gold,h.bold,false,406)
 	h.box(x,y+76,406,67,h.panel,Color("29414e"),8)
 	var stats:=[["Leben",0],["Schaden",4],["EP",5],["Münzen",6]]
@@ -442,12 +447,16 @@ func _details(h,x:float,y:float,r:Array):
 		if idx>0:h.draw_line(Vector2(px-51,y+88),Vector2(px-51,y+130),Color("38505e"))
 		h.text(px,y+84,stats[idx][0],14,h.sub,h.bold,true)
 		h.text(px,y+104,Coins.short(values[6]) if idx==3 else values[stats[idx][1]],21,h.white,h.bold,true,94)
-	_fit_note(h,x,y+157,405,r[7],4)
+	var rate=0 if Book.extras.has(selected) else Threat.chance(info)
+	var odds="Gabe je nach Merkmal" if rate==0 else "%d %% Gabe"%rate
+	if Book.extras.has(selected):odds="Paketwerte"
+	h.text(x,y+149,"LP +%d %%   ·   Schaden +%d %%   ·   "%[info.hp_pct,info.hit_pct]+odds,15,h.gold,h.bold,false,405)
+	_fit_note(h,x,y+174,405,r[7],3)
 	h.box(x,y+253,406,109,Color("102c39"),Color("345364"),8)
-	h.text(x+15,y+262,_shorten(r[5],h.bold,375),19,h.cyan,h.bold,false,375)
+	h.text(x+15,y+262,_shorten(h.local814(r[5]),h.bold,375),19,h.cyan,h.bold,false,375)
 	_fit_note(h,x+15,y+290,376,Book.HINT[r[4]],3)
 	h.text(x,y+375,"TROPHÄE DER ART" if _profile()=="" else "TROPHÄE DER UNTERART",13,h.muted,h.bold)
-	h.text(x,y+397,_shorten(r[6],h.bold,321),19,h.white,h.bold,false,321)
+	h.text(x,y+397,_shorten(h.local814(r[6]),h.bold,321),19,h.white,h.bold,false,321)
 	h.text(x+366,y+397,"× "+str(qty),19,h.green if qty else h.muted,h.bold,true,76)
 	var data:Dictionary=Book.extras.get(selected,{})
 	if data.has("drop"):

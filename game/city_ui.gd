@@ -85,11 +85,15 @@ func draw(a,h,x,y):
 	h.text(x+16,y+7,"Wohlstand   %d %%"%a.prosperity(),18,h.gold,h.bold,false,181)
 	h.bar(x+16,y+37,173,7,a.prosperity()/100.,h.gold)
 	for j in 4:
-		var u=x+225+j*143
+		var u=x+204+j*103
 		h.text(u,y+5,["Arbeitskräfte","Überschuss","Material","Münzen"][j],14,h.sub)
-		h.text(u,y+23,[str(d.workers)+" / 17",str(d.supplies)+" Essen",d.stock,Coins.short(a.g.s.coins)][j],21,[h.white,h.green,h.cyan,h.gold][j],h.bold,false,127)
+		h.text(u,y+23,[str(d.workers)+" / 17",str(d.supplies)+" Essen",d.stock,Coins.short(a.g.s.coins)][j],21,[h.white,h.green,h.cyan,h.gold][j],h.bold,false,148 if j==3 else 97)
+	h.btn(x+661,y+8,116,42,"Ausbau" if a.meeting else "Stadtrat","city:council",1 if a.meeting else 0,17)
 	h.btn(x+786,y+8,174,42,"Zum Ausbau" if a.journal>=0 else "Bautagebuch","city:journal",3,18)
 	y+=68
+	if a.meeting:
+		_council(a,h,x,y)
+		return
 	if a.journal>=0:
 		_ledger(a,h,x,y)
 		return
@@ -136,3 +140,49 @@ func draw(a,h,x,y):
 	h.btn(x+261,y+349,364,43,payment if near else "Zum Haus gehen   ·   "+payment,"city:visit" if not near or (not used and stage>=2) else "",0,17)
 	h.text(x,y+399,"Vor Ort kannst du täglich einmal mithelfen und jedes offene Haus besuchen.",15,h.muted,h.body,false,625)
 	h.text(x,y+425,a.note if a.note else d.event,16,h.green if a.note else h.cyan,h.bold,false,625)
+
+func _council(a,h,x,y):
+	var c=a.d.council812
+	var day=a.d.last
+	var value=a.council.freight(a)
+	var flag=h.red if value>0 else h.green if value<0 else h.gold
+	var note="Geleitschutz bis Tag %d   ·   +15 %%"%(c.blocked-1) if value>0 else "Marktfest bis Tag %d   ·   −10 %%"%(c.fair-1) if value<0 else "Der Südweg ist frei"
+	h.box(x,y,970,92,h.panel)
+	h.text(x+20,y+8,"Stadtrat von Aurecanto",27,h.white,h.serif)
+	h.text(x+21,y+51,c.plan,17,h.gold,h.bold,false,620)
+	h.line(x+653,y+47,290)
+	h.text(x+653,y+14,"Stadtkasse",17,h.sub)
+	h.text(x+800,y+12,Coins.short(c.cash),20,h.gold,h.bold)
+	h.text(x+653,y+54,"Heute",17,h.sub)
+	h.text(x+800,y+54,"%+d Kupfer"%c.balance,17,h.red if c.balance<0 else h.green,h.bold)
+	y+=102
+	h.box(x,y,390,300,h.panel)
+	h.text(x+19,y+13,"Die Straße nach Süden",22,h.white,h.serif)
+	h.gem(x+26,y+63,7,flag)
+	h.text(x+43,y+51,note,17,flag,h.bold,false,332)
+	h.text(x+19,y+84,"Überfallrisiko heute   ·   %d %%"%c.risk,16,h.sub)
+	h.text(x+19,y+109,"%d Überfälle   ·   %d abgewehrt"%[c.raids,c.saved],16,h.sub,h.body,false,352)
+	h.line(x+18,y+147,352)
+	h.text(x+19,y+164,"Hilfe am Kräuterhaus",22,h.white,h.serif)
+	var caption="Die Herberge ist frei"
+	var text="Wenn ein Krieg Familien vertreibt, können sie mit einem Handelszug hier Zuflucht finden."
+	if c.guests>0:
+		caption="%d Gäste aus %s"%[c.guests,a.g.realms.DATIVE[c.origin]]
+		text="Brot und Unterkunft bis Tag %d. Kommt vorher die Friedenspost, können sie früher heim."%(c.leave-1)
+	h.text(x+19,y+202,caption,17,h.cyan,h.bold,false,354)
+	h.para(x+19,y+232,text,352,15,h.sub,20)
+	var u=x+400
+	h.box(u,y,570,300,h.panel)
+	h.text(u+18,y+13,"Aus dem Ratsbuch",22,h.white,h.serif)
+	h.text(u+483,y+19,"Tag %d"%day,16,h.gold,h.bold,true,131)
+	if c.news.is_empty():
+		h.para(u+19,y+65,"Die Zünfte beraten jeden Morgen. Aus ihren Beiträgen bezahlen sie Bautrupps und Reiter. Ihre Beschlüsse gelten auch, wenn du auf Reisen bist.",518,18,h.sub,25)
+	for j in c.news.size():
+		var v=y+51+j*34
+		if j%2==0:h.box(u+12,v,546,33,h.ink)
+		var entry=c.news[j]
+		h.text(u+20,v+6,entry,15,h.red if "Banditen" in entry else h.white,h.body,false,529)
+	h.btn(x,y+311,190,45,"Zur Südwache","city:select:1",0,16)
+	h.btn(x+200,y+311,190,45,"Kräuterhaus","city:select:2",0,16)
+	h.btn(u,y+311,280,45,"Gildenbriefe","realms:news",3,16)
+	h.btn(u+290,y+311,280,45,"Karawane","realms:trade",3,16)

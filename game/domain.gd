@@ -285,7 +285,10 @@ func _wait(hours,rest=false):
 		previous_crop=crop()
 		g.indoor.update_sprouts(previous_crop)
 	note="Im Tal vergingen %.1f Stunden. "%(float(hours)/float(d.speed))+("Du bist ausgeruht." if rest else "Im Hort vergingen %d Stunden."%hours)
+func at_counter(i):
+	return in_realm() and present(i) and g.inv.work.near("dom"+str(i))
 func _offer(n):
+	if not at_counter(7):return
 	if n not in range(5) or not _require(7):return
 	var k=["harvest","eggs","fish","herbs","metal"][n]
 	if n==4:
@@ -303,6 +306,7 @@ func _offer(n):
 	g.s.coins+=price
 	note="%d %s verkauft.   +%s"%[num,MAT[k],Coins.full(price)]
 func _forge(n):
+	if n not in range(7) or not at_counter([1,4,3,1,5,5,8][n]):return
 	match n:
 		0:
 			if not _require(1):return

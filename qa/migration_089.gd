@@ -11,7 +11,7 @@ const HOURS=[9.,23.75,8.5]
 const KM=[0.,.0625,32.75]
 const RIDE=[0,3,6]
 const CORE=["name","rank","coins","lv","build","known","metal","domain","zweirad","theo_found","house","paw_step","rose","reputation","day","hour","room","origin","chests","events","defeated","unlocked","worn","rings","bag_items","chest_items","routes86","treasures86","wild_seed","trophies","hw_runes","gear87","disciplines","grimoire","study88","evolution89","hw_stock"]
-const ADDED=["forge810","wildlife810"]
+const ADDED=["forge810","wildlife810","realms811","guild813","arts813","frontier813","rivals813","press813"]
 var current=""
 var g
 var checks=0
@@ -87,7 +87,7 @@ func make_profile(idx):
 
 func migrate(idx):
 	var path="user://heimweg_089_%d.sav"%(idx+1)
-	var next="user://heimweg_0810_%d.sav"%(idx+1)
+	var next="user://heimweg_0813_%d.sav"%(idx+1)
 	if not ck(FileAccess.file_exists(path) and not FileAccess.file_exists(next),"expected clean source"):return
 	var original=FileAccess.get_file_as_bytes(path)
 	var backup=FileAccess.get_file_as_bytes(path+".bak")
@@ -131,7 +131,7 @@ func migrate(idx):
 func run():
 	var temp=OS.get_environment("XDG_DATA_HOME").simplify_path()
 	current=ProjectSettings.get_setting("application/config/version","")
-	if not temp.begins_with("/tmp/heim-migration.") or not OS.get_user_data_dir().begins_with(temp+"/") or not (current=="0.8.9" or current=="0.8.10"):
+	if not temp.begins_with("/tmp/heim-migration.") or not OS.get_user_data_dir().begins_with(temp+"/") or not (current=="0.8.9" or current=="0.8.14"):
 		printerr("Use a dedicated /tmp/heim-migration.* profile and a 0.8.9 or 0.8.x pack.")
 		quit(3)
 		return

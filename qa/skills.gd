@@ -143,7 +143,7 @@ func all_builds():
 
 func run():
 	var temp=OS.get_environment("XDG_DATA_HOME").simplify_path()
-	if not temp.begins_with("/tmp/") or not OS.get_user_data_dir().begins_with(temp+"/") or FileAccess.file_exists("user://heimweg_0810_1.sav"):
+	if not temp.begins_with("/tmp/") or not OS.get_user_data_dir().begins_with(temp+"/") or FileAccess.file_exists("user://heimweg_0813_1.sav"):
 		printerr("Use a fresh XDG_DATA_HOME below /tmp.")
 		quit(2)
 		return

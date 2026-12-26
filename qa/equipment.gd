@@ -9,7 +9,7 @@ func ck(condition,label):
 		print("FAIL ",label)
 func _initialize():call_deferred("run")
 func run():
-	if not OS.get_environment("XDG_DATA_HOME").begins_with("/tmp/") or FileAccess.file_exists("user://heimweg_0810_1.sav"):
+	if not OS.get_environment("XDG_DATA_HOME").begins_with("/tmp/") or FileAccess.file_exists("user://heimweg_0813_1.sav"):
 		quit(2)
 		return
 	g=load("res://main.tscn").instantiate()
@@ -112,12 +112,16 @@ func run():
 	h.action("i:helm")
 	ck(a.config().head==0 and a.variant("head")==3,"hide helm")
 	var cap=s.worn.head
+	g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(cap)]].p
 	a.modify(cap,"improve")
+	g.a=g.npcs[g.inv.work.OUTSIDE[4]].p
 	a.modify(cap,"enchant",1)
+	g.a=g.npcs[g.inv.work.OUTSIDE[1]].p
 	a.modify(cap,"dye",2)
 	ck(s.upgrades[cap]==1 and s.enchanted[cap]==1 and s.dyed[cap]==2,"custom")
 	a.wear("head",100)
 	ck(a.value(cap)==0,"wear")
+	g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(cap)]].p
 	a.modify(cap,"repair")
 	ck(a.value(cap)>0,"repair")
 	for i in range(71):a.award(i)
@@ -140,28 +144,35 @@ func run():
 	a.send_ore()
 	var old=s.reserve
 	s.trade[2]=10
+	g.a=g.npcs[g.inv.work.OUTSIDE[g.inv.work.job(r+24)]].p
 	a.craft(r+24)
 	ck(s.metal==0 and s.reserve==old-1,"remote ingredients")
 	a.send_ore()
 	a.train(5000)
 	ck(s.box_lv==100 and a.home_access(),"box master")
 	for i in 3:
+		g.a=g.npcs[g.inv.work.OUTSIDE[6]].p
 		c.act("p:hire:"+str(i))
+		g.a=g.npcs[g.inv.work.OUTSIDE[0]].p
 		c.act("p:train:"+str(i))
 		ck(s.mate_gear[i]==1,"ally gear "+str(i))
+	g.a=g.npcs[g.inv.work.OUTSIDE[6]].p
 	ck(s.team.size()==2 and s.friends.size()==3 and c.followers.size()==2,"team")
 	c.act("p:party:0")
 	c.act("p:party:2")
 	a.transfer(meal,"box",false)
 	a.transfer(meal,"vault",true)
 	ck(s.vault.get(meal,0)==1,"ally bag")
+	g.a=g.npcs[g.inv.work.OUTSIDE[6]].p
 	c.act("p:horse")
 	g._process(.05)
 	ck(c.riding and is_instance_valid(c.horse),"horse")
 	c.act("p:tab:4")
 	c.clan="Theos Bande"
 	c.act("p:found")
+	g.a=g.npcs.haus.p
 	c.act("p:estate")
+	g.enter("hof")
 	c.act("p:plant")
 	c.act("p:hens")
 	t.advance(48.)
