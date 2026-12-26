@@ -1,0 +1,525 @@
+HEIMWEG   /   DIE STERNENSCHULE
+NEST84   ·   Aurecanto   ·   Spielbare Alpha 0.6.5   ·   Einzelspieler
+
+SCHNELLSTART
+
+Entpacke das ganze Archiv. Das Spiel läuft offline. Lass Heimweg.pck neben
+der ausführbaren Datei liegen. Godot ist für das Spielen bereits enthalten.
+
+Windows x64     Öffne Heimweg.exe im entpackten Ordner Heimweg.
+                Diese Testfassung hat keine Windows-Herausgebersignatur.
+Linux x86_64    Starte Heimweg.x86_64 im entpackten Ordner Heimweg.
+                Wenn das Ausführungsrecht beim Entpacken verloren geht, im
+                Spielordner ein Terminal öffnen und diese zwei Zeilen ausführen.
+
+                chmod +x Heimweg.x86_64
+                ./Heimweg.x86_64
+
+NEU IN 0.6.5   /   DIE STERNENSCHULE
+
+Dein erstes gemischtes Rudel
+
+Wähle beim Start Beschwörer und beende das erste Gespräch. Mit 3 rufst du
+die Nebelwölfe. Öffne F6 und gib bei der Suche „Knochenrotte“ ein. Wähle
+den Treffer und klicke rechts auf die goldene Schaltfläche. Suche ebenso
+nach „Gewitterleine“. Wenn die nächsten beiden Plätze frei waren, schließt
+du F6 und drückst 3, 4 und 5. Zwischen den ersten beiden Gefährten spannt
+sich ein Blitz. Laufe, bis der Blitz einen Gegner schneidet. Ein Zeitmagier
+kann mit „Rücklauf“ die letzten Schritte seiner Gefährten umkehren.
+
+Du kannst diese drei Künste auch mit jeder anderen Startklasse lernen.
+Belegte Plätze lassen sich im Grimoire direkt anklicken und überschreiben.
+Eine leere Taste im Kampf öffnet die Auswahl für diesen Platz.
+
+F6   /   GRIMOIRE
+
+Im Reiter Künste öffnet das goldene Klassenfeld alle 16 Grundklassen.
+Jede der 112 Unterklassen hat 15 Künste. Sechs sind aktiv, vier passiv,
+zwei reagieren auf Ereignisse, zwei sind ultimative Künste. Die letzte ist
+eine Meisterkunst. Insgesamt gibt es 1.680 Künste und acht Fusionen.
+
+Die erste Kunst jedes Pfads kannst du gleich lernen. Für die anderen
+brauchst du das Pfadelement unter X und die angezeigte Klassenstufe.
+Mit Klassenstufe 16 sind alle sieben Pfade dieser Klasse im Grimoire
+zugänglich. Freigeschaltete Künste bleiben beim Wechsel oder Zurücksetzen
+deiner Klassen erhalten. Deine Gilde kann dabei auf Rang F bleiben.
+
+Drei Leisten bieten je zwölf Plätze. F5 wechselt die Leiste. Dazu kommen
+sechs Plätze für passive Künste und drei für Reaktionen. Wähle mit den
+Pfeilen unter jeder Reaktion eine von zwölf Bedingungen. Achte auf Mana
+und Abklingzeit. Viele passive Künste haben eigene Auslösebedingungen.
+
+Zum Lernen und Einsetzen dienen die Schaltflächen rechts. Die Suche findet
+Namen, Klasse, Pfad, Kunstform und Element. Du kannst Favoriten markieren.
+Mit Bild auf und Bild ab oder dem Mausrad blätterst du durch die Treffer.
+
+Jeder erfolgreiche Einsatz außerhalb der Schule trainiert die Kunst bis
+Stufe 100. Passive Künste sammeln im Kampf Erfahrung. Auf Stufe 10 wächst
+die Reichweite, auf 20 sinken die Manakosten. Unter „Entwicklung“ wählst
+du auf Stufe 30, 50 und 75 je eine Verbesserung. Die Wahl ist kostenlos
+änderbar. Beim Feuerball kannst du schon auf 30 zwischen fünf Varianten
+wechseln, darunter Haftladung und Feuerorbit. Auf 100 steigt die Kraft.
+
+Unter „Fusionen“ lernst du eine neue Kunst, wenn beide Zutaten vorhanden
+sind. Sie bleiben dir erhalten. Zwei Rezepte sind anfangs verborgen.
+Unter „Sets“ lassen sich drei komplette Kombinationen sichern, inklusive
+Klassen, Pfaden, Leisten, Reaktionen, Entwicklungen, Q-Kunst, Berufsfächern,
+Ausrüstung und Ringen. Die Teile müssen beim Wechsel im Gepäck sein.
+Unter „Tasten“ lassen sich 50 Aktionen neu belegen. Belegte Tasten tauschen
+ihre Aufgaben. Esc und F11 bleiben reserviert. Die Anleitung und einige
+Hinweise in der Welt zeigen die Standardbelegung.
+
+BESCHWÖRER UND NEKROMANT
+
+Beide haben je 77 zeitlich begrenzte Rufe und 28 passive Vertraute. Die
+Künste nutzen 55 animierte Grundformen und 39 Kampfverhalten in eigenen
+Kombinationen. Manche rufen mehrere Verbündete. Bei zwölf gleichzeitig
+gerufenen Wesen machen die ältesten Platz. Bis zu sechs Vertraute bleiben,
+solange du sie im passiven Bereich ausgerüstet hast. Theo hat seinen eigenen
+Platz und kommt weiterhin erst im Verlauf seiner Geschichte zu dir.
+
+Y   /   ABENTEURERAKADEMIE
+
+Wähle „Übungsring“ und „Zur Akademie“. Folge der Wegführung, benutze am
+Eingang E und öffne drinnen wieder F6. Hier stehen alle Künste und Fusionen
+zum Probieren bereit. Deine Übungsleisten sind getrennt. Das Training der
+neuen Künste kostet kein Mana und bringt keine Erfahrung oder Beute ein.
+Beim Verlassen kehrt deine normale Belegung zurück.
+
+Keil misst Treffer, Schaden und Schaden pro Sekunde an drei Übungspuppen.
+Der erste Treffer startet den 15-Sekunden-Lauf. Mit Prüfdruck kannst du
+Reaktionen bei geringen Lebenspunkten testen. Besuche die acht Lehrkräfte,
+zwei davon sind verborgen. In jedem der 16 Fächer kannst du einmal nach
+einer richtigen Antwort eine von sieben Künsten dauerhaft lernen.
+
+Unter „Legenden“ findest du drei Geschichten mit je fünf Kapiteln über
+vier Erzähljahre. Du kannst auf den Jahrestag warten oder nur innerhalb
+der Geschichte ein Jahr vorspringen. Das verändert die Weltuhr nicht.
+Die folgenden Ziele brauchst du für den jeweiligen Abschluss.
+
+Schattenmonarch    Nekromant 40, Schurke 30, 1.000 besiegte Untote.
+                   In Sternentief gibt es dafür Wellen auf Etage 1.
+Drachenfürst       Drachenritter 50 und Tierbändiger 40. Begleite Fia.
+Rosenritter        Freundschaft mit den Schwarzen Rosen, 600 Schaden
+                   in 15 Sekunden im Übungsring und der Eid bei Asgard.
+
+Du kannst alle drei abschließen. Wähle eine Legende für ihren passiven
+Bonus und die Kunst auf F7. Der Rosenritter-Umhang verlangt Freundschaft
+und den abgeschlossenen Eid. Der gewöhnliche Wappenmantel hat weiterhin
+seine eigene Geschichte.
+
+WERKBANK IM GRIMOIRE
+
+Schmieden und Feuerball ergeben das Sengende Schwert. Goldschmieden und
+Verzaubern ergeben drei Varianten eines Runenrings. Das Raumhemd verbindet
+Schneidern mit Raummagie und bringt 24 zusätzliche Plätze, wenn du es trägst.
+Alchemie und Knochenrotte liefern Seelenessenz für zwölf Einsätze. Die
+Werkbank lehrt zusätzlich Kochen und Lederverarbeitung. Kombiniere diese
+mit Heilung oder Jagd für eine Sonnenbrühe oder einen Bestienharnisch.
+Die beiden Zusatzberufe lernst du direkt hier. Die sechs anderen unter Z.
+
+KLASSEN, TALENTE UND HERKUNFT   /   WEGE DER MEISTER
+
+Schnell ausprobieren
+Wähle im Spiegel unter Herkunft beispielsweise Weiblich und Fuchsvolk.
+Starte als Magier. Schließe das erste Gespräch und drücke X. Wähle
+Beschwörer und „2   Als Nebenklasse“. Öffne beim Magier den Blitzmagier
+und erlerne oben im Baum das Element Blitz. Im Kampf rufst du mit 2 deine
+Wölfe. Drücke innerhalb von fünf Sekunden 1, um Sternenfall 8 Mana günstiger
+zu wirken. Die Wölfe verschwinden nach kurzer Zeit. Theo hat seine eigene
+Geschichte und wird durch die Klassenwahl weder freigeschaltet noch ersetzt.
+
+X  /  KLASSEN UND TALENTE
+
+Du kannst alle 16 Klassen mit einer Figur ausbauen. Klicke auf eine Karte
+und wähle Haupt- oder Nebenklasse. Auch Tauschen und Ablegen der Nebenklasse
+gehen hier. Beim Wechsel bleiben die Stufen, Punkte und Talente erhalten.
+Das Aufsteigen in der Gilde bleibt freiwillig.
+
+Deine Figur behält ihre vollen EP. Die Hauptklasse erhält genauso viele EP,
+die Nebenklasse zusätzlich die Hälfte. Halbe Punkte zählen beim nächsten Mal
+mit. Jede Klasse hat ihre eigene Stufe bis 56 und beginnt mit zwei
+Talentpunkten. Pro weiterer Stufe kommen zwei dazu. Auf Klassenstufe 2
+lernst du automatisch die zugehörige Technik und das Grundelement für die
+Skill-Schmiede. Bahne dir so mit demselben Charakter Wege durch alle Klassen.
+
+Klicke auf eine der sieben Unterklassen. Jeder Pfad besteht aus dem
+Klassenelement, 14 passiven Talenten und einer Meistergabe. 112 Felder
+je Grundklasse ergeben zusammen 1.792 Felder. Die Pfade kombinieren
+wiederkehrende Effekte, Elemente und Meistergaben. Für ein Feld genügt
+ein erlernter Vorgänger entlang einer Linie. Jedes Feld kostet einen Punkt.
+Klicke rechts auf „Lernen“. Ein erneuter Klick auf die Unterklasse zeigt
+ihr erstes Feld. Beim Zurücksetzen bestätigst du mit einem zweiten Klick.
+Die Punkte des Pfades bekommst du für dieselbe Grundklasse zurück.
+
+Der erste gelernte Pfad wird aktiv. Über „Unterklasse wählen“ kannst du
+kostenlos zu jedem anderen erlernten Pfad wechseln. Pro ausgerüsteter
+Klasse wirkt genau ein gewählter Pfad. Die beiden Pfade ergänzen sich.
+Das Klassenelement und die Meistergabe gelten für die jeweilige Klassenkunst.
+
+1 UND 2  /  KOMBOS
+
+Wirke eine Klassenkunst und innerhalb von fünf Sekunden die andere.
+„Nachklang“ verlängert die Zeit. Die erste Klasse bestimmt den Bonus
+für die zweite Kunst. Die beiden Künste haben eigene Abklingzeiten.
+
+Nahkampf           35 Prozent mehr Schaden
+Jagd & List        35 Prozent kürzere Abklingzeit
+Zauberei           8 Mana weniger, mindestens 3 Mana bleiben als Kosten
+Schutz & Heilung   Heilung um 10 Prozent deiner maximalen Lebenspunkte
+
+Q bleibt deine freie Kunst. Mit K setzt du sie unabhängig von der Wahl
+unter X zusammen. Die Lernpunkte dafür sind getrennt von den Talentpunkten.
+
+Z  /  BERUFE
+
+Schmieden, Schneidern, Goldschmieden, Raummagie, Verzaubern und Alchemie
+lassen sich parallel lernen. Der erste Unterricht pro Beruf ist gratis.
+Weitere Lektionen kosten jeweils 15 Kupfer. Alternativ sammelst du Erfahrung
+beim Herstellen und Bearbeiten von Gegenständen. Auf Stufe 1, 3 und 6
+schaltest du je ein Fach frei. Wähle eines pro Beruf und wechsle jederzeit.
+Auf Stufe 10 erhältst du zusätzlich den Meisterbonus des Berufs, solange
+ein Fach aktiv ist. Nach Übernahme einer alten Reise wählst du selbst,
+welches Fach du in einem bereits gelernten Beruf nutzen willst.
+
+Sobald beide Berufe Stufe 3 erreicht haben und je ein Fach aktiv ist,
+gilt mit passender Ausrüstung automatisch ein gemeinsamer Bonus.
+
+Runenstahl    Schmieden und Verzaubern mit verzauberter Waffe, +4 Angriff
+Raumfutter    Schneidern und Raummagie mit Rucksack und Raumbeutel, +12 Mana
+Lebenskreis   Goldschmieden und Alchemie mit drei Ringen, +25 % auf Proviant
+
+F4  /  DER SPIEGEL
+
+Unter „Herkunft“ stehen Männlich und Weiblich zur Wahl. Als Volk stehen
+Mensch, Waldelf, Zwerg, Ork, Fuchsvolk, Katzenvolk, Drachenblut und Dämon
+bereit. Pro Volk gibt es drei Detailvarianten. Wähle etwa Eisblau für deine
+Drachenhörner. Alle Kombinationen sind rein optisch. Geschlossene Helme
+können Ohren oder Hörner verdecken. Beim Reiten wird der Schweif ausgeblendet.
+
+Neue Reise   Wähle einen freien Platz und deine Herkunft oder eine Vorlage.
+Fortsetzen   Drücke im Spiel F4 oder wähle unter Esc „Spiegel · Aussehen“.
+             Du kannst auch im laufenden Spiel das Gesicht und den Namen ändern.
+
+Klicke ins Namensfeld oder tippe direkt los. Unter „Gesicht“ änderst du
+Gesichtsform, Hautton, Augenfarbe, Brauen, Nase und ein Merkmal wie eine
+Narbe oder Sommersprossen. Unter „Haar & Bart“ kannst du Frisur, Haarfarbe,
+Bart und Bartfarbe getrennt wählen. „Wie das Haar“ folgt deiner Haarfarbe.
+Unter „Körper“ änderst du Statur, Größe, Körperbreite und die Farben
+deiner Reisekleidung. Alle Vorlagen sind frei anpassbar. Die Körpermaße
+haben keine Auswirkung auf Kampfstärke, Trefferfläche oder die Klassenwahl.
+
+Mit gedrückter linker Maustaste drehst du die Figur im Bild. Zoome mit dem
+Mausrad oder verwende die Pfeiltasten. Wechsle zwischen Porträt, Figur
+und Rücken. Der Schalter rechts über der Figur wechselt das Licht.
+Im Spiegel zeigt der Knopf daneben wahlweise deine Ausrüstung oder die
+Reisekleidung. Ein Helm kann die Frisur verdecken, eigene Färbungen
+überdecken die Grundfarben. Mit I kannst du den Helm ausblenden.
+
+„Zufall“ entwirft ein neues Aussehen. Strg+Z und Strg+Y nehmen Änderungen
+zurück und stellen sie wieder her. „Zurücksetzen“ stellt die Vorlage vom
+Beginn der Bearbeitung wieder her. Im Spiegel werden deine Änderungen
+erst mit „Übernehmen“ gespeichert. Esc bricht die Bearbeitung ab.
+
+Bei einer neuen Reise wählst du anschließend deine erste Klasse. Mit Esc
+kannst du von der Klassenwahl zurück in den Editor. Du kannst im Lauf der
+Reise mit demselben Charakter auch alle anderen Künste lernen.
+
+DEINE ERSTEN FÜNF MINUTEN
+
+Zum Ausprobieren des neuen Anfangs nimm einen freien Spielplatz.
+Bei alten Reisen bleiben Theos Status und bisherige Wohnrechte erhalten. Für eine neue
+Reise beginnt die Geschichte allein am Südweg.
+
+Wähle „Zu Mira laufen“. Sprich sie am Ziel mit E an. Für den leichtesten
+Auftrag bringst du ihre Nachricht zu Jorin auf dem Markt. Geh wieder zu
+Mira, öffne das Auftragsbuch mit J und hole deinen Lohn bei ihr ab. Jeder
+der acht Gildenaufträge zählt. Dein Rang darf F bleiben.
+
+Mira hat nun einen Hinweis. Wähle „Zum Südufer“ und folge der Spur mit E.
+Wenn du die Suche unterbrichst, findest du sie über N oder J wieder.
+Nach „Zweimal kurz pfeifen“ bleibt Theo für immer bei dir. Unter K kannst
+du Theos Bellen lernen. Mit N kannst du ihn streicheln. Die gemeinsamen
+Geschichten mit Lina und den anderen Figuren beginnen nach dem Wiedersehen.
+
+DIE GRAFIK VERGLEICHEN
+
+Stell dich am Südweg vor die Brücke und schau in Richtung Stadt. F8 wechselt
+zwischen klassischer Darstellung und dem neuen Detailmodus. Das geht auch
+unter Esc. Neue Reisen starten im Detailmodus. Bei übernommenen Spielen
+bleibt die bisherige Auswahl erhalten. Mit F2 blendest du Anzeigen für
+Fotos aus. Mit F3 wechselst du im Tastatur- und Mausmodus zwischen der
+kompakten Leiste und der großen Bedienung mit allen Hinweisen.
+
+An der Brücke hängen Wappenbanner. Über dem Marktplatz fliegen Schwalben,
+abends glühen Laternen und Glühwürmchen. Schau nach der Windrose im
+Pflaster und achte bei Regen auf die nassen Steine und den Kaminrauch.
+Im Detailmodus siehst du die neue Vegetation vor allem am Südweg, am Ufer
+und in der Stadt. Wasser, Dachziegel, Mauerwerk, Pflaster, Berge und Himmel
+wurden überarbeitet. Bei Nacht leuchten Fenster und Brückenlaternen. Die
+Figuren bleiben stilisiert. Der Außenmodus gilt im Freien. Die umliegenden
+Orte bleiben spielbar, weitere Regionen kommen später. Bei niedriger Bildrate
+kannst du unter Esc die Schatten abschalten oder mit F8 die klassische
+Darstellung wählen. Die erste Erzeugung der Stadt kann etwas dauern.
+
+DEIN GEPÄCK
+
+Geh in Aurecanto mit U zu den Ringen
+und drücke „Schmale Ringe einpassen“. In der Starttasche sind 30 schmale
+Ringe, zwei mittlere und ein breiter Ring. Nimm mit einem Klick unter der
+gewählten Hand einen Ring ab. Ein Finger hat Platz für drei schmale Ringe,
+einen mittleren und einen schmalen oder genau einen breiten Ring. Du kannst
+beide Hände frei belegen. Die Effekte zählen sofort.
+
+Öffne mit I die Ausrüstung. Klicke auf „Kopf“ und setze die Kapuze auf.
+Klicke auf die Hose und probiere die Stahlhose. Leg den kleinen Manabeutel
+an. In der Vorschau kannst du die Figur drehen und drei Kombinationen mit
+den dazugehörigen Ringen speichern. Mit O erlernst du kostenlos die Itembox.
+
+Drück nach der Suche H und wähle einen Lebensweg. Für den kleinen Schmied geht es
+ins Schmiededorf. Nimm dir Zeit für die Begegnungen unterwegs. Neue Briefe
+warten auf dich. Eine andere Geschichte anzufangen lässt keine Frist verfallen.
+Mit P findest du unter „Reisen“ ein Pferd für 60 Kupfer. V zum Absteigen.
+
+DIE ZEIT IN AURECANTO
+
+T öffnet Kalender, Tagesuhr, Wartezeiten und das Tempo deines Spielstands.
+
+Länge eines Tages      Eine Stunde im Spiel      16 Stunden wach
+  30 Minuten                  1 min 15 s                20 min
+  60 Minuten                  2 min 30 s                40 min
+ 120 Minuten                  5 min                     80 min   Standard
+ 240 Minuten                 10 min                    160 min
+
+Auch wenn du draußen stillstehst, läuft die Uhr. Menüs und Gespräche halten
+sie an. Außerhalb des Spiels verstreicht keine Zeit. Schlafen überspringt
+acht Stunden und stellt Leben und Mana wieder her. Unter T kannst du an
+einem sicheren Ort bis zu zwölf Stunden warten. Reisen zwischen Wegsteinen
+kosten Zeit. Bei jedem Tageswechsel reifen Felder, füllen sich Hühnerstall
+und Legionskasse und ändern sich die Marktpreise. Das gilt auch beim Warten.
+
+Ein Jahr im Stadtkalender hat 365 Tage. Die Chroniken im Atlas führen ihre
+eigene Zeit. Öffnest du Linas ersten Brief, springt ihre Geschichte sechs
+Jahre weiter. Dein Garten, die Rosen und andere Geschichten bleiben dabei in
+ihrer Zeit. Für dein Alter zählt der längste Zeitraum aus Stadt und Chroniken.
+Erlebst du in einer Geschichte 20 und in einer anderen 13 Jahre, zählt das als
+20 Jahre. Du alterst dabei um zwei Jahre. Diese Angabe unter T ist erzählerisch
+und hat keine Todesgrenze. Theo bleibt unsterblich, auch über Generationen.
+
+LEBENSWEGE   /   H
+
+Zehn neue Geschichten mit 48 Kapiteln führen vom geretteten Schmiedejungen
+über das Drachenei bis zu einer Kartografin. Entscheidungen prägen die Welt,
+Beziehungen und Erinnerungsstücke. Du kannst z. B. einen jungen Drachen als
+Begleiter gewinnen. Bei „Ein Fenster nach Westen“ entscheidest du über eine
+Freundschaft, eine Partnerschaft und die Zukunft von Alin.
+
+Bei Familie Wester kannst du nach fünf Kapiteln mit der nächsten Generation
+weiterspielen. Öffne das Familienblatt, um alte Entscheidungen nachzulesen.
+Beruf, Ort, Verwandtschaft und Aufträge wechseln. Es gibt keinen festgelegten
+letzten Nachkommen. Das Spiel kombiniert handgeschriebene Szenen und Motive.
+Namen, Aufgaben und Ereignisse können sich wiederholen.
+
+DER ROTE FADEN   /   OHNE SPOILER
+
+Sobald Theo bei dir ist, wähle „Lina finden“ oder drücke L. Mit
+„Zum Ziel laufen“ geht es zum Goblinlager. Linke Maustaste für den Angriff
+halten, Q für deine Kunst drücken. Wenn es ruhig wird, sprich mit Lina (E).
+Folge dem roten Faden über die nächsten zwanzig Jahre. Bei jedem Zeitsprung
+öffnest du selbst einen Brief unter L. Zwischen den Kapiteln kannst du frei
+weiterspielen. Die Zeit der Schwarzen Rosen bleibt davon unabhängig.
+
+Tipp für den Unterricht am Steg. Die gewählte Magie wird direkt angelegt.
+Mit Q kannst du sie auch ohne Gegner zeigen. Sprich danach wieder mit Lina.
+Lässt du dir unterwegs eine andere Magie beibringen, kannst du unter K
+jederzeit kostenlos zurückwechseln.
+
+STEUERUNG
+
+W A S D          Laufen, automatische Wegführung abbrechen
+Umschalt         Beim Laufen gedrückt halten, um zu rennen
+Rechts ziehen    Kamera drehen und neigen
+Mausrad          Kameraabstand ändern
+Pos1             Kamera nach Norden ausrichten
+E oder F         Ansprechen, untersuchen, aufheben, durch Türen gehen
+1 bis 4          Antwort im Dialog wählen
+1 und 2          Im Kampf Haupt- und Nebenklasse einsetzen
+3 bis 0, − + , . Zwölf Plätze der aktuellen Leiste
+F5               Nächste Leiste
+F6               Grimoire, Entwicklung, Fusionen, Werkbank, Sets, Tasten
+Y                Akademie, Unterricht, Übungsring und Legenden
+F7               Aktive Legendenkunst
+X                Klassen wechseln und Talentbäume öffnen
+Z                Berufe und Kombinationen
+Linksklick       Schlagen, für eine Serie halten. Leertaste geht ebenfalls.
+Q                Eigene Kunst wirken
+Strg oder Alt    Ausweichrolle
+R                Heiltrank
+M                Karte mit Zielen, Welt, Umland, Stadt, Rosenhof und Leben
+L                Chronik und Briefe von Lina
+J                Acht Gildenaufträge mit Abgabe bei Mira
+G                Expeditionen mit drei Wegmarken
+K oder Tab       Skill-Schmiede und Meisterschaft
+I                Ausrüstung, Beute, Werkstatt und Atelier
+U                Beide Hände und alle Ringe
+O                Itembox, Gildendepot und Gefährtentasche
+N                Der Spur folgen oder Theo streicheln
+H                Lebensbuch und Generationen der Familie Wester
+T                Kalender, Tageslänge und Warten
+P                Gruppe, Landgut, Markt, Reisen und Legion
+V                Auf- und absteigen, öffnet beim ersten Mal den Pferdekauf
+C                Gildenkarte, Hausbuch und nächster Schritt bei den Rosen
+B                Persönlicher Ruf bei den 17 Bewohnern
+Esc              Zurück, Pause, Optionen und Speichern
+F2               Anzeigen für Fotos ein- und ausblenden
+F3               Kompakte und große Bedienung wechseln (Maus und Tastatur)
+F4               Spiegel öffnen (außerhalb von Menüs und Gesprächen)
+F8               Grafikdetails der Außenwelt wechseln
+F11              Vollbild wechseln
+
+AUSRÜSTUNG UND INVENTAR
+
+• 15 Plätze bestimmen das 3D-Aussehen. Ringe siehst du im Handmenü.
+  Du kannst den Helm ausblenden und seinen Bonus behalten. In der Werkstatt
+  gibt es sechs Handwerke. Im Atelier kannst du Stücke reparieren, verbessern,
+  färben, umbenennen oder verzaubern. Der Grundausrüstung bleiben Reiseschwert
+  und Reisekleidung erhalten. Bei einem Wechsel muss genug Platz frei sein.
+
+• Das Gepäck fasst 12 Stapel. Getragene Teile sind frei. Die sieben Größen
+  von Rucksäcken schaffen 4 bis 100 Plätze, die sechs magischen Beutel
+  25 bis 1.000 weitere Plätze. Die Kapazitäten addieren sich. Geschützte
+  Auftragsobjekte verbrauchen keinen Platz. Bei vollem Gepäck wandern Funde
+  nach Möglichkeit in die Itembox und sonst ins kostenlose Gildendepot.
+
+• Die Itembox wächst mit Erfahrung aus Einlagern neuer Dinge, Kämpfen,
+  Handwerk, Entdeckungen oder Unterricht. Der erste Lernschritt ist gratis.
+  Stufe 1 fasst 10 Stück. Ab 5 zählt ein Stapel als ein Platz, ab 10 wird
+  sortiert, ab 20 entfällt die Last. Ab 30 halten Speisen länger, ab 40
+  lässt sich neue Zufallsbeute automatisch einlagern. Ab 50 bleibt Proviant
+  in der Box frisch. Auf 60 kann die Werkstatt dort gelagertes Erz verwenden,
+  auf 75 kannst du aus der Ferne ans Gildendepot. Ab 90 kannst du den Lagerraum
+  betreten. Mit 100 erhältst du die ausgebaute Taschendimension.
+
+• Beim Tageswechsel verbrauchst du aus jedem ungeschützten Stapel von
+  Lebensproviant eine Portion. Mana-Proviant und Heiltränke bleiben erhalten.
+  Der Dimensionsbeutel und Itembox 30 reduzieren das auf jeden vierten Tag.
+  Der Beutel der Ewigkeit und Itembox 50 halten das Essen unbegrenzt frisch.
+
+REICH UND REISE   /   P
+
+• Mika, Fen und Tilda kannst du einzeln anheuern und ausrüsten. Zwei von
+  ihnen begleiten dich draußen und im Dungeon. Wenn du sie heimschickst,
+  bleibt der Inhalt ihrer gemeinsamen Tasche erhalten. Eine eigene Legion
+  kannst du für 80 Kupfer gründen. Jedes Mitglied bringt zwei Kupfer pro Tag.
+
+• Ein Bett in der Taverne kostet sechs Kupfer. Für dein Gepäck gibt es
+  das kostenlose Depot am Schreibtisch der Gilde oder über O in der Halle.
+  Nach deinem ersten abgerechneten Gildenauftrag kannst du an der Haustür
+  das Stadthaus für 120 Kupfer kaufen. Du erhältst ein eigenes Bett und
+  Zugang zum selben Depot. Für weitere 125 Kupfer erhältst du über P ein
+  Landgut mit acht Möbelplätzen. Wähle eine Stelle, dann ein Möbelstück.
+  Pro Möbel gibt es ein Exemplar gratis, weitere kosten 12 Kupfer. Ersetzte
+  Möbel kehren in deinen Bestand zurück. Der Lagerraum der Itembox hat acht
+  weitere Plätze. Beide Orte teilen sich den Bestand. Auf dem Hof kannst du
+  säen, nach zwei Tageswechseln ernten, Hühner halten und Honigbrot backen.
+
+• Aktiviere draußen die acht neuen Wegsteine mit E. Ab dann kannst du vom
+  sicheren Freien aus dorthin reisen. Eine Kutsche verkürzt den Weg.
+  Freunde der Schwarzen Rosen können einen Fahrpass erwerben. Damit dauern
+  die Fahrten eine Spielstunde, solange ihr befreundet seid. Der Manawagen
+  und die Kutsche dienen der Schnellreise. Frei reiten kannst du mit V.
+
+TIPPS FÜR AURECANTO
+
+• Auf der Karte ein Ziel wählen und „Zum Ziel laufen“ anklicken. Auch ein
+  Klick auf das Ziel unter der Lebensleiste startet den Lauf. Bei einem
+  Treffer kann die Führung abbrechen. Besiege den Angreifer oder weiche
+  aus und klicke erneut. Mit Esc und „Zurück zum Südweg“ kommst du aus
+  einem festgefahrenen Winkel oder aus einem Gebäude zurück ins Freie.
+
+• Mira nimmt die acht Gildenaufträge parallel ab. Nach fünf bzw. acht
+  abgegebenen Aufträgen sind die Prüfungen für E und D verfügbar.
+  Selbst nach bestandener Prüfung entscheidest du ausdrücklich über die
+  Beförderung. Alle Gebiete und Fähigkeiten stehen dir schon auf F offen.
+
+• G öffnet Expeditionen. Vier Aufgabenarten und zwölf Wegmarken ergeben
+  5.280 generierte Varianten. Wechsle Route und Auftragstyp vor Annahme.
+  Die Reihenfolge zählt. Eine Expedition läuft parallel zur Geschichte.
+  Gibst du sie auf, darfst du sie später wieder von vorn beginnen.
+
+• Kombiniere je eine Technik, eine Magie, einen Auslöser und eine
+  Verstärkung. Das sind 64 Bausteine und 65.536 Kombinationen. Alle fünf
+  erfolgreichen Einsätze steigt die Meisterschaft der vier gewählten
+  Bausteine, bis Stufe 10. Lernpunkte gibt es für Stufen und Aufträge.
+  Probiere mal Geisterwolf, Frost, Theos Bellen und Rudelruf zusammen aus.
+
+• Dein Reisemantel ist schlicht. Asgard verleiht den Wappenmantel erst,
+  wenn du bei Tavias Suche geholfen und die Freundschaft angenommen hast.
+  Tragen dürfen das Wappen nur Freunde des Hauses. Auch ein gespeichertes
+  Set unterliegt dieser Regel. Bei einer Fehde legst du die Wappenstücke ab.
+  Überschüssige Ausrüstung wird im Gildendepot verwahrt.
+
+• Besuche mit Theo Brannok am Südtor der Rosen. Im Hof findest du Asgard
+  und Tavia. Der große Manawagen ist begehbar und bleibt im Hof stehen.
+  Über die Tür am Ende des Hofs kommst du in den möblierten Wohnbereich.
+  Eine Fehde erfordert eine Bestätigung. Asgard ist auf Stufe 125. Ravna
+  auf dem Weg vor der Mauer kann Frieden vermitteln.
+
+• Schlafe in der Taverne oder im eigenen Haus, um acht Stunden zu überspringen.
+  In der Küche kannst du einmal täglich einen Trank abfüllen. Jorin verkauft
+  am Markt Heiltränke und verstärkt deine Waffen. Besiegte Gegner hinterlassen
+  unter anderem Erz. Silja schmiedet dir daraus einen Spieß oder ein Wams.
+
+• Die alte Nordruine mit dem Risswächter und der zehnstöckige Dungeon
+  Sternentief sind zwei verschiedene Orte. Nimm für Sternentief Tränke mit.
+  Sichere jede Etage, öffne die Truhe und aktiviere das Siegel. Freigeschaltete
+  Etagen lassen sich später am Eingang direkt betreten. Die Eingangstreppe
+  führt zurück. Über M kannst du ebenfalls zur Oberfläche zurückkehren.
+  Rote Kreise warnen vor Treffern. Geh rechtzeitig aus dem Kreis oder rolle.
+
+SPEICHERN UND ÜBERTRAGEN
+
+Drei lokale Spielstände pro Benutzer. Automatisch alle zwölf Spielsekunden,
+bei wichtigen Entscheidungen und beim Öffnen eines Menüs. Manuell über Esc.
+Für einen Wechsel über Esc zum Titelbild gehen und einen Platz wählen.
+„Ersetzen“ wird erst mit der Bestätigung der neuen Startklasse wirksam.
+
+Windows    %APPDATA%\NEST84\Heimweg\
+Linux      ~/.local/share/NEST84/Heimweg/
+Dateien    heimweg_06_1.sav, heimweg_06_2.sav, heimweg_06_3.sav
+Sicherung  .bak enthält jeweils die vorherige Fassung des Platzes.
+
+0.6.5 sucht pro leerem Platz nach 0.5, 0.4, 0.3.1, 0.3.0 und 0.2.
+Platz 1 kann auch heimweg_01.sav lesen. Beim ersten Laden wird ein
+eigener 0.6-Spielstand im selben Benutzerordner angelegt.
+Bei Spielständen vor 0.5 bestimmt die Q-Technik die erste Hauptklasse.
+Figuren ohne Herkunft starten als Mensch. Mit F4 kannst du ihre
+Herkunft wechseln. Heldenstufe und neue Klassenstufen laufen getrennt.
+Das Original bleibt erhalten. Bei einem Rechnerwechsel beide Spiele zuerst
+beenden und die Dateien in den passenden Benutzerordner kopieren. Vorhandene
+Dateien vorher sichern. Es gibt keine Cloud-Synchronisierung.
+
+STAND DIESER ALPHA
+
+Die 1.024 × 1.024 Meter große Region, die Innenräume und die zehn Dungeon-Etagen
+bilden einen spielbaren Ausschnitt. Die Anlage und die eigenen Spielszenen
+orientieren sich an Saschas „Die schwarzen Rosen“ bis Kapitel 256. Das
+Wohnhaus enthält ausgewählte Räume. Fahrzeuge lassen sich besichtigen.
+Linas Handlung ist eine eigene Geschichte für Heimweg. Briefe springen
+kapitelweise vor. Die Uhr und das Wetter in Aurecanto laufen separat.
+
+Beim Laden und beim Betreten einer anderen Szene werden normale Gegner,
+laufende Zauber und Abklingzeiten zurückgesetzt. Besiegte Dungeon-Gegner,
+Linas Kämpfe, Truhen, Entscheidungen und Ausrüstung bleiben gespeichert.
+Die vielen Künste teilen sich Animationen und Effektmuster. Eine vollständige
+Balance aller Kombinationen steht aus. Kleidung kann sich überschneiden.
+Wenn die Bildrate einbricht, deaktiviere unter Esc die Schatten.
+
+TECHNIK UND MITWIRKENDE
+
+Entwurf, Buchwelt und Spielidee von Sascha. Umsetzung mit ChatGPT für NEST84.
+Godot 4.8, Desktop x64, Compatibility-Renderer. Eigene stilisierte 3D-Modelle,
+erzeugte Landschaft und Klangeffekte, KI-generiertes Titelbild.
+Godot Engine © Godot Engine contributors, MIT. Schriften Inter und Lora
+unter SIL Open Font License. Siehe LICENSES und „Mitwirkende“ im Spiel.
+

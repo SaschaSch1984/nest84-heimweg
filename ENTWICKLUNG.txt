@@ -1,0 +1,149 @@
+HEIMWEG   /   Projektstand 0.6.5
+
+Öffne game/project.godot in Godot 4.8 Standard. Der erste Import legt
+den Cache an. Drücke F5 für das Spiel. Es sind keine Add-ons nötig.
+Für lokale Tests nimmt der Editor denselben Benutzerordner wie das Spiel.
+Sichere deine Dateien, bevor du mit dem Projekt experimentierst.
+
+Für eigene Builds wähle in Godot die Exportvorlagen für 4.8 stable und
+exportiere die vorhandenen Profile Windows oder Linux in einen separaten
+Ordner. Im Release liegen die ausführbare Datei und Heimweg.pck nebeneinander.
+Lege ANLEITUNG.txt und game/LICENSES dazu. Die Vorlagen selbst sind im
+Projektarchiv ausgelassen. Es enthält keine Signaturschlüssel.
+
+WO GEHÖRT WAS HIN?
+
+game/main.gd        Spielzustand, drei Spielstände, Steuerung und Wegfindung
+game/land.gd        Höhenfeld, Vegetation, Stadt und die großen Außenorte
+game/land_stream.gd Detailsektoren im Hintergrund
+game/interiors.gd   Räume und zehn Dungeon-Etagen
+game/actors.gd      Figuren, Animationen und sichtbare Ausrüstung
+game/identity.gd    Vorlagen, Farbwerte, Grenzen und Migration der Merkmale
+game/mirror.gd      Charaktereditor mit eigener Kamera und Vorschau
+game/portrait.gd    Modellierte Gesichter, Merkmale, Haar und Bart
+game/land_grove.gd  Gruppen von Bäumen, Gräsern und Blumen in der Stadt
+game/skyline.gdshader  Dynamische Wolken und Dämmerungsfarben
+game/trail.gd       Die Suche nach Theo und der Wiedereinstieg mit N
+game/polish.gd      Umschaltbares Grafikprofil und Vegetation am Südtor
+game/study.gdshader Materialien der Außenwelt für den Detailmodus
+game/sky.gd         Uhr, Wetter, Himmel und Beleuchtung
+game/fight.gd       Angriffe, Zauber und Gegnerverhalten
+game/class_book.gd  Klassen, Unterklassen und Regeln der Talentbäume
+game/classes.gd     EP, Freischaltungen, Klassenkünste und Kombinationen
+game/class_ui.gd    Klassenwahl, Talentansicht und Tastenleiste
+game/codex.gd       Grimoire, Tasten, Leisten und Sets
+game/codex_ui.gd    Katalog, Filter, Fortschritt und Interaktionen
+game/art_names.gd   Daten für 14 Klassen und 98 Unterklassen
+game/art_book.gd    Zuordnung von Form, Element, Auslöser und Zusatzeffekt
+game/arts.gd        Wirkungen, zeitlich versetzte Angriffe und passive Künste
+game/art_fx.gd      Grafische Zaubereffekte
+game/pact_book.gd   210 Rufe von Beschwörern und Nekromanten
+game/pacts.gd       Vertraute, Verhaltensweisen, Wegverlauf und Blitzband
+game/pact_body.gd   Kreaturenmodelle und Bewegung
+game/pact_fx.gd     Effekte der Gefährten
+game/fusion.gd      Fusionen und Werkbank
+game/academy.gd     Unterricht, Übungsring und Legenden
+game/beruf.gd       Sechs Berufe mit Fächern, Meisterschaft und Synergien
+game/land_town.gd   Details der Fachwerkstadt und der Brücke
+game/land_*.gdshader  Stoff, Rauch, Tiere und Effekte der Außenwelt
+game/gear.gd        Gegenstände, Handwerk und Meisterschaft
+game/story.gd       Gildenaufträge, Prüfungen und Begegnungen am Rosenhof
+game/atlas.gd       Ortseingänge, Tageswege, Haushalt und Dungeonfortschritt
+game/lina.gd        Handlungsbogen und Entscheidungen in Linas Chronik
+game/contracts.gd   Vier Expeditionsarten über drei von zwölf Wegmarken
+game/hud.gd         Oberfläche und Eingaben
+game/lives*.gd      Lebensbuch, Erzähltexte, Generationen und Erinnerungen
+game/wardrobe.gd    Inventar-Ansicht und Ringbreiten
+game/company.gd     Gefährten, Reiten, Reisezeit, Markt und Hof
+game/refuge.gd      Hof und Taschendimension
+game/map.gd         Kartenblätter und Vorschau der Laufwege
+
+TESTS UNTER LINUX
+
+Mit godot im Suchpfad nach dem ersten Import im Ordner Heimweg-0.6.5
+diesen Befehl ausführen.
+
+    bash qa/suite.sh
+
+Die Tests verwenden vorübergehende separate Spielstände unter /tmp.
+Die Protokolle landen neben dem Skript. Die Tests für Chronik und Turm
+nutzen reguläre Kämpfe mit simulierten Eingaben. Der Raumtest besiegt
+Gegner direkt, der Wegtest setzt die Kampf-KI aus. Der Expeditionstest
+prüft die eindeutigen Kombinationen und spielt die vier Aufgabentypen
+mit versetzter Spielfigur durch. Die Tests sind für ein Testprofil gedacht.
+
+Die Testwerkzeuge, die Anleitung und diese Datei liegen außerhalb des
+Projektordners und sind damit kein Bestandteil des exportierten Datenpakets.
+
+
+Das Lebensbuch benötigt die Quelltexte lives_stories und lives_family.
+Die Weltzeit liegt in sky.gd. Änderungen an ihr wirken bei Tageswechsel
+auf die Gruppe, den Hof und verderbliche Vorräte. Die Jahre der einzelnen
+Erzählungen in lina.gd und lives.gd sind unabhängig davon.
+
+Der Test equipment.gd prüft Inventar, Zeitsprünge, Hof, Gefährten und Ringe.
+skills.gd kombiniert die Fähigkeiten, prüft Trigger und wirkt eine Auswahl
+im Kampf. lives_test.gd springt zwischen den Zielen, setzt für Kämpfe
+Testschaden ein und untersucht auch den Stammbaum und Spielstandwechsel.
+input.gd benötigt eine grafische Sitzung und ein leeres temporäres Profil.
+migration.gd nimmt drei mit der 0.3.0-Testsuite in /tmp erzeugte alte Teststände.
+Beide Zusatztests sind separat von suite.sh ausführbar.
+
+Seit 0.3.1 erkennt das Spiel alte Profile am Fehlen des Felds theo_found. Das bestehende
+Feld dog bleibt der Begegnung mit Asgard vorbehalten. Alte Spielstände
+benutzen eigene Dateien. Bei neuen Figuren zählt der erste Auftrag in done.
+Die Haus- und Hofschlüssel werden getrennt gespeichert. Die Aufbewahrung
+chest_items gehört der Gilde. Trageberechtigung und Fehlmengen im Inventar
+regelt gear.gd.
+
+spur.gd geht mit automatischer Wegführung vom ersten Auftrag über beide
+Wiedersehensvarianten bis zur Fehde. rosen.gd und wohnen.gd prüfen die
+Berechtigungen. licht.gd ist ein separater Test mit grafischer Sitzung
+für F8 inklusive Wechsel von Szenen und Slots. SHOTS ist ein optionaler
+vorhandener Ausgabeordner für native Renderings. Für alle grafischen Tests
+bitte ein leeres Profil unter /tmp verwenden.
+
+Das Speicherschema bleibt 3. Die neuen Dateien heißen heimweg_06_N.sav.
+Daten ohne portrait werden mit derselben Haar-, Haut- und Mantelfarbe und
+einer Frisur für den alten Kurz- oder Langhaarwert ergänzt. Änderungen am
+Entwurf sind bis zum Bestätigen vom laufenden Inventar getrennt.
+
+Die zusätzlichen Tests mirror_test, portrait_test, grove_test und
+outfit_test laufen mit suite.sh. Sie prüfen Editor und Übernahme, gespeicherte
+Farben, Meshes aller Vorlagen, Kleidung mit Helm und den Wechsel zwischen
+den Außenprofilen. Für den grafischen Klicktest input.gd lässt sich die
+Welt mit HEIM_TEST_UI_ONLY=1 ausblenden. Die Charaktervorschau hat dabei
+weiterhin eigene 3D-Ansichten.
+
+NEU IN 0.5
+
+Die Indizes der Klassen entsprechen den Techniken in fight.gd. Die
+Reihenfolge der Klassen, Unterklassen und Felder ist speicherrelevant.
+In disciplines.list speichert jede Klasse 7 Masken mit jeweils 16 Bits.
+Felder werden in Reihenfolge und mit Vorgängerprüfung geladen. Die
+Talentwerte der aktiven Pfade werden aus den Masken abgeleitet.
+Berufe verwenden die vorhandenen trade-Werte. specialty enthält sechs
+Fachnummern oder jeweils -1. Effekte werden aus der Ausrüstung berechnet.
+In portrait kommen sex, folk und aspect hinzu. Beim Laden wird automatisch
+auf das jüngste kompatible Vorgängerformat zurückgegriffen. Alte Dateien
+werden separat belassen.
+
+Die Tests classes_test und berufe_test laufen mit der Suite. Der
+grafische Klicktest input.gd wählt Geschlecht und Volk, legt eine zweite
+Klasse an, baut Talente aus, setzt sie zurück, lernt einen Beruf,
+wirkt eine Kombo und prüft nach erneutem Laden den Fortschritt.
+
+NEU IN 0.6.5
+
+grimoire speichert pro Spielstand alle gelernten Künste. Ihre IDs
+berechnen sich aus Klasse × 105 + Pfad × 15 + Feld, jeweils ab null.
+Die acht Fusionen verwenden 1680 bis 1687. Die Reihenfolge darf sich
+ohne Migration nicht ändern. Die Übungsleisten in der Aula leben nur im
+Arbeitsspeicher. Aufgaben, Unterricht und Briefe bleiben dauerhaft erhalten.
+
+grimoire_test prüft die Liste, Stufen, Reaktionen, Werkbank, Kampf mit
+acht Fusionen, Setwechsel, Übungsmodus und erneutes Laden. pacts_test
+und arts_test prüfen die Gefährten und die übrigen Klassen anhand von
+Kampfzielen. academy_test umfasst Unterricht, Übungspuppen, Briefe und
+die drei Geschichten. Die Suite nutzt dafür simulierte Kämpfe und setzt
+Voraussetzungen gezielt. Der separate Eingabetest prüft auch Tastenwechsel.

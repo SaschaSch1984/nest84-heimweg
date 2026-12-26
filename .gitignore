@@ -1,0 +1,29 @@
+# Godot editor and local import caches
+.godot/
+.import/
+.export/
+mono_crash.*.json
+# Build outputs, logs and local test data
+build/
+dist/
+exports/
+qa-data/
+*.log
+*.tmp
+*.sav
+*.sqlite
+*.db
+# Never commit credentials or signing material
+.env
+.env.*
+*.pem
+*.key
+*.jks
+*.keystore
+*.p12
+*.pass
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

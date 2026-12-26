@@ -13,7 +13,7 @@ An original isekai adventure set in Aurecanto, developed as part of the NEST84 h
 - 210 summon entries for summoners and necromancers; companions, fusions and the Academy.
 - Procedural environments and effects. No online account required for play.
 
-> **Publication status:** The verified source archive is being uploaded. The full source tree and download files are not yet available in this repository.\n\n## Run from source
+## Run from source
 1. Install **Godot 4.8 Standard** from https://godotengine.org/.
 2. Open `game/project.godot` in the Project Manager.
 3. Allow the initial resource import, then press F5.
