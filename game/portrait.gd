@@ -34,6 +34,7 @@ var cut:int
 var aspect:int
 var folk:int
 var hero:bool
+var town:=false
 var width:float
 var jaw:float
 var nose_width:float
@@ -59,7 +60,8 @@ func make(actor,p:Vector3,eyes:Color,sk:Color,h:Color,fem:bool)->void:
 	var id:String=actor.kind
 	var head_mode:int=actor._item("head") if hero else 0
 	var covered:=head_mode in [1,2,3,4,5,6]
-	var dice:int=absi(id.hash())
+	town=id in actor.VILLAGERS or id=="lina1"
+	var dice:int=absi((id+str(actor.heritage)).hash()) if town else absi(id.hash())
 	shape=int(config.get("face",0 if hero else dice%4))
 	if id in ["mira","jorin","asgard","asgardfight","yuna","liora","sabela","tavia","hasko"]:
 		shape={"mira":0,"jorin":2,"asgard":1,"asgardfight":1,"yuna":3,"liora":0,"sabela":2,"tavia":0,"hasko":1}[id]
@@ -73,6 +75,13 @@ func make(actor,p:Vector3,eyes:Color,sk:Color,h:Color,fem:bool)->void:
 	if id in ["elou","sabela","smith","tavia","ravna"]:cut=4
 	if id=="mareva":cut=5
 	if id=="liora":cut=3
+	if town:
+		# Use the same face design as the speaking cast at a lower sampling rate.
+		# Inherited colours and features remain stable when a resident ages.
+		shape=int(actor.heritage)%4
+		cut=3 if fem else (actor.heritage%3)
+		if id in ["mother","grandma","girl"]:cut=1
+		if id in ["father","grandpa"]:beard=1
 	if head_mode in [5,6]:beard=0
 	var start:int=actor.a.size()
 	var key:=[]
@@ -196,7 +205,7 @@ func _tint(x:float,y:float)->Color:
 	tint=tint.darkened(.18*curve((ax-eye)/37.)*curve((y+6.)/18.))
 	tint=tint.darkened(.17*curve((y+125)/10.)*curve(ax/33.))
 	tint=tint.darkened(.16*smoothstep(32.,95.,y))
-	if hero:
+	if not town:
 		var browline:=curve((y+29.)/5.)*curve((ax-eye)/21.)
 		var lid:=curve((y-1.)/8.)*curve((ax-eye)/25.)
 		tint=tint.lerp(Color("8e4653") if build else Color("81472f"),.221*lid+.102*browline)
@@ -205,6 +214,10 @@ func _tint(x:float,y:float)->Color:
 		tint=tint.lightened(.041*curve((y+146.)/15.)*curve(ax/19.4))
 		tint=tint.darkened(.147*smoothstep(-157.,-182.,y))
 		tint=tint.darkened(.076*smoothstep(.72,.925,ax/134.))
+	if bat.kind in ["grandpa","grandma","innkeeper"]:
+		var smile:=curve((ax-42.-.34*(y+64.))/5.)*curve((y+85.)/28.)
+		var lid_fold:=curve((ax-eye-4.)/29.)*curve((y+30.-.005*pow(ax-eye,2))/4.)
+		tint=tint.darkened(.17*smile+.16*lid_fold)
 	if beard in [1,4]:
 		var beardline:= -103.+smoothstep(37.,124.,ax)*75.
 		var strength:=smoothstep(beardline+19.,beardline-15.,y)
@@ -218,11 +231,13 @@ func _tint(x:float,y:float)->Color:
 func _skull()->void:
 	var v:=PackedVector3Array()
 	var c:=PackedColorArray()
-	var seg:=48 if hero else 30
+	var seg:=16 if town else 48 if hero else 30
 	var ys:Array=range(-178,62,5 if hero else 7)
 	ys.push_front(-184)
 	ys.push_front(-187)
 	ys.append_array([69,84,108,132,150,167,177,183])
+	if town:ys=[-187,-173,-158,-135,-117,-105,-85,-71,-59,-44,-28,-14,0,21,48,93,135,166,183]
+	var back:=6 if town else 12
 	for y:int in ys:
 		var row:Vector3=rows[y+187]
 		for i:int in range(seg+1):
@@ -230,11 +245,11 @@ func _skull()->void:
 			var x:=sin(PI*.5*u*(.66+.34*absf(u)))*row.x
 			v.append(_at(x,y))
 			c.append(_tint(x,y))
-		for i:int in range(1,13):
-			var angle:=PI*i/12.
+		for i:int in range(1,back+1):
+			var angle:=PI*i/back
 			v.append(Vector3(row.x*cos(angle),y,.5*(row.z-row.y)+.5*(row.y+row.z)*sin(angle)))
 			c.append(skin.darkened(.11))
-	_sheet(v,c,seg+13,O,true,true)
+	_sheet(v,c,seg+back+1,O,true,true)
 	for side in [-1,1]:
 		var x:float=nose_width*.735*side
 		var y:float=[-70,-64,-69,-74][nose]
@@ -266,8 +281,9 @@ func _eye(side:int)->void:
 	var v:=PackedVector3Array()
 	var c:=PackedColorArray()
 	var shadow:=hair.lerp(Color("1d1011"),.85)
-	for j in 17:
-		for i in 33:
+	var stride:=2 if town else 1
+	for j in range(0,17,stride):
+		for i in range(0,33,stride):
 			var u:float=(i-16)/16.
 			var span:float=[28.,29.,30.,27.5][shape]
 			var x:float=side*(eye+u*span)
@@ -295,7 +311,7 @@ func _eye(side:int)->void:
 				tint=[shadow,shadow,skin.darkened(.13),skin.darkened(.25),skin.darkened(.09)][j-12]
 			v.append(_at(x,y,depth))
 			c.append(tint)
-	_sheet(v,c,33,F)
+	_sheet(v,c,17 if town else 33,F)
 	_spot(eye*side-3.8,-7.,2.38,2.4,Color("fff6df"),11.2)
 	_spot(eye*side+5.,-15.,1.05,1.1,Color("cbe4ef"),10.9)
 
@@ -332,7 +348,7 @@ func _mouth()->void:
 	var c:=PackedColorArray()
 	var v:=PackedVector3Array()
 	for j:int in 9:
-		for i:int in 25:
+		for i in range(0,25,2 if town else 1):
 			var t:float=(i-12.)/12.
 			var f:=1.-t*t
 			var x:=t*float([44.,47.,45.,41.][shape])
@@ -347,7 +363,7 @@ func _mouth()->void:
 			elif j<=3:color=color.lightened(.072+.12*curve(t/.455) if j==2 else .081)
 			else:color=color.darkened(.15)
 			c.append(color)
-	_sheet(v,c,25,F)
+	_sheet(v,c,13 if town else 25,F)
 
 func _paint(x:float,y:float,x2:float,y2:float,thick:float,tone:Color)->void:
 	var v:=PackedVector3Array()
@@ -399,7 +415,8 @@ func _marks()->void:
 func _lock(a:Vector3,b:Vector3,c:Vector3,d:Vector3,wide:float,depth:float,col:Color,out:Vector3,end:float=0.05,parts:int=8)->void:
 	var v:=PackedVector3Array()
 	var palette:=PackedColorArray()
-	var m:=8 if hero and wide>12. else 6 if hero else 5
+	var m:=4 if town else 8 if hero and wide>12. else 6 if hero else 5
+	if town:parts=mini(parts,5)
 	var lateral:=O
 	for step in range(parts+1):
 		var t:=float(step)/parts
@@ -468,8 +485,8 @@ func _coif(covered:bool)->void:
 	var v:=PackedVector3Array()
 	var c:=PackedColorArray()
 	var special:=hair.lightened(.025)
-	var ring:=52 if hero else 34
-	var levels:=14 if hero else 9
+	var ring:=18 if town else 52 if hero else 34
+	var levels:=6 if town else 14 if hero else 9
 	var bulk:float=[12.,3.,21.,17.,9.,8.][cut]
 	if covered:bulk=-2.
 	for j:int in range(levels+1):
@@ -489,7 +506,7 @@ func _coif(covered:bool)->void:
 		for s:int in [-1,1]:
 			_lock(Vector3(s*124.,32,-70),Vector3(s*132.,26,-62),Vector3(s*137.,-38,-54),Vector3(s*136.,-71,-59),27,10,hair,R*s,.04)
 		return
-	var count:=37 if hero else 22
+	var count:=14 if town else 37 if hero else 22
 	for i:int in count:
 		var u:float=(float(i)/count-.5)*TAU+.048*sin(i*8.15)
 		var front:=cos(u)
@@ -560,7 +577,7 @@ func _coif(covered:bool)->void:
 		if cut in [3,4,5]:tip+=Vector3(side*6.,-83.,-11.)
 		if cut==1:tip.y=-21.
 		_lock(root,root+R*side*18.,tip+U*31.-F*13.,tip,17.,8.,hair,R*side,.06)
-	if cut==2:
+	if cut==2 and not town:
 		# Soft overlapping waves around the part.
 		for i in (15 if hero else 9):
 			var u:float=TAU*(i/15.-.5)

@@ -18,6 +18,7 @@ const COLORS=[Color("d8dfe2"),Color("80e9ab"),Color("6cc6ff"),Color("dc9eff"),Co
 # Rows preserve the first eleven IDs across versions. Fields after the description:
 # slot, appearance, statistic, width (ring), trade.
 var ITEMS=[]
+var arsenal=preload("res://arsenal/arsenal.gd").new()
 const SLOTS=["weapon","offhand","head","necklace","shoulder","shirt","armor","gloves","belt","legs","boots","cloak","pack","quiver","pouch"]
 const SLOTNAMES=["Hauptwaffe","Nebenhand","Kopf","Hals","Schultern","Hemd","Brust","Hände","Gürtel","Hose","Stiefel","Mantel","Rucksack","Köcher","Raumbeutel"]
 const JOBS=["Schmieden","Schneidern","Goldschmieden","Raummagie","Verzaubern","Alchemie"]
@@ -76,6 +77,7 @@ func _init():
 	for i in 13:
 		var gem=["Glut","Rudel","Raum","Gruft","Eis","Blitz","Quelle","Wind","Schatten","Licht","Blut","Fels","Zeit"][i]
 		ITEMS.append(["Sternring · "+gem,4,2,"Legendäre Fassung. Die Ringmagie wirkt über F9.","ring",i%10+1,"mana",1,-1])
+	arsenal.attach(self)
 func make(n,k,v,desc=""):
 	var q=[0,0,1,2,2,3,3,4][v]
 	var job=0 if k in ["head","offhand","shoulder","gloves"] else 1
@@ -106,7 +108,7 @@ func make(n,k,v,desc=""):
 	elif desc=="":desc=SLOTNAMES[SLOTS.find(k)]+" aus der Serie "+THEMES[v]+"."
 	ITEMS.append([n,q,val,desc,k,v,stat,0,job])
 func find(k,v):
-	for i in ITEMS.size():
+	for i in arsenal.start:
 		if ITEMS[i][4]==k and ITEMS[i][5]==v and i!=12:return i
 	return -1
 func init_save():
@@ -115,6 +117,7 @@ func init_save():
 	notice=""
 	var old=not "worn" in s
 	s.merge({"worn":{},"copies":{},"rings":[[],[],[],[],[],[],[],[],[],[]],"gearsets":[{},{},{}],"dyed":{},"enchanted":{},"aliases":{},"tough":{},"upgrades":{},"shown":true,"box_lv":0,"box_xp":0,"box":{},"chest_items":{},"vault":{},"box_auto":true,"box_first":[],"trade":[0,0,0,0,0,0],"study":0,"stock":{},"reserve":0,"expire_day":s.day,"bag_version":3,"titan":0,"learned":[]})
+	arsenal.init_save()
 	if old:
 		s.worn={"weapon":s.weapon,"armor":s.armor+6}
 		for k in ["shirt","legs","boots","cloak"]:
@@ -142,6 +145,7 @@ func init_save():
 	recount()
 
 func locked(id):
+	if id>=arsenal.start:return false
 	if id==ritter:return g.s.rose!=1 or not g.academy.unlocked(2)
 	return g.s.rose!=1 and CREST.get(ITEMS[id][4],-1)==ITEMS[id][5]
 
@@ -188,8 +192,12 @@ func carried():
 func variant(k):
 	if not k in g.s.worn or locked(g.s.worn[k]):return 0
 	return ITEMS[g.s.worn[k]][5]
+func storage_bonus(k):
+	var id=g.s.worn.get(k,-1)
+	if id<0 or locked(id):return 0
+	return ITEMS[id][2]
 func capacity():
-	return 12+g.saga.nose.capacity()+(24 if g.s.worn.get("shirt",-1)==ritter+2 else 0)+PACK[variant("pack")]+POUCH[variant("pouch")]
+	return 12+g.saga.nose.capacity()+(24 if g.s.worn.get("shirt",-1)==ritter+2 else 0)+storage_bonus("pack")+storage_bonus("pouch")
 func boxsize():
 	var n=0
 	for lv in BOX:
@@ -216,6 +224,7 @@ func describe(id):
 	return n
 func value(id):
 	var base=ITEMS[id][2]
+	if id>=arsenal.start and ITEMS[id][6]!="space" and g.s.tough.get(id,100)<=0:return 0
 	if ITEMS[id][4]=="food":return roundi(float(base)*g.beruf.food_potency()*.01)
 	if ITEMS[id][4] in ["pack","pouch","tool","food","ring"]:return base
 	if g.s.tough.get(id,100)<=0:return 0
@@ -232,6 +241,7 @@ func recount():
 		var attr=ITEMS[id][6]
 		total[attr]+=value(id)
 		if id in s.enchanted and s.tough.get(id,100)>0:total[["attack","magic","life"][s.enchanted[id]]]+=[4,5,12][s.enchanted[id]]
+	arsenal.recount(ids,total)
 	g.saga.forge.recount()
 	var expertise=g.beruf.bonuses()
 	for key in expertise:total[key]+=expertise[key]
@@ -252,6 +262,7 @@ func config():
 	var bond=g.saga.forge.s.get(s.worn.get("weapon",-1))
 	if bond!=null and bond.path>=0:d.glow.weapon=[Color("ff6437"),Color("6bffc7"),Color("ae9aff")][bond.path]
 	if not s.shown:d.head=0
+	arsenal.clothe(d)
 	return preload("res://identity.gd").appearance(d,s.skin,s.portrait)
 func dress():
 	recount()
@@ -260,9 +271,9 @@ func dress():
 func bonus():return total.attack+g.s.power*4
 func defense():return 1.-mini(75,total.guard)*.01
 func speed():
-	var extra=maxi(0,carried()-12-PACK[variant("pack")]) if variant("pouch")==1 else 0
+	var extra=maxi(0,carried()-12-storage_bonus("pack")) if variant("pouch")==1 else 0
 	var load=maxi(0,carried()-extra-8)+int(extra*.5)
-	if variant("pouch")>=2:load=maxi(0,load-POUCH[variant("pouch")])
+	if variant("pouch")>=2:load=maxi(0,load-storage_bonus("pouch"))
 	if g.s.box_lv<20:load+=int(boxused()*.25)
 	if g.beruf.is_on(3,1):load*=.5
 	return (1.12 if g.saga.got(1) else 1.)*(1.+mini(45,total.speed)*.01)*(1.-minf(.21,.006*load))
@@ -289,7 +300,8 @@ func award(id,amount=1,drop=false):
 	var s=g.s
 	# The visor can be kept as a keepsake from the bandit's story.
 	if locked(id) and (id!=14 or drop):return false
-	if have(id)>0 and ITEMS[id][4] not in ["ring","food"]:return false
+	if have(id)>0 and (id>=arsenal.start or ITEMS[id][4] not in ["ring","food"]):return false
+	if id>=arsenal.start:amount=1
 	var title=label(id)
 	if drop and s.box_auto and s.box_lv>=40 and can_box(id,amount):
 		store_in(s.box,id,amount)
@@ -340,8 +352,9 @@ func equip(id):
 	var slot=ITEMS[id][4]
 	if slot not in SLOTS:return "Wähle dafür die passende Rubrik."
 	var backup=g.s.worn.duplicate()
+	var previous_capacity=capacity()
 	g.s.worn[slot]=id
-	if carried()>capacity() and capacity()<=12+(24 if backup.get("shirt",-1)==ritter+2 else 0)+PACK[ITEMS[backup.pack][5] if "pack" in backup else 0]+POUCH[ITEMS[backup.pouch][5] if "pouch" in backup else 0]:
+	if carried()>capacity() and capacity()<=previous_capacity:
 		g.s.worn=backup
 		return "Lege zuerst Stücke ins Lager oder in die Box."
 	dress()
@@ -363,7 +376,7 @@ func ring(id,f):
 	if f<0 or f>9 or freeqty(id)<1 or ITEMS[id][4]!="ring":return "Dieser Ring ist schon angelegt."
 	if width(f)+ITEMS[id][7]>3:return "Zu breit für diesen Finger."
 	g.s.rings[f].append(id)
-	recount()
+	dress()
 	g.snd("loot")
 	g.save_game()
 	return label(id)+" angelegt."
@@ -372,7 +385,7 @@ func unring(f,j):
 	var id=g.s.rings[f][j]
 	if not freeqty(id) and carried()>=capacity():return "Zuerst einen Platz im Rucksack freimachen."
 	g.s.rings[f].remove_at(j)
-	recount()
+	dress()
 	g.save_game()
 	return label(id)+" abgelegt."
 func preset(i,save):
@@ -465,9 +478,13 @@ func use_food(i):
 	return label(i)+" verwendet."
 func wear(k,n=1):
 	if g.academy.trial():return
+	if k=="armor":arsenal.accessory_wear()
 	if not k in g.s.worn:return
 	var id=g.s.worn[k]
 	if id in [0,6]:return
+	if id>=arsenal.start:
+		arsenal.spoil(id,n)
+		return
 	var hp=g.s.tough.get(id,100)
 	if hp<=0:return
 	g.s.tough[id]=maxi(0,hp-n)
@@ -479,14 +496,18 @@ func price(i):
 	var p=8+r[1]*18+r[1]*r[1]*7
 	if r[4]=="ring":p=6+r[1]*8
 	if r[4]=="food":p=4+r[1]*5
+	if arsenal.is_variant(i):p+=arsenal.surcharge(i)
 	return p
 func recipes(job):
 	var out=[]
-	for i in ITEMS.size():
+	for i in arsenal.start:
 		if ITEMS[i][8]!=job or locked(i) or i in [0,1,3,4,5,6,8,9,10,12,13,14,15,17,18,find("pack",7)]:continue
 		out.append(i)
 	return out
 func materials(i):
+	if arsenal.is_variant(i):
+		var d=arsenal.get_item(i)
+		if d.surface=="primary" and d.family!="metal" and d.part not in ["Stiel","Schaft"]:return 0
 	var r=ITEMS[i]
 	var n=1+r[1]
 	if r[8]==0 and 18 in g.s.bag_items:n=ceili(n*.5)
@@ -514,11 +535,15 @@ func craft_amount(id):
 	return 2 if ITEMS[id][4]=="food" and g.beruf.is_on(5,2) else 1
 func craft(id):
 	if locked(id):return PERMISSION
+	if arsenal.get_item(id).get("archived",false):return "Dieser Bauplan gehört zu einem fehlenden oder geänderten Paket."
 	var r=ITEMS[id]
 	var s=g.s
 	var job=r[8]
-	if id not in recipes(job):return "Dieses Einzelstück wird auf Reisen gefunden."
-	if have(id)>0 and r[4] not in ["food","ring"]:return "Schon in deinem Besitz."
+	if id>=arsenal.start:
+		var original=arsenal.get_item(id).get("legacy",-1)
+		if original>=0 and have(original)<1:return "Du brauchst das Original als Vorlage."
+	if id<arsenal.start and id not in recipes(job):return "Dieses Einzelstück wird auf Reisen gefunden."
+	if have(id)>0 and (id>=arsenal.start or r[4] not in ["food","ring"]):return "Schon in deinem Besitz."
 	if s.trade[job]<needed(id):return "Erst einfachere Stücke fertigen oder trainieren."
 	var ore=materials(id)
 	var cost=price(id)
@@ -527,6 +552,7 @@ func craft(id):
 	if freeqty(id)==0 and carried()>=capacity() and not can_box(id,amount):return "Schaffe etwas Platz im Gepäck."
 	s.coins-=cost
 	use_ore(ore)
+	if arsenal.is_variant(id):arsenal.consume(id)
 	s.forged+=1
 	trade_point(job)
 	train(5 if job==3 else 2)
@@ -578,6 +604,7 @@ func dye_price():
 func enchant_price():
 	return 15 if g.beruf.master(4) else 25
 func modify(i,verb,num=0):
+	if i>=arsenal.start and verb=="improve" and ITEMS[i][4] in ["pack","pouch","ring"]:return "Nutze für dieses Stück Runen oder Magie."
 	var s=g.s
 	if not i in s.bag_items:return "Im Gepäck fehlt dieses Stück."
 	var k=ITEMS[i][4]
@@ -603,6 +630,7 @@ func modify(i,verb,num=0):
 	match verb:
 		"repair":
 			s.tough[i]=100
+			s.hw_abrasion.erase(i)
 			g.saga.s.repairs+=1
 		"improve":
 			s.upgrades[i]=s.upgrades.get(i,0)+1
@@ -633,6 +661,7 @@ func factor(b):
 func loot(u):
 	var s=g.s
 	g.lives.killed(u)
+	arsenal.salvage(u.id)
 	for j in s.team:s.mate_xp[j]+=1
 	train(4 if u.code!="" else 2)
 	if u.code!="":
@@ -659,6 +688,7 @@ func loot(u):
 		var list=recipes((s.kill/3)%6)
 		var choice=list[(s.kill*7+s.day)%list.size()]
 		if not award(choice,1,true):award(ringstart+(s.kill*7+s.day)%60,1,true)
+	arsenal.drop(u)
 	if g.dungeon() and g.atlas.enemies_left()==0:
 		g.track="chest"
 		g.toast("Etage gesichert   ·   Öffne die Truhe und aktiviere das Siegel.")

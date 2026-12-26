@@ -45,6 +45,7 @@ func start(hud,edit=false,returning=false):
 		g.creating=g.s.skin.duplicate() if edit else Id.PRESETS[0][1].duplicate()
 		g.designing=g.s.portrait.duplicate() if edit else Id.preset(0)
 		g.new_name=g.s.name if edit else "Wanderer"
+		g.former_life=g.worldbook.d.get("origin",-1) if edit else -1
 		original=state()
 		h.typing=false
 		tab=4
@@ -62,12 +63,13 @@ func start(hud,edit=false,returning=false):
 	refresh()
 
 func state():
-	return [g.creating.duplicate(),g.designing.duplicate(),g.new_name]
+	return [g.creating.duplicate(),g.designing.duplicate(),g.new_name,g.former_life]
 
 func restore(st):
 	g.creating=st[0].duplicate()
 	g.designing=st[1].duplicate()
 	g.new_name=st[2]
+	g.former_life=st[3]
 	h.typing=false
 
 func commit():
@@ -216,6 +218,7 @@ func act(id):
 	var old=state()
 	h.typing=false
 	match cmd:
+		"past":g.former_life=posmod(g.former_life+1+i,11)-1
 		"tab":
 			tab=i
 			if tab==0:prepare_gallery()
@@ -406,4 +409,8 @@ func origins(top):
 		h.text(px+54,py+12,Id.SHADES.folk[i],18,ink,h.bold)
 		if chosen:h.gem(px+237,py+24,6,GOLD)
 	row("aspect",Id.ASPECTS[selected][0],top+288)
-	h.text(x,top+344,"Alle Klassen und Berufe stehen dir offen.",16,PALE,h.body,false,524)
+	if editing:h.text(x,top+344,"Vorleben kannst du im Weltbuch mit F1 wählen.",16,PALE,h.body,false,524)
+	else:
+		button(x,top+339,54,34,"‹","m:past:-1",false,19)
+		h.text(x+265,top+345,"Vorleben   ·   "+("Später wählen" if g.former_life<0 else g.worldbook.craft.LIFE[g.former_life]),16,PALE,h.bold,true)
+		button(x+474,top+339,54,34,"›","m:past:1",false,19)

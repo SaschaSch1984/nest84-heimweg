@@ -12,9 +12,10 @@ var rain_field
 var bloom
 var rng=RandomNumberGenerator.new()
 const WEATHER=["Sonne","Regen","Nebel","Gewitter","Klar"]
+func weather_name():return "Schneefall" if g.s.weather==1 and g.worldbook.winter() else WEATHER[g.s.weather]
 func time_label():
 	var minutes=floori(g.s.hour*60)
-	return "Tag %d   ·   %02d:%02d   ·   %s"%[g.s.day,int(minutes/60.),minutes%60,WEATHER[g.s.weather]]
+	return "Tag %d   ·   %02d:%02d   ·   %s"%[g.s.day,int(minutes/60.),minutes%60,weather_name()]
 func multimesh(mesh,count):
 	var v=MultiMeshInstance3D.new()
 	var m=MultiMesh.new()
@@ -113,20 +114,23 @@ func tick(dt):
 	stars.position=g.cam.position
 	if rain.visible:
 		rain.position=g.hero.position
+		var frost=g.worldbook.winter() and g.s.weather==1
+		var form=Basis.IDENTITY.scaled(Vector3(3.2,.09,3.2)) if frost else rain_field
 		for i in drops.size():
 			var d=drops[i]
-			d.y-=dt*(15 if g.s.weather==3 else 11)
-			d.x+=dt*2.7
+			d.y-=dt*(1.55 if frost else 15 if g.s.weather==3 else 11)
+			d.x+=dt*(.35+cos(i+d.y)*.65 if frost else 2.7)
 			if d.y<-.4:
 				d.y+=12.
 				d.x=rng.randf_range(-10.,10.)
 			drops[i]=d
-			rain.multimesh.set_instance_transform(i,Transform3D(rain_field,d))
+			rain.multimesh.set_instance_transform(i,Transform3D(form,d))
 
 const TEMPO=[30,60,120,240]
 const NAMES=["30 Minuten","1 Stunde","2 Stunden","4 Stunden"]
 const MONTHS=["Schneemond","Eismond","Saatmond","Blütenmond","Rosenmond","Sonnenmond","Heumond","Kornmond","Erntemond","Nebelmond","Windmond","Sternenmond"]
 func advance(hours):
+	g.life86.depart(hours)
 	var s=g.s
 	s.hour+=hours
 	while s.hour>=24.-.0000001:
@@ -137,10 +141,15 @@ func advance(hours):
 		g.domain.dawn()
 		g.legion.dawn()
 		g.saga.dawn()
+		g.life86.dawn()
+		g.worldbook.dawn()
+		g.routes86.dawn()
+		g.hound.new_day(s.day)
 	s.weather_epoch+=hours
 	while s.weather_epoch>=4.:
 		s.weather=(s.weather+1)%WEATHER.size()
 		s.weather_epoch-=4.
+	g.life86.arrive()
 func rest(hours):
 	advance(hours)
 	g.s.hp=g.maxhp()
@@ -189,7 +198,7 @@ func panel_time():
 	var hand=Vector2.UP.rotated(g.s.hour*TAU/24.)
 	h.draw_circle(center+hand*124.,9,h.white)
 	h.text(center.x,center.y-44,"%02d:%02d"%[int(g.s.hour),int(g.s.hour*60)%60],41,h.white,h.serif,true)
-	h.text(center.x,center.y+22,WEATHER[g.s.weather],19,col,h.bold,true)
+	h.text(center.x,center.y+22,weather_name(),19,col,h.bold,true)
 	x+=319
 	h.text(x,y+12,"Wie lange dauert ein Spieltag?",26,h.white,h.serif)
 	for i in 4:h.btn(x+186*i,y+65,175,53,NAMES[i],"t:pace:"+str(TEMPO[i]),1 if g.s.tempo==TEMPO[i] else 0,18)

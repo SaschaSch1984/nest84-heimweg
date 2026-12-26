@@ -14,6 +14,7 @@ const PICKS=[["Kraft +25 %","Kraft +8 % • Weite +35 %","Kraft +8 % • Zeit +4
 const PSTATUS=[["Kraft +25 %","Kraft +15 % und Heilung +15 %","Kraft +10 % und Dauer +45 %"],["Kraft +20 %","Kraft +12 % und Heilung +40 %","Kraft +12 % und Dauer +35 %"],["Kraft +30 %","Kraft +18 % und Zusatzwirkung","Kraft +15 % und Reichweite +40 %"]]
 const TIERS=[30,50,75]
 var g
+var evo=preload("res://evolution89.gd").new()
 var ui=preload("res://codex_ui.gd").new()
 var forge=preload("res://fusion.gd").new()
 var state={}
@@ -125,7 +126,7 @@ func init_save():
 	if keys is Array and keys.size()==PRESET.size():
 		var seen={}
 		for key in keys:
-			if key is int and key>0 and key not in [KEY_ESCAPE,KEY_F11] and not seen.has(key):seen[key]=1
+			if key is int and key>0 and key not in [KEY_ESCAPE,KEY_F1,KEY_F11,KEY_F12] and not seen.has(key):seen[key]=1
 		if seen.size()==keys.size():state.keys=keys
 	var first=index(g.classes.slot(0),g.classes.selected(g.classes.slot(0)),0)
 	grant(first)
@@ -137,11 +138,13 @@ func init_save():
 	slot_set=state.loadout
 	trial_bar={}
 	g.s.grimoire=state
+	evo.init_save(g)
 	ui.reset(first)
 	queue_bind=false
 	current=[]
 	draft={}
 func clear():
+	evo.clear()
 	cooldowns.clear()
 	recent.clear()
 	flags=0
@@ -153,6 +156,7 @@ func clear():
 func bind():
 	if state.is_empty():return
 	if trial():
+		evo.clear()
 		if trial_bar.is_empty():trial_bar=state.loadout.duplicate(true)
 		slot_set=trial_bar
 	else:
@@ -243,6 +247,7 @@ func cast(id,auto=false):
 		if not auto:g.toast("Es fehlen %d Mana."%ceili(mp-g.s.mp))
 		return false
 	var m=mods(id)
+	if not trial() and evo.active(id):m.aspect=evo.active(id)
 	var lv=level(id)
 	var ok=false
 	var c=base(id)
@@ -264,7 +269,9 @@ func cast(id,auto=false):
 	cooldowns[id]=cd
 	practice(id)
 	g.snd("spell")
-	b._label(g.a,name_of(id),b.COLORS[rows[id].element])
+	if m.has("aspect"):b._label(g.a,evo.title(id),evo.tint(m.aspect))
+	else:b._label(g.a,name_of(id),b.COLORS[rows[id].element])
+	evo.on_cast(id)
 	forge.on_cast(id)
 	if c in [1,5] or id in [1681,1682]:g.saga.on_call(id)
 	return true
@@ -286,6 +293,7 @@ func condition(n):
 		11:return true
 	return false
 func tick(dt):
+	evo.tick(dt)
 	if queue_bind:bind()
 	for group in [cooldowns,recent]:
 		for id in group.keys():
@@ -314,7 +322,7 @@ func key_name(i):
 	var key=state.keys[i]
 	return {KEY_CTRL:"Strg",KEY_SHIFT:"Shift",KEY_SPACE:"Leertaste",KEY_MINUS:"−",KEY_PLUS:"+",KEY_COMMA:",",KEY_PERIOD:"."}.get(key,OS.get_keycode_string(key))
 func remap(i,key):
-	if key in [KEY_NONE,KEY_ESCAPE,KEY_F11] or i<0 or i>=PRESET.size():return false
+	if key in [KEY_NONE,KEY_ESCAPE,KEY_F1,KEY_F11,KEY_F12] or i<0 or i>=PRESET.size():return false
 	var pos=state.keys.find(key)
 	if pos>=0:state.keys[pos]=state.keys[i]
 	state.keys[i]=key
@@ -345,7 +353,7 @@ func snapshot(i):
 	var s=g.s
 	var cls=[]
 	for a in 16:cls.append(g.classes.selected(a))
-	state.sets[i]={"slots":state.loadout.duplicate(true),"classes":[g.classes.slot(0),g.classes.slot(1)],"paths":cls,"q":s.build.duplicate(),"jobs":s.specialty.duplicate(),"choices":state.choices.duplicate(true),"gear":{"worn":s.worn.duplicate(),"rings":s.rings.duplicate(true),"shown":s.shown}}
+	state.sets[i]={"evolution89":evo.data.selected.duplicate(),"slots":state.loadout.duplicate(true),"classes":[g.classes.slot(0),g.classes.slot(1)],"paths":cls,"q":s.build.duplicate(),"jobs":s.specialty.duplicate(),"choices":state.choices.duplicate(true),"gear":{"worn":s.worn.duplicate(),"rings":s.rings.duplicate(true),"shown":s.shown}}
 	g.save_game()
 	return "Gespeichert   ·   Set "+str(i+1)
 func restore(i):
@@ -370,6 +378,7 @@ func restore(i):
 	s.build=v.q.duplicate()
 	s.specialty=v.jobs.duplicate()
 	state.choices=v.choices.duplicate(true)
+	if v.has("evolution89"):evo.restore(v.evolution89)
 	state.loadout=_load_set(v.slots)
 	bind()
 	g.inv.dress()

@@ -32,8 +32,10 @@ for platform in Windows Linux; do
   else
     file "$exe" | grep -q 'PE32+'
   fi
-  cp "$root/ANLEITUNG.txt" "$root/LICENSE" "$root/THIRD_PARTY_NOTICES.md" "$folder/"
-  cp -r "$root/$project/LICENSES" "$folder/"
+  cp "$root/PROJEKTSTAND.md" "$root/ANLEITUNG.txt" "$root/LICENSE" "$root/THIRD_PARTY_NOTICES.md" "$folder/"
+  cp -r "$root/$project/LICENSES" "$root/Pakete" "$root/docs" "$folder/"
+  cp "$root/Baukasten.html" "$root/PACKFORMAT.md" "$root/GEGNER.md" "$root/AUSRUESTUNG.md" "$root/BESTIARIUM.txt" "$folder/"
+  cp "$root/docs/Weltentwurf.html" "$folder/"
   if [[ -d "$root/$project/art" ]]; then
     find "$root/$project/art" -maxdepth 1 -type f \( -iname '*OFL*.txt' -o -iname '*license*.txt' \) -exec cp {} "$folder/LICENSES/" \;
   fi

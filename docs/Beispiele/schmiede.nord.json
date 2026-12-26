@@ -1,0 +1,22 @@
+{
+  "format": "heimweg.pack/1",
+  "id": "schmiede.nord",
+  "title": "Schmiede des Nordens",
+  "enemies": [],
+  "gear": [
+    {
+      "id": "schmiede.nord.silberwams",
+      "name": "Silberwams",
+      "template": "hw1_armor_0_1",
+      "description": "Der Schnee taut auf den silbernen Nähten.",
+      "rank": 2,
+      "value": 9,
+      "sockets": 2,
+      "metal": "c4ddee",
+      "trim": "689fba",
+      "gem": "bcffff",
+      "cloth": "244263"
+    }
+  ],
+  "regions": {}
+}

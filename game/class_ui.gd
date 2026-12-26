@@ -28,7 +28,7 @@ var pick=0
 var j=0
 var n=0
 var deep=false
-var confirm=false
+var confirm=[]
 var newgame=false
 func setup(hud):
 	h=hud
@@ -41,16 +41,18 @@ func enter(hud,starting=false):
 	j=0 if newgame else r.selected(pick)
 	n=0
 	deep=false
-	confirm=false
+	confirm=[]
 	if not starting:g.show_screen("classes")
 func back():
-	if confirm:confirm=false
+	if not confirm.is_empty():confirm=[]
 	elif deep:deep=false
 	else:g.show_screen("")
 func act(id):
 	var cmd=id.get_slice(":",1)
 	var i=int(id.get_slice(":",2))
-	if cmd=="pick":
+	var previous=confirm
+	confirm=[]
+	if cmd=="pick" and i in range(16):
 		pick=i
 		j=0 if newgame else r.selected(pick)
 		n=0
@@ -59,21 +61,35 @@ func act(id):
 			"equip":r.assign(pick,i)
 			"off":r.unpair()
 			"tree":
+				if i not in range(7):return
 				j=i
 				deep=true
 				n=0
-			"node":n=i
+			"node":
+				if i in range(16):n=i
 			"activate":r.activate(pick,j)
 			"learn":
 				if r.learn(pick,j,n):g.snd("loot")
+			"route":
+				var steps=r.talent_route(pick,j,n)
+				if not deep or steps.size()<2 or steps.size()>r.left(pick):return
+				var offer=[cmd,pick,j,n,steps]
+				if previous==offer:
+					if r.learn_route(pick,j,n,steps):g.snd("loot")
+				else:confirm=offer
+			"undo":
+				if not deep or not r.is_trained(pick,j,n) or r.dependent(pick,j,n)>=0:return
+				var offer=[cmd,pick,j,n]
+				if previous==offer:r.unlearn(pick,j,n)
+				else:confirm=offer
 			"refund":
-				if confirm:
+				var offer=[cmd,pick,j,r.training(pick).masks[j]]
+				if previous==offer:
 					r.refund(pick,j)
 					n=0
-				else:
-					confirm=true
-					return
-	confirm=false
+				else:confirm=offer
+func confirming(cmd):
+	return not confirm.is_empty() and confirm[0]==cmd
 func color(c):return PALETTE[BOOK[c][3]]
 func emblem(p,c,scale=1.):
 	var col=color(c)
@@ -93,12 +109,13 @@ func draw(hud,starting=false):
 	var title="Deine erste Klasse" if newgame else (BOOK[pick][0]+"   /   Talente" if deep else "Klassen kombinieren")
 	h.text(x+29,y+16,title,32,h.white,h.serif,false,595)
 	var tip="Die Wahl bestimmt deinen Start. Du kannst später alle Klassen lernen."
-	if deep:tip="2 Punkte pro Stufe. In jeder ausgerüsteten Klasse wirkt eine Unterklasse."
+	if deep:tip="Wähle ein Ziel. Die Zahlen zeigen dir den kürzesten Lernweg."
 	elif not newgame:tip="1   "+r.label(r.slot(0))+"    ·    100 % EP            2   "+r.label(r.slot(1))+"    ·    50 % EP zusätzlich"
-	h.text(x+31,y+60,tip,16,h.gold,h.bold,false,815)
+	h.text(x+31,y+60,tip,16,h.gold,h.bold,false,815 if newgame else 540)
 	if not newgame:
-		h.btn(x+694,y+18,143,41,"Grimoire","codex",1,16)
-		h.btn(x+845,y+26,148,45,"Schmiede  K","skills",3,16)
+		h.btn(x+576,y+26,147,45,"Skillbaum  Tab","tree88:branch:%d:%d"%[pick,j],1,16)
+		h.btn(x+731,y+26,115,45,"Grimoire","codex",3,16)
+		h.btn(x+854,y+26,138,45,"Schmiede  K","skills",3,16)
 		h.btn(x+1000,y+26,118,45,"Berufe  Z","profession",3,16)
 		h.btn(x+1126,y+26,55,45,"‹" if deep else "×","back",0,26)
 	else:
@@ -181,6 +198,15 @@ func constellation(x,y):
 	var equipped=r.active(pick)
 	var accent=g.battle.COLORS[branch[1]].lerp(h.white,.24)
 	var count=r.count_bits(t.masks[j])
+	var steps=r.talent_route(pick,j,n)
+	var plan=steps.duplicate()
+	# Include the owned predecessor to show where the new path starts.
+	if not steps.is_empty():
+		for p in D.PARENTS[steps[0]]:
+			if r.is_trained(pick,j,p):
+				plan.push_front(p)
+				break
+	var trail=Color("69e5d7")
 	h.text(x+4,y+1,"UNTERKLASSEN",13,h.gold,h.bold)
 	for a in 7:
 		var yy=y+28+a*62
@@ -212,12 +238,21 @@ func constellation(x,y):
 			var have=r.is_trained(pick,j,prev)
 			var col=h.gold if have and r.is_trained(pick,j,i) else (Color(accent,.75) if have else Color("395669"))
 			h.draw_line(p,to,col,2.1 if have else 1.45,true)
+	for a in range(1,plan.size()):
+		var start=pts[plan[a-1]]
+		var end=pts[plan[a]]
+		h.draw_line(start,end,Color(trail,.11),10.,true)
+		h.draw_line(start,end,trail,2.7,true)
 	for i in 16:
 		var p=pts[i]
 		var have=r.is_trained(pick,j,i)
 		var ready=r.available(pick,j,i)
 		var hover=h.keyrect(p.x-68,p.y-21,136,62,"cl:node:"+str(i))
-		var col=h.gold if have else (accent if ready else h.muted)
+		var route_index=steps.find(i)
+		var col=h.gold if have else (trail if route_index>=0 else (accent if ready else h.muted))
+		if route_index>=0:
+			h.draw_circle(p,22,Color("102c35"),true,-1,true)
+			h.draw_circle(p,21,Color(trail,.25),true,-1,true)
 		if hover or n==i:
 			h.draw_circle(p,24,Color(col,.15),true,-1,true)
 			h.draw_arc(p,22,0,TAU,44,h.white if hover else h.gold,1.3,true)
@@ -235,13 +270,17 @@ func constellation(x,y):
 			elif sym in ["dash","echo","pace","rollmana","counter","haste","duo"]:symbol="roll"
 			elif sym in ["far","mark","bite","fresh","chain"]:symbol="arrow"
 			h.icon(symbol,p,col,.41)
+		if route_index>=0:
+			var bead=p+Vector2(22,-11)
+			h.draw_circle(bead,10.5,h.ink,true,-1,true)
+			h.draw_circle(bead,9,trail,true,-1,true)
+			h.text(bead.x,bead.y-7,route_index+1,12,h.ink,h.bold,true)
 		var label=node_label(i)
 		var width=clampf(h.bold.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,14).x+14,60,142)
 		h.box(p.x-width*.5,p.y+18,width,21,Color("0c202c"),Color.TRANSPARENT,4)
 		h.text(p.x,p.y+19,label,14,h.white if n==i or hover else col,h.bold,true,width-6)
 	var right=x+853
 	var known=r.is_trained(pick,j,n)
-	var ready=r.available(pick,j,n)
 	var val=r.left(pick)
 	h.box(right,y,303,457,h.panel,Color("314954"),10)
 	h.text(right+16,y+14,branch[0],24,h.white,h.serif,false,270)
@@ -256,18 +295,32 @@ func constellation(x,y):
 	elif n==0:
 		effect=row[1]+" erhält das Element "+node_label(0)+". "+g.battle.SK[1][branch[1]][2]
 	else:effect=D.EFFECT[r.tree(pick,j)[n]][1]
-	h.para(right+16,y+220,effect,270,16,h.white,22)
-	var info=""
-	if known:info="Wirkt im Kampf." if equipped and bound else "Gelernt. Nur auf aktivem Pfad wirksam."
-	elif not ready:
-		var labels=[]
-		for p in D.PARENTS[n]:labels.append(node_label(p))
-		info="Zuerst "+" oder ".join(labels)+"."
-	elif val==0:info="Bei jedem Klassenaufstieg erhältst du zwei Punkte."
-	else:info="Ein verbundener Vorgänger genügt." if n!=0 else "Hier beginnt deine Spezialisierung."
-	h.para(right+16,y+323,info,271,15,h.green if known else h.sub,19)
-	var learn=ready and val>0
-	h.btn(right+15,y+393,273,48,"Gelernt" if known else ("Lernen  ·  1 Punkt" if learn else ("Punkte fehlen" if ready else "Gesperrt")),"cl:learn" if learn else "",1 if learn else 0,17)
+	h.para(right+16,y+216,effect,270,16,h.white,20)
+	var cx=right+15
+	h.box(cx,y+292,273,88,Color("0a1c28"),Color("284454"),8)
+	if known:
+		var dependent=r.dependent(pick,j,n)
+		var working=equipped and bound
+		h.text(cx+11,y+303,"AKTIV" if working else "GELERNT",13,h.green if working else h.gold,h.bold)
+		var where="Im Kampf wirksam." if working else "Zum Nutzen den Pfad aktivieren." if equipped else "Zum Nutzen Klasse und Pfad wählen."
+		if dependent>=0:where="„"+node_label(dependent)+"“ braucht dieses Talent."
+		elif confirming("undo"):where="Du erhältst 1 Talentpunkt zurück."
+		h.para(cx+11,y+330,where,252,15,h.sub,19)
+		var caption="Verbunden" if dependent>=0 else ("Rücknahme bestätigen" if confirming("undo") else "Talent zurücknehmen")
+		h.btn(cx,y+393,273,48,caption,"cl:undo" if dependent<0 else "",2 if confirming("undo") else 3,16)
+	else:
+		var cost=steps.size()
+		var deficit=maxi(0,cost-val)
+		h.text(cx+11,y+303,"LERNWEG    /    %d %s"%[cost,"PUNKT" if cost==1 else "PUNKTE"],13,trail,h.bold)
+		var note="Danach %d freie Punkte."%(val-cost)
+		if val==cost:note="Danach sind alle Punkte vergeben."
+		elif val-cost==1:note="Danach bleibt 1 Punkt frei."
+		if deficit:
+			note="%d %s · ab Stufe %d"%[deficit,"Punkt fehlt" if deficit==1 else "Punkte fehlen",r.route_level(pick,j,n)]
+		elif confirming("route"):note="Alle markierten Talente lernen? Esc bricht ab."
+		h.para(cx+11,y+330,note,252,15,h.gold if deficit else h.sub,19)
+		var label="Lernen  ·  1 Punkt" if cost==1 else ("Lernweg bestätigen" if confirming("route") else "Lernweg freischalten")
+		h.btn(cx,y+393,273,48,"Punkte fehlen" if deficit else label,"" if deficit else ("cl:learn" if cost==1 else "cl:route"),0 if deficit else 1,17)
 	h.line(x,y+473,1156)
 	h.btn(x,y+487,235,49,"‹   Alle Klassen","back",3,17)
 	var enabled=count>0 and not bound
@@ -277,7 +330,7 @@ func constellation(x,y):
 	if equipped:status=("Hauptklasse" if r.slot(0)==pick else "Nebenklasse")+"   ·   "+r.label(pick)
 	h.text(x+531,y+491,status,16,h.green if equipped else h.gold,h.bold,false,310)
 	h.text(x+531,y+513,"Nur der gewählte Pfad zählt.",15,h.sub)
-	h.btn(right,y+487,303,49,("%d Punkte zurückgeben?"%count if count!=1 else "1 Punkt zurückgeben?") if confirm else "Diesen Pfad zurücksetzen","cl:refund" if count else "",2 if confirm else 3,16)
+	h.btn(right,y+487,303,49,("%d Punkte zurückgeben?"%count if count!=1 else "1 Punkt zurückgeben?") if confirming("refund") else "Diesen Pfad zurücksetzen","cl:refund" if count else "",2 if confirming("refund") else 3,16)
 func hotbar(hud,compact):
 	setup(hud)
 	var x=h.cx-(282 if compact else 222)

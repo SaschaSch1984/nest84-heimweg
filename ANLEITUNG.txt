@@ -1,5 +1,5 @@
-HEIMWEG   /   DIE ERWACHENDE WELT
-NEST84   ·   Aurecanto   ·   Spielbare Alpha 0.7.6   ·   Einzelspieler
+HEIMWEG   /   GLUT UND GEBEIN
+NEST84   ·   Aurecanto   ·   Spielbare Alpha 0.8.9   ·   Einzelspieler
 
 SCHNELLSTART
 
@@ -14,6 +14,318 @@ Linux x86_64    Starte Heimweg.x86_64 im entpackten Ordner Heimweg.
 
                 chmod +x Heimweg.x86_64
                 ./Heimweg.x86_64
+
+GLUT UND GEBEIN   /   NEU IN 0.8.9
+
+Eine Figur kann alle Künste lernen. Für 1.240 einsetzbare Künste gibt es
+jetzt je vier Formen. Jede Kunst hat dafür eigene Zähler. Die 448 passiven
+Künste entwickeln sich weiterhin über ihre Kunststufe im Grimoire.
+
+Vom Nebelwolf zum untoten Höllenwolf
+
+1. Starte als Beschwörer. Öffne mit Tab den Skillbaum und wähle unter
+   Bestienrufer die Kunst Nebelwölfe. Unter Evolution siehst du die vier
+   Formen. „Beispiel“ bringt dich direkt zu einer passenden Partnerkunst.
+2. Drücke Strg + F im Baum, suche Feuerball, lerne ihn und lege ihn auf
+   einen freien Platz. Du kannst weiterhin Beschwörer bleiben.
+3. Setze draußen die beiden Künste innerhalb von 15 Sekunden erfolgreich
+   ein. Die Reihenfolge ist egal. Beachte Mana und Abklingzeit. Für die
+   Evolution zählen die tatsächlich eingesetzten Grimoire-Künste.
+   Die frei gebaute Q-Kunst und Übungen im Übungssaal zählen nicht.
+4. Nach drei Paaren wählst du bei den Nebelwölfen den Glutwolf und klickst
+   „Form wählen“. Hole dir als Nächstes Knochenrotte aus der Nekromantie.
+5. Mit aktivem Glutwolf sammelst du fünf Paare aus Nebelwölfen und einer
+   Nekromantenkunst. Wähle anschließend „Untoter Höllenwolf“. Die Wirkung
+   gilt beim nächsten Ruf. Bereits gerufene Wölfe behalten ihr Aussehen.
+6. Über „Zur Grundform“ wechselst du jederzeit kostenlos zurück. Alle
+   freigeschalteten Formen bleiben erhalten. Für die beiden anderen Pfade
+   kombiniere die Wölfe mit Frost oder Heilung.
+
+Ein Einsatz kann nur zu einem Paar gehören. Bereits gewertete Paare bleiben
+beim Laden erhalten. Beginne angefangene Paare nach dem Laden neu.
+
+Unterarten und Werkstoffe
+
+F12 zeigt das Bestiarium mit 100 Grundarten und 448 Unterarten. Frostwolf
+und Bernsteinschleim kommen aus dem beiliegenden Paket. In der Windkluft
+kannst du mit Umschalt + F12 die Fütterung kostenlos ausprobieren.
+BESTIARIUM.txt erklärt die Verwandlung zum Eisenschleim.
+
+Drücke I, gehe zur Waffenkammer, suche „Südtor“ und wähle das Langschwert.
+Unter Werkstoff siehst du passende Materialien, ihre Werte und Kosten.
+Die 1.387 Grundmuster ergeben 106.207 zusätzliche Materialvarianten.
+Die beiden Paketstücke Winterzahn und Harzwams behalten ihre feste
+Ausführung. Mehr dazu in AUSRUESTUNG.md.
+
+Bei vollem Gepäck kann die Kristallrüstung im Gildendepot liegen.
+Achte auf Linas Hinweis. Tausche in der Gilde überzählige Gegenstände
+gegen deine Belohnung und lege sie vor dem Aufbruch in den Turm an.
+
+FREIES LERNEN   /   SEIT 0.8.8
+
+Drücke Tab oder klicke in der Welt auf „Baum“. Links siehst du die 16
+Klassen. Zeige mit der Maus auf ein Symbol, um den Namen zu lesen. Wähle
+eine Klasse und darunter eine ihrer sieben Unterklassen. Die Zahl am Symbol
+einer Kunst ist die erforderliche Klassenstufe. Es gibt keine feste Reihenfolge.
+Türkis bedeutet gelernt, Gold lernbar und Violett als Lernziel vorgemerkt.
+
+Probier es aus
+
+1. Starte als Beschwörer. Wähle unter X den Waldläufer als Nebenklasse.
+2. Drücke Tab, dann Strg + F. Suche nach „Gräber“ oder „Graeber“.
+   Wähle „Das Heer ohne Gräber“ und klicke auf „Als Lernziel“.
+3. Sammle Erfahrung. Von 100 EP gehen im Normalfall 100 an deine Hauptklasse,
+   50 an die Nebenklasse und zusätzlich 25 an den Nekromanten. Auch kleine
+   Belohnungen zählen. Bruchteile werden für jede Klasse einzeln gesammelt.
+4. Ab Nekromantenstufe 16 kannst du „Dauerhaft lernen“ wählen. Lege die Kunst
+   auf einen freien Platz der aktuellen Leiste. Die beiden aktiven Klassen
+   bleiben erhalten. Mit F6 kannst du deine Belegung bearbeiten.
+
+Im Lernplan ist Platz für fünf Künste. „Zuerst“ verschiebt ein Ziel nach oben.
+Das Selbststudium zählt für das erste noch gesperrte Ziel, dessen Klasse
+weder Haupt- noch Nebenklasse ist. Ist es lernbar, geht es automatisch
+mit dem nächsten passenden Ziel weiter. Lernen und Punktevergabe bestimmst du.
+Wenn du ein Ziel entfernst, behält die Klasse ihre Erfahrung. Der Fortschritt
+im Lernplan bezieht sich auf das Lernziel. Fehlt bei erreichter Stufe noch
+das Elementtalent, zeigt der Balken den alternativen Weg bis Stufe 16 an.
+Im Übungssaal pausiert das Selbststudium, dort gilt eine eigene Testleiste.
+
+Die jeweilige Einstiegskunst kannst du ab Stufe 1 lernen. Bei den meisten
+weiteren Künsten brauchst du die angegebene Klassenstufe und das erste
+Elementtalent der Unterklasse. Alternativ reicht Klassenstufe 16. Der
+Skillbaum fragt vor der Ausgabe eines Talentpunkts nach.
+
+Unter X wählst du ein entferntes Talent aus. Der leuchtende Weg zeigt,
+welche Talente dir noch fehlen und wie viele Punkte das kostet. Bestätige
+den gesamten Weg oder wähle einzelne Talente. Einen einzelnen Punkt kannst
+du zurückholen, solange alle nachfolgenden Talente erreichbar bleiben.
+Gelernte Künste behältst du auch beim Zurücksetzen des Talentpfads.
+
+Unter Fusionen wählst du etwa „Donnerwolf“. Nebelwölfe und Kettenblitz
+führen direkt zu den beiden Künsten. Du kannst fehlende Künste gemeinsam
+vormerken. Bei zu wenig Platz im Lernplan bleibt alles wie zuvor. Die
+Itembox für Dimensionsarsenal lernst du separat. Sobald beide Voraussetzungen
+erfüllt sind, klicke auf „Verbinden“. Beide Ausgangskünste bleiben erhalten.
+
+Über das Sternsymbol merkst du dir Favoriten. Die Suche findet Namen,
+Klassen, Elemente, Beschreibungen und Zutaten. Die Pfeiltasten wechseln im
+Baum die Unterklasse. Das Mausrad blättert durch die Suchergebnisse.
+X öffnet die Talente, K die Q-Schmiede und Z die Berufe. Den Fotomodus
+schaltest du in der Welt mit F2 ein und aus.
+
+DIE JÄGER DES MONDHAINS   /   SEIT 0.8.7
+
+Esc → Pakete       Prüfe geladene Dateien, Gebiete und Chancen.
+F12 → Pakete       Sieh dir Frostwolf und Bernsteinschleim in 3D an.
+I → Waffenkammer   Wähle „Eigene“ für Winterzahn und Harzwams.
+
+Nördlich der Stadt hat der Frostwolf im Wald an geeigneten Orten eine
+eigene Chance von 15 %. Er kann Winterzahn fallen lassen (35 % je Sieg).
+Beim Bernsteinschleim auf den Wiesen sind es 25 % für das Harzwams.
+Zum schnellen Test kannst du die beiden im Freien mit F12 anlocken.
+Das ist ein echter Kampf. In der Stadt funktioniert Anlocken nicht.
+
+Ein Schleim erscheint an jedem geeigneten Wildnisort. Drachen haben einen
+eigenen Wurf, im Anfängerwald 0,0001 %, im Feuertiegel 25 %. Jede Wache
+dauert sechs Spielstunden. Stadt, Questgruppen und Dungeons bleiben getrennt.
+
+Öffne Baukasten.html offline oder fordere in deinen beiden Chats JSON-Dateien
+mit den Vorlagen aus docs an. Ziehe neue JSON-Dateien auf Esc → Pakete
+oder lege sie in den Ordner Pakete neben dem Spiel. Starte Heimweg neu.
+Zum Aktualisieren einer Datei bei geschlossenem Spiel die alte ersetzen.
+Die Beispieldatei mondhain.json ist bereits aktiv. Mitgeliefert sind außerdem
+zwei zusammengehörige Beispiele im Ordner docs/Beispiele.
+
+PACKFORMAT.md erklärt das Zusammenspiel der Pakete. GEGNER.md und
+AUSRUESTUNG.md erklären die Felder und die Werkbank. Ein freier Platz
+übernimmt normale Spielstände aus 0.8.8 oder früher als Kopie. Separate Testprofile
+der beiden Sonderfassungen bleiben eigenständig.
+
+AURECANTO WÄCHST   /   NEU IN 0.8.6
+
+DEINE ERSTEN FÜNF MINUTEN
+
+1. Schließ den Einstieg und geh vom Südweg ein Stück nach links zum Haus
+   vor der Brücke. Die erste Reisetruhe steht bei X −13, Z 34. Drücke E.
+   Nimm einen Stapel, schließe mit Esc und öffne die Truhe noch einmal.
+   Der Rest liegt noch da. „Alles nehmen“ räumt sie mit einem Klick leer.
+
+2. Öffne F1 und wähle Gildenpost. Über „Zum Poststeg“ kommst du zum Anleger.
+   Ylvie möchte Briefe über das Wasser bringen, Jette spart auf einen Kahn.
+   Hilf ihnen mit einer Zustellung oder schau zu, wie sich die Linie ohne
+   dich entwickelt. Auf der Seite Stadtleben kannst du Zeit vergehen lassen.
+   Die Uhr hält in Menüs an. Zeitsprünge werden gespeichert.
+
+3. Öffne mit M die Stadtkarte. Wähle Westkai, Seidenmarkt, Nordtor oder
+   Gärtnerhof und klicke auf „Zum Ziel laufen“. Melde dich auf dem Platz
+   mit E. Jeder Bezirk sucht zwei Sendungen von außerhalb. Nimm nach der
+   Rückkehr 80 Kupfer oder sichere der Stadt regelmäßiges Baumaterial.
+   Für jede erledigte Route erscheint ein Wappen am Platz.
+
+4. Unter F1 und Siegelrecht findest du die Geschichte „Die Hand aus Tinte“.
+   Sprich am Westkai mit Nela. Ihre Papiere bescheinigen ihr die Freiheit,
+   das Siegel wirkt noch. Erst mit ihrem Auftrag darfst du in der Gilde die
+   Abschrift holen. Nela entscheidet über die Behandlung. Die spätere
+   Arbeit gegen Lohn wird getrennt vereinbart.
+
+5. Zieh am Nordtor vorbei in die Wildnis. In der Stadt gilt der Stadtfrieden.
+   Wilde Gegner bleiben draußen, auch wenn sie dich gerade verfolgen.
+   Die Karten zeigen Wege, Leute und Ziele. Für Gegner musst du dich selbst
+   umsehen. Bei einer Fehde warten Asgard und die Wachen im Feldlager
+   östlich der Stadt. Ravna vermittelt weiter am Rosenhof.
+
+DIE STADT LEBT
+
+17 Bewohner planen ihren Alltag anhand ihrer Bedürfnisse, ihrer Beziehungen,
+des Wetters und verfügbarer Vorräte. In der Gildenpost kannst du nachlesen,
+warum jemand seinen Plan ändert. Eine versiegelte Nachricht bleibt privat.
+Die Entscheidungen entstehen auf deinem Rechner. Es gibt keine Online-KI,
+keinen Chatdienst und keine Zeitrechnung bei ausgeschaltetem Spiel.
+
+Nach drei erfolgreichen Bootsfahrten kann Auen & Lenz den Betrieb aufnehmen.
+Am Steg ist der erste Abschnitt der Fahrt sichtbar. Mitfahrt und Eskorte nach
+Seenwacht überspringen Reisezeit. Gewitter legen die Verbindung still.
+Der Fahrpreis hängt vom Wetter und deiner Mithilfe ab.
+
+MEHR PLATZ VOR DEN TOREN
+
+Der Kartenausschnitt misst 2.048 × 2.048 Meter. Die vierfache Grundfläche
+umfasst auch Seen, Berge, Flüsse und Gebäude. Elf Brücken queren den Fluss.
+Die Eisglocken, die Schleierwarte, die Sternenlinse, der Windpass,
+der Salzhafen, die Honigwiesen, der Bernsteinwald und der Feuertiegel
+liegen im selben Startgebiet. Die sechs Kontinente und zwölf Reiche und
+Bünde im Weltatlas sind eine Planung. Sie sind noch keine Reiseziele.
+Der beiliegende Weltentwurf lässt sich offline im Browser öffnen.
+Die darin berechneten Fernreisen sind Beispiele für spätere Regionen.
+
+Unter F1 und Reisen gibt es 21 Haltepunkte mit dem Südweg. Entdecke
+Wegsteine mit E. Über M und „Reise planen“ kannst du die Strecke automatisch
+zurücklegen oder eine freigeschaltete Reise buchen. Wähle unter P die Pässe.
+Mit V kannst du auf deinem Pferd reiten. Vor einer Schnellreise vom
+Zweirad absteigen. Ein Hindernis am Damm kann dich vor die Wahl stellen,
+zu helfen, einen Umweg zu nehmen oder weiterzufahren.
+
+Du kannst vom Südweg auch einen Boten oder einen Handelszug losschicken.
+Ein angeworbener Freund außerhalb der aktiven Gruppe kann den Auftrag
+ebenfalls annehmen. Bis zur Rückkehr ist er für die Gruppe gesperrt.
+Über F1 und Stadtchronik liest du nach, wie die Lieferung gelaufen ist.
+
+Auf der Jagd zeigen Gildenaufträge ein Suchgebiet. Je nach Tageszeit
+und Ort kommen weitere Gruppen hinzu. Der Stand wechselt alle sechs
+Spielstunden. Gerade besiegte Gruppen kommen beim Neuladen derselben
+Zeitspanne nicht zurück. Die Gegner fester Geschichten und die zehn
+Dungeon-Etagen folgen weiterhin ihrem eigenen Fortschritt.
+
+TRUHEN
+
+52 Reisetruhen, Miras Fundkiste, die Haustruhe und die Schätze im Dungeon
+zeigen das Inventar links und den Inhalt rechts. In der Gilde und im Haus
+kannst du auch Ausrüstung einlagern. Angelegte Stücke bleiben am Körper.
+Ein volles Gepäck leitet neue Ausrüstung in die Itembox oder das Depot um.
+Ein bereits vorhandenes Einzelstück kann durch 15 Kupfer ersetzt werden.
+Miras Fundkiste zählt, sobald du sie vollständig ausgeräumt hast.
+
+DIE LEBENDE STADT   /   SEIT 0.8.5
+
+Wenn du nur fünf Minuten hast, drücke nach dem ersten Gespräch F1. Wähle
+„Menschen“, Anni Ried und „Zu Anni“. Am Ziel drückst du E. Sprich mit ihr
+und lade sie zum Essen ein. Unter „Familiengeschichte“ kannst du ihr
+anschließend ein Versprechen geben. Der erste Apfelbaum wächst am Südweg.
+Öffne „Bauviertel“, gib einem Haus Vorrang und vergleiche die Stadt nach
+sieben Tagen. Am Südweg liegt außerdem ein Stück Asphalt. Auf dem Bus steht
+„84 Nettersheim“. Unter „Weltenbruch“ beginnt die Wegführung.
+
+DIE STADTUHR
+
+Das Weltbuch hält die Zeit an. In „Stadtleben“ kannst du sechs Stunden
+oder nach Bestätigung 1, 7, 30 oder 365 Tage warten. Steige vorher ab
+und geh an einen sicheren Ort im Freien. Große Sprünge werden gespeichert.
+Termine können verstreichen und Lebensmittel verderben. Deine Zusagen
+für Familiengeschichten gelten ohne Frist. Die Zeit läuft, solange du
+spielst oder sie bewusst vorstellst. Es gibt keinen Verfall bei geschlossenem
+Spiel. Stelle unter T ein, ob ein Spieltag 30, 60, 120 oder 240 Minuten dauert.
+
+17 neue Einwohner haben Bedürfnisse, Berufe, Beziehungen und Vorhaben.
+Sie entscheiden täglich, ob sie arbeiten, ruhen, einkaufen, jemanden besuchen,
+am Bau helfen, lernen, ernten oder jemanden pflegen. Sie wechseln im Laufe
+des Tages ihren Aufenthaltsort. Über F1 findest du ihr Ziel und kannst
+Vertrauen aufbauen. Ratschläge erhöhen die Chance auf eine Entscheidung.
+Ob sie sich daran halten, hängt auch von ihrer Verfassung ab. Selbst
+angenommene Lieferungen für die Nachbarn haben ein Fälligkeitsdatum.
+
+Sechs Bauplätze können zur Ruine, Baustelle, zum Werkhaus, Zunfthaus oder
+Wahrzeichen werden. Bautrupps teilen Material, Arbeit und Vorräte auf.
+Ein Sturm oder Hochwasser kann das Viertel treffen. In der Nähe eines
+Hauses kannst du täglich mitarbeiten. Andere Häuser helfen der Stadt
+beim Handel, der Versorgung, der Ausbildung oder bei Reparaturen.
+Die Gebäude verändern sich außen. An den Eingängen gibt es Aktionen.
+Die bestehenden Innenräume sind weiterhin separat begehbar.
+
+DIE FAMILIENGESCHICHTEN
+
+Ein Versprechen braucht vier Vertrauen und ein Treffen. Die fünf Kapitel
+spielen bei der Zusage, nach einem, drei, sieben und zwölf Jahren. Kehre
+jeweils zur Person zurück. Beim ersten Wiedersehen muss ein eigener Wunsch
+der Person erfüllt sein. Im dritten Jahr entscheidest du zwischen Familie
+und Stadt. Für das Fest im siebten Jahr braucht Aurecanto 25 Wohlstand.
+Der Stein im Hain wird nach dem letzten Gespräch golden. Die Erben einer
+Familie führen offene Geschichten fort. Alle 17 Geschichten verwenden
+diesen Zeitplan und haben eigene Anfänge und Schlüsse. Linas Kapitel und
+die Briefe aus F9 folgen weiterhin ihrer eigenen Erzählzeit.
+
+THEO
+
+Nach einem ersten Gildenauftrag beginnt mit N die Suche nach Theo.
+Nach der ersten Begegnung darf er gelegentlich eigene Wege gehen. Acht
+kleine Geschichten warten auf euch. Mit N kannst du der Spur folgen, einen
+Hinweis erfragen oder Theo zurückrufen. Nach spätestens 90 Spielminuten
+kommt er selbst zurück. Er bleibt unsterblich. Unter „Theos Wege“ kannst
+du Freilauf und Beiwagen einzeln abschalten. Auch Leberwurst hilft.
+
+HÖHLEN UND STERNENTIEF
+
+Unter F1 → Tiefenwandel findest du die Windkluft, die Tropfsteinhöhle
+und Sternentief. Um 06 Uhr Spielzeit ändern sich Kammern und Wege. Jeden
+vierten Morgen kehrt die vertraute Anlage zurück. Alle zehn Dungeon-Etagen
+behalten Thema und Fortschritt. Der Wechsel schützt deinen Standort, wenn
+gerade ein Weg verschwindet. An einem sicheren Feuer kannst du auf die
+Morgenglocke warten. Entscheide, ob du Tagesfunde behältst oder stiftest.
+Die drei Teile der Uhr erzählen gemeinsam, was es mit dem Ticken auf sich hat.
+
+VORLEBEN, GILDE UND ZAUBER
+
+Wähle bei der Erstellung unter „Herkunft“ oder über F1 eine von zehn
+Erinnerungen. Ein Wechsel ist frei. Auch nach einem Wechsel gibt es nur
+eine Anwendung pro Spieltag. Jede vierte Anwendung verstärkt die Erinnerung
+bis Stufe fünf. Die alte Klasse und der Beruf unter Z bleiben unabhängig.
+
+Eine eigene Gilde kostet zwölf Kupfer. Sechs davon gehen in die Kasse.
+Du stellst bis zu sechs Bewohner mit jeweils mindestens vier Vertrauen
+ein. Wähle eine Tätigkeit und achte auf den Kassenstand. Arbeitsfähige
+Mitglieder brauchen je ein Kupfer pro Dienst. Nach zwölf Diensten und mit
+der Freundschaft der Schwarzen Rosen kannst du ein Bündnis schließen.
+Die Beförderung in der Abenteurergilde bleibt deine eigene Entscheidung.
+
+Kombiniere im Zauberlabor die vier Teile deiner Q-Kunst mit einem von sechs
+Siegeln. Rot markierte Teile lernst du vorab mit K. Eine Formel kostet drei
+Notizen. Du startest mit drei Notizen. Weitere gibt es durch Lernen, Forschung
+oder die Linie 84. Benenne deine Formel und verbessere sie durch Anwenden.
+Die Bindung greift, wenn die angelegte Formel der aktuellen Q-Kunst entspricht.
+Im Totenwerk können erweckte Einheiten mithelfen und eine Formel lernen.
+Das erste Gespräch mit der Stimme im Speicher kommt nach einer Schicht.
+
+LINIE 84 UND GRAFIK
+
+E öffnet die Gespräche am Weltenbruch. Achte auf das Handy und frag Karl.
+Alle drei Versprechen führen zum Weiterspielen in Aurecanto. Sie beeinflussen
+deine folgenden Funde. Ein Versprechen wird erst nach Bestätigung dauerhaft.
+Eine neue Lieferung wartet sieben Tage nach der letzten Abholung.
+
+Unter F1 → Bild & Sicht wählst du ein Grafikprofil und die Perspektive.
+Das Mausrad wechselt beim Heranzoomen zu Fuß auch in die Egoperspektive.
+Schneefall ersetzt bei Winterwetter den Regen. Die Schneedecke ist ab dem
+Profil Hoch sichtbar. Für den ersten Besuch bleiben die ersten vier Tage
+grün. Die Jahreszeit und das Wetter kannst du zu Testzwecken ändern.
 
 ABENTEUER IN 0.7   /   DIE ERWACHENDE WELT
 
@@ -462,6 +774,7 @@ E oder F         Ansprechen, untersuchen, aufheben, durch Türen gehen
 1 und 2          Im Kampf Haupt- und Nebenklasse einsetzen
 3 bis 0, − + , . Zwölf Plätze der aktuellen Leiste
 F5               Nächste Leiste
+F1               Weltbuch, Menschen, Zeit und Bauviertel
 F6               Grimoire, Entwicklung, Fusionen, Werkbank, Sets, Tasten
 Y                Akademie, Unterricht, Übungsring und Legenden
 F7               Aktive Legendenkunst
@@ -475,7 +788,8 @@ M                Karte mit Zielen, Welt, Umland, Stadt, Rosenhof und Leben
 L                Chronik und Briefe von Lina
 J                Acht Gildenaufträge mit Abgabe bei Mira
 G                Expeditionen mit drei Wegmarken
-K oder Tab       Skill-Schmiede und Meisterschaft
+Tab              Skillbaum, Suche, Lernplan und Fusionen
+K                Skill-Schmiede und Meisterschaft
 I                Ausrüstung, Beute, Werkstatt und Atelier
 U                Beide Hände und alle Ringe
 O                Itembox, Gildendepot und Gefährtentasche
@@ -541,7 +855,7 @@ REICH UND REISE   /   P
   weitere Plätze. Beide Orte teilen sich den Bestand. Auf dem Hof kannst du
   säen, nach zwei Tageswechseln ernten, Hühner halten und Honigbrot backen.
 
-• Aktiviere draußen die acht neuen Wegsteine mit E. Ab dann kannst du vom
+• Aktiviere draußen die zwanzig Wegsteine mit E. Ab dann kannst du vom
   sicheren Freien aus dorthin reisen. Eine Kutsche verkürzt den Weg.
   Freunde der Schwarzen Rosen können einen Fahrpass erwerben. Damit dauern
   die Fahrten eine Spielstunde, solange ihr befreundet seid. Der Manawagen
@@ -604,13 +918,13 @@ Für einen Wechsel über Esc zum Titelbild gehen und einen Platz wählen.
 
 Windows    %APPDATA%\NEST84\Heimweg\
 Linux      ~/.local/share/NEST84/Heimweg/
-Dateien    heimweg_07_1.sav, heimweg_07_2.sav, heimweg_07_3.sav
+Dateien    heimweg_089_1.sav, heimweg_089_2.sav, heimweg_089_3.sav
 Sicherung  .bak enthält jeweils die vorherige Fassung des Platzes.
 
-Spielstände aus 0.7.5 kannst du direkt weiterspielen.
-0.7.6 sucht pro leerem Platz nach 0.6, 0.5, 0.4, 0.3.1, 0.3.0 und 0.2.
+Spielstände aus 0.8.8, 0.8.7, 0.8.6, 0.8.5, 0.7.5 und 0.7.6 werden auf freie Plätze übernommen.
+0.8.9 sucht pro leerem Platz nach 0.8.8, 0.8.7, 0.8.6, 0.8.5, 0.7, 0.6, 0.5, 0.4, 0.3.1, 0.3.0 und 0.2.
 Platz 1 kann auch heimweg_01.sav lesen. Beim ersten Laden wird ein
-eigener 0.7-Spielstand im selben Benutzerordner angelegt.
+eigener 0.8.9-Spielstand im selben Benutzerordner angelegt.
 Bei Spielständen vor 0.5 bestimmt die Q-Technik die erste Hauptklasse.
 Figuren ohne Herkunft starten als Mensch. Mit F4 kannst du ihre
 Herkunft wechseln. Heldenstufe und neue Klassenstufen laufen getrennt.
@@ -620,7 +934,7 @@ Dateien vorher sichern. Es gibt keine Cloud-Synchronisierung.
 
 STAND DIESER ALPHA
 
-Die 1.024 × 1.024 Meter große Region, die Innenräume und die zehn Dungeon-Etagen
+Die 2.048 × 2.048 Meter große Region, die Innenräume und die zehn Dungeon-Etagen
 bilden einen spielbaren Ausschnitt. Die Anlage und die eigenen Spielszenen
 orientieren sich an Saschas „Die schwarzen Rosen“ bis Kapitel 256. Das
 Wohnhaus enthält ausgewählte Räume. Die Wagen im Hof lassen sich besichtigen.

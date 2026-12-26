@@ -28,16 +28,21 @@ var star:Color
 var height_off=0.
 var phase:int=0
 var harness:int=0
+var affinity:int=0
 const AURAS=["ffffff","9c63f9","81f0ff","fd4166","ffbc53","87f5cf","b3a5ff","ffdf83"]
 const MANTLES=["ffffff","342650","9bb5ca","762340","463123","66bdba","5a5181","e8dcb9"]
-func create(shape:String,id:int,color:Color,tier:int,aura:bool,blob:Mesh,evo:int=0,kit:int=0)->void:
+func create(shape:String,id:int,color:Color,tier:int,aura:bool,blob:Mesh,evo:int=0,kit:int=0,art_form:int=0)->void:
+	affinity=art_form
 	phase=evo
 	harness=kit
 	if phase:color=Color(AURAS[phase])
+	if affinity:
+		var tint=Color(preload("res://evolution89.gd").TINT[affinity])
+		color=tint.lerp(color,.28 if phase else 0.)
 	form_id=shape
 	oath=id
 	rank=tier
-	dead=(id>=525 or id in [-2,-3])
+	dead=(id>=525 or id in [-2,-3] or (id==105 and affinity==4))
 	tiny=aura
 	kind="pact"
 	airborne=shape in FLIGHT or shape in FLOAT
@@ -54,6 +59,12 @@ func create(shape:String,id:int,color:Color,tier:int,aura:bool,blob:Mesh,evo:int
 	if shape=="wolf" and id==105:coat=Color("6087a7")
 	if shape=="fox" and id==119:coat=Color("cedad8")
 	if phase:coat=coat.lerp(Color(MANTLES[phase]),.89)
+	if affinity:
+		if id==105:
+			var mantle=Color(["6087a7","932d1b","80b6de","347360","282035"][affinity])
+			coat=mantle.lerp(coat,.26 if phase else 0.)
+			white=Color(["f5edd6","ffd572","ecfaff","c0ed82","e5d6b2"][affinity])
+		else:coat=coat.lerp(dye,.23)
 	shade=coat.darkened(.48)
 	trim=(Color("bd9752") if not dead else Color("b49772")).lerp(dye,.14)
 	if shape in ["golem","knight","guard","cannon","ice","sword"]:trim=SILVER.lerp(dye,.17)
@@ -69,6 +80,7 @@ func create(shape:String,id:int,color:Color,tier:int,aura:bool,blob:Mesh,evo:int
 	if shape=="fairy":size*=.56
 	if shape in ["hawk","crow","bee","moth","bat","owl"]:size*=.83
 	if phase:size*=[1.,1.08,1.10,1.13,1.37,1.,1.20,1.25][phase]
+	if shape=="wolf" and id==105 and affinity==4:size*=1.12
 	if tiny:size*=.38
 	if airborne:height_off=2.28 if shape in FLIGHT else (.42 if shape in HUMAN else 1.05)
 	if shape=="fairy":height_off=1.04
@@ -76,6 +88,7 @@ func create(shape:String,id:int,color:Color,tier:int,aura:bool,blob:Mesh,evo:int
 	if shape=="phoenix":height_off=2.57
 	if tiny:height_off=1.03+posmod(id,3)*.17
 	mesh_key="pact/%d/%d/%d/%d/%d"%[oath,phase,harness,tier,int(aura)]
+	if affinity:mesh_key+="/a"+str(affinity)
 	body=Node3D.new()
 	add_child(body)
 	rig.base=body
@@ -208,6 +221,34 @@ func _antler(p:Vector3,side:Vector3)->void:
 		_gem(tine,.011,.029,.012,charge)
 	_rod(base,base+side*.055+Y*.119,.013,.001,charge)
 
+# These crests belong to the moving torso. The separate legion crown or
+# harness remains attached to the head, even when both layers are worn.
+func _wolf_mantle(ch:Vector3)->void:
+	var ember:=Color("ffe07b",.25)
+	for side in [X,-X]:
+		for i in 5:
+			var root:Vector3=ch+Y*(.183-.009*i)+Z*(.058+i*.105)+side*.113
+			var height:float=.15+.045*(4-i)
+			match affinity:
+				1,4:
+					var peak:Vector3=root+Y*height+Z*.16+side*(.064+.019*(i%2))
+					_rod(root,peak,.082,.002,charge,6)
+					_rod(root+side*.045,peak+side*.014-Y*.064,.051,.003,ember if affinity==1 else Color("b895fd",.25),5)
+					if affinity==4:
+						# Bone ribs curve over the dark coat.
+						var apex:Vector3=root+side*.117-Y*.108
+						_rod(root,apex,.042,.032,white,7)
+						_rod(apex,apex-Y*.161+Z*.063,.032,.011,white,7)
+				2:
+					var crystal:Vector3=root+side*.036+Y*height*.43+Z*.08
+					_rod(root,crystal,.049,.084,charge,5)
+					_rod(crystal,root+Y*height+Z*.131+side*.106,.084,.002,star,5)
+				3:
+					var bud:Vector3=root+side*.086+Y*height*.68+Z*.184
+					_rod(root,bud,.042,.005,trim,6)
+					_ribbon(root,root.lerp(bud,.54)+side*.045,bud,X*.071,charge if i%2 else white)
+					_gem(bud,.031,.048,.036,star)
+
 func _beast()->void:
 	var f=form_id
 	var bulk=f in ["bear","boar","turtle","toad"]
@@ -225,6 +266,7 @@ func _beast()->void:
 	if f=="toad":neck=spine+Y*.1-Z*.34
 	var ch=spine-Z*.284+Y*.015
 	var hip=spine+Z*.31
+	if oath==105 and affinity:_wolf_mantle(ch)
 	_egg(spine,.211*scale_body,.241*scale_body,.522,coat,12)
 	_egg(ch,.235*scale_body,.3*scale_body,.318,coat,11)
 	_egg(hip,.213*scale_body,.244*scale_body,.264,coat,11)
@@ -295,6 +337,14 @@ func _beast()->void:
 		_egg(eye,.052,.045,.041,INK,7)
 		_egg(eye+side*.017-Z*.022,.028,.027,.02,star,7)
 		_rod(eye-side*.042+Y*.026,eye+side*.064+Y*.066+Z*.049,.017,.031,shade)
+		if oath==105 and affinity==4:
+			# Side-swept horns and an ivory cheek guard.
+			var horn:Vector3=p+side*.143+Y*.089-Z*.045
+			var arc:Vector3=horn+side*.126+Y*.105+Z*.162
+			_rod(horn,arc,.076,.056,white,8)
+			_rod(arc,arc+Y*.212+Z*.17,.056,.003,shade,7)
+			_rod(eye+Y*.107+Z*.024,eye-Y*.111+Z*.014+side*.072,.048,.009,white,6)
+			_rod(p+side*.072-Z*.252-Y*.064,p+side*.084-Z*.275-Y*.22,.032,.003,white,6)
 		var ear=p+side*w*.74+Y*.114+Z*.042
 		if reptile:
 			_rod(ear,ear+Y*.23+Z*.31,.094,.006,shade)

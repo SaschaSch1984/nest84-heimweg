@@ -73,6 +73,7 @@ func pupils():
 	for j in range(6):
 		if j:a.act("saga:pupil:select:1")
 		a.visit()
+		g.a=a.loc(j)
 		for u in g.units:
 			if u.code=="pupil-"+str(j):g.battle._damage(u,9999,g.GOLD)
 		var r=a.person(j)

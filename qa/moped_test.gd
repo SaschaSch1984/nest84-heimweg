@@ -112,7 +112,7 @@ func run():
 	for i in 350:s.tick(.05)
 	ck(g.npcs.rosenritt.p.distance_to(s.DUTY[3][1])<1.6,"patrol moves")
 	g.s.rose=1
-	var u=g.units[0]
+	var u=g.units.filter(func(enemy):return enemy.id=="slime" and enemy.code=="")[0]
 	g.a=u.p+Vector2.LEFT*2.
 	g.s.hp=22
 	g.battle.calm=.3
@@ -121,7 +121,9 @@ func run():
 	for i in 90:s.tick(.05)
 	ck(u.hp<u.maxhp,"aid in battle")
 	g.s.rose=-1
+	g.npcs.rosenritt.p=g.freepoint(Vector2(179,-83))
 	g.a=g.npcs.rosenritt.p
+	s.patrol_route.clear()
 	for i in 150:s.tick(.05)
 	ck(s.riders.size()==6 and s.pursuit>0. and g.s.hp>=1.,"hostile patrol")
 	g.s.rose=0

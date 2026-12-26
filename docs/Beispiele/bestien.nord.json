@@ -1,0 +1,26 @@
+{
+  "format": "heimweg.pack/1",
+  "id": "bestien.nord",
+  "title": "Jäger des Nordens",
+  "enemies": [
+    {
+      "id": "bestien.nord.silberwolf",
+      "name": "Silberwolf",
+      "model": "hw041",
+      "habitat": "wald",
+      "family": "other",
+      "type": "Wölfe",
+      "level": 2,
+      "rank": "Normal",
+      "attack": "bite",
+      "skill": "Silberbiss",
+      "element": "Eis",
+      "color": "#89cdff",
+      "chance": 8,
+      "drop": "schmiede.nord.silberwams",
+      "drop_chance": 15
+    }
+  ],
+  "gear": [],
+  "regions": {}
+}

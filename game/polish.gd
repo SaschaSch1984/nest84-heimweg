@@ -11,6 +11,7 @@ var classic=[]
 var town=preload("res://land_town.gd").new()
 var herb
 var details=[]
+var mats=[]
 var skydome=ShaderMaterial.new()
 var settings=[]
 var last_body
@@ -21,7 +22,7 @@ func setup(game):
 
 func _build():
 	skydome.shader=preload("res://skyline.gdshader")
-	var mats=[]
+
 	for i in 6:
 		var mat=ShaderMaterial.new()
 		mat.shader=load("res://study.gdshader")
@@ -132,6 +133,11 @@ func apply():
 	if g==null:return
 	_profile(enabled and g.room=="")
 	if not active:return
+	var ultra=g.worldbook.d.get("view",2)==3
+	g.light.directional_shadow_max_distance=78. if ultra else 53.
+	g.get_viewport().msaa_3d=Viewport.MSAA_8X if ultra else Viewport.MSAA_4X
+	var snow=1. if g.worldbook.winter() else 0.
+	for m in mats:m.set_shader_parameter("winter",snow)
 	if g.actor_pool.size()!=last_count or not is_instance_valid(last_body) or last_body!=g.hero.body:actors()
 	var l=g.light
 	var e=g.skyenv

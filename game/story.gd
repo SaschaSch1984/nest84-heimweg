@@ -13,7 +13,7 @@ const JOBS=[
 	["Die Jagd im Norden","Besiege drei Waldwölfe nordwestlich der Stadt.","wolf",55,70],
 	["Die Zwillingsrunen","Berühre die beiden alten Runen im Norden.","north",45,65],
 	["Verlassener Posten","Berge die Fundkiste aus dem Lager im Nordosten.","box",42,60],
-	["Der Risswächter","Besiege den steinernen Wächter der Nordruine.","boss",95,145]
+	["Der Risswächter","Folge dem Weg hinter dem Nordtor zur Ruine und besiege den Wächter.","boss",95,145]
 ]
 func count(i):
 	var s=g.s
@@ -124,7 +124,7 @@ func talk(k):
 			else:shop()
 		"brannok","kareth":
 			if s.rose<0:
-				dialog(g.Names[k],"„Keinen Schritt weiter. Die Rüstungen werden dich im Hof angreifen. Wenn du das hier beenden willst, rede draußen mit Ravna.“",[["Zu Ravna","walk:ravna"],["Ich gehe","close"]],"Rosenwache   /   Feind")
+				dialog(g.Names[k],"„Keinen Schritt weiter. Der Hof bleibt zu. Die Rüstungen warten im Feldlager östlich der Stadt. Wenn du das hier beenden willst, rede draußen mit Ravna.“",[["Zu Ravna","walk:ravna"],["Ich gehe","close"]],"Rosenwache   /   Feind")
 			elif not s.welcome:
 				dialog(g.Names[k],"„Halt. Das ist das Haus der Schwarzen Rosen. Wen willst du besuchen?“ Der Bärenmensch blickt hinunter zu Theo. „Und der Kleine bleibt bei dir. Rikes Küche ist heute schon turbulent genug.“",[["Um Einlass bitten","ask"],["Angriff androhen","warn"],["Weitergehen","close"]],"Rosenwache   /   Südtor")
 			else:
@@ -204,7 +204,7 @@ func turn_in(i):
 	dialog("Auftrag abgeschlossen","„%s“ bringt dir %d Kupfer, %d Erfahrung und einen Lernpunkt.%s Aktueller Rang %s."%[JOBS[i][0],JOBS[i][3],JOBS[i][4],bonus,g.RANKS[s.rank]],[["Weitere Aufträge","jobs"],["Mit Mira sprechen","mira"],["Weiter","close"]],"Gilde   /   %d von 8 Aufträgen"%s.done.size())
 
 func act(id):
-	if id.get_slice(":",0) in ["saga","moped","legion","domain"]:
+	if id.get_slice(":",0) in ["life86","world86","routes86","loot86","saga","moped","legion","domain","worldbook","city","hound","change"]:
 		g.hud.action(id)
 		return
 	if id.begins_with("acad:"):
@@ -257,7 +257,7 @@ func act(id):
 			g.track="asgard"
 			dialog("Brannok","„Ein Gast mit vier Pfoten. Das dürfte Asgard gefallen. In den Hof, geradeaus. Und Finger weg von den Waffen.“",[["Zu Asgard","walk:asgard"],["Selbst umsehen","close"]],"Schwarze Rosen   /   Gast")
 		"warn":
-			dialog("Wirklich eine Fehde beginnen?","Die Schwarzen Rosen werden dich als Feind behandeln. Asgard (Stufe 125), seine Beschwörungen und 33 Wächterrüstungen verteidigen den Hof. Draußen kannst du bei Ravna Frieden schließen.",[["Zurücktreten","close"],["Ja, zum Feind werden","enemy"]],"Entscheidung   /   Schwarze Rosen")
+			dialog("Wirklich eine Fehde beginnen?","Die Schwarzen Rosen werden dich als Feind behandeln. Asgard (Stufe 125), seine Beschwörungen und 33 Wächterrüstungen erwarten dich im Feldlager östlich der Stadt (186, −75). Du kannst du bei Ravna Frieden schließen.",[["Zurücktreten","close"],["Ja, zum Feind werden","enemy"]],"Entscheidung   /   Schwarze Rosen")
 		"enemy":
 			s.rose=-1
 			g.inv.rose_changed()
@@ -267,7 +267,7 @@ func act(id):
 			g.create_grid_gate()
 			g.track="ravna"
 			g.show_screen("")
-			g.toast("Fehde · Die Wächter verteidigen den Hof!")
+			g.toast("Fehde · Die Wächter ziehen ins östliche Feldlager!")
 		"peace":
 			s.rose=0
 			g.inv.rose_changed()

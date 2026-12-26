@@ -54,11 +54,19 @@ func recount():
 				var i=id-ringid(0)
 				if i<4:amounts[i]+=1
 				seen[i]=1
-			if g.inv.ITEMS[id][1]==4:amounts[5]+=1
+			if g.inv.ITEMS[id][1]==4 and (id<g.inv.arsenal.start or g.s.tough.get(id,100)>0):amounts[5]+=1
 			if id==13:amounts[0]+=1
 	amounts[4]=seen.size()
 	for i in 6:flags[i]=amounts[i]>=NEED[i]
 func current():return g.s.worn.get("weapon",0)
+func voice():
+	var d=g.inv.arsenal.current()
+	if d.is_empty():return VOICES[mini(6,current())]
+	return d.title.get_slice(" · ",1) if " · " in d.title else d.title
+func whisper(tier):
+	var d=g.inv.arsenal.current()
+	if d.is_empty():return WORDS[mini(6,current())][tier]
+	return ["„Als du mich in die Hand nahmst, roch der Wind nach "+d.house+".“","„Erkennst du mein Zeichen auch auf anderen Stücken? Sie erzählen dieselbe Geschichte.“","„An jede Kerbe erinnere ich mich. Auch an die, die du längst repariert hast.“"][tier]
 func data():
 	var id=current()
 	if not id in s:s[id]={"xp":0,"path":-1,"bond":0,"visits":0,"dream":-1}
@@ -156,12 +164,12 @@ func act(id):
 				d.path=i
 				chain=0
 				a.dress()
-				z.note=VOICES[mini(6,current())]+"   ·   "+TEXT[i]
+				z.note=voice()+"   ·   "+TEXT[i]
 		"talk":
 			if d.path<0:z.note="Wähle zuerst eine Bindung für die Waffe."
 			else:
 				var tier=mini(2,int(d.xp/60))
-				g.story.dialog(VOICES[mini(6,current())],WORDS[mini(6,current())][tier],[["Ich höre dich.","saga:iron:listen:"+str(tier)],["Später","saga:page:7"]],"Stimme aus dem Stahl   /   "+a.label(current()))
+				g.story.dialog(voice(),whisper(tier),[["Ich höre dich.","saga:iron:listen:"+str(tier)],["Später","saga:page:7"]],"Stimme aus dem Stahl   /   "+a.label(current()))
 		"listen":
 			if i>d.dream:
 				d.bond+=i-d.dream
@@ -198,7 +206,7 @@ func draw_blade(h,x,y):
 	h.btn(x+645,y,206,43,"Ausrüstung   I","pack",3,16)
 	h.box(x,y+64,848,176,h.panel,h.edge,10)
 	g.saga.emblem(h,Vector2(x+87,y+151),7,55.)
-	h.text(x+178,y+88,g.inv.label(current())+"    /    "+VOICES[mini(6,current())],24,h.white,h.serif,false,640)
+	h.text(x+178,y+88,g.inv.label(current())+"    /    "+voice(),24,h.white,h.serif,false,640)
 	h.text(x+178,y+128,"Stufe %d / 50    ·    %d Treffer    ·    Bund %d / 3"%[lv,d.xp,d.bond],17,h.gold,h.bold)
 	h.bar(x+178,y+169,623,8,minf(1.,d.xp/300.),h.gold)
 	h.text(x+178,y+191,"Noch %d Treffer bis zum Erwachen."%(10-d.xp) if d.xp<10 else "Bindung wählen oder jederzeit kostenlos wechseln.",16,h.sub,h.body)

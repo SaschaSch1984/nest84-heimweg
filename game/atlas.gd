@@ -3,7 +3,7 @@ extends RefCounted
 var g
 const HOUSE_PRICE=120
 const OUT={"gilde":Vector2(-22,-9),"rosen":Vector2(30,-9),"taverne":Vector2(-16,1),"schmiede":Vector2(-8,-11),"haus":Vector2(5,4),"dungeon":Vector2(0,-156),"tree":Vector2(72,83),"pier":Vector2(76,157),"academy":Vector2(-108,-102),"mill":Vector2(-110,85),"observatory":Vector2(152,-118),"dhoran":Vector2(18,3),"teren":Vector2(39,4)}
-const LABELS={"echo":"Kammer der Heimkehr","scentkey":"Der alte Schlüssel","aula":"Abenteurerakademie","garden":"Feld","stable":"Hühnerstall","work":"Werkbank","decor":"Einrichtung","relic":"Erinnerungsaltar","stockpile":"Lagertruhe","lina":"Lina","rift":"Schattenriss","gilde":"Gildenhalle","rosen":"Rosenhaus","taverne":"Zur Laterne","schmiede":"Schmiede","haus":"Stadthaus","depot":"Gildendepot","dungeon":"Sternentief","tree":"Alter Baum","pier":"Seesteg","academy":"Akademie","mill":"Windmühle","observatory":"Sternwarte","dhoran":"Dhoran","teren":"Teren","innkeeper":"Wirt","smith":"Silja","leave":"Ausgang","clerk":"Mira","board":"Auftragsbrett","maptable":"Kartentisch","hearth":"Kamin","bed":"Bett","anvil":"Amboss","rack":"Waffenständer","chest":"Truhe","desk":"Schreibtisch","stove":"Herd","driver":"Fahrersitz","gauge":"Manaanzeige","phone":"Kupfertelefon","bunk":"Liege","stairs":"Treppe","seal":"Sternensiegel","archive":"Hausbuch","library":"Bibliothek","kitchen":"Küche","goblin":"Goblin","dragon":"Sternendrache","asgardfight":"Asgard · Stufe 125","skeleton":"Knochenwache","wraith":"Schatten","crossbow":"Armbrustwächter","wagen":"Manawagen","elian":"Elian","alva":"Alva","mareva":"Mareva","rike":"Rike","elin":"Elin","hasko":"Hasko","elou":"Elou","sabela":"Sabela","kuno":"Kuno","birk":"Birk","mats":"Mats","hannes":"Hannes"}
+const LABELS={"karst":"Windkluft","quell":"Tropfsteinhöhle","echo":"Kammer der Heimkehr","scentkey":"Der alte Schlüssel","aula":"Abenteurerakademie","garden":"Feld","stable":"Hühnerstall","work":"Werkbank","decor":"Einrichtung","relic":"Erinnerungsaltar","stockpile":"Lagertruhe","lina":"Lina","rift":"Schattenriss","gilde":"Gildenhalle","rosen":"Rosenhaus","taverne":"Zur Laterne","schmiede":"Schmiede","haus":"Stadthaus","depot":"Gildendepot","dungeon":"Sternentief","tree":"Alter Baum","pier":"Seesteg","academy":"Akademie","mill":"Windmühle","observatory":"Sternwarte","dhoran":"Dhoran","teren":"Teren","innkeeper":"Wirt","smith":"Silja","leave":"Ausgang","clerk":"Mira","board":"Auftragsbrett","maptable":"Kartentisch","hearth":"Kamin","bed":"Bett","anvil":"Amboss","rack":"Waffenständer","chest":"Truhe","desk":"Schreibtisch","stove":"Herd","driver":"Fahrersitz","gauge":"Manaanzeige","phone":"Kupfertelefon","bunk":"Liege","stairs":"Treppe","seal":"Sternensiegel","archive":"Hausbuch","library":"Bibliothek","kitchen":"Küche","goblin":"Goblin","dragon":"Sternendrache","asgardfight":"Asgard · Stufe 125","skeleton":"Knochenwache","wraith":"Schatten","crossbow":"Armbrustwächter","wagen":"Manawagen","elian":"Elian","alva":"Alva","mareva":"Mareva","rike":"Rike","elin":"Elin","hasko":"Hasko","elou":"Elou","sabela":"Sabela","kuno":"Kuno","birk":"Birk","mats":"Mats","hannes":"Hannes"}
 const FAMILIE=["asgard","yuna","liora","elian","alva","tavia","elou","sabela","mareva","rike","elin","hasko","brannok","kareth","ravna","dhoran","teren"]
 const HOUSE={
 	"elian":"Yunas Sohn starrt auf die langen Ohren, die eben über dem Rand der Wiege aufgetaucht sind. Dann macht seine Hand die Bewegung eines kleinen Hasen nach.",
@@ -76,16 +76,20 @@ func populate_world():
 			p=g.freepoint(p)
 		used.append(p)
 		g.battle.spawn("crossbow" if i>=28 else "armor",p)
-	for row in [["goblin",-66,114],["wolf",150,61],["slime",92,114],["wolf",-178,-53],["skeleton",27,-113],["skeleton",1,-137],["wolf",132,-52],["slime",-85,60],["goblin",-159,180],["wraith",183,-205],["wolf",154,197],["skeleton",-177,-156]]:
-		for i in 2:g.battle.spawn(row[0],g.freepoint(Vector2(row[1]+4*i,row[2]+3*i)))
 	hostility()
 	g.quest.update()
 	g.academy.populate_world()
 func hostility():
 	g.npcs.asgard.ob.visible=g.s.rose>=0
+	# The private guard musters outside the city for a feud. Leave the courtyard peaceful.
+	for u in g.units:
+		if u.id not in ["armor","crossbow"]:continue
+		if not u.has("court"):u.court=u.home
+		u.home=g.freepoint(u.court+Vector2(156,-75)) if g.s.rose<0 else u.court
+		g.battle._restore(u)
 	if g.s.rose<0:
-		g.battle.spawn("asgardfight",g.npcs.asgard.p,"shadeA")
-		for i in 4:g.battle.spawn("skeleton",g.freepoint(Vector2(24+i*4,-2)),"shade"+str(i))
+		g.battle.spawn("asgardfight",g.freepoint(Vector2(186,-75)),"shadeA")
+		for i in 4:g.battle.spawn("skeleton",g.freepoint(Vector2(180+i*4,-77)),"shade"+str(i))
 		g.pulse(g.npcs.asgard.p,g.RED,7.)
 	else:
 		for u in g.units.duplicate():
@@ -222,12 +226,7 @@ func vault(k):
 	var r=g.room
 	if not g.dungeon():
 		if r!="haus" or not s.house:return
-		if not r in s.chests:
-			s.chests.append(r)
-			s.metal+=2
-			s.pots+=2
-			say("Willkommen zu Hause","In der Truhe liegen zwei Erzstücke und zwei Heiltränke. Sie sind jetzt in deinem Beutel.",[["Gildendepot öffnen","a:depot"],["Weiter","close"]])
-		else:g.closet.open(3,"chest_items")
+		g.loot86.house()
 		return
 	var n=floor_no()
 	var left=enemies_left()
@@ -235,16 +234,7 @@ func vault(k):
 		say("Eine kalte Hand","Das Siegel hält die Halle verschlossen. Besiege noch %d Gegner. Über die Eingangstreppe kommst du jederzeit zurück."%left)
 		return
 	if k=="chest":
-		if r in s.chests:
-			say("Leere Truhe","Du hast deinen Schatz schon geborgen.",[["Inventar öffnen","pack"],["Zurück","close"]])
-			return
-		s.chests.append(r)
-		s.pots+=1
-		g.gain(25*n,20*n,1)
-		var index=[8,3,9,4,10,g.inv.find("pack",5),g.inv.find("cloak",7),g.inv.find("offhand",7),g.inv.find("head",7),g.inv.find("pack",6)][n-1]
-		var item=g.inv.award(index)
-		g.track="seal" if not r in s.events else "stairs"
-		say("Schatz der Tiefe",("Du erhältst "+g.inv.ITEMS[index][0]+". " if item else "Dieses Stück hast du schon. ")+"Dazu ein Heiltrank, ein Lernpunkt und %d Kupfer."%(20*n),[["Inventar","pack"],["Zum Siegel","walk:seal"],["Weiter","close"]])
+		g.loot86.dungeon(n)
 	elif k=="seal":
 		if not r in s.events:
 			s.events.append(r)

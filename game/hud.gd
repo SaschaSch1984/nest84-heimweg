@@ -17,6 +17,9 @@ const green=Color("94e6b5")
 const red=Color("ff907c")
 const tint=Color("213c4e")
 const titles=["Technik","Magie","Auslöser","Verstärkung"]
+var feeding=preload("res://ecology/feeding.gd").new()
+var fauna=preload("res://bestiary/book.gd").new()
+var tree88=preload("res://tree88.gd").new()
 var school=preload("res://class_ui.gd").new()
 var cart=preload("res://map.gd").new()
 var snapshots=[]
@@ -74,6 +77,7 @@ func back():
 		"choose":mirror.start(self,false,true)
 		"licenses":g.show_screen("credits")
 		"roses":g.show_screen("card")
+		"worldbook":g.worldbook.back()
 		"moped":g.moped.back()
 		"legion":g.legion.back()
 		"domain":g.domain.back()
@@ -81,8 +85,9 @@ func back():
 		"academy":g.academy.back()
 		"codex":g.codex.ui.back()
 		"profession":action("classes")
+		"tree88":tree88.back()
 		"classes":school.back()
-		"help","credits":g.show_screen("pause" if g.started else "title")
+		"help","credits","packs87":g.show_screen("pause" if g.started else "title")
 		_:g.show_screen("")
 func window_mode():
 	if DisplayServer.window_get_mode() in [DisplayServer.WINDOW_MODE_FULLSCREEN,DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]:
@@ -90,8 +95,26 @@ func window_mode():
 	else:DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 func _input(e):
 	if g==null or g.loading:return
+	if g.started and e is InputEventKey and e.pressed and not e.echo:
+		if e.keycode==KEY_F12 and g.menu in ["","pause","fauna","feeding"]:
+			if g.menu=="feeding":
+				back()
+				return
+			if e.shift_pressed:
+				feeding.open(self)
+				return
+			if g.menu=="fauna":back()
+			else:fauna.open(self)
+			return
+		if g.menu=="fauna":
+			var keymap={KEY_LEFT:"prev",KEY_RIGHT:"next",KEY_A:"left",KEY_D:"right",KEY_UP:"form:-1",KEY_DOWN:"form:1"}
+			if e.keycode in keymap:
+				fauna.act(self,"fauna:"+keymap[e.keycode])
+				return
+	if g.started and g.menu=="worldbook" and g.worldbook.key(e):return
 	if g.started and g.menu=="legion" and g.legion.key(e):return
 	if g.started and g.menu=="codex" and g.codex.ui.key(e):return
+	if g.started and g.menu=="tree88" and tree88.key(e):return
 	if g.started and g.menu=="" and e is InputEventKey and e.pressed:
 		if e.echo:return
 		if g.codex.press(e.keycode):return
@@ -130,6 +153,9 @@ func _input(e):
 	if e is InputEventKey and e.pressed and not e.echo:
 		if e.keycode==KEY_F11:window_mode()
 		elif e.keycode==KEY_F8 and g.started and g.menu in ["","pause"]:action("polish")
+		elif e.keycode==KEY_F1 and g.started and g.menu in ["","worldbook","pause"]:
+			if g.menu=="worldbook":g.show_screen("")
+			else:g.worldbook.open()
 		elif e.keycode==KEY_ESCAPE:back()
 		elif g.menu=="":
 			match e.keycode:
@@ -157,7 +183,8 @@ func _input(e):
 				KEY_B:action("people")
 				KEY_G:action("expeditions")
 				KEY_J:action("jobs")
-				KEY_K,KEY_TAB:action("skills")
+				KEY_K:action("skills")
+				KEY_TAB:action("tree88")
 				KEY_C:action("card")
 				KEY_R:g.battle.potion()
 				KEY_E,KEY_F:g.interact()
@@ -170,9 +197,10 @@ func _input(e):
 		elif g.menu=="dialog" and e.keycode in [KEY_ENTER,KEY_E] and g.story.options.size()==1:action("dialog:0")
 		elif g.menu=="profession" and e.keycode==KEY_Z:action("close")
 		elif g.menu=="classes" and e.keycode==KEY_X:action("close")
+		elif g.menu in ["classes","skills","codex"] and e.keycode==KEY_TAB:action("tree88")
 		elif g.menu=="expeditions" and e.keycode==KEY_G:back()
 		elif (g.menu=="pack" and (e.keycode==KEY_I or e.keycode==KEY_U and g.closet.tab==2 or e.keycode==KEY_O and g.closet.tab==3)) or (g.menu=="chronicle" and e.keycode==KEY_L) or (g.menu=="people" and e.keycode==KEY_B):back()
-		elif (g.menu=="map" and e.keycode==KEY_M) or (g.menu=="skills" and e.keycode in [KEY_K,KEY_TAB]) or (g.menu=="jobs" and e.keycode==KEY_J) or (g.menu=="card" and e.keycode==KEY_C):back()
+		elif (g.menu=="map" and e.keycode==KEY_M) or (g.menu=="skills" and e.keycode==KEY_K) or (g.menu=="jobs" and e.keycode==KEY_J) or (g.menu=="card" and e.keycode==KEY_C):back()
 		elif g.menu=="title" and e.keycode==KEY_ENTER:action("continue" if g.saved else "choose")
 		return
 	if e is InputEventScreenTouch:
@@ -194,7 +222,12 @@ func _input(e):
 			if e.pressed and g.menu=="":look=-1
 			else:look=-2
 		elif e.pressed and g.menu=="" and e.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
-			g.zoom=clampf(g.zoom+(-.5 if e.button_index==MOUSE_BUTTON_WHEEL_UP else .5),3.7,10.)
+			var inward=e.button_index==MOUSE_BUTTON_WHEEL_UP
+			if g.worldbook.d.get("eye",false) and not inward:
+				g.worldbook.d.eye=false
+				g.zoom=3.7
+			elif inward and g.zoom<=3.71:g.worldbook.d.eye=true
+			else:g.zoom=clampf(g.zoom+(-.5 if inward else .5),3.7,10.)
 func down(id,p):
 	for j in range(hot.size()-1,-1,-1):
 		var h=hot[j]
@@ -231,8 +264,9 @@ func drag(id,p,delta):
 	if joy==id:joy_vec=((p-joy_base)/65.).limit_length()
 	if look==id and g.menu=="":
 		g.yaw-=delta.x*.006
-		g.elev=clampf(g.elev+delta.y*.004,.065,1.22)
+		g.elev=clampf(g.elev+delta.y*.004,-1.23 if g.worldbook.d.get("eye",false) else .065,1.22)
 func action(id):
+	if g.menu=="worldbook" and g.worldbook.typing!="" and not id in ["worldbook:rename","worldbook:cancel"]:return
 	if id=="":return
 	if id not in ["hit","roll","cast","drink"]:g.snd("tap")
 	if g.started and not g.s.theo_found and id in ["lives","chronicle","thread"]:
@@ -241,6 +275,7 @@ func action(id):
 	var key=id.get_slice(":",0)
 	var i=int(id.get_slice(":",1))
 	match key:
+		"packs87":g.packs87.action(self,id.get_slice(":",1))
 		"dialog":
 			if i<g.story.options.size():g.story.act(g.story.options[i][1])
 		"map":
@@ -250,6 +285,21 @@ func action(id):
 			g.show_screen("map")
 		"cart":cart.act(id)
 		"academy":g.academy.open()
+		"world86":g.world86.act(id.substr(8))
+		"life86":g.life86.act(id.substr(7))
+		"wild86":g.wild86.act(id.substr(7))
+		"fauna":
+			if id=="fauna":fauna.open(self)
+			else:fauna.act(self,id)
+		"feeding":feeding.open(self)
+		"feed":feeding.act(self,id)
+		"lure":g.wild86.lure(id.get_slice(":",1))
+		"routes86":g.routes86.act(id.substr(9))
+		"loot86":g.loot86.act(id.substr(7))
+		"worldbook":g.worldbook.act(id.substr(10))
+		"city":g.city.act(id.substr(5))
+		"hound":g.hound.act(id.substr(6))
+		"change":g.change.act(id.substr(7))
 		"moped":
 			if id==key:g.moped.open()
 			else:g.moped.act(id)
@@ -263,6 +313,7 @@ func action(id):
 			if id==key:g.saga.open()
 			else:g.saga.act(id)
 		"acad":g.academy.act(id)
+		"tree88":tree88.act(id)
 		"codex":g.codex.open()
 		"codexbox":g.closet.open(3)
 		"cx":g.codex.ui.act(id)
@@ -481,6 +532,9 @@ func _draw():
 			if g.academy.trial():g.academy.overlay(self)
 			g.saga.overlay(self)
 			g.moped.overlay(self)
+			g.worldbook.hud(self)
+			g.change.hud(self)
+			tree88.tracker(self)
 	elif g.menu not in ["title","load"]:
 		draw_rect(Rect2(Vector2.ZERO,size),Color(.01,.045,.085,.09 if g.menu=="dialog" else .48))
 		match g.menu:
@@ -488,12 +542,17 @@ func _draw():
 			"expeditions":g.contracts.book(self)
 			"jobs":journal()
 			"moped":g.moped.draw(self)
+			"worldbook":g.worldbook.draw(self)
+			"loot86":g.loot86.draw(self)
+			"fauna":fauna.draw(self)
+			"feeding":feeding.draw(self)
 			"legion":g.legion.draw(self)
 			"domain":g.domain.draw(self)
 			"saga":g.saga.draw(self)
 			"academy":g.academy.draw(self)
 			"codex":g.codex.ui.draw(self)
 			"profession":g.beruf.draw(self)
+			"tree88":tree88.draw(self)
 			"skills":skills()
 			"map":cart.draw()
 			"slots":slots()
@@ -510,6 +569,7 @@ func _draw():
 			"choose":school.draw(self,true)
 			"classes":school.draw(self)
 			"pause":pause()
+			"packs87":g.packs87.draw(self)
 			"reset","quit":confirm()
 			"licenses":
 				licenses.position=pane("Lizenzen","Godot   /   Schriften und Bibliotheken")
@@ -527,12 +587,12 @@ func home():
 	text(x,y+30,"HEIMWEG",83,white,serif,false,W*.38)
 	line(x+3,y+145,382,gold)
 	gem(x+194,y+145,8,gold)
-	text(x+3,y+163,"Die grenzenlose Kunst",30,gold,serif)
+	text(x+3,y+163,"Wege der freien Lehre",28,gold,serif)
 	btn(x+3,y+245,355,66,"Weiterspielen" if g.saved else "Reise beginnen","continue" if g.saved else "choose",1,25)
 	if g.saved:btn(x+3,y+325,355,57,"Neue Reise","again",3)
 	btn(x+3,y+397 if g.saved else y+325,172,54,"Steuerung","help",0,19)
 	btn(x+186,y+397 if g.saved else y+325,172,54,"Beenden","quit",0,19)
-	text(x+4,H-45,"AURECANTO     /     ALPHA  0.7.6",15,sub,bold)
+	text(x+4,H-45,"0.8.9    /    TAB   SKILLBAUM    /    F12   BESTIARIUM",15,sub,bold)
 	btn(W-pad-148,H-68,148,48,"Mitwirkende","credits",3,16)
 func confirm():
 	var reset=g.menu=="reset"
@@ -611,7 +671,7 @@ func play():
 	for u in g.units:
 		if u.hp<=0 or u.p.distance_to(g.a)>14:continue
 		if u.id in ["armor","crossbow"] and s.rose!=-1:continue
-		tag_at(u.p,5.44 if u.id=="titan" else 3.87 if u.id in ["boss","dragon"] else (2.40 if u.id in ["armor","crossbow"] else 1.65),u.get("label",g.Names[u.id]),red if u.wind>0 else white,float(u.hp)/u.maxhp)
+		tag_at(u.p,u.get("tag_y",5.44 if u.id=="titan" else 3.87 if u.id in ["boss","dragon"] else (2.40 if u.id in ["armor","crossbow"] else 1.65)),("Nachschuss" if u.get("repeat_move",false) and u.move_name=="bolt" else u.species[5]) if u.has("species") and u.wind>0 else u.get("label",g.Names[u.id]),red if u.wind>0 else white,float(u.hp)/u.maxhp)
 	for f in b.floats:
 		var v=g.v3(f.p,2.08+(1.-f.time)*1.3)
 		if not g.cam.is_position_behind(v):
@@ -649,7 +709,7 @@ func play():
 	btn(rx-276,87,96,40,"Zeit  T","time",0,16)
 	text(rx-660,96,g.atlas.title()+"   /   "+g.clockwork.time_label(),16,sub,bold,true,416)
 	btn(rx-475,24,147,55,"Aufträge"+("" if touch else "  J"),"jobs",0,19)
-	btn(rx-320,24,134,55,"Skills"+("" if touch else "  K"),"skills",3,19)
+	btn(rx-320,24,134,55,"Baum"+("" if touch else "  Tab"),"tree88",3,18)
 	btn(rx-178,24,108,55,"Karte"+("" if touch else "  M"),"map",0,19)
 	btn(rx-62,24,62,55,"II","pause",3,21)
 	var mp=Vector2(rx-82,175)
@@ -702,7 +762,7 @@ func compact_play(s,b):
 	box(left,97,269,36,tint if hover else glass,brass,8)
 	gem(left+18,115,7,gold)
 	text(left+32,105,("Stopp    /    " if not g.route.is_empty() else "")+goal,16,gold,bold,false,225)
-	var nav=[["Inventar","I","pack"],["Leben","H","lives"] if s.theo_found else ["Spur","N","trail"],["Lina","L","chronicle"] if s.theo_found else ["Gilde","C","card"],["Aufträge","J","jobs"],["Skills","K","skills"],["Karte","M","map"],["Reich","P","company"],["II","Esc","pause"]]
+	var nav=[["Inventar","I","pack"],["Leben","H","lives"] if s.theo_found else ["Spur","N","trail"],["Lina","L","chronicle"] if s.theo_found else ["Gilde","C","card"],["Aufträge","J","jobs"],["Baum","Tab","tree88"],["Karte","M","map"],["Reich","P","company"],["II","Esc","pause"]]
 	var widths=[99,81,78,106,82,83,85,69]
 	var x=cx-307
 	box(x,19,683,41,glass,brass,9)
@@ -761,14 +821,11 @@ func minimap(p):
 			draw_line(p+prev,p+cur,gold,2.4,true)
 			prev=cur
 	for key in g.npcs:
+		if key.begins_with("find86_"):continue
 		var obj=g.npcs[key]
 		if not obj.ob.visible:continue
 		var delta=(obj.p-g.a).rotated(g.yaw)*scale_factor
 		if delta.length()<66:draw_circle(p+delta,3.5,gold if key==g.track else (green if obj.item else white))
-	for u in g.units:
-		if u.hp<=0 or (u.id in ["armor","crossbow"] and g.s.rose>=0):continue
-		var delta=(u.p-g.a).rotated(g.yaw)*scale_factor
-		if delta.length()<67:draw_circle(p+delta,4,red)
 	draw_arc(p,73,0,TAU,64,gold,1.8,true)
 	var north=p+Vector2.UP.rotated(g.yaw)*64
 	draw_circle(north,11,ink)
@@ -801,13 +858,14 @@ func pause():
 		for i in 2:
 			btn(p.x+i*(colw+18),p.y+11,colw,66,row[i][0],row[i][1],1 if row[i][1]=="close" else 0)
 		p.y+=82
-	text(p.x,p.y+24,"%d Min.  ·  0.7.6"%int(g.playtime/60.),17,sub,body,false,179)
-	btn(p.x+183,p.y+16,311,47,"F8    ·    Details "+("an" if g.s.outdoor_detail else "aus")+"   (Außenwelt)","polish",3,16)
-	btn(p.x+506,p.y+16,262,47,"Zeit einstellen   T","time",3,17)
-	btn(p.x+780,p.y+16,274,47,"Spiegel   ·   Aussehen","mirror",3,17)
+	btn(p.x,p.y+16,192,47,"F12  ·  Bestiarium","fauna",3,16)
+	btn(p.x+204,p.y+16,217,47,"F8  ·  Details "+("an" if g.s.outdoor_detail else "aus"),"polish",3,17)
+	btn(p.x+433,p.y+16,179,47,"T  ·  Zeit einstellen","time",3,16)
+	btn(p.x+624,p.y+16,218,47,"Spiegel  ·  Aussehen","mirror",3,16)
+	btn(p.x+854,p.y+16,204,47,"Pakete"+("  (!) " if not g.packs87.notes.is_empty() else ""),"packs87",1,18)
 func info():
 	var help=g.menu=="help"
-	var p=pane("Steuerung" if help else "Mitwirkende","Aurecanto   /   Prolog   /   Heimweg  0.7.6")
+	var p=pane("Steuerung" if help else "Mitwirkende","Aurecanto   /   Prolog   /   Heimweg  0.8.9")
 	if help:
 		var lines=[
 			["Laufen","W A S D   ·   Umschalt zum Rennen","Pos1  Nordblick"],
@@ -816,7 +874,7 @@ func info():
 			["Kunst / Ausweichen","Q   /   Strg oder Alt","Rote Kreise meiden"],
 			["Reden / Sammeln","E oder F   ·   Antwort 1 bis 4","Auch an Türen"],
 			["Trank / Inventar","R   /   I","L  Linas Chronik"],
-			["Menüs","M Karte   ·   J Aufträge   ·   K Skills","G  Expeditionen"],
+			["Menüs","M Karte   ·   J Aufträge   ·   Tab Skillbaum","F1 Weltbuch  ·  G Reisen"],
 			["Pause / Gildenkarte","Esc   /   C     ·     F11 Vollbild","B  Persönlicher Ruf"]]
 		for i in lines.size():
 			var y=p.y+51*i
@@ -896,7 +954,8 @@ func skills():
 	var s=g.s
 	var b=g.battle
 	var p=pane("Skill-Schmiede","%d freie Lernpunkte   /   Deine Q-Kunst bleibt beim Klassenwechsel erhalten."%s.lp)
-	btn(p.x+465,p.y-103,184,45,"Grimoire","codex",1,17)
+	btn(p.x+332,p.y-103,164,45,"Skillbaum   Tab","tree88",1,17)
+	btn(p.x+506,p.y-103,151,45,"Grimoire","codex",3,16)
 	btn(p.x+666,p.y-103,176,45,"Klassen   X","classes",3,17)
 	btn(p.x+850,p.y-103,141,45,"Berufe   Z","profession",3,17)
 	for j in 4:
@@ -982,7 +1041,7 @@ func slots():
 			btn(p.x+721,y+34,309,62,"Neue Reise","slot:"+str(j+1),1)
 		else:
 			text(p.x+119,y+22,s.get("name","Wanderer")+"   ·   Stufe %d   ·   Rang %s"%[s.get("lv",1),g.RANKS[s.get("rank",0)]],24,white,serif,false,562)
-			var note="Aus 0.%d übernehmen  ·  Original bleibt erhalten"%s.schema if not s.has("theo_found") else "Aus 0.3.1 übernehmen  ·  Original bleibt erhalten" if not s.has("portrait") else "Aus 0.4 übernehmen  ·  Original bleibt erhalten" if not s.has("disciplines") else "Aus 0.5 übernehmen  ·  Original bleibt erhalten" if not s.has("grimoire") else "Aus 0.6 übernehmen  ·  Original bleibt erhalten" if not s.has("saga") else "Tag %d   /   %d Min.   /   Lina %d Jahre"%( [s.day,int(s.clock/60.),9+g.quest.YEARS[s.lina]] )
+			var note="Aus 0.%d übernehmen  ·  Original bleibt erhalten"%s.schema if not s.has("theo_found") else "Aus 0.3.1 übernehmen  ·  Original bleibt erhalten" if not s.has("portrait") else "Aus 0.4 übernehmen  ·  Original bleibt erhalten" if not s.has("disciplines") else "Aus 0.5 übernehmen  ·  Original bleibt erhalten" if not s.has("grimoire") else "Aus 0.6 übernehmen  ·  Original bleibt erhalten" if not s.has("saga") else "Aus 0.7 übernehmen  ·  Original bleibt erhalten" if not s.has("worldbook") else "Aus 0.8.5 übernehmen  ·  Original bleibt erhalten" if not s.has("routes86") else "Tag %d   /   %d Min.   /   Lina %d Jahre"%( [s.day,int(s.clock/60.),9+g.quest.YEARS[s.lina]] )
 			text(p.x+119,y+75,note,18,sub,bold)
 			btn(p.x+693,y+34,189,62,"Fortsetzen","slot:"+str(j+1),1)
 			btn(p.x+895,y+34,135,62,"Ersetzen","replace:"+str(j+1),2,18)

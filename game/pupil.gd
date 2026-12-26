@@ -18,7 +18,7 @@ const HELP=["5 % mehr Schaden","Im Kampf alle 10 s Heilung","10 Kupfer pro Tag",
 const TRAITS=["beharrlich","vorlaut","gutmütig","wissbegierig","eigensinnig","behutsam","ungeduldig","mutig"]
 const TOKEN=["die geschnitzte Klinge","die weiße Mütze","das Kassenbuch","die Laterne","der Tonvogel","der Hammer"]
 const CONFESS=["„Ich habe die Brücke allein gehalten. Ich hätte euch um Hilfe bitten sollen.“","„Ich bin dreimal zurückgelaufen. Beim vierten Mal haben mich die anderen getragen.“","„Für das Geld hätten wir einen Wagen kaufen können. Wir haben die Gefangenen freigekauft.“","„Ich konnte alle Toten hören. So viele Namen. Ich habe jeden aufgeschrieben.“","„Meine Gefährten haben die Kinder hinausgetragen. Das Küken war als Letztes draußen.“","„Das Gewölbe hat gehalten. Das war mein Stahl da oben. Und deine Technik.“"]
-const LOCS=[Vector2(-12,39),Vector2(-31,11),Vector2(7,14),Vector2(51,-19),Vector2(-31,49),Vector2(-11,12),Vector2(9,8)]
+const LOCS=[Vector2(-21,94),Vector2(-31,11),Vector2(7,14),Vector2(51,-19),Vector2(-31,49),Vector2(-11,12),Vector2(9,8)]
 func init_save():
 	g.s.saga.merge({"pupils":{"all":{},"slot":0,"crew":-1,"families":0,"last":g.s.day}})
 	s=g.s.saga.pupils

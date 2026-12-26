@@ -17,6 +17,7 @@ const BLUE=Color("1a5097")
 const RED=Color("e92f39")
 const SEA=Color("218290")
 const Identity=preload("res://identity.gd")
+const ArsenalModels=preload("res://arsenal/models.gd")
 const HAIR=Identity.HAIR
 const SKINS=Identity.SKINS
 const CLOAKS=Identity.CLOAKS
@@ -34,10 +35,12 @@ static var sentries:Dictionary={}
 static var mat:StandardMaterial3D
 static var moonlight:StandardMaterial3D
 static var silk:ShaderMaterial
+static var jelly:ShaderMaterial
 var kind:String
 var mounted:=false
 var outfit_data:Dictionary={}
 var has_runes:=false
+var has_finish:=false
 var heritage:=0
 static var runes:ShaderMaterial
 const VILLAGERS=["boy","youth","man","father","grandpa","girl","maid","woman","mother","grandma"]
@@ -127,6 +130,9 @@ func outfit(config:Dictionary)->void:
 	if kind!="hero":return
 	var next:=[clampi(config.get("hair",0),0,7),clampi(config.get("skin",0),0,7),clampi(config.get("cape_color",0),0,7),clampi(config.get("style",0),0,2),clampi(config.get("weapon",0),0,5),clampi(config.get("armor",0),0,4)]
 	var data={"portrait":Identity.clean_profile(config.get("portrait",{}),next[3]),"greeting":config.get("greeting",false),"dyes":config.get("dyes",{}).duplicate(true),"glow":config.get("glow",{}).duplicate(true)}
+	if config.has("arsenal"):data.arsenal=config.arsenal.duplicate(true)
+	if config.has("ring_models") and config.ring_models.size()==10:
+		data.ring_models=config.ring_models.duplicate(true)
 	for key:String in CLOTHING:data[key]=clampi(config.get(key,0),0,6 if key=="pouch" else 7)
 	if next==costume and data==outfit_data:return
 	costume=next
@@ -140,6 +146,16 @@ func _refresh()->void:
 	_build()
 
 func _build()->void:
+	has_finish=false
+	if kind=="hero":
+		for rings in outfit_data.get("ring_models",[]):
+			if not rings.is_empty():
+				has_finish=true
+				break
+		for item in outfit_data.get("arsenal",{}).values():
+			if item.get("surface","")!="":
+				has_finish=true
+				break
 	var id:=kind
 	mesh_key=id
 	if id in VILLAGERS:mesh_key=id+str(heritage)
@@ -164,7 +180,10 @@ func _build()->void:
 		mat=StandardMaterial3D.new()
 		mat.vertex_color_use_as_albedo=true
 		mat.vertex_color_is_srgb=true
-		mat.roughness=.82
+		mat.roughness=.71
+		mat.rim_enabled=true
+		mat.rim=.24
+		mat.rim_tint=.81
 		moonlight=mat.duplicate()
 		moonlight.emission_enabled=true
 		moonlight.emission=Color("155bbc")
@@ -172,6 +191,25 @@ func _build()->void:
 		moonlight.rim_enabled=true
 		moonlight.rim=.86
 		moonlight.rim_tint=.48
+		jelly=ShaderMaterial.new()
+		jelly.shader=Shader.new()
+		# Faux translucency keeps the opaque depth pass. No screen read, no
+		# alpha-sorting artifacts against water, grass or another slime.
+		jelly.shader.code="""
+shader_type spatial;
+varying vec3 surface;
+void vertex() { surface = VERTEX; }
+void fragment() {
+	vec3 base = OUTPUT_IS_SRGB ? COLOR.rgb : pow(COLOR.rgb,vec3(2.2));
+	float edge = pow(1.0-max(0.0,dot(NORMAL,VIEW)),2.4);
+	float lit = smoothstep(0.02,0.5,surface.y);
+	float caustic = 0.5 + 0.5*sin(57.0*surface.y + sin(surface.x*23.0+TIME*2.4) + surface.z*15.0);
+	float gel = step(0.22,base.g);
+	ALBEDO=base*mix(1.0,0.54+0.38*lit,gel);
+	ROUGHNESS=.21;
+	SPECULAR=.64;
+	EMISSION=gel*(base*(.10+.11*caustic) + vec3(.34,1.,.86)*edge*.78);
+}"""
 		silk=ShaderMaterial.new()
 		silk.shader=Shader.new()
 		silk.shader.code="""
@@ -262,7 +300,9 @@ func _finish()->void:
 	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
 	m.surface_set_material(0,moonlight if kind=="spirit" else mat)
 	if has_runes:m.surface_set_material(0,runes)
+	if kind=="slime" and rig.get("trunk")==active:m.surface_set_material(0,jelly)
 	if rig.get("cape")==active:m.surface_set_material(0,silk)
+	if has_finish:m.surface_set_material(0,ArsenalModels.material_for(rig.get("cape")==active))
 	has_runes=false
 	active.mesh=m
 	stored[mesh_key][-1][3]=m
@@ -288,6 +328,25 @@ func _quad(p:Vector3,q:Vector3,r:Vector3,s:Vector3,c:Color)->void:
 
 # Elliptical cross-sections [height, x radius, z radius, optional z and x offsets].
 func _form(base:Vector3,rings:Array,c:Color,n:int=8,basis:Basis=Basis.IDENTITY)->void:
+	# Curved panels share normals along a seam. Straight blades, gems,
+	# cliff faces and the lips of armour keep their cut edges.
+	if n>=7 and rings[0][1]>.0001 and rings[-1][1]>.0001:
+		var pts:=PackedVector3Array()
+		var tint:=PackedColorArray()
+		for i in rings.size():
+			var section:Array=rings[i]
+			var at:=base+basis*Vector3(section[4] if section.size()>=5 else 0,section[0],section[3] if section.size()>=4 else 0)
+			var shade:float=lerpf(.169,0.,minf(1.,i*1.6/(rings.size()-1)))
+			for j in n+1:
+				var u:float=(float(j)+.5)*TAU/n
+				var pos:=at+basis*Vector3(section[1]*cos(u),0,section[2]*sin(u))
+				pts.append(pos)
+				tint.append(c.darkened(shade))
+				if j==0:continue
+				if i==0:_tri(at,pts[-2],pos,c.darkened(.24))
+				elif i==rings.size()-1:_tri(at,pos,pts[-2],c)
+		_sew(pts,tint,n+1,Color.TRANSPARENT,true)
+		return
 	var prev:=[]
 	for i in rings.size():
 		var section:Array=rings[i]
@@ -317,90 +376,46 @@ func _gem(p:Vector3,x:float,y:float,z:float,c:Color)->void:
 	_form(p,[[-y,0,0],[0,x,z],[y,0,0]],c,5)
 
 func _face(p:Vector3,eyes:Color,skin:Color,hair:Color,fem:bool)->void:
-	if kind=="hero" or kind in ["mira","jorin","asgard","asgardfight","yuna","liora","sabela","elou","smith","mareva","hasko","innkeeper","tavia","ravna","elin","rike","teren","ally0","ally1","ally2","lina2","lina3","lina4"]:
-		if kind!="hero":p+=Y*.039
-		preload("res://portrait.gd").new().make(self,p,eyes,skin,hair,fem)
-		if kind=="liora":
-			for i in [-1,1]:
-				_rod(p+X*i*.12-Y*.04,p+X*i*.25+Y*.05+Z*.05,.039,.001,skin,8)
-				_gem(p+X*i*.16-Y*.077,.01,.021,.014,GOLD)
-		if kind=="liora" or kind=="yuna":
-			var jewel:=p-Y*.004+X*.142-Z*.082
-			var fastening:=GOLD if kind=="liora" else SILVER
-			_rod(jewel,jewel+Y*.129-Z*.011,.016,.014,fastening)
-			_rod(jewel+Y*.045+Z*.022,jewel+Y*.118+Z*.061,.012,.014,fastening)
-			_gem(jewel+Y*.031,.035,.053,.026,eyes)
-		if kind in ["asgard","asgardfight"]:
-			_form(p,[[.031,.15,.174],[.062,.153,.18]],LINEN,24)
-		if kind=="rike":
-			_egg(p+Y*.156,.248,.096,.212,LINEN,9)
-			_form(p,[[.094,.208,.208],[.154,.218,.221]],Color("efe2ca"),10)
-		if kind=="smith":
-			_form(p,[[.018,.213,.221],[.083,.221,.231]],Color("a53a27"),11)
-		if kind in ["lina2","lina3","lina4"]:
-			var rim:=.363 if kind=="lina2" else .446
-			var cap:=Color("453569") if kind!="lina4" else Color("243960")
-			_form(p,[[.116,rim,rim*.92],[.145,rim,rim*.93],[.192,.21,.21],[.294,.158,.158,.04,-.043],[.412,.097,.097,.057,-.132],[.478,.055,.055,.061,-.225],[.437,.001,.001,.053,-.373]],cap,12)
-			_form(p,[[.115,rim+.006,rim*.935],[.131,rim+.007,rim*.942]],GOLD,12)
-			_form(p,[[.179,.241,.237],[.231,.196,.201,.017,-.015]],Color("94528b"),12)
-			_gem(p+Y*.199-Z*.212,.042,.065,.038,GOLD)
-			_gem(p+Vector3(-.368,.406,.054),.027,.058,.031,SUN)
-			if kind=="lina4":
-				_rod(p+Vector3(.175,.207,-.047),p+Vector3(.313,.478,.02),.043,.011,LINEN)
-				_rod(p+Vector3(.204,.202,-.027),p+Vector3(.362,.385,.026),.043,.009,JADE)
-		if kind=="mira":
-			for side:int in [-1,1]:
-				var center:=p+X*side*.057-Y*.014-Z*.182
-				_rod(center-X*side*.042+Y*.006,p-Y*.005-Z*.185,.003,.003,GOLD,6)
-				_rod(center+X*side*.044+Y*.004,p+X*side*.144+Y*.007,.003,.002,LEATHER,5)
-				for k in 22:
-					var u:=float(k)*TAU/22
-					var v:=float(k+1)*TAU/22
-					_rod(center+Vector3(sin(u),cos(u),0)*.044,center+Vector3(sin(v),cos(v),0)*.044,.003,.003,LEATHER,6)
-		return
-	# Keep the lighter model for large crowds at distant waypoints.
-	_form(p,[[-.183,.056,.06,-.072],[-.092,.161,.156,-.02],[.068,.183,.185],[.15,.143,.15],[.182,.07,.07]],skin,10)
-	for side:int in [-1,1]:
-		var d:=X*side
-		_egg(p+d*.164-Y*.025,.034,.052,.03,skin,6)
-		var eye:=p+d*.067-Y*.042-Z*.171
-		_square(eye,.062,.047,.012,LINEN)
-		_square(eye-Z*.008,.038,.049,.008,eyes)
-		_square(eye-Z*.014+Y*.006,.022,.036,.006,INK)
-		_square(eye-Z*.019+Y*.013-X*.007,.013,.013,.004,Color.WHITE)
-		_rod(eye-d*.028+Y*.027-Z*.007,eye+d*.042+Y*.026-Z*.007,.007,.009,INK,4)
-		_rod(eye-d*.025+Y*.055,eye+d*.034+Y*.051,.009,.005,hair,4)
-		if fem:
-			_rod(eye+d*.003-Y*.047-Z*.003,eye+d*.042-Y*.042+Z*.013,.008,.004,Color("eb8971"),5)
-			_rod(eye+d*.021+Y*.022-Z*.007,eye+d*.049+Y*.039-Z*.007,.009,.002,INK,5)
-		if kind=="liora":
-			_rod(p+d*.128-Y*.04,p+d*.278+Y*.055+Z*.056,.056,.002,skin,6)
-			_gem(p+d*.193-Y*.078,.014,.028,.02,GOLD)
-		_rod(p-Y*.119-Z*.165,p+d*.035-Y*.11-Z*.164,.006,.003,Color('9a4644'),5)
-	_gem(p-Y*.073-Z*.178,.014,.021,.015,skin.darkened(.076))
-	_form(p,[[.036,.205,.211,.008],[.105,.195,.195],[.179,.136,.14],[.205,.072,.064]],hair,11)
-	_form(p,[[-.131,.15,.092,.098],[-.04,.199,.121,.094],[.09,.194,.163,.047]],hair,10)
-	for j in 14:
-		var u:=float(j)*TAU/14
-		var rad:=Vector3(sin(u),0,cos(u))
-		var tangent:=Vector3(rad.z,0,-rad.x)
-		var length:=.16+.05*sin(4*u)
-		if rad.z<-.54:length*=.52
-		var r:=p+rad*.145+Y*.101
-		var tip:=p+rad*(.198+sin(7.5*u)*.018)+Y*(.081-length)+tangent*.057
-		var col:=hair.lightened(.065 if j%3==0 else .015)
-		_rod(r,tip,.085,.003,col,5)
-		if rad.z>-.57:
-			if fem:
-				var locks:=.57 if kind=="liora" else .254 if kind in ["mira","sabela","mareva","rike","hero","smith"] else .414
-				_rod(r-Y*.113,p+rad*.226+Z*.115-Y*(locks+.066*cos(4*u)),.087,.012,col,6)
-			else:
-				_rod(r+Y*.011,tip+Y*.101+rad*.046-tangent*.094,.071,.002,hair,5)
-				_rod(r-Y*.07,p+rad*.19-Y*(.145+.034*cos(u*3))+tangent*.083,.077,.001,col,6)
-	if not fem:
-		_rod(p+Y*.12,p+Y*.229-X*.077+Z*.04,.095,.001,hair,6)
-		_rod(p+Y*.144,p+Y*.208+X*.181-Z*.041,.075,.002,hair.lightened(.045))
-		_rod(p+Y*.179-X*.029,p+Y*.252+X*.046-Z*.017,.046,.001,hair.lightened(.034),5)
+	if kind!="hero":p+=Y*.039
+	preload("res://portrait.gd").new().make(self,p,eyes,skin,hair,fem)
+	if kind=="liora":
+		for i in [-1,1]:
+			_rod(p+X*i*.12-Y*.04,p+X*i*.25+Y*.05+Z*.05,.039,.001,skin,8)
+			_gem(p+X*i*.16-Y*.077,.01,.021,.014,GOLD)
+	if kind=="liora" or kind=="yuna":
+		var jewel:=p-Y*.004+X*.142-Z*.082
+		var fastening:=GOLD if kind=="liora" else SILVER
+		_rod(jewel,jewel+Y*.129-Z*.011,.016,.014,fastening)
+		_rod(jewel+Y*.045+Z*.022,jewel+Y*.118+Z*.061,.012,.014,fastening)
+		_gem(jewel+Y*.031,.035,.053,.026,eyes)
+	if kind in ["asgard","asgardfight"]:
+		_form(p,[[.031,.15,.174],[.062,.153,.18]],LINEN,24)
+	if kind=="rike":
+		_egg(p+Y*.156,.248,.096,.212,LINEN,9)
+		_form(p,[[.094,.208,.208],[.154,.218,.221]],Color("efe2ca"),10)
+	if kind=="smith":
+		_form(p,[[.026,.174,.192],[.051,.18,.2],[.087,.176,.193]],Color("a53a27"),18)
+		_form(p,[[.028,.177,.195],[.036,.179,.198]],Color("ec934d"),18)
+	if kind in ["lina2","lina3","lina4"]:
+		var rim:=.363 if kind=="lina2" else .446
+		var cap:=Color("453569") if kind!="lina4" else Color("243960")
+		_form(p,[[.116,rim,rim*.92],[.145,rim,rim*.93],[.192,.21,.21],[.294,.158,.158,.04,-.043],[.412,.097,.097,.057,-.132],[.478,.055,.055,.061,-.225],[.437,.001,.001,.053,-.373]],cap,12)
+		_form(p,[[.115,rim+.006,rim*.935],[.131,rim+.007,rim*.942]],GOLD,12)
+		_form(p,[[.179,.241,.237],[.231,.196,.201,.017,-.015]],Color("94528b"),12)
+		_gem(p+Y*.199-Z*.212,.042,.065,.038,GOLD)
+		_gem(p+Vector3(-.368,.406,.054),.027,.058,.031,SUN)
+		if kind=="lina4":
+			_rod(p+Vector3(.175,.207,-.047),p+Vector3(.313,.478,.02),.043,.011,LINEN)
+			_rod(p+Vector3(.204,.202,-.027),p+Vector3(.362,.385,.026),.043,.009,JADE)
+	if kind=="mira":
+		for side:int in [-1,1]:
+			var center:=p+X*side*.057-Y*.014-Z*.182
+			_rod(center-X*side*.042+Y*.006,p-Y*.005-Z*.185,.003,.003,GOLD,6)
+			_rod(center+X*side*.044+Y*.004,p+X*side*.144+Y*.007,.003,.002,LEATHER,5)
+			for k in 22:
+				var u:=float(k)*TAU/22
+				var v:=float(k+1)*TAU/22
+				_rod(center+Vector3(sin(u),cos(u),0)*.044,center+Vector3(sin(v),cos(v),0)*.044,.003,.003,LEATHER,6)
 
 # Trade counter and guild clerk. Their possessions follow the hands, while
 # the belts and loaded pouches are attached to the breathing torso.
@@ -739,6 +754,7 @@ func _person()->void:
 		_square(h+Vector3(-.262,.814,.146),.041,.044,.022,GOLD)
 	if kind in HOUSE or ghoul:
 		var rose:=h+Vector3(-.117,1.263,-.182)
+		if steel or kind in ["asgard","asgardfight"]:rose+=Vector3(-.006,-.007,-.048)
 		_gem(rose,.071,.097,.027,SILVER)
 		_egg(rose+Vector3(0,.026,-.03),.039,.035,.019,INK,6)
 		_rod(rose+Vector3(0,.027,-.03),rose+Vector3(-.003,-.06,-.024),.006,.005,INK,5)
@@ -761,6 +777,8 @@ func _person()->void:
 				_rod(at-Y*.129,at+Y*.082,.015,.029,SILVER)
 				_rod(at+Y*.036,at+Y*.111,.028,.023,LEATHER)
 			_square(Vector3(.07,.634,-.279),.266,.101,.027,Color("925130"))
+	if steel or enemy or kind in ["asgard","asgardfight"]:
+		_battle_coat(steel,enemy,cloth,trim)
 	if ghoul:_ghoul_gear()
 	if kind in VILLAGERS:_villager_costume(chest,cloth,trim)
 	_part("head",h+Y*1.428,"trunk")
@@ -792,10 +810,11 @@ func _person()->void:
 				_egg(p+X*d*.063-Z*.245,.051,.056,.023,INK,6)
 			else:
 				_rod(p+X*d*.151+Y*.07,p+X*d*.265+Y*.277+Z*.055,.074,.002,cloth)
-			_rod(p+X*d*.04-Z*.266-Y*.035,p+X*d*.111-Z*.242-Y*.008,.017,.024,Color("78f8ff") if magic else RED)
+			_rod(p+X*d*.04-Z*.266-Y*.035,p+X*d*.111-Z*.242-Y*.008,.017,.024,Color("78f8ff") if magic else Color("ff3845",.24))
+		if steel:_visor(p)
 	else:
 		_face(p,eyes,sk,hair,fem or kind=="smith")
-	if kind in VILLAGERS:_villager_face(p,hair,trim,cloth)
+	if kind in VILLAGERS:_villager_face(p+Y*.039,hair,trim,cloth)
 	if kind in ["asgard","asgardfight","oskar","lina4","ally1"]:
 		_cloak(false,chest,cloth,trim)
 	for d:int in [-1,1]:
@@ -819,6 +838,8 @@ func _person()->void:
 			_form(a0,[[-.157,.151,.152],[-.133,.154,.157]],trim)
 			_rod(a0+s*.129-Y*.084,a0+s*.129-Y*.065,.023,.023,trim)
 		_egg(hand-s*.045+Y*.022-Z*.035,.035,.043,.039,sk if robe and not magic or enemy or tailored else LEATHER,6)
+		if steel or enemy or kind in ["asgard","asgardfight"]:
+			_battle_arm(a0,elbow,hand,s,steel,enemy,right)
 		if kind in ["hasko","smith","innkeeper","rike","elou","elin","sabela","lina2","lina3","lina4","mareva","goblin"] or ghoul:
 			_prop(hand,right)
 		if right:
@@ -899,11 +920,18 @@ func _person()->void:
 			_rod(ankle+Y*.055,ankle+Y*.087,.087,.09,trim)
 			_egg(ankle-Z*.058,.092,.086,.16,LEATHER)
 			_square(ankle-Y*.068-Z*.052,.16,.054,.252,INK)
+			if steel or kind in ["asgard","asgardfight"]:
+				var iron:=Color("39455b") if steel else Color("26263e")
+				_rod(knee-Y*.032,ankle,.111,.084,iron,8)
+				_gem(knee-Z*.091,.104,.128,.045,iron.lightened(.19))
+				_gem(knee-Z*.121,.064,.091,.024,iron)
+				_rod(knee-Z*.12-Y*.04,ankle-Z*.078+Y*.036,.013,.008,SILVER,4)
+				_egg(ankle-Z*.117,.096,.073,.121,iron,10)
 	if seated:_chair()
 
 # Cloth and leather are part of the existing limb mesh. Each smooth panel is
 # sampled once per grid point, keeping the draw count independent of its detail.
-func _sew(points:PackedVector3Array,tones:PackedColorArray,cols:int,lining:Color=Color.TRANSPARENT,loop:bool=false)->void:
+func _sew(points:PackedVector3Array,tones:PackedColorArray,cols:int,lining:Color=Color.TRANSPARENT,loop:bool=false,two_sided:bool=false)->void:
 	var rows:=int(points.size()/cols)
 	var normals:=PackedVector3Array()
 	for i in points.size():
@@ -920,11 +948,11 @@ func _sew(points:PackedVector3Array,tones:PackedColorArray,cols:int,lining:Color
 				a.append(points[t]-origin)
 				ns.append(normals[t])
 				cs.append(tones[t])
-			if lining.a>0:
+			if lining.a>0 or two_sided:
 				for t:int in [k,k+cols,k+cols+1,k,k+cols+1,k+1]:
 					a.append(points[t]-origin)
 					ns.append(-normals[t])
-					cs.append(lining)
+					cs.append(tones[t].darkened(.09) if two_sided else lining)
 
 # Soft fluting on gathered linen. A ring holds y, radius x/z, centre z,
 # fold depth and local self-shadowing. The seam closes around the wearer.
@@ -1027,6 +1055,9 @@ func _drape(u:float,v:float,outer:float=0)->Vector3:
 			5:y+=v*(.049+.099*absf(sin(u*9)))
 			6:y-=v*.085
 			7:y+=v*(.145+.094*absf(sin(u*6)))
+		if v>.74 and _kit("cloak"):
+			var fray:=maxf(0.,sin(u*24.8+.41)*cos(u*5.7))
+			y+=.038*float(_kit("cloak").wear)*smoothstep(.74,1.,v)*fray
 	# The broad grooves radiate from the neck and widen under the pack.
 	var amplitude:=.012+.027*v
 	var slot:=u*16.8+.51*cos(5.1*u+v*3.9)+1.4*v
@@ -1058,7 +1089,7 @@ func _cloak(hero:bool,chest:Color,cloth:Color,trim:Color)->void:
 			var exterior:=chest.lightened(.049).darkened(shade)
 			if absf(u)>.958 or v>=.976:exterior=chest.darkened(.29)
 			tones.append(exterior)
-			if i>0 and v==1.:
+			if i>0 and v==1. and (not hero or not _kit("cloak") or _kit("cloak").wear<2 or sin(u*24.8+.41)*cos(u*5.7)<.56):
 				var du:=2./cols
 				_rod(_drape(u-du,1.),p,.007,.007,trim,5)
 				_rod(_drape(u-du,.965,.004),_drape(u,.965,.004),.0032,.0032,trim,4)
@@ -1155,13 +1186,38 @@ func _chair()->void:
 			if i%2==0:_rod(center,p,.015,.013,SILVER)
 		_rod(Vector3(.291*d,.123,-.387),Vector3(.35*d,.123,-.387),.115,.115,INK,10)
 
+# A swept lock with a curved ridge, used on the nape, the tail and the
+# fetlocks. Its wide axis follows the skin, never the camera.
+func _ruff(root:Vector3,tip:Vector3,normal:Vector3,w:float,tone:Color)->void:
+	var v:=(tip-root).normalized()
+	var across:=v.cross(normal).normalized()
+	if across.length_squared()<.9:return
+	var outward:=across.cross(v)
+	var mid:=root.lerp(tip,.42)+outward*w*.42
+	var l:=mid-across*w
+	var r:=mid+across*w
+	var peak:=mid+outward*w*.61
+	var bottom:=mid-outward*w*.49
+	for pair:Array in [[l,peak],[peak,r],[r,bottom],[bottom,l]]:
+		var light:=tone.lightened(.044) if pair[0]==l else tone.darkened(.054 if pair[0]==peak else .27)
+		_tri(root,pair[1],pair[0],light.darkened(.1))
+		_tri(tip,pair[0],pair[1],light)
+
+func _graven_ring(p:Vector3,rad:float,width:float,tone:Color,u:Vector3=X,v:Vector3=Y,n:int=12)->void:
+	var last:=p+u*rad
+	for j in range(1,n+1):
+		var angle:=j*TAU/n
+		var point:=p+rad*(u*cos(angle)+v*sin(angle))
+		_rod(last,point,width,width,tone,5)
+		last=point
+
 func _hound()->void:
 	var dog:=kind=="theo"
 	var spirit:=kind=="spirit"
-	var fur:=Color("221c25") if dog else Color("467feb") if spirit else Color("4a4657")
-	var dark:=Color("12101b") if dog else Color("2c4ac9") if spirit else Color("282337")
-	var tan:=Color("bf6022") if dog else Color("87edff") if spirit else Color("a99d95")
-	var mark:=Color("eea047") if dog else Color("ecfdff") if spirit else Color("ed6535")
+	var fur:=Color("29212a") if dog else Color("467feb") if spirit else Color("555364")
+	var dark:=Color("16131d") if dog else Color("2c4ac9") if spirit else Color("282337")
+	var tan:=Color("bf6022") if dog else Color("87edff") if spirit else Color("c3b4a2")
+	var mark:=Color("eea047") if dog else Color("ecfdff") if spirit else Color("ff9f35",.32)
 	var h:float=.236 if dog else .613
 	var y:=Y*h
 	var reach:=.287 if dog else .374
@@ -1171,7 +1227,14 @@ func _hound()->void:
 		_egg(y+Z*.238,.132,.136,.164,fur)
 		_egg(y-Y*.045-Z*.222,.107,.099,.149,tan)
 		_rod(y-Z*.208,y-Z*.322+Y*.161,.135,.089,fur,9)
-		_rod(y-Z*.256+Y*.049,y-Z*.294+Y*.102,.148,.143,RED,10)
+		_rod(y-Z*.256+Y*.049,y-Z*.294+Y*.102,.148,.143,RED,14)
+		_rod(y-Z*.256+Y*.049,y-Z*.262+Y*.058,.151,.149,Color("99243a"),14)
+		_rod(y-Z*.286+Y*.093,y-Z*.294+Y*.102,.146,.146,Color("ff6d46"),14)
+		# Brass name tag at the tip of the kerchief.
+		_rod(y-Z*.381-Y*.016,y-Z*.405-Y*.016,.032,.031,GOLD,14)
+		_rod(y-Z*.405-Y*.016,y-Z*.407-Y*.016,.024,.024,BROWN,14)
+		_rod(y-Z*.409+X*.014,y-Z*.409-X*.014,.004,.004,SUN)
+		_rod(y-Z*.409,y-Z*.409-Y*.032,.004,.004,SUN)
 		_gem(y+Y*.165-Z*.167,.082,.022,.09,RED)
 		_rod(y+Y*.142-Z*.191,y+Y*.156-Z*.036-X*.086,.047,.005,RED,5)
 		_rod(y+Y*.142-Z*.191,y+Y*.185-Z*.089+X*.111,.044,.005,RED,5)
@@ -1187,31 +1250,94 @@ func _hound()->void:
 			for i in 3:
 				var at:=y+Z*(.067*i-.415)+X*.181*d+Y*(.253-.114*i)
 				_rod(at,at+Z*.185+X*.14*d-Y*.149,.114,.002,fur.lightened(.038*i))
+	if not dog:
+		for d:int in [-1,1]:
+			var side:=X*d
+			for i in 12:
+				var p:=y-Z*(.499-.021*i)+side*(.138+.085*sin(i*.225))+Y*(.293-.038*i)
+				var tuft:=p+side*(.113+.058*sin(i*3.4))+Z*(.174+.074*sin(i*1.1))-Y*(.13+.044*sin(i*1.76))
+				_ruff(p,tuft,side,.063,fur.lerp(tan,.12+.59*i/12.))
+			for i in 8:
+				var p:=y+Z*(.028+.058*i)+side*(.192-.009*i)+Y*.082
+				_ruff(p,p+side*.037+Z*.157-Y*(.221+.058*cos(i)),side,.036,fur.lightened(.047+.04*sin(i*2.7)))
+			for i in 8:
+				var p:=y-Z*.515+side*(.022*i)+Y*(.25-.008*i)
+				_ruff(p,p+side*.063-Z*.063-Y*(.39-.023*i+.052*cos(i*4.9)),-Z,.055,tan.darkened(.04+.027*i))
+		for i in 13:
+			var p:=y+Z*(.069*i-.469)+Y*(.408-.016*i)
+			_ruff(p-Y*.08,p+Z*.14+Y*(.083+.058*cos(i*1.4)),Y,.067,dark.lightened(.05+.03*cos(i)))
 	var skull:=y+Vector3(0,.224,-.382) if dog else y+Vector3(0,.315,-.551)
 	var k:float=.585 if dog else 1.0
 	_part("head",skull+Z*.073,"trunk")
-	_egg(skull,.181*k,.18*k,.205*k,fur,9)
-	_egg(skull+Vector3(0,-.071,-.182)*k,.131*k,.092*k if dog else .059,.168*k,tan,8)
-	_egg(skull+Vector3(0,-.021,-.305)*k,.079*k,.056*k,.061*k,dark)
-	_square(skull+Vector3(0,-.098,-.237)*k,.171*k,.018*k,.148*k,dark)
+	if dog:
+		_egg(skull,.112,.107,.118,fur,16)
+		_egg(skull-Y*.033-Z*.127,.072,.054,.112,tan,12)
+		_egg(skull-Y*.061-Z*.156,.063,.029,.083,dark,12)
+		_egg(skull-Y*.077-Z*.138,.061,.023,.082,tan,12)
+		_egg(skull-Y*.087-Z*.211,.028,.021,.033,Color("eb6671"),10)
+		_egg(skull-Y*.017-Z*.138,.054,.043,.095,fur,12)
+		_egg(skull-Y*.009-Z*.228,.048,.033,.036,dark,14)
+		_egg(skull+Y*.016-Z*.247,.022,.005,.009,Color("847581"),8)
+	else:
+		_egg(skull,.199,.193,.219,fur,13)
+		_egg(skull+Y*.006-Z*.173,.111,.068,.142,fur.lightened(.05),10)
+		_egg(skull+Vector3(0,-.071,-.182)*k,.131*k,.059,.168*k,tan,8)
+		_egg(skull+Vector3(0,-.021,-.305)*k,.079*k,.056*k,.061*k,dark)
+		_egg(skull-Y*.094-Z*.207,.132,.029,.149,dark,10)
+		_egg(skull+Y*.005-Z*.346,.046,.013,.018,dark.lightened(.18))
+		for i in 3:
+			var center:=skull+Y*(.041+.029*i)-Z*(.195-.022*i)
+			_ruff(center,center+Y*.119+Z*.027,-Z,.043,fur.lightened(.18-.045*i))
 	for d:int in [-1,1]:
 		var side:=X*d
 		var eye:=skull+Vector3(.093*d,.022,-.159)*k
-		_egg(eye,.044*k,.037*k,.027*k,INK,6)
-		_egg(eye-Z*.019*k,.024*k,.021*k,.013*k,Color.WHITE if dog else mark,6)
-		_rod(eye+Y*.057*k-side*.026*k,eye+Y*.065*k+side*.046*k+Z*.035*k,.017*k,.029*k,tan)
+		if dog:
+			_egg(eye,.029,.026,.022,dark,12)
+			_egg(eye+side*.005-Z*.013,.023,.022,.016,Color("985127"),12)
+			_egg(eye+side*.005-Z*.019+Y*.002,.019,.019,.014,Color("0d0a11"),10)
+			_egg(eye+side*.005-Z*.031+Y*.011,.006,.006,.004,Color.WHITE)
+			_egg(eye+Y*.034+Z*.009,.019,.012,.014,mark)
+			_egg(skull+side*.021-Y*.013-Z*.255,.012,.008,.009,Color("08080c"))
+			_egg(skull+side*.067-Y*.033-Z*.076,.027,.026,.033,tan,10)
+			for i in 4:
+				var point:=skull+side*(.049+.004*i)-Y*(.04+.005*sin(i*2.3))-Z*(.19-.015*i)
+				_egg(point,.004,.004,.005,dark,5)
+				_rod(point,point+side*.061-Y*(.009+.004*i)-Z*.026,.0015,.0003,tan.lightened(.22),4)
+		else:
+			eye+=Y*.011+side*.009-Z*.011
+			_egg(eye,.054,.041,.039,dark,9)
+			_egg(eye-Z*.026,.035,.025,.02,mark,10)
+			_egg(eye-Z*.044,.011,.021,.006,INK,7)
+			_egg(eye-Z*.047+Y*.011-side*.008,.006,.007,.004,LINEN,7)
+			_rod(eye-Y*.002-side*.046-Z*.021,eye+Y*.061+side*.062+Z*.036,.013,.034,dark,7)
+			_rod(eye+Y*.021-side*.024-Z*.023,eye+Y*.078+side*.057+Z*.036,.011,.017,tan,7)
+			_egg(skull+side*.041-Y*.027-Z*.349,.018,.015,.013,Color("14101d"),7)
+			for i in 5:
+				var at:=skull+side*(.086+.01*i)-Y*.098-Z*(.291-.034*i)
+				_rod(at,at-Y*(.045 if i else .108)+Z*.009,.019 if i else .026,.001,BONE)
+			for i in 7:
+				var root:=eye+side*.017+Z*.067-Y*.021*i
+				_ruff(root,root+side*(.126+.019*cos(i*2.3))-Y*(.078+.011*i)+Z*.137,side-Z,.059,tan.darkened(.16*sin(i*.46)+.05))
+			for i in 3:
+				var point:=skull+side*.116-Y*(.068-.004*i)-Z*(.236-.026*i)
+				_egg(point,.008,.006,.008,dark,5)
 		var ear:=skull+side*.151*k+Y*.084*k
 		if not dog:
 			_rod(ear-X*.034*d,ear+Vector3(d*.043,.246,.08),.105,.001,fur,6)
 			_rod(ear-Z*.077,ear+Vector3(d*.042,.194,.042),.044,.001,tan)
 			_rod(ear-Y*.099,ear+X*.141*d+Z*.109-Y*.231,.089,.001,tan)
-			_gem(skull+Vector3(.078*d,-.116,-.252),.024,.061,.025,LINEN)
+			for i in 4:
+				var point:=ear-Z*.064+X*d*(.018*i-.044)
+				_ruff(point,point+side*.033+Y*(.146-.016*i)+Z*.044,-Z,.029,dark.lightened(.109))
 	if dog:
 		for d:int in [-1,1]:
 			var ear:=skull+X*d*.151*k+Y*.084*k
 			_part("ear"+str(d),ear,"head")
-			_rod(ear,ear+Vector3(d*.042,-.13,.061),.049,.056,dark,7)
-			_egg(ear+Vector3(d*.042,-.118,.06),.052,.074,.072,dark,8)
+			_form(ear,[[-.209,.011,.021,.054,d*.038],[-.194,.036,.059,.048,d*.036],[-.149,.049,.081,.041,d*.043],[-.074,.039,.079,.024,d*.043],[-.007,.048,.067,.017,d*.022],[.024,.016,.034,.017,0.]],dark,12)
+			_rod(ear+Vector3(d*.032,.003,-.032),ear+Vector3(d*.056,-.144,-.027),.021,.006,fur,8)
+			for i in 7:
+				var ridge:=ear+X*d*.068-Y*.04+Z*(-.035+i*.018)
+				_ruff(ridge,ridge-Y*(.119+.028*cos(i*2.62))+Z*.039,X*d,.015,fur.lightened(.022+.021*sin(i*1.25)))
 	if not dog:
 		_part("jaw",skull-Y*.061-Z*.083,"head")
 		_egg(skull-Y*.142-Z*.187,.109,.049,.153,tan)
@@ -1223,6 +1349,10 @@ func _hound()->void:
 	else:
 		_rod(y+Z*.409,y+Z*.784-Y*.124,.114,.123,fur)
 		_rod(y+Z*.784-Y*.124,y+Z*1.015-Y*.343,.132,.001,tan)
+		for j in 17:
+			var lateral:=Vector3(cos(j*2.4),sin(j*2.4),0)
+			var curl:=y+Z*(.452+j*.021)-Y*(.06+j*.004)+lateral*.069
+			_ruff(curl,curl+Z*(.284+.04*sin(j))+lateral*.056-Y*.191,lateral,.073,fur.lerp(tan,.15+.66*j/17.))
 	for i in 4:
 		var d:=X*(1 if i%2==0 else -1)
 		var leg:=y+d*(.083 if dog else .151)+Z*reach*(1 if i>1 else -1)
@@ -1232,24 +1362,77 @@ func _hound()->void:
 		_rod(leg,joint,.061 if dog else .137,.042 if dog else .075,fur)
 		_rod(joint,paw,.044 if dog else .068,.037 if dog else .055,tan)
 		_egg(paw-Z*.022,.05 if dog else .074,paw.y,.074 if dog else .108,tan,6)
+		if not dog:
+			_egg(leg-Y*.065,.139,.188,.166,fur,8)
+			_egg(joint,.083,.086,.084,fur,7)
+			for j in [-1,0,1]:
+				var toe:=paw+Vector3(.048*j,-.021,-.077+.013*absf(j))
+				_egg(toe,.031,.042,.054,tan,7)
+				_rod(toe-Z*.024,toe-Z*.086-Y*.03,.016,.001,dark,5)
+		if dog:
+			for j in [-1,0,1]:
+				var toe:=paw+Vector3(.027*j,-.015,-.072+.01*absf(j))
+				_egg(toe,.019,.025,.023,tan.lightened(.058),8)
+				_egg(toe-Z*.02-Y*.007,.007,.006,.011,dark,6)
 
 func _slime()->void:
 	_part("trunk")
-	_form(O,[[.01,.31,.288],[.12,.451,.402],[.302,.394,.364],[.492,.256,.226],[.578,.122,.127]],Color("17b7a3"),11)
-	_egg(Vector3(.094,.452,-.161),.123,.067,.081,Color("9effdf"))
-	_egg(Vector3(.231,.366,-.229),.04,.037,.023,LINEN)
+	_form(O,[[.008,.302,.288],[.04,.421,.38],[.13,.462,.428],[.256,.43,.392],[.389,.37,.331],[.482,.289,.246],[.556,.191,.159],[.578,.099,.085]],Color("109e94"),28)
+	var pale:=Color("abfff0")
+	for i in 8:
+		var t:=TAU*i/8
+		var spot:=Vector3(.385*cos(t),.077,.349*sin(t))
+		_egg(spot,.101,.075,.096,Color("139c90"),9)
+	for i in 17:
+		var h:=.093+fmod(i*.262,.351)
+		var angle:=i*2.399
+		var r:=.013+.011*cos(i*.519)
+		var at:=Vector3(cos(angle),0,sin(angle)*.912)*(.449-.55*(h-.109)*(h-.109)-.59*maxf(0,h-.245))
+		if at.z<0. and absf(at.x)<.24:continue
+		at+=Y*h
+		_egg(at,r,r,r,Color("78e5c4"),7)
+		_egg(at+Y*r*.61-Z*r*.45,r*.42,r*.42,r*.45,pale,6)
+	_egg(Vector3(.128,.477,-.217),.08,.038,.036,pale,12)
+	_egg(Vector3(.214,.427,-.209),.026,.018,.023,LINEN)
 	for d:int in [-1,1]:
-		_egg(Vector3(.143*d,.251,-.348),.037,.074,.039,INK,6)
-		_egg(Vector3(.142*d,.283,-.385),.014,.016,.012,LINEN,5)
-	_rod(Vector3(-.055,.186,-.384),Vector3(.055,.186,-.384),.014,.012,INK)
-	_gem(Vector3(-.07,.597,0),.109,.158,.093,Color("ccf69e"))
+		var eye:=Vector3(.142*d,.275,-.357)
+		_egg(eye,.049,.079,.045,Color("0c2041"),12)
+		_egg(eye+Y*.027-Z*.036,.018,.019,.016,Color.WHITE,9)
+		_egg(eye-Y*.028-Z*.039,.011,.01,.009,Color("60c5ff"),8)
+		_rod(eye+X*d*.036+Y*.104+Z*.041,eye-X*d*.055+Y*.061-Z*.029,.015,.016,Color("13465a"),7)
+		_rod(Vector3(0,.164,-.418),Vector3(.061*d,.184,-.409),.012,.013,INK,7)
+		_egg(Vector3(.06*d,.182,-.407),.015,.014,.017,INK,8)
+	_part("crest",Y*.562,"trunk")
+	_gem(Vector3(0,.661,0),.098,.159,.094,Color("aeff73",.63))
+	for d:int in [-1,1]:
+		var top:=Vector3(d*.17,.715,.046)
+		_rod(Y*.558,top,.061,.002,Color("54d782"),5)
+		_rod(Y*.561-Z*.033,top-Z*.004,.009,.003,pale,5)
+
+# Ridged, overlaid scales. Each shield has two long plates, a pointed
+# leading bevel and a dark lip. They are part of the parent limb.
+func _scute(center:Vector3,normal:Vector3,along:Vector3,w:float,length:float,tone:Color,edge:Color)->void:
+	var n:=normal.normalized()
+	var across:=along.cross(n).normalized()
+	var v:=n.cross(across)
+	var spine:=center+n*w*.47
+	var outline:=[center-v*length*.63,center+across*w-v*length*.36,center+across*w*.87+v*length*.323,center+v*length,center-across*w*.87+v*length*.323,center-across*w-v*length*.36]
+	for i in 6:
+		var u:Vector3=outline[i]
+		var q:Vector3=outline[(i+1)%6]
+		_tri(spine,u,q,tone.lightened(.043) if i<3 else tone.darkened(.074))
+		var low_u:=u.lerp(center,.032)-n*w*.211
+		var low_q:=q.lerp(center,.032)-n*w*.211
+		_quad(u,low_u,low_q,q,edge if i in [2,3] else tone.darkened(.24))
 
 func _golem()->void:
 	var king:=kind=="titan"
 	var rock:=Color("18304f") if king else Color("39324d")
 	var dusk:=Color("231e33")
 	var stone:=Color("465a7e") if king else Color("665473")
-	var glow:=Color("79f6fc",.096) if king else Color("fa4972")
+	var glow:=Color("79f6fc",.096) if king else Color("e92a51",.379)
+	var seam:=Color("f9d690") if king else Color("ff8357",.5)
+	var rim:=GOLD if king else Color("9b7089")
 	_part("trunk",Y*1.055)
 	_form(O,[[.81,.393,.301],[1.35,.483,.374],[1.98,.85,.474],[2.241,.804,.421],[2.335,.451,.354]],rock,9)
 	for i in 3:
@@ -1257,6 +1440,29 @@ func _golem()->void:
 	_gem(Vector3(0,1.83,-.429),.324,.497,.176,dusk)
 	_gem(Vector3(0,1.859,-.517),.207,.329,.152,glow)
 	_gem(Vector3(0,1.887,-.628),.096,.197,.09,Color("ffb87a"))
+	# The hot seam continues from the sternum onto both flanks and the back.
+	for d:int in [-1,1]:
+		var side:=X*d
+		for j in 3:
+			var front:=Vector3(d*(.277+j*.048),1.582+j*.214,-.366)
+			var direction:=-Z+side*.37
+			_scute(front,direction,side*.26-Y,.205,.226,stone.darkened(.12*j),rim)
+			var joint:=front-Z*.082+side*.079
+			_rod(joint,joint+side*.151+Y*.114+Z*.083,.018,.024,glow,4)
+			_rod(joint+side*.151+Y*.114+Z*.083,joint+side*.182+Y*.198+Z*.09,.024,.009,glow,4)
+			_scute(Vector3(d*(.318+.074*j),1.65+j*.211,.302),Z+side*.42,side*.19-Y,.236,.251,stone.darkened(.18*j),rim)
+		for j in 4:
+			var root:=Vector3(.167*d,1.77+j*.119,-.405+.024*j)
+			var tip:=root+side*(.095+.071*j)+Y*.282+Z*.163
+			_rod(root,tip,.084,.004,rock,5)
+		_rod(Vector3(.143*d,1.724,-.509),Vector3(.026*d,1.287,-.449),.043,.012,rim,5)
+		_rod(Vector3(.098*d,2.117,-.48),Vector3(.184*d,2.261,-.412),.039,.007,rim,5)
+		_gem(Vector3(.198*d,1.082,-.414),.102,.157,.088,rim)
+		_gem(Vector3(.198*d,1.082,-.472),.063,.118,.053,glow)
+	for j in 5:
+		var joint:=Vector3(0,1.217+j*.219,.367)
+		_scute(joint,Z,-Y,.129,.229,dusk,seam)
+		_gem(joint+Z*.068,.036,.086,.041,glow)
 	if king:_titan_garb()
 	_part("head",Y*2.166,"trunk")
 	_form(O,[[2.099,.238,.289,-.258],[2.379,.348,.383,-.221],[2.641,.344,.289,-.128],[2.801,.163,.161,-.1]],dusk,7)
@@ -1265,6 +1471,14 @@ func _golem()->void:
 	for d:int in [-1,1]:
 		var side:=X*d
 		_rod(side*.149+Y*2.59,side*.541+Y*3.073+Z*.157,.166,.003,stone)
+		_rod(side*.212+Y*2.668+Z*.034,side*.258+Y*2.724+Z*.051,.148,.135,rim,7)
+		_scute(Vector3(.235*d,2.276,-.456),side*.72-Z,side*.1-Y,.105,.214,stone,rim)
+		_rod(Vector3(.133*d,2.27,-.531),Vector3(.181*d,2.086,-.422),.031,.014,glow,5)
+		_rod(Vector3(.192*d,2.356,-.512),Vector3(.267*d,2.23,-.484),.021,.009,rim,5)
+		if not king:
+			for j in 3:
+				var tooth:=Vector3((.022+.052*j)*d,2.289,-.552+j*.031)
+				_rod(tooth,tooth-Y*(.128-.027*j)+Z*.018,.022,.003,stone.lightened(.25),4)
 		_rod(side*.041+Vector3(0,2.356,-.576),side*.303+Vector3(0,2.457,-.446),.03,.057,glow)
 		_rod(side*.044+Vector3(0,2.409,-.582),side*.323+Vector3(0,2.561,-.37),.066,.091,rock)
 	for d:int in [-1,1]:
@@ -1274,6 +1488,15 @@ func _golem()->void:
 		var fist:=joint-Y*.607-Z*.35
 		_part("rarm" if d==1 else "larm",arm,"trunk")
 		_egg(arm,.465,.434,.521,stone,6)
+		for j in 4:
+			var n:=Vector3(d*sin(j*.91),0,-cos(j*.91))
+			var at:=arm+n*.414
+			_scute(at,n,-Y,.226,.388,rock,rim)
+			_scute(at+n*.09+Y*.066,n,-Y,.166,.214,stone,seam)
+			var notch:=at+n*.176+Y*.122
+			_rod(notch,notch-Y*.188-n*.024,.033,.011,glow,4)
+		_scute(arm-Z*.578+Y*.047,-Z,-Y,.126,.238,rim,rock)
+		_gem(arm-Z*.637+Y*.024,.069,.157,.052,glow)
 		for i in 3:
 			var p:=arm+side*(.21*i-.178)+Y*.24
 			_rod(p,p+side*(.19+i*.04)+Y*(.57-.124*i)+Z*.249,.166,.002,glow if i==1 else rock,5)
@@ -1282,8 +1505,20 @@ func _golem()->void:
 		_rod(joint,fist,.347,.377,stone,7)
 		_rod(joint.lerp(fist,.551),joint.lerp(fist,.827),.374,.409,dusk,7)
 		_egg(fist,.404,.367,.396,rock,7)
+		var forearm:=(fist-joint).normalized()
+		for j in 5:
+			var n:=Vector3(cos(j*TAU/5.),-.4*sin(j*TAU/5.),sin(j*TAU/5.)).normalized()
+			var at:=joint.lerp(fist,.35)+n*.348
+			_scute(at,n,forearm,.206,.318,stone.darkened(.167),rim)
+		_rod(joint.lerp(fist,.577),joint.lerp(fist,.618),.423,.421,rim,8)
+		if not king:
+			_rod(joint.lerp(fist,.683),joint.lerp(fist,.713),.42,.421,glow,8)
+			_gem(fist-Z*.39,.196,.181,.112,dusk)
+			_gem(fist-Z*.47,.11,.129,.08,glow)
 		for i in 3:
-			_egg(fist+X*(i-1)*.211-Y*.105-Z*.26,.149,.206,.191,dusk,6)
+			var finger:=fist+X*(i-1)*.211-Y*.105-Z*.26
+			_egg(finger,.149,.206,.191,dusk,6)
+			_scute(finger-Z*.14-Y*.097,-Z-Y*.29,-Y,.103,.108,stone,rim)
 		if king:
 			for j in 3:
 				var at:=joint.lerp(fist,.222+j*.231)
@@ -1301,6 +1536,11 @@ func _golem()->void:
 		_rod(knee+Y*.163,knee-Y*.023,.241,.266,glow)
 		_rod(knee+Y*.096,side*.426+Y*.123,.293,.255,stone,7)
 		_egg(side*.428+Y*.187-Z*.124,.321,.187,.432,rock,7)
+		_scute(knee-Z*.254,-Z,-Y,.215,.281,rock,rim)
+		_gem(knee-Z*.347,.111,.154,.064,glow)
+		for j in 3:
+			var toe:=Vector3(d*.428+(j-1)*.189,.142,-.406+.044*absf(j-1))
+			_scute(toe,Y*.46-Z,-Y,.106,.157,stone,rim)
 		if king:
 			_gem(knee-Z*.192,.226,.261,.137,GOLD)
 			_gem(knee-Z*.276,.148,.166,.094,glow)
@@ -1324,7 +1564,10 @@ func pose(delta:float,moving:bool,attack:float)->void:
 	if kind=="slime":
 		var squash:=.04*breath+pace*.165*cos(step)+.22*hit
 		body.scale=Vector3(1-squash*.52,1+squash,1-squash*.52)
-		body.position=Vector3(0,pace*.176*maxf(0,sin(step)),0)
+		body.position=Vector3(0,pace*.176*maxf(0,sin(step)),-.162*hit)
+		rig.crest.rotation.z=.149*sin(clock*3.441)+walk*.32
+		rig.crest.rotation.x=.39*hit+pace*.191*cos(step)
+		rig.trunk.rotation.y=(1.-pace)*.289*sin(clock*1.87)
 		return
 	body.scale=Vector3.ONE*size
 	if hero and outfit_data.has("portrait"):
@@ -1352,6 +1595,12 @@ func pose(delta:float,moving:bool,attack:float)->void:
 		rig.jaw.rotation.x=-.072-absf(breath)*.109-.687*hit
 		rig.tail.rotation.y=sin(clock*1.91)*.376
 		rig.tail.rotation.x=.113*breath
+		rig.trunk.scale.x=1.+.021*breath
+		var flare:=smoothstep(.72,.993,sin(clock*.675))*(1.-pace)*(1.-hit)
+		rig.head.rotation.x+=.216*flare
+		rig.head.rotation.z=.119*flare*sin(clock*3.2)
+		rig.jaw.rotation.x-=.244*flare
+		beat+=.831*flare
 		for d:int in [-1,1]:
 			var wing:Node3D=rig["wing"+str(d)]
 			wing.rotation.z=d*(.196*beat+.363*hit)
@@ -1366,10 +1615,16 @@ func pose(delta:float,moving:bool,attack:float)->void:
 		rig.trunk.rotation.x=-hit*.24+.062*pace*cos(step*2)
 		rig.head.rotation.x=breath*.053-hit*.246+pace*.068*cos(step*2)
 		rig.head.rotation.y=sin(clock*1.572)*.19*(1-pace)
-		rig.head.rotation.z=sin(clock*2.22)*.092*(1-pace)
+		var listen:=smoothstep(.59,.993,sin(clock*.836))*(1.-pace)*(1.-hit)
+		rig.head.rotation.z=(sin(clock*2.22)*.092+.18*listen)*(1-pace)
+		rig.head.rotation.x+=listen*(.168 if tdog else -.4)
+		rig.head.rotation.y+=listen*.21*sin(clock*4.23)
+		rig.trunk.scale.x=1.+breath*.017
+		rig.trunk.scale.y=1.+breath*.011
 		rig.tail.rotation.y=sin(clock*(12 if tdog else 5))*(.71 if tdog else .32)
 		rig.tail.rotation.x=.16*cos(clock*6)-pace*.301
 		if tdog:
+			rig.trunk.rotation.z=0.
 			for d:int in [-1,1]:
 				rig["ear"+str(d)].rotation.x=-pace*(.221+.232*cos(step*2))-.041*breath
 				rig["ear"+str(d)].rotation.z=d*.104*pace
@@ -1435,9 +1690,30 @@ func pose(delta:float,moving:bool,attack:float)->void:
 			rig.rarm.rotation.x=.073+.033*breath+.35*show
 			rig.rarm.rotation.z=.045+.088*show
 			rig.rarm.rotation.y=.082-.17*show
+	if kind=="goblin":
+		trunk.rotation.x-=.206+.08*absf(walk)
+		rig.head.rotation.x+=.151+.062*sin(clock*5.87)
+		rig.head.rotation.z=.123*sin(clock*2.83)
+		rig.rarm.rotation.z+=.203
+		rig.larm.rotation.z-=.124
+		rig.larm.rotation.x+=.321
+	elif kind=="armor":
+		rig.larm.rotation.x=.542+.076*breath
+		rig.larm.rotation.z=.134
+		rig.rarm.rotation.z=.18
+		rig.head.rotation.y+=.14*(1.-pace)*sin(clock*.9)
+	elif kind=="skeleton":
+		rig.larm.rotation.x=.463+.058*breath
+		rig.rarm.rotation.x+=.15+.062*sin(clock*4.2)
+		rig.head.rotation.z=.178+.107*sin(clock*.947)
 	if kind in ["crossbow","kareth"]:
 		trunk.rotation.y=.041*breath+.044*walk
 		rig.rarm.rotation.x=.066+.031*breath+.104*hit
+		if kind=="crossbow":
+			rig.rarm.rotation.x+=.273-.269*hit
+			rig.head.rotation.x-=.104*hit
+			rig.trunk.rotation.z=-.109*hit-.053
+			rig.rarm.rotation.y=.266
 		rig.rarm.rotation.z=.078+.039*hit
 		rig.larm.rotation.x=.291+.26*hit
 		rig.larm.rotation.z=.154+.042*breath
@@ -1457,7 +1733,11 @@ func pose(delta:float,moving:bool,attack:float)->void:
 		trunk.rotation.z+=.027*breath
 		rig.larm.rotation.x=.345+.074*breath
 	elif shadow:
-		body.position.y=.136+.112*sin(clock*3.144)
+		body.position.y=.145+.109*sin(clock*3.144)
+		rig.veil.rotation=Vector3(-.074*breath-.169*pace,.274*sin(clock*1.75),.114*cos(clock*2.12))
+		rig.head.rotation.z=.137*cos(clock*1.73)
+		rig.rarm.rotation.x+=.227*sin(clock*2.44)
+		rig.larm.rotation.x+=.174*cos(clock*2.18)
 		rig.rarm.rotation.z=.221+.193*breath
 		rig.larm.rotation.z=-.221-.193*breath
 	elif seated:
@@ -1466,7 +1746,7 @@ func pose(delta:float,moving:bool,attack:float)->void:
 	if hero:
 		rig.rarm.rotation.x=-swing*.39+.063+.027*breath
 		rig.rarm.rotation.z=.161+.042*breath
-		if costume[4]==2:
+		if rig.has("lance"):
 			rig.lance.rotation.x=0.
 			rig.rarm.rotation.x=.018-.066*walk
 			rig.rarm.rotation.z=.032+.029*breath
@@ -1497,9 +1777,32 @@ func pose(delta:float,moving:bool,attack:float)->void:
 		if (_item("pack")>0 or _item("quiver")>0) and rig.has("cape"):
 			rig.cape.rotation=Vector3(-.049-.023*breath-.064*pace,.052*walk,.03*breath)
 		if mounted:_ride(hit,breath)
+		ArsenalModels.prepare(rig)
+	if boss:
+		var idle:=(1.-pace)*(1.-hit)
+		var heave:=.077*idle*sin(clock*1.52)
+		rig.rarm.rotation.z+=.089+heave
+		rig.larm.rotation.z-=.089+heave
+		trunk.scale.y=1.+.014*breath
+		rig.head.rotation.x-=.113*smoothstep(.57,.98,cos(clock*.791))*idle
+		rig.head.rotation.y+=.21*smoothstep(.44,.94,sin(clock*.896))*idle
 	if kind=="titan":
 		rig.halo.rotation.z=clock*.35
 		rig.halo.rotation.y=sin(clock)*.167
+	if kind in VILLAGERS:
+		var rest:=(1.-pace)*(1.-hit)
+		var listen:=smoothstep(.31,.928,sin(clock*.721+heritage))*rest
+		var speak:=smoothstep(.56,.981,sin(clock*.792+2.4))*rest
+		var lift:=smoothstep(.67,.96,sin(clock*.598-1.42))*rest
+		var lean:=-1. if heritage%2==1 else 1.
+		trunk.rotation.z+=.055*lean*listen
+		trunk.rotation.y+=.125*lean*listen
+		rig.head.rotation.y+=lean*(.41*listen-.31*speak)
+		rig.head.rotation.x+=.057*listen+speak*(.089*sin(clock*7.61)-.113)
+		rig.head.rotation.z=.085*lean*listen
+		rig.larm.rotation.x+=speak*.46+lift*.83
+		rig.larm.rotation.z-=.19*speak+.34*lift
+		rig.rarm.rotation.x+=.31*listen
 	if kind in ["grandpa","grandma"]:
 		trunk.rotation.x=-.076+.037*breath
 		rig.rarm.rotation.x=.021-.026*breath
@@ -1514,7 +1817,9 @@ func pose(delta:float,moving:bool,attack:float)->void:
 		rig.larm.rotation.x=rig.rarm.rotation.x
 		rig.rarm.rotation.z=-.136*hit
 		rig.larm.rotation.z=.136*hit
-	elif hero and costume[4]==2:
+	elif hero and ArsenalModels.shoot(rig,weight,time,_item("offhand")==0):
+		return
+	elif hero and rig.has("lance"):
 		var thrust:=sin(PI*smoothstep(.218,.981,time))
 		trunk.rotation.y=(-.419+.927*thrust)*weight
 		rig.rarm.rotation.z=.227*weight
@@ -1552,6 +1857,9 @@ func _stride(key:String,phase:float)->void:
 # Weapon axes are local to the striking hand. The spear uses a separate
 # thrust pose, the axe a large overhead arc, and blades follow a sweeping cut.
 func _weapon(hand:Vector3,w:int)->void:
+	if kind=="hero" and _kit("weapon"):
+		ArsenalModels.new().build(self,hand,_kit("weapon"))
+		return
 	var direction:=Vector3(.32,-.55,-.77).normalized()
 	var back:=direction.cross(X).normalized()
 	var normal:=back.cross(direction)
@@ -1655,7 +1963,7 @@ func _pauldron(p:Vector3,side:Vector3,style:int)->void:
 		if style==3:
 			for j in 3:
 				var spike:=p+side*(.041+.042*j)+Y*.065+Z*(j-1)*.061
-				_rod(spike,spike+side*.15+Y*(.066+.039*j),.045,.001,trim if _item("shoulder")==6 else Color("f57923"))
+				_rod(spike,spike+side*.15+Y*(.066+.039*j),.045,.001,trim if _item("shoulder")==6 or _kit("shoulder") else Color("f57923"))
 		elif style==4:
 			for j in 4:
 				var crystal:=p+side*.111+Y*.031+Z*(j-1.6)*.068
@@ -1699,7 +2007,12 @@ func _prop(p:Vector3,right:bool)->void:
 			var tip:=p+Vector3(.192,-.372,-.421)
 			_rod(p+Y*.147+Z*.137,tip,.029,.08,BROWN)
 			_rod(p.lerp(tip,.533),tip,.102,.136,LEATHER,7)
-			_rod(p.lerp(tip,.787),tip,.136,.146,SILVER,7)
+			_rod(p.lerp(tip,.787),tip+(tip-p)*.023,.136,.146,SILVER,7)
+			_rod(p.lerp(tip,.49),p.lerp(tip,.608),.109,.118,Color("89726e"),8)
+			_rod(tip,tip+(tip-p)*.136,.116,.071,Color("51404b"),8)
+			for j in 4:
+				var stud:=p.lerp(tip,.67+j*.067)+X*.132
+				_egg(stud,.017,.017,.019,Color("c99e56"),5)
 			for i in 4:
 				var at:=p.lerp(tip,.783)
 				_rod(at,at+Vector3(.209*sin(i*PI*.5),.162*cos(i*PI*.5),-.176*cos(i*PI*.5)),.051,.004,SILVER)
@@ -1800,45 +2113,221 @@ func _cradle()->void:
 	_egg(p+Vector3(0,.047,-.089),.015,.009,.012,Color("c56f55"))
 	_gem(Y*.619-Z*.127,.032,.029,.039,LINEN)
 
+# Forged edges catch the light; a bevel and a dark recess define each
+# overlapping plate. House emblems sit above the armour, never underneath.
+func _battle_coat(steel:bool,enemy:bool,cloth:Color,trim:Color)->void:
+	var iron:=Color("39455b")
+	if enemy:
+		_form(O,[[1.31,.302,.219],[1.365,.298,.224],[1.455,.182,.194]],cloth.darkened(.24),13)
+		_rod(Vector3(-.196,1.386,-.128),Vector3(-.131,1.167,-.184),.074,.089,cloth)
+		_rod(Vector3(-.131,1.167,-.184),Vector3(-.033,1.072,-.172),.082,.002,cloth)
+		_gem(Vector3(-.14,1.315,-.2),.034,.058,.027,trim)
+		for j in 6:
+			var spot:=Vector3(-.132+j*.05,.982+j*.056,-.188-j*.006)
+			_rod(spot,spot+Vector3(-.021,.021,-.013),.008,.007,LINEN,4)
+		for j in 5:
+			var at:=Vector3(.1*j-.2,.852,-.187+.021*absf(j-2))
+			_ruff(at,at-Y*(.288-.073*absf(j-2))-Z*.042,-Z,.067,BROWN.darkened(.12*(j%3)))
+		return
+	var edge:=Color("a8b7c9") if steel else SILVER
+	var inner:=iron if steel else Color("392542")
+	for d:int in [-1,1]:
+		var side:=X*d
+		var point:=Vector3(.19*d,1.259,-.156)
+		_rod(point,Vector3(d*.068,1.078,-.203),.019,.011,edge,4)
+		_rod(point+Z*.012,Vector3(d*.085,1.035,-.193),.026,.018,inner,5)
+		for j in 3:
+			var at:=Vector3(d*(.184-j*.036),1.237-j*.051,-.169-j*.016)
+			_egg(at,.012,.012,.016,trim,5)
+		for j in 3:
+			var a0:=Vector3(d*.183,.883-.073*j,-.124-.014*j)
+			_form(a0,[[-.128,.128,.083],[.012,.11,.056]],inner.lightened(.056*(2-j)),7)
+			_form(a0,[[-.132,.128,.088],[-.116,.13,.087]],edge,7)
+		var upper:=Vector3(d*.229,1.407,-.118)
+		_rod(upper,Vector3(0,1.287,-.216),.024,.027,cloth.darkened(.21))
+		_rod(upper-Z*.021,Vector3(0,1.291,-.244),.008,.01,edge,5)
+	if steel:
+		for j in 3:
+			_form(O,[[.942+j*.092,.241+.018*j,.211],[.959+j*.092,.243+.018*j,.208]],edge.darkened(.31),9)
+		if kind=="crossbow":
+			var base:=Vector3(-.129,.884,.193)
+			var tip:=Vector3(-.289,1.503,.242)
+			_rod(base,tip,.091,.114,LEATHER,9)
+			_rod(base.lerp(tip,.92),tip,.121,.121,edge,9)
+			for i in 4:
+				var at:=tip+Vector3((i%2-.5)*.084,0.,(i/2-.5)*.083)
+				var feather:=at+Vector3(-.065-.029*i,.241+.036*sin(i*1.72),.05)
+				_rod(at,feather,.012,.012,BROWN,5)
+				_rod(at.lerp(feather,.59),feather,.034,.019,Color("923046"),4)
+	else:
+		_form(O,[[1.385,.293,.201],[1.433,.27,.198],[1.509,.196,.181]],cloth,13)
+		_form(O,[[1.492,.217,.19],[1.513,.203,.183]],edge,13)
+		# Silver chains and a garnet clasp.
+		for j in 13:
+			var x:=(j-6)*.024
+			var at:=Vector3(x,1.207+3.82*x*x,-.218+.83*x*x)
+			_egg(at,.015,.013,.015,edge,5)
+		_gem(Vector3(0,1.19,-.224),.049,.081,.019,edge)
+		_gem(Vector3(0,1.19,-.235),.037,.066,.016,Color("ab183f",.59))
+		for j in 4:
+			_rod(Vector3(-.043,1.133-j*.054,-.187),Vector3(.043,1.133-j*.054,-.187),.007,.007,edge,5)
+
+func _visor(p:Vector3)->void:
+	var metal:=Color("3c465d")
+	var edge:=Color("96afc7")
+	var archer:=kind=="crossbow"
+	_form(p,[[-.174,.179,.213],[-.137,.219,.235],[-.073,.226,.237]],metal,10)
+	_form(p,[[-.084,.229,.249],[-.069,.23,.248]],edge,10)
+	_form(p,[[.023,.231,.266],[.038,.232,.262]],edge,10)
+	for d:int in [-1,1]:
+		var side:=X*d
+		_rod(p-Z*.257+Y*.016,p+side*.183-Z*.167+Y*.061,.018,.036,metal)
+		_rod(p-Z*.276+Y*.017,p+side*.169-Z*.188+Y*.061,.008,.013,edge,5)
+		_rod(p+side*.17-Z*.143+Y*.045,p+side*.186-Z*.146-Y*.18,.05,.024,metal)
+		_gem(p+side*.186-Z*.178+Y*.052,.023,.025,.02,edge)
+		for j in 3:
+			var slit:=p+side*(.037+.034*j)-Z*(.234-j*.009)-Y*.095
+			_rod(slit,slit-Y*.058+Z*.009,.011,.007,INK,4)
+	if archer:
+		_form(p,[[.077,.261,.289,-.023],[.128,.217,.243,.013],[.245,.106,.133,.066]],metal,11)
+		_form(p,[[.068,.259,.297,-.025],[.086,.263,.299,-.023]],edge,11)
+		_gem(p-Z*.292+Y*.079,.033,.053,.024,Color("ab3749"))
+	else:
+		for j in 8:
+			var at:=p+Vector3(0,.176,.05*j-.113)
+			_ruff(at,at+Y*(.314-.028*j)+Z*(.124+.022*j),X,.064,Color("a62f49").lightened(.041*(j%3)))
+		_rod(p-Z*.232+Y*.064,p+Y*.259+Z*.003,.024,.044,edge,6)
+
+func _battle_arm(top:Vector3,elbow:Vector3,hand:Vector3,side:Vector3,steel:bool,enemy:bool,right:bool)->void:
+	var iron:=Color("48586e") if steel else Color("7d5539") if enemy else Color("393049")
+	var edge:=Color("caba88") if enemy else SILVER
+	if not enemy or not right:
+		var at:=top+side*.044
+		_form(at,[[-.096,.163,.189],[.018,.179,.199],[.112,.106,.141],[.124,.045,.072]],iron,10)
+		_form(at,[[-.105,.171,.193],[-.085,.173,.196]],edge,10)
+		for i in 3:
+			_gem(at+Vector3((i-1)*.063,-.033,-.194+absf(i-1)*.022),.013,.018,.013,edge)
+		if enemy or kind=="armor":
+			for i in 3:
+				var spike:=at+Z*(i-1)*.085+side*.077+Y*.059
+				_rod(spike,spike+side*.101+Y*(.17-.037*absf(i-1)),.042,.002,BONE if enemy else iron.lightened(.25),5)
+	_rod(elbow,elbow.lerp(hand,.684),.096,.079,iron,8)
+	for j in 2:
+		var t:=.08+j*.45
+		_rod(elbow.lerp(hand,t),elbow.lerp(hand,t+.057),.099-.012*j,.099-.012*j,edge,8)
+	if steel and not right and kind=="armor":
+		var center:=hand+Y*.116-Z*.127
+		_form(center,[[-.361,.014,.025],[-.167,.183,.076],[.219,.204,.07],[.327,.063,.052]],iron,7)
+		for d:int in [-1,1]:
+			var corner:=center+X*d*.172-Z*.042+Y*.19
+			_rod(center-Y*.333-Z*.02,corner,.014,.018,edge,5)
+			_rod(corner,center+Y*.296-Z*.051,.019,.016,edge,5)
+			_rod(corner,center-Z*.088,.018,.008,edge,5)
+		_gem(center-Z*.079,.073,.171,.031,edge)
+		_gem(center-Z*.104,.047,.113,.016,Color("9d2444"))
+
 func _goblin(p:Vector3,sk:Color)->void:
-	_egg(p,.257,.251,.241,sk,10)
+	_egg(p,.257,.251,.241,sk,16)
+	_egg(p-Y*.154-Z*.157,.168,.093,.13,sk.darkened(.13),12)
 	_egg(p-Y*.114-Z*.161,.195,.107,.12,sk)
 	_rod(p-Z*.186,p-Z*.363-Y*.108,.063,.029,sk.darkened(.21))
-	_square(p-Y*.143-Z*.267,.181,.021,.03,LEATHER)
+	_egg(p-Y*.146-Z*.27,.133,.033,.024,LEATHER,10)
+	_graven_ring(p-Y*.114-Z*.352,.037,.008,GOLD)
+	for i in 6:
+		var tooth:=p-Y*.127-Z*.295+X*(i-2.5)*.027
+		_rod(tooth,tooth-Y*(.025+.007*sin(i*1.2)),.013,.002,BONE,5)
 	for d:int in [-1,1]:
 		var ear:=p+Vector3(.542*d,.153,.083)
 		_rod(p+X*d*.202,ear,.134,.001,sk)
 		_rod(p+X*d*.233-Z*.056,ear-Z*.003,.056,.001,Color("61743f"))
-		_egg(p+X*d*.101+Y*.004-Z*.202,.062,.047,.034,SUN)
+		_egg(p+X*d*.101+Y*.007-Z*.199,.077,.064,.041,sk.darkened(.54),10)
+		_egg(p+X*d*.101+Y*.004-Z*.208,.062,.047,.038,SUN)
+		_egg(p+X*d*.101+Y*.001-Z*.236,.036,.034,.019,Color("ed8226"),9)
+		_egg(p+X*d*.101+Y*.001-Z*.25,.014,.031,.009,INK,8)
+		_egg(p+X*d*.092+Y*.012-Z*.257,.009,.009,.008,LINEN,7)
+		_rod(p+X*d*.03-Y*.118-Z*.318,p+X*d*.064-Y*.08-Z*.285,.014,.018,sk.darkened(.43))
+		_rod(p+X*d*.124-Y*.018-Z*.224,p+X*d*.206-Y*.072-Z*.164,.022,.03,sk.darkened(.19))
+		_graven_ring(p+X*d*.336-Y*.023-Z*.012,.042,.009,GOLD)
+		for j in 3:
+			var stud:=p+X*d*(.329+.041*j)-Z*(.043-.022*j)+Y*(.061+.018*j)
+			_egg(stud,.013,.017,.013,GOLD,6)
 		_egg(p+X*d*.101+Y*.004-Z*.224,.021,.036,.019,INK)
 		_rod(p+X*d*.049+Y*.028-Z*.241,p+X*d*.201+Y*.102-Z*.114,.033,.043,sk.darkened(.38))
 		_rod(p+X*d*.099-Y*.162-Z*.261,p+X*d*.124-Y*.067-Z*.281,.026,.002,BONE,5)
 	_form(p,[[.112,.254,.238],[.167,.23,.213],[.249,.106,.11]],LEATHER,9)
-	_form(p,[[.099,.266,.253],[.149,.254,.236]],RED,9)
+	_form(p,[[.099,.266,.253],[.149,.254,.236]],RED,13)
+	_form(p,[[.096,.269,.257],[.108,.269,.254]],Color("ffad47"),13)
+	for j in 7:
+		var crest:=p+Y*.204+Z*(.047*j-.101)
+		_ruff(crest,crest+Y*(.19+.062*cos(j*1.42))+Z*.106,X,.064,Color("452532").lightened(.039*(j%3)))
+	var knot:=p-X*.219+Y*.128+Z*.08
+	_egg(knot,.067,.07,.063,RED)
+	_rod(knot,knot-X*.221+Y*.171+Z*.158,.042,.007,Color("c31932"),5)
+	_rod(knot,knot-X*.308-Y*.248+Z*.274,.056,.004,RED,5)
 
 func _skeleton()->void:
+	var rust:=Color("59404a")
+	var iron:=Color("897472")
+	var band:=Color("864537")
+	var ember:=Color("fc4d26",.17)
 	_part("trunk",Y*.814)
-	_rod(Y*.728,Y*1.541,.051,.056,BONE,7)
+	_rod(Y*.728,Y*1.541,.039,.037,BONE.darkened(.21),7)
+	for i in 12:
+		var joint:=Y*(.932+i*.047)
+		_rod(joint,joint+Y*.031,.054,.047,BONE,8)
 	_egg(Y*.793,.211,.107,.126,BONE)
 	_rod(Vector3(-.25,1.327,0),Vector3(.25,1.327,0),.053,.052,BONE)
 	for i in 5:
 		var y:=1.058+.057*i
 		var r:=.147+.014*i
-		_form(O,[[y,r,.111],[y+.021,r+.012,.121]],BONE,8)
+		for d:int in [-1,1]:
+			var clavicle:=Y*(y+.047)+Z*.048
+			var edge:=X*d*r+Y*y
+			var tip:=Y*(y-.016)-Z*.117+X*d*.018
+			_rod(clavicle,edge+Z*.018,.017,.021,BONE,7)
+			_rod(edge+Z*.018,edge*.76+Y*y*.24-Z*.083,.021,.017,BONE,7)
+			_rod(edge*.76+Y*y*.24-Z*.083,tip,.017,.012,BONE.darkened(.05),7)
 	_rod(Y*1.314-Z*.118,Y*1.094-Z*.119,.035,.021,BONE)
 	_form(O,[[.806,.211,.132],[.909,.214,.141]],LEATHER)
-	_gem(Vector3(0,.866,-.149),.042,.061,.03,RED)
+	_gem(Vector3(0,.866,-.149),.049,.066,.032,iron)
+	_gem(Vector3(0,.866,-.165),.036,.051,.021,ember)
+	for j in 9:
+		var u:=j*TAU/9
+		var dir:=Vector3(sin(u),0,cos(u)*.734)
+		var flap:=Y*.856+dir*.203
+		_ruff(flap,flap+dir*.101-Y*(.231+.114*sin(j*2.841)),dir,.096,band.darkened(.036*j))
+	_form(O,[[1.277,.21,.172],[1.332,.251,.175],[1.392,.139,.141]],band,12)
+	_form(O,[[1.305,.247,.179],[1.327,.252,.185]],band.lightened(.154),13)
+	for j in 3:
+		var end:=Vector3(.191+j*.082,1.083+j*.093,.373+j*.042)
+		_ruff(Vector3(.089,1.37,.092),end,Z+X,.12,band.darkened(.14*j))
+	_rod(Vector3(.17,1.329,-.116),Vector3(-.17,.9,-.141),.024,.033,LEATHER,5)
+	_gem(Vector3(.175,1.306,-.138),.049,.064,.033,iron)
 	_part("head",Y*1.431,"trunk")
 	var p:=Y*1.584
 	_egg(p,.187,.201,.177,BONE,9)
 	_square(p-Z*.093-Y*.113,.211,.127,.148,BONE)
 	for d:int in [-1,1]:
 		_egg(p+X*d*.078-Z*.147,.062,.064,.043,INK)
-		_egg(p+X*d*.073-Z*.183,.023,.022,.021,RED)
+		_egg(p+X*d*.073-Z*.183,.023,.022,.021,ember)
+		_egg(p+X*d*.076-Z*.203,.008,.01,.006,Color("ffe981",.12),6)
+		_rod(p+X*d*.062-Y*.057-Z*.158,p+X*d*.142-Y*.053-Z*.091,.025,.033,BONE,7)
+		_rod(p+X*d*.142-Y*.053-Z*.091,p+X*d*.081-Y*.151-Z*.109,.029,.023,BONE.darkened(.08),7)
 		_rod(p+X*d*.028+Y*.039-Z*.179,p+X*d*.145+Y*.06-Z*.145,.03,.021,BONE)
 	_gem(p-Z*.181-Y*.072,.03,.036,.012,INK)
 	for k in 5:_square(p+X*(k-2)*.036-Z*.168-Y*.128,.012,.051,.011,INK)
-	_form(p,[[.074,.211,.201],[.138,.206,.195],[.203,.151,.137],[.22,.066,.072]],Color("51465a"))
+	_form(p,[[.074,.211,.201],[.138,.206,.195],[.203,.151,.137],[.22,.066,.072]],rust,12)
+	_form(p,[[.056,.221,.214],[.077,.222,.218],[.104,.219,.209]],iron,12)
+	_rod(p+Vector3(0,.07,-.224),p+Vector3(0,.177,-.16),.026,.028,iron,5)
+	_rod(p+Vector3(0,.177,-.16),p+Vector3(0,.239,0),.026,.024,iron,5)
+	for j in 7:
+		var u:float=(j-3)*.417
+		_egg(p+Vector3(.217*sin(u),.082,-.212*cos(u)),.011,.012,.014,GOLD,5)
+	for d:int in [-1,1]:
+		var brim:=p+X*d*.148+Y*.112
+		var end:=brim+X*d*.128+Y*.048
+		_rod(brim,end,.069,.052,BONE.darkened(.13),7)
+		_rod(end,end+Y*(.177 if d==1 else .083)+X*d*.048,.053,.001 if d==1 else .036,BONE,7)
 	for d:int in [-1,1]:
 		var s:=X*d
 		var top:=Y*1.308+s*.229
@@ -1846,6 +2335,12 @@ func _skeleton()->void:
 		var hand:=Y*.834+s*.287-Z*.169
 		_part("rarm" if d==1 else "larm",top,"trunk")
 		_rod(top,elbow,.039,.037,BONE)
+		if d==1:
+			_egg(top,.147,.121,.149,rust,9)
+			_form(top,[[-.052,.154,.157],[-.021,.151,.158]],iron,9)
+			_rod(top+X*.059+Y*.038,top+X*.183+Y*.173,.051,.003,BONE,6)
+		for j in 3:
+			_rod(elbow.lerp(hand,.309+j*.119),elbow.lerp(hand,.4+j*.119),.061,.06,band.darkened(.1*j),7)
 		_egg(elbow,.055,.051,.052,BONE,6)
 		_egg(hand,.061,.063,.067,BONE,6)
 		for sk in [-.034,.034]:_rod(elbow,hand+X*sk,.022,.023,BONE)
@@ -1853,7 +2348,16 @@ func _skeleton()->void:
 		else:
 			_rod(hand-Z*.036,hand-Z*.109,.284,.284,BROWN,10)
 			_rod(hand-Z*.108,hand-Z*.161,.232,.235,LEATHER,10)
-			_gem(hand-Z*.164,.076,.187,.069,SILVER)
+			_gem(hand-Z*.164,.076,.187,.069,iron)
+			_gem(hand-Z*.198,.052,.138,.047,ember)
+			_graven_ring(hand-Z*.12,.257,.027,iron,X,Y,14)
+			for j in 10:
+				var u:=j*TAU/10
+				var stud:=hand+Vector3(.241*sin(u),.241*cos(u),-.146)
+				_egg(stud,.017,.017,.02,Color("d4b28e"),5)
+			for i in 2:
+				var start:=hand+Vector3(.106-.214*i,.127,-.172)
+				_rod(start,start-Y*.192+X*(.05-.1*i),.012,.003,iron,4)
 		var hip:=Y*.766+s*.094
 		var knee:=Y*.413+s*.139-Z*.037
 		var ankle:=Y*.073+s*.144
@@ -1862,11 +2366,19 @@ func _skeleton()->void:
 		_egg(knee,.067,.067,.062,BONE,6)
 		_part("rshin" if d==1 else "lshin",knee,"rleg" if d==1 else "lleg")
 		for sk in [-.024,.024]:_rod(knee,ankle+X*sk,.024,.022,BONE)
-		_egg(ankle-Z*.05,.081,.069,.156,BONE,6)
+		_egg(ankle-Z*.05,.081,.069,.156,BONE,7)
+		_rod(knee-Y*.026,knee-Y*.122,.069,.056,rust,8)
+		_rod(knee-Y*.061,knee-Y*.077,.072,.07,iron,8)
+		for j in 4:
+			var toe:=ankle+X*(j-1.5)*.032-Y*.023-Z*.151
+			_rod(toe,toe-Z*(.065+.017*cos(j*.7))-Y*.024,.018,.014,BONE,6)
 
 func _wraith()->void:
 	var mid:=Color("3c245c")
-	var arc:=Color("ac64f4")
+	var arc:=Color("a675f5",.65)
+	var ectoplasm:=Color("64ffe3",.39)
+	var edge:=Color("7163ad")
+	var void_tone:=Color("110e2a")
 	_part("trunk",Y*1.128)
 	_form(O,[[.36,.129,.102,.221],[.944,.215,.149,.089],[1.359,.346,.225],[1.469,.205,.166]],INK)
 	for i in 11:
@@ -1876,23 +2388,99 @@ func _wraith()->void:
 		_rod(at,dir*.314+Z*.317+Y*(.112+.129*sin(i*1.318)),.103,.003,INK if i%2 else mid)
 		_rod(at,dir*.281+Z*.292+Y*(.291+.157*sin(i*1.23)),.104,.034,mid)
 	_gem(Y*1.254-Z*.21,.086,.179,.063,arc)
-	_gem(Y*1.261-Z*.262,.038,.099,.042,JADE)
+	_gem(Y*1.261-Z*.262,.038,.099,.042,ectoplasm)
+	for side:int in [-1,1]:
+		var point:=Vector3(.213*side,1.456,-.181)
+		_rod(point,Y*.963-Z*.159,.041,.016,mid,6)
+		_rod(point-Z*.032,Y*1.037-Z*.186,.015,.006,edge,5)
+		for j in 5:
+			var gem:=point.lerp(Y*1.099-Z*.218,j*.18)-Z*.044
+			_gem(gem,.022,.028,.021,arc if j%2==0 else edge)
+			var collar:=X*side*(.141+.031*j)+Y*1.41+Z*(.069*j-.116)
+			_ruff(collar-Y*.131,collar+X*.109*side+Z*.103+Y*(.163+.043*cos(j)),X*side-Z,.079,mid.lightened(j*.031))
+	# Only the frayed edge rotates. The breastplate remains attached to the chest.
+	_part("veil",Y*.97+Z*.091,"trunk")
+	for j in 13:
+		var u:=j*TAU/13
+		var n:=Vector3(sin(u),0,cos(u))
+		var tangent:=Vector3(cos(u),0,-sin(u))
+		var cloth0:=Y*1.061+Z*.07+n*.154
+		var cloth1:=cloth0-Y*.398+n*.134+Z*.044+tangent*.057
+		var cloth2:=cloth1-Y*(.308+.206*sin(j*1.46))+n*.143+Z*.177+tangent*.237
+		var path:=PackedVector3Array()
+		var tint:=PackedColorArray()
+		for i in 8:
+			var t:=i/7.
+			var at:=cloth0.bezier_interpolate(cloth0-Y*.316,cloth1,cloth2,t)
+			var width:=.066*(1.-t*t*t)+.079*sin(t*PI)
+			for k in 6:
+				var s:=k*.4-1.
+				path.append(at+tangent*s*width+n*.038*sin(t*8.+s*2.4+j))
+				var c:=edge if k==1 else (mid if j%2==0 else void_tone)
+				tint.append(c.lerp(ectoplasm,pow(t,4.)))
+		_sew(path,tint,6,mid)
+		_gem(cloth2+Y*.093,.019,.049,.024,ectoplasm)
+		if j%2==0:_gem(cloth2+n*.031-Y*.023,.011,.029,.011,arc)
 	_part("head",Y*1.445,"trunk")
 	_hood(Y*1.652)
+	_form(Y*1.652,[[-.167,.121,.063,-.183],[-.051,.174,.059,-.181],[.077,.171,.071,-.147],[.116,.107,.027,-.17]],void_tone,10)
+	_gem(Y*1.782-Z*.196,.048,.083,.045,edge)
+	_gem(Y*1.78-Z*.225,.028,.052,.029,ectoplasm)
+	for j in 5:
+		var at:=Vector3((j-2)*.034,1.59,-.241)
+		_rod(at,at-Y*(.109-.022*absf(j-2))+Z*.016,.006,.003,edge,4)
 	for d:int in [-1,1]:
 		_rod(Y*1.756+X*d*.153,Y*2.104+X*d*.337+Z*.104,.074,0,arc)
-		_rod(Y*1.664+X*d*.031-Z*.216,Y*1.713+X*d*.133-Z*.218,.019,.023,JADE)
+		_rod(Y*1.664+X*d*.031-Z*.244,Y*1.713+X*d*.133-Z*.226,.017,.024,ectoplasm)
+		var brow:=Y*1.747+X*d*.149-Z*.164
+		_rod(brow,Y*1.812-Z*.21,.031,.013,edge,6)
+		_rod(brow,Y*1.434+X*d*.11-Z*.201,.029,.009,edge,7)
+		_rod(Y*1.76+X*d*.134,Y*1.985+X*d*.278+Z*.066,.097,.046,mid,7)
+		_rod(Y*1.908+X*d*.229+Z*.045,Y*1.942+X*d*.249+Z*.056,.071,.064,edge,7)
 	for d:int in [-1,1]:
 		var top:=Y*1.316+X*d*.291
 		var hand:=Y*1.059+X*d*.463-Z*.347
 		_part("rarm" if d==1 else "larm",top,"trunk")
 		_rod(top,hand,.131,.17,mid)
-		_rod(top.lerp(hand,.677),hand,.148,.181,INK)
+		_rod(top.lerp(hand,.677),hand+Vector3(0,-.013,-.016),.158,.187,INK,9)
+		_rod(top.lerp(hand,.773),top.lerp(hand,.838),.172,.179,edge,9)
+		_rod(top.lerp(hand,.927),hand,.189,.196,mid,9)
+		for j in 3:
+			var start:=hand+X*d*.129+Y*(j-1)*.059
+			_ruff(start,start+X*d*.103+Z*.196-Y*(.348-.075*j),X*d,.06,mid.lightened(.091*j))
 		_rod(top,top+X*d*.207+Y*.228+Z*.139,.137,.012,mid)
 		_egg(hand-Z*.092,.092,.057,.127,arc)
 		for i in 4:
 			var nail:=hand-Z*.194+X*(i-1.5)*.043
-			_rod(nail,nail-Z*.123-Y*(.122+.036*sin(i)),.024,.001,JADE)
+			var knuckle:=nail-Z*.083+Y*.029
+			_rod(nail,knuckle,.024,.021,ectoplasm)
+			_rod(knuckle,nail-Z*.151-Y*(.106+.036*sin(i)),.021,.001,ectoplasm)
+
+# The membrane is slightly concave between the fingers. The trailing edge
+# scallops, with warm veins shaded directly into the underside.
+func _wing_sail(wrist:Vector3,tip:Vector3,edge:Vector3,tone:Color,frame:Color,signum:int)->void:
+	var path:=PackedVector3Array()
+	var tint:=PackedColorArray()
+	var previous:=tip
+	for row in 9:
+		var span:=.018+.982*row/8.
+		for col in 13:
+			var across:=col/12. if signum==1 else 1.-col/12.
+			var arc:=sin(PI*across)
+			var far:=tip.lerp(edge,across)+(Y*.176-Z*.076)*arc
+			var wave:=.045*arc*sin(span*PI)+.008*sin(across*19.+span*6.)*span*arc
+			var point:=wrist.lerp(far,span)+(Z-Y*.364)*wave
+			var vein:=maxf(0.,cos(across*28.-span*5.))*.103*arc
+			var shade:float=.15+.22*(1.-arc)+.071*sin(span*12.)-vein
+			var color:=tone.darkened(shade).lightened(.174*arc*span)
+			if col in [1,11]:color=color.lightened(.081*span)
+			if row==8 and col:
+				_rod(previous,point,.021,.019,frame,5)
+			path.append(point)
+			tint.append(color)
+			if row==8:previous=point
+	# Both sides are visible in flight.
+	_sew(path,tint,13,Color.TRANSPARENT,false,true)
 
 # Wing ribs and membranes are merged into one mesh per shoulder.
 func _dragon()->void:
@@ -1902,7 +2490,7 @@ func _dragon()->void:
 	var brow:=Color("238686") if friend else Color("8f2f47")
 	var dark:=Color("281b37")
 	var red:=Color("2583a3") if friend else Color("ce3848")
-	var fire:=Color("58ffdf",.27) if friend else Color("ff7e39")
+	var fire:=Color("58ffdf",.27) if friend else Color("f77033",.49)
 	var horn:=Color("eed4ad")
 	_part("trunk",Y*1.218)
 	_egg(Vector3(0,1.296,.219),.689,.674,1.274,hide,11)
@@ -1919,6 +2507,21 @@ func _dragon()->void:
 		var k:=float(i)/7
 		var at:=Vector3(0,1.966-.431*k,-.684+2.01*k)
 		_rod(at-Y*.127,at+Y*(.423-k*.118)+Z*.273,.191-.082*k,.004,dark if i%2 else red,6)
+	var scale_tone:=Color("167693") if friend else Color("963044")
+	for d:int in [-1,1]:
+		var side:=X*d
+		for j in 6:
+			var n:=-Z*.87+side
+			var at:=neck.lerp(chin,j*.151)+side*(.399-.026*j)-Z*(.248-.022*j)
+			_scute(at,n,side*.25-Y,.134-.007*j,.179-.008*j,scale_tone.lightened(.023*j),dark)
+		for j in 7:
+			var n:=side+Y*.41
+			var at:=side*(.65-.014*j)+Y*(1.498+.065*cos(j*.592))+Z*(.268*j-.748)
+			_scute(at,n,Z-Y*.21,.184,.236,scale_tone.darkened(.037*j),dark)
+			_scute(at-Y*.267+Z*.073,side,Z-Y*.37,.137,.2,hide.lightened(.05),dark)
+	for j in 5:
+		var at:=neck.lerp(chin,.175*j)-Z*(.563-.043*j)+Y*.066
+		_scute(at,-Z-Y*.31,-Y,.274-.026*j,.157,Color("d69453") if not friend else Color("73b8bd"),dark)
 	_part("head",chin,"trunk")
 	var skull:=chin+Vector3(0,.122,-.262)
 	_egg(skull,.461,.423,.556,brow,10)
@@ -1931,13 +2534,29 @@ func _dragon()->void:
 		var kink:=angle+side*.237+Y*.232+Z*.226
 		_rod(angle,kink,.16,.099,horn)
 		_rod(kink,kink+side*.131+Y*.221+Z*.349,.107,.002,LINEN)
+		for j in 4:
+			var section:=angle.lerp(kink,.18+.184*j)
+			_rod(section,section+(kink-angle)*.069,.165-.013*j,.158-.013*j,Color("80554a"),8)
+		for j in 4:
+			var n:=side-Z*.33
+			var at:=skull+side*(.4-.036*j)-Z*.134-Y*(.096*j-.051)
+			_scute(at,n,side*.41+Z-Y*.34,.132,.269,scale_tone.darkened(j*.115),dark)
 		for j in 3:
 			var spot:=skull+side*.29+Y*(.139-j*.123)+Z*.044
 			var out:=spot+side*(.401-j*.093)+Z*(.451+.031*j)+Y*(.124-.111*j)
 			_rod(spot,out,.173,.005,dark,5)
 		_rod(skull+side*.113+Y*.132-Z*.492,skull+side*.415+Y*.257-Z*.195,.079,.139,dark,5)
 		_rod(skull+side*.198+Y*.067-Z*.494,skull+side*.411+Y*.172-Z*.211,.059,.067,GOLD,6)
-		_gem(skull+side*.313+Y*.097-Z*.393,.033,.081,.036,INK)
+		var gaze:=skull+side*.313+Y*.111-Z*.409
+		if not little:
+			_egg(gaze,.095,.073,.068,Color("ffc63b",.48),11)
+			_egg(gaze+side*.028-Z*.04,.025,.071,.032,INK,9)
+			_egg(gaze+side*.031-Z*.063+Y*.019,.017,.016,.018,LINEN,7)
+			_rod(gaze-side*.093+Y*.021-Z*.075,gaze+side*.128+Y*.092+Z*.117,.026,.059,dark,7)
+		_rod(skull+side*.071+Y*.079-Z*.802,skull+side*.21+Y*.033-Z*.665,.022,.031,scale_tone,7)
+		for j in 5:
+			var snout:=skull+side*(.306-.037*j)-Z*(.498+j*.088)
+			_scute(snout,side-Z*.337,Z-Y*.258,.061,.084,scale_tone,hide)
 		if little:
 			var eye:=skull+side*.361+Vector3(0,.081,-.428)
 			_egg(eye,.136,.147,.106,LINEN,9)
@@ -1951,6 +2570,10 @@ func _dragon()->void:
 	_egg(skull-Y*.219-Z*.449,.312,.13,.433,hide)
 	_egg(skull-Y*.157-Z*.431,.266,.078,.421,red)
 	_egg(skull-Y*.12-Z*.411,.189,.071,.383,fire)
+	for j in 7:
+		var d:=(j-3)*.07
+		var at:=skull+Vector3(d,-.287,-.77+d*d*2.52)
+		_rod(at,at-Y*(.257-.526*absf(d))+Z*.118,.054,.001,scale_tone if j%2 else dark,5)
 	for d:int in [-1,1]:
 		for i in 3:
 			var tooth:=skull+Vector3(.229*d,-.203,-.451-i*.13)
@@ -1970,20 +2593,14 @@ func _dragon()->void:
 			if i<5:_rod(wrist,tip,.073,.012,hide,6)
 			if i==0:continue
 			var edge:Vector3=ribs[i-1]
-			var flap:=tip.lerp(edge,.5)+Y*.194-Z*.074
-			var ridge:=tip.lerp(wrist,.517)
-			var second:=edge.lerp(wrist,.517)
-			var membrane:Color=(Color("266094") if i%2 else Color("2faebe")) if friend else (Color("9d2743") if i%2 else Color("b93146"))
-			_tri(wrist,ridge,second,red)
-			_tri(wrist,second,ridge,red)
-			_tri(flap,ridge,second,membrane)
-			_tri(flap,second,ridge,membrane)
-			_tri(flap,ridge,tip,membrane.darkened(.16))
-			_tri(flap,tip,ridge,membrane.darkened(.16))
-			_tri(flap,edge,second,membrane.darkened(.25))
-			_tri(flap,second,edge,membrane.darkened(.25))
-			_rod(tip,flap,.022,.021,dark,5)
-			_rod(flap,edge,.021,.022,dark,5)
+			var membrane:Color=(Color("266094") if i%2 else Color("2faebe")) if friend else (Color("ab294c") if i%2 else Color("cd384f"))
+			_wing_sail(wrist,tip,edge,membrane,dark,d)
+			if i<4:
+				_rod(tip,tip-Y*.146+side*.072+Z*.024,.036,.001,horn,5)
+		for i in 5:
+			var spur:=elbow.lerp(wrist,i*.188)
+			_scute(spur+Y*.083,Y-Z*.41,side,.122,.149,scale_tone,dark)
+			_rod(spur,spur+Y*(.251-.026*i)+side*.184,.082,.003,horn,5)
 		for j in 2:
 			var hip:=Vector3((.496+j*.021)*d,1.228,-.536+1.317*j)
 			var elbow2:=hip+Vector3(.159*d,-.586,.249-.549*j)
@@ -1994,6 +2611,12 @@ func _dragon()->void:
 			_egg(hip,.319,.385,.39,brow)
 			_rod(elbow2,leg,.195,.181,hide,7)
 			_egg(elbow2,.221,.243,.243,dark)
+			for k in 4:
+				var spot:=hip.lerp(elbow2,.237*k)+side*.264
+				_scute(spot,side-Z*.23,-Y+Z*.34,.184,.173,scale_tone.darkened(.058*k),dark)
+			for k in 3:
+				var spot:=elbow2.lerp(leg,.196+.274*k)-Z*.166
+				_scute(spot,-Z,-Y,.157,.14,scale_tone,dark)
 			_egg(leg-Z*.112,.262,.174,.342,brow)
 			for k in 3:
 				var toe:=leg+X*(k-1)*.142-Z*.24
@@ -2010,6 +2633,11 @@ func _dragon()->void:
 		var p:=tail1.lerp(tail2,i*.25)
 		_rod(p,p+Y*.396+Z*.159,.128-i*.013,0,dark,5)
 	_rod(tip-Z*.141,tip+Z*.277+Y*.086,.218,.001,red,5)
+	for d:int in [-1,1]:
+		for i in 7:
+			var at:=tail0.lerp(tail1,i*.149)+Y*.141+X*d*(.346-.03*i)
+			_scute(at,X*d+Y*.26,Z-Y*.42,.116,.16,scale_tone,dark)
+		_rod(tail2.lerp(tip,.687),tip+X*d*.302+Z*.189+Y*.151,.138,.005,red,5)
 
 # Equipment silhouettes are attached to the limb that carries them. One mesh
 # is generated per limb. Changing clothes does not allocate per-slot materials.
@@ -2017,13 +2645,25 @@ func _item(key:String)->int:
 	if outfit_data.is_empty():return int(key in ["shoulder","shirt","gloves","belt","legs","boots","cloak"])
 	return outfit_data.get(key,0)
 
+func _kit(key:String)->Dictionary:
+	return outfit_data.get("arsenal",{}).get(key,{})
+
 func _dye(key:String,base:Color)->Color:
+	var row:=_kit(key)
+	if row:
+		var dye=outfit_data.get("dyes",{}).get(key)
+		# Identity.appearance supplies a fallback for the everyday shirt.
+		# Only an explicit wardrobe dye overrides the chosen fabric.
+		if key=="shirt" and row.get("surface","")=="primary" and dye in Identity.LINEN:dye=null
+		return ArsenalModels.tone(row,dye,key)
 	return outfit_data.get("dyes",{}).get(key,base)
 
 func _tone(key:String)->Color:
 	return _dye(key,DYE[_item(key)])
 
 func _magic(key:String,default_tone:Color)->Color:
+	var row:=_kit(key)
+	if row:return ArsenalModels.trim(row,outfit_data.get("glow",{}).get(key))
 	var col:Color=outfit_data.get("glow",{}).get(key,default_tone)
 	if key in outfit_data.get("glow",{}):col.a=.04
 	return col
@@ -2058,6 +2698,8 @@ func _sleeve(p:Vector3,q:Vector3,rings:Array,tone:Color,samples:int=14)->void:
 
 func _fingers(p:Vector3,side:Vector3,tone:Color,closed:bool)->void:
 	var width:=.048 if closed else .041
+	var rings:Array=outfit_data.get("ring_models",[])
+	var hand_index:=5 if side.x>0 else 0
 	_egg(p+Y*.006,width,.068,.063,tone,10)
 	for i in 4:
 		var joint:=p+side*.018+Z*(.037-.0255*i)+Y*(.013-.018*i)
@@ -2069,10 +2711,14 @@ func _fingers(p:Vector3,side:Vector3,tone:Color,closed:bool)->void:
 		_egg(knuckle,r,r,r,tone.lightened(.041),6)
 		_rod(knuckle,tip,r,r*.75,tone.darkened(.082),7)
 		_egg(tip,r*.75,r*.75,r*.75,tone,5)
+		if rings.size()==10:
+			ArsenalModels.finger(self,rings[hand_index+1+i],joint,knuckle,side,r)
 	var base:=p+Y*.037-side*.031
 	var thumb:=base-side*.021-Z*.044-Y*.019
 	_rod(base,thumb,.024,.021,tone,8)
 	_rod(thumb,thumb-Z*.02-Y*.041+side*.009,.022,.015,tone,7)
+	if rings.size()==10:
+		ArsenalModels.finger(self,rings[hand_index],base,thumb,-side+Y*.23,.024)
 
 func _shoe(p:Vector3,side:Vector3,tone:Color,metal:Color)->void:
 	var sole:=tone.darkened(.62)
@@ -2214,6 +2860,7 @@ func _avatar()->void:
 					_gem(v,.025,.053,.024,hem)
 		_rod(Vector3(0,1.005,-.201),Vector3(0,1.22,-.206),.006,.012,hem,7)
 		_gem(Vector3(0,1.046,-.212),.035,.059,.022,hem)
+		if _kit("armor"):ArsenalModels.cuirass(self,_kit("armor"),plate,hem)
 	if _item("belt")>0:_hero_belt()
 	if _item("pouch")>0:_hero_pouch()
 	if _item("cloak")>0:
@@ -2225,7 +2872,9 @@ func _avatar()->void:
 	if _item("quiver")>0:_hero_quiver()
 	_part("head",Y*1.428,"trunk")
 	_face(head,Color("449aaf"),skin,hair,female)
-	if _item("head")>0:_hero_head(head)
+	if _item("head")>0:
+		_hero_head(head)
+		if _kit("head"):ArsenalModels.headpiece(self,_kit("head"),head,_item("head"))
 	if _item("cloak")>0:_cloak(true,tabard,cloth,trim)
 	for d:int in [-1,1]:
 		var side:=X*d
@@ -2253,6 +2902,14 @@ func _avatar()->void:
 				var t:=.793-.606*j
 				_rod(elbow.lerp(hand,t),elbow.lerp(hand,t+.053),.085+.023*j,.082+.021*j,_trim("gloves"),14)
 			if glove>=4:_gem(elbow.lerp(hand,.411)+side*.087,.028,.064,.043,_trim("gloves"))
+			if _kit("gloves"):
+				var band:=elbow.lerp(hand,.47)
+				var vambrace:=_kit("gloves")
+				if vambrace.weight>=2:
+					for j in int(vambrace.weight):
+						var t:=.32+.118*j
+						_rod(elbow.lerp(hand,t),elbow.lerp(hand,t+.112),.1-j*.005,.097-j*.005,leather.lightened(j*.08),10)
+				ArsenalModels.crest(self,vambrace,band+side*.096,side,Z*d,.044)
 		_fingers(hand,side,leather,(right or _item("offhand")>0) and not outfit_data.get("greeting",false))
 		var shield:=_item("shoulder")
 		if shield>0:
@@ -2261,6 +2918,10 @@ func _avatar()->void:
 			_form(a0,[[-.157,.151,.152],[-.137,.154,.157]],_trim("shoulder"),24)
 			_rod(a0+side*.129-Y*.084,a0+side*.129-Y*.065,.023,.023,_trim("shoulder"))
 			_pauldron(a0,side,[0,0,1,2,2,3,3,4][shield])
+			if _kit("shoulder"):
+				var pauldron:=_kit("shoulder")
+				var radius:=.155 if pauldron.weight==1 else .185
+				ArsenalModels.crest(self,pauldron,a0+side*radius-Y*.054,side,Z*d,.053)
 		if not outfit_data.get("greeting",false):
 			if right:_weapon(hand,costume[4])
 			elif _item("offhand")>0:_hero_offhand(hand)
@@ -2338,6 +2999,10 @@ func _hero_legs(side:Vector3,key:String)->void:
 	if legs>1:
 		_egg(knee-Z*.069,.091,.092,.034,fabric.lightened(.117))
 		_gem(knee-Z*.101,.033,.049,.014,seam)
+		if _kit("legs"):
+			ArsenalModels.crest(self,_kit("legs"),knee-Z*.11,-Z,-X,.049)
+	if _kit("boots"):
+		ArsenalModels.crest(self,_kit("boots"),cuff+side*.11-Y*.03,side,Z*side.x,.029)
 	_part(key+"foot",ankle,key+"shin")
 	_shoe(ankle,side,leather,hem)
 	if boot in [3,5,6,7]:
@@ -2540,9 +3205,10 @@ func _hero_offhand(hand:Vector3)->void:
 				_egg(a1,.032,.031,.031,edge,6)
 				_rod(raised.lerp(a1,.84)+normal*.01,raised.lerp(a2,.84)+normal*.01,.01,.01,edge,5)
 			if sel==6:_medallion(p+normal*.11,normal,right,edge,.158)
-			else:
+			elif not _kit("offhand"):
 				_rod(p+normal*.087-Y*.141,p+normal*.09+Y*.188,.039,.043,edge,4)
 				_rod(p+normal*.105-right*.101+Y*.066,p+normal*.105+right*.105+Y*.066,.037,.037,edge,4)
+		if _kit("offhand"):ArsenalModels.shield(self,_kit("offhand"),p,normal,right,sel==1)
 		_flare("offhand",p+normal*.128,.098)
 	elif sel==2 or sel==5:
 		var axis:=Vector3(-.54,-.411,-.76).normalized()
@@ -2752,6 +3418,22 @@ func _horse()->void:
 	for s:int in [-1,1]:
 		var side:=X*s
 		var pad:=Vector3(.32*s,1.275,0)
+		for i in 10:
+			var t:=i*.101
+			var root:=Vector3(0,1.333+t*.527,-.402-t*.395)
+			var tip:=root+Vector3((.278-.087*t)*s,-.195+.064*cos(i*1.9),.121+.042*sin(i))
+			_ruff(root+Y*.068,tip,side+Y,.072,mane.lightened(.026+.024*sin(i*1.72)))
+		var edge:=pad+side*.052
+		for d:int in [-1,1]:
+			_rod(edge+Y*.171+Z*d*.288,edge-Y*.149+Z*d*.288,.009,.009,GOLD,5)
+			_rod(edge+Y*.17+Z*d*.289,edge+Y*.17,.01,.01,GOLD,5)
+			for j in 3:
+				var lozenge:=edge+Z*d*.176+Y*(.085-j*.07)
+				_gem(lozenge,.007,.032,.049,Color("eac884"))
+				_gem(lozenge+side*.006,.006,.023,.032,saddlecloth)
+		for j in 11:
+			var ruche:=edge-Y*.161+Z*(.26-j*.052)
+			_ruff(ruche,ruche-Y*(.074+.014*cos(j))+Z*.018,side,.026,saddlecloth.lightened(.107))
 		_square(pad,.089,.352,.608,saddlecloth)
 		_square(pad-Y*.15,.097,.022,.616,GOLD)
 		_gem(pad+side*.051-Y*.067,.016,.072,.062,GOLD)
@@ -2773,6 +3455,9 @@ func _horse()->void:
 	_part("head",Vector3(0,1.729,-.777),"trunk")
 	var skull:=Vector3(0,1.755,-.955)
 	var snout:=Vector3(0,1.378,-1.333)
+	for j in 12:
+		var brow:=skull+Y*.17+X*(j-5.5)*.021
+		_ruff(brow,brow+X*.063-Z*.205-Y*(.103+.042*sin(j*1.2)),-Z,.029,mane.lightened(.05+.03*cos(j)))
 	var bridge:=skull.lerp(snout,.7)
 	_egg(skull,.174,.213,.222,coat,10)
 	_egg(skull-Y*.086+Z*.008,.164,.203,.224,coat.lightened(.027),9)
@@ -2789,8 +3474,12 @@ func _horse()->void:
 		_rod(ear,ear+side*.057+Y*.211+Z*.018,.082,.011,shade,7)
 		_rod(ear-Z*.064,ear+side*.051+Y*.16-Z*.014,.041,.008,Color("d6835a"),6)
 		var brow:=skull+side*.152-Z*.126
-		_egg(brow,.039,.037,.051,INK,7)
-		_egg(brow+Y*.012-Z*.031+side*.016,.013,.012,.014,blaze,6)
+		_egg(brow,.044,.042,.054,INK,9)
+		_egg(brow+side*.017-Z*.022,.035,.037,.043,Color("6c3620"),9)
+		_egg(brow+side*.021-Z*.031,.035,.032,.039,Color("141223"),9)
+		_egg(brow+Y*.012-Z*.057+side*.042,.011,.011,.012,blaze,7)
+		_rod(brow+Y*.024+Z*.025,brow+Y*.031-Z*.052+side*.029,.01,.009,mane,6)
+		_gem(brow+Z*.078+side*.021,.014,.036,.035,GOLD)
 		_rod(brow+Y*.052+Z*.026,brow+Y*.034-Z*.039,.019,.011,shade)
 		_egg(snout+side*.084+Y*.041-Z*.093,.038,.034,.037,INK,7)
 		var noseband:=bridge+side*.131
@@ -2811,6 +3500,10 @@ func _horse()->void:
 		var fringe:=skull+Y*.182+X*(i-2)*.036
 		_rod(fringe,fringe-Y*(.128+.076*sin(i))+X*.061-Z*.196,.049,.001,mane,6)
 	_part("tail",Vector3(0,1.249,.778),"trunk")
+	for j in 12:
+		var root:=Vector3(cos(j*1.43)*.109,1.103,.993+sin(j*1.43)*.069)
+		var tip:=root+Z*.205-Y*(.57+.134*cos(j*2.1))+X*.068*cos(j*1.43)
+		_ruff(root,tip,Vector3(cos(j*1.43),0,sin(j*1.43)),.044,mane.lightened(.032+.028*cos(j)))
 	for i in 8:
 		var u:=i*TAU/8
 		var root:=Vector3(cos(u)*.046,1.259+.078*sin(u),.805)
@@ -2851,6 +3544,11 @@ func _horse_pose(breath:float,hit:float)->void:
 	rig.head.rotation.x=.037*breath+pace*.076*cos(2*stride)-.13*hit
 	rig.head.rotation.y=sin(clock*1.721)*.084*(1.-pace)
 	rig.tail.rotation.y=sin(clock*2.7)*.297+.105*sin(stride)
+	var pause:=(1.-pace)*(1.-hit)
+	rig.head.rotation.x-=.37*smoothstep(.621,.98,sin(clock*.719))*pause
+	rig.head.rotation.z=.058*pause*cos(clock*2.1)
+	rig.trunk.scale.x=1.+.017*breath
+	rig.tail.rotation.y+=.301*pause*smoothstep(.5,.94,cos(clock*1.494))*sin(clock*8.15)
 	rig.tail.rotation.x=-.62*pace+.088*breath
 	for i in 4:
 		var phase:=stride+(0. if i in [0,3] else PI)
@@ -2869,6 +3567,16 @@ func _horse_pose(breath:float,hit:float)->void:
 func _villager_costume(jacket:Color,lining:Color,thread:Color)->void:
 	var grown:=kind in ["man","woman","father","mother","grandpa","grandma"]
 	var stage:=VILLAGERS.find(kind)%5
+	# Front closure, hem stitching and rolled collar, all sewn to the torso.
+	_form(O,[[1.389,.299,.204],[1.41,.295,.206],[1.478,.138,.147]],lining.darkened(.115),14)
+	_form(O,[[1.384,.303,.209],[1.398,.302,.211]],thread,14)
+	if stage<3:
+		for j in 4:
+			var clasp:=Vector3(0,1.03+j*.071,-.167-j*.011)
+			for side:int in [-1,1]:
+				_rod(clasp+X*side*.043,clasp-X*side*.043+Y*.05-Z*.01,.005,.005,lining,4)
+	else:
+		_rod(Vector3(.015,1.,-.162),Vector3(.015,1.29,-.197),.014,.015,jacket.darkened(.34),5)
 	var p:=Vector3(-.129,1.305,-.19)
 	_gem(p,.048,.057,.024,thread)
 	_gem(p-Z*.016,.03,.044,.022,Color(LIFE_PALETTE[heritage]))
@@ -2886,11 +3594,17 @@ func _villager_costume(jacket:Color,lining:Color,thread:Color)->void:
 			_form(Vector3(.276*d,1.31,0),[[-.138,.118,.128],[.017,.142,.133],[.072,.075,.069]],lining,7)
 		if stage>=3:
 			_rod(shoulder,Vector3(d*.19,1.264,-.172),.045,.036,lining)
+	if kind in ["girl","maid","woman","mother","grandma"]:
+		_cloth_shell(O,[[.143,.36,.285,0.,.019,.03],[.509,.303,.236,0.,.016,.03],[.851,.224,.182,0.,.005,.12]],jacket,9,28)
 	var bag:=Vector3(.163,.809,-.127)
 	if stage==1 or grown:
 		_square(bag,.187,.209,.12,LEATHER)
 		_square(bag+Vector3(0,.028,-.044),.193,.136,.072,BROWN)
 		_gem(bag-Z*.081,.027,.039,.023,thread)
+		for d:int in [-1,1]:
+			var edge:=bag+X*.08*d-Z*.083
+			_rod(edge-Y*.031,edge+Y*.091,.004,.004,lining,4)
+			_rod(edge-Y*.031,bag-Z*.082-Y*.058,.004,.004,lining,4)
 	if stage in [0,1]:
 		_rod(Vector3(-.228,.95,-.108),Vector3(.196,1.374,-.164),.047,.042,BROWN,4)
 		_rod(Vector3(-.116,1.057,-.184),Vector3(.131,1.311,-.191),.047,.041,BROWN,4)
@@ -2911,31 +3625,26 @@ func _villager_costume(jacket:Color,lining:Color,thread:Color)->void:
 func _villager_face(p:Vector3,hair:Color,trim:Color,cloth:Color)->void:
 	var tone:=Color(LIFE_PALETTE[heritage])
 	var phase:=VILLAGERS.find(kind)%5
-	if phase==0:
-		_rod(p+Vector3(-.155,.061,-.133),p+Vector3(.155,.061,-.133),.026,.026,cloth)
-		for d:int in [-1,1]:
-			var q:=p+X*d*.148-Z*.153-Y*.087
-			_egg(q,.018,.012,.014,Color("d38265"),5)
 	if kind in ["father","grandpa"]:
-		_form(p,[[-.284 if kind=="grandpa" else -.225,.048,.063,-.108],[-.166,.149,.117,-.061],[-.109,.165,.141,-.048]],hair)
+		_form(p,[[-.254 if kind=="grandpa" else -.211,.048,.052,-.094],[-.166,.104,.087,-.072],[-.122,.132,.095,-.05]],hair)
 		for d:int in [-1,1]:
-			_rod(p-Y*.096-Z*.184,p+X*d*.112-Y*.135-Z*.17,.018,.036,hair,6)
-			_rod(p+X*d*.15-Y*.029-Z*.069,p+X*d*.131-Y*.141-Z*.106,.037,.046,hair,6)
+			_rod(p-Y*.091-Z*.155,p+X*d*.076-Y*.117-Z*.134,.011,.021,hair,7)
+			_rod(p+X*d*.133-Y*.029-Z*.058,p+X*d*.099-Y*.141-Z*.103,.016,.028,hair,7)
 	if phase==4:
 		for d:int in [-1,1]:
-			var lens:=p+Vector3(d*.069,-.046,-.205)
-			for i in 10:
-				var u:=i*TAU/10
-				var v:=(i+1)*TAU/10
-				_rod(lens+Vector3(.054*sin(u),.051*cos(u),0),lens+Vector3(.054*sin(v),.051*cos(v),0),.006,.006,LEATHER,4)
-			_rod(lens+X*d*.051,p+X*d*.191-Y*.026,.006,.007,BROWN,4)
-		_rod(p+Vector3(-.02,-.045,-.203),p+Vector3(.02,-.045,-.203),.006,.006,trim,5)
+			var lens:=p+Vector3(d*.059,-.023,-.178)
+			for i in 14:
+				var u:=i*TAU/14
+				var v:=(i+1)*TAU/14
+				_rod(lens+Vector3(.046*sin(u),.043*cos(u),0),lens+Vector3(.046*sin(v),.043*cos(v),0),.0035,.0035,LEATHER,4)
+			_rod(lens+X*d*.046,p+X*d*.152-Y*.01,.006,.007,BROWN,4)
+		_rod(p+Vector3(-.017,-.022,-.179),p+Vector3(.017,-.022,-.179),.006,.006,trim,5)
 	if kind in ["girl","maid","woman","mother","grandma"]:
-		var left:=p+Vector3(.141,.064,-.148)
+		var left:=p+Vector3(.108,.083,-.136)
 		for side:int in [-1,1]:
 			_gem(left+X*.028*side,.037,.022,.029,tone if side==1 else cloth)
-			if phase==0:_egg(p+X*.196*side-Z*.008+Y*.099,.086,.084,.093,hair)
-			if phase>0:_gem(p+Vector3(.184*side,-.101,-.032),.019,.039,.019,trim)
+			if phase==0:_egg(p+X*.157*side-Z*.008+Y*.099,.086,.084,.093,hair)
+			if phase>0:_gem(p+Vector3(.149*side,-.087,-.032),.019,.039,.019,trim)
 		_egg(left-Z*.028,.022,.028,.021,trim,6)
 		if phase>=3:
 			_egg(p+Vector3(0,.149,.141),.153,.125,.133,hair)

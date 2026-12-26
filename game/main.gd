@@ -1,8 +1,20 @@
 extends Node3D
 ## Heimweg – Aurecanto. X/Z ground positions are represented as Vector2.
+const Beasts=preload("res://bestiary/catalog.gd")
 const HUD=preload("res://hud.gd")
 const Story=preload("res://story.gd")
 const Fight=preload("res://fight.gd")
+var city=preload("res://city.gd").new()
+var change=preload("res://change.gd").new()
+var hound=preload("res://hound.gd").new()
+var former_life=-1
+var world86=preload("res://world86.gd").new()
+var life86=preload("res://life86.gd").new()
+var packs87=preload("res://packs87.gd").new()
+var wild86=preload("res://wild86.gd").new()
+var routes86=preload("res://routes86.gd").new()
+var loot86=preload("res://loot86.gd").new()
+var worldbook=preload("res://worldbook.gd").new()
 var moped=preload("res://moped.gd").new()
 var legion=preload("res://legion.gd").new()
 var domain=preload("res://domain.gd").new()
@@ -14,10 +26,11 @@ var company=preload("res://company.gd").new()
 var closet=preload("res://wardrobe.gd").new()
 var contracts=preload("res://contracts.gd").new()
 var slot=1
-var FILE="user://heimweg_07_1.sav"
+var FILE="user://heimweg_089_1.sav"
 var academy=preload("res://academy.gd").new()
 var arts=preload("res://arts.gd").new()
 var pacts=preload("res://pacts.gd").new()
+var study88=preload("res://study88.gd").new()
 var codex=preload("res://codex.gd").new()
 var classes=preload("res://classes.gd").new()
 var beruf=preload("res://beruf.gd").new()
@@ -28,7 +41,7 @@ var quest=preload("res://lina.gd").new()
 var room=""
 var indoor
 var origin=Vector2(0,40)
-var bound=Rect2(-512,-512,1024,1024)
+var bound=Rect2(-1024,-1024,2048,2048)
 var blocks={}
 var last_stream=0.
 const Identity=preload("res://identity.gd")
@@ -122,9 +135,16 @@ func _ready():
 	hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	story.g=self
 	battle.g=self
-	for system in [moped,legion,domain,saga,codex,academy,arts,pacts,classes,beruf,trail,lives,company,closet,contracts,atlas,clockwork,inv,quest]:system.g=self
+	for system in [world86,life86,wild86,routes86,loot86,worldbook,city,change,hound,moped,legion,domain,saga,codex,academy,arts,pacts,classes,beruf,trail,lives,company,closet,contracts,atlas,clockwork,inv,quest]:system.g=self
 	Names.merge(atlas.LABELS,true)
 	Names["titan"]="Ewiger Titan"
+	get_window().files_dropped.connect(packs87.install.bind(self))
+	packs87.scan(Names.keys()+battle.FOES.keys())
+	Beasts.load_extras(packs87)
+	inv.arsenal.read_packs(packs87)
+	print("Heimweg 0.8.9 | Pakete ",packs87.included.size()," | Gegner +",Beasts.extras.size()," | Ausrüstung +",inv.arsenal.custom.definitions.size()," | Hinweise ",packs87.notes.size())
+	battle.register_book()
+	for j in Beasts.count():Names[Beasts.id(j)]=Beasts.row(Beasts.id(j))[0]
 	saved=not slots_empty()
 	build_audio()
 	set_process(true)
@@ -141,7 +161,7 @@ func _notification(what):
 
 func choose_slot(index):
 	slot=index
-	FILE="user://heimweg_07_%d.sav"%slot
+	FILE="user://heimweg_089_%d.sav"%slot
 func slots_empty():
 	for j in range(1,4):
 		if not inspect_slot(j).is_empty():return false
@@ -156,19 +176,24 @@ func valid_slot(data):
 	if data.schema>=2:
 		for key in ["name","skin","day","clock","lina","origin","lv","hp","mp","room","rank"]:
 			if not data.has(key):return false
-		if data.room not in ["","taverne","schmiede","gilde","haus","wagen","rosen","d1","d2","d3","d4","d5","d6","d7","d8","d9","d10","pocket","hof","aula","echo"]:return false
+		if data.room not in ["","taverne","schmiede","gilde","haus","wagen","rosen","d1","d2","d3","d4","d5","d6","d7","d8","d9","d10","pocket","hof","aula","echo","karst","quell"]:return false
 		if data.lina not in range(15) or data.get("armor",0) not in range(5) or data.get("weapon",0) not in range(6):return false
 		if typeof(data.skin)!=TYPE_ARRAY or data.skin.size()!=4:return false
 	return true
 func inspect_slot(index):
-	var path="user://heimweg_07_%d.sav"%index
+	var path="user://heimweg_089_%d.sav"%index
 	var old_path="user://heimweg_02_%d.sav"%index
 	var prior="user://heimweg_03_%d.sav"%index
 	var last="user://heimweg_031_%d.sav"%index
 	var fourth="user://heimweg_04_%d.sav"%index
 	var fifth="user://heimweg_05_%d.sav"%index
 	var sixth="user://heimweg_06_%d.sav"%index
-	var names=[path,path+".bak",sixth,sixth+".bak",fifth,fifth+".bak",fourth,fourth+".bak",last,last+".bak",prior,prior+".bak",old_path,old_path+".bak"]
+	var seventh="user://heimweg_07_%d.sav"%index
+	var previous="user://heimweg_08_%d.sav"%index
+	var prior86="user://heimweg_086_%d.sav"%index
+	var prior87="user://heimweg_087_%d.sav"%index
+	var prior88="user://heimweg_088_%d.sav"%index
+	var names=[path,path+".bak",prior88,prior88+".bak",prior87,prior87+".bak",prior86,prior86+".bak",previous,previous+".bak",seventh,seventh+".bak",sixth,sixth+".bak",fifth,fifth+".bak",fourth,fourth+".bak",last,last+".bak",prior,prior+".bak",old_path,old_path+".bak"]
 	if index==1:names.append_array(["user://heimweg_01.sav","user://heimweg_01.sav.bak"])
 	for file in names:
 		if not FileAccess.file_exists(file):continue
@@ -195,7 +220,14 @@ func save_game():
 		f.store_var(s)
 		f.flush()
 		var ok=f.get_error()==OK
+		var oversized=f.get_length()>=8388608
 		f.close()
+		if oversized:
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(FILE+".new"))
+			latest_save="Spielstand zu groß · Letzte Sicherung bleibt erhalten."
+			toast(latest_save)
+			saving=false
+			return
 		var dir=DirAccess.open("user://")
 		if ok:
 			if dir.file_exists(FILE):
@@ -250,6 +282,7 @@ func begin(which:int):
 	else:
 		s.build[0]=which
 		s.known[0]=[which]
+	if not s.get("trophies") is Dictionary:s.trophies={}
 	s.skin=Identity.clean_base(s.skin)
 	s.portrait=Identity.clean_profile(s.get("portrait",{}) if which<0 else designing,s.skin[3])
 	s.merge({"compact":true,"outdoor_detail":true,"theo_found":false,"paw_step":0,"paw_way":-1,"tempo":120,"hatchling":false,"weather_epoch":0.0})
@@ -259,12 +292,15 @@ func begin(which:int):
 	classes.init_save(which)
 	academy.init_save()
 	codex.init_save()
+	study88.init_save(self)
+	hud.tree88.reset(self)
 	beruf.init_save()
 	inv.init_save()
+	packs87.link_rewards(inv.arsenal)
 	lives.init_save()
 	company.init_save()
 	closet.init_save()
-	for mod in [saga,legion,moped,domain]:mod.init_save()
+	for mod in [saga,legion,moped,domain,city,worldbook,change,hound,world86,life86,wild86,routes86,loot86]:mod.init_save()
 	if world:world.visible=true
 	story=Story.new()
 	story.g=self
@@ -284,7 +320,7 @@ func begin(which:int):
 	save_game()
 
 func clear_scene():
-	for mod in [saga,legion,moped,domain]:mod.clear()
+	for mod in [saga,legion,moped,domain,worldbook,city,change,hound,world86,life86,wild86,routes86,loot86]:mod.clear()
 	academy.clear()
 	codex.clear()
 	company.clear_scene()
@@ -316,8 +352,11 @@ func transition(id,at=null,goal="",facing=0.):
 		indoor=load("res://refuge.gd").new() if room in ["hof","pocket"] else load("res://interiors.gd").new()
 		world.add_child(indoor)
 		if room in ["hof","pocket"]:indoor.setup(self,room)
-		else:indoor.build(room)
-	bound=Rect2(-512,-512,1024,1024) if room=="" else indoor.bounds
+		else:indoor.build(room,change.cycle())
+	bound=Rect2(-1024,-1024,2048,2048) if room=="" else indoor.bounds
+	city.after_build()
+	change.after_build()
+	world86.after_build()
 	rebuild_grid()
 	zoom=5.1 if room=="" else (5.1 if dungeon() else 3.9)
 	elev=.148 if room=="" else (.30 if dungeon() else .31)
@@ -338,7 +377,7 @@ func transition(id,at=null,goal="",facing=0.):
 		landscape.stream(a)
 	else:atlas.populate_room()
 	company.spawn()
-	for mod in [domain,legion,moped,saga]:mod.spawn()
+	for mod in [domain,legion,moped,saga,city,hound,worldbook,change,world86,life86,wild86,routes86,loot86]:mod.spawn()
 	polish.set_enabled(s.outdoor_detail)
 	polish.actors()
 	track=goal
@@ -403,6 +442,7 @@ func portrait():
 	theo.visible=false
 
 func show_screen(id):
+	if menu=="fauna" and id!="fauna":hud.fauna.close(hud)
 	if id!="" and started:moped.silence()
 	if menu=="dialog" and id!="dialog":
 		for marker in dialogue_markers:
@@ -437,6 +477,7 @@ func maxmp():return 80+6*(s.lv-1)+inv.total.get("mana",0)
 func needxp():return 55+(s.lv-1)*25
 func gain(xp,coins,lp=0):
 	classes.award(xp)
+	study88.earn(xp)
 	s.coins+=coins
 	s.xp+=xp
 	s.lp+=lp
@@ -543,8 +584,11 @@ func rebuild_grid():
 	blocks.clear()
 	if room=="":
 		for ob in landscape.obstacles:obstacles.append(ob.grow(.35))
-		for span in [[-516.,-368.45],[-361.55,-158.45],[-151.55,-3.45],[3.45,151.55],[158.45,361.55],[368.45,516.]]:
-			obstacles.append(Rect2(span[0],18,span[1]-span[0],8))
+		worldbook.arch.boundaries()
+		var bank=-1028.
+		for bridge in [-880.,-660.,-365.,-155.,-80.,0.,80.,155.,365.,660.,880.,1031.45]:
+			obstacles.append(Rect2(bank,18,bridge-3.45-bank,8))
+			bank=bridge+3.45
 	else:
 		for ob in indoor.obstacles:obstacles.append(ob.grow(.35))
 	grid=AStarGrid2D.new()
@@ -568,7 +612,7 @@ func rebuild_grid():
 				blocks[k].append(b)
 	create_grid_gate()
 func create_grid_gate():
-	gate_open=(s.welcome or s.rose!=0)
+	gate_open=(s.welcome or s.rose==1) and s.rose>=0
 	landscape.set_gate(gate_open)
 	if room!="":return
 	for x in 11:
@@ -605,7 +649,7 @@ func available(id):
 	return true
 
 func make_actor(id,p,scale_factor=1.):
-	var u=actor_script.new()
+	var u=Beasts.actor(id) if Beasts.matches(id) else actor_script.new()
 	world.add_child(u)
 	u.setup(id)
 	u.position=v3(p)
@@ -678,15 +722,8 @@ func spawn_all():
 		ob.rotation.y=PI
 		ob.visible=available(key)
 		npcs[key]={"p":p,"ob":ob,"item":item,"title":Names["plant" if key.begins_with("plant") else key]}
-	for p in [Vector2(-19,36),Vector2(-24,40),Vector2(-32,36),Vector2(-36,44),Vector2(24,-35),Vector2(32,-40)]:
-		battle.spawn("slime",freepoint(p))
-	for p in [Vector2(-22,-29),Vector2(-31,-32),Vector2(-33,-39),Vector2(-24,-41),Vector2(35,-40)]:
-		battle.spawn("wolf",freepoint(p))
-	if s.boss==0:battle.spawn("boss",freepoint(Vector2(0,-45)))
 	atlas.populate_world()
 	for k in landscape.SITES:new_npc(k,landscape.SITES[k],"",landscape.SITE_NAMES[k])
-	for pos in [Vector2(350,211),Vector2(-223,369),Vector2(-300,279),Vector2(334,-344),Vector2(-314,-119),Vector2(98,-294),Vector2(-388,230),Vector2(-206,-390),Vector2(410,234),Vector2(218,419),Vector2(273,-178),Vector2(-412,-411)]:
-		for i in 3:battle.spawn(["wolf","skeleton","wraith"][i],freepoint(pos+Vector2.RIGHT.rotated(i*2.09)*3.))
 	contracts.setup()
 	lives.populate()
 	trail.spawn()
@@ -716,17 +753,11 @@ func target(id):
 				point=npcs[key].p
 		return point
 	if id in npcs:return npcs[id].p
-	if id in ["slime","wolf","boss"]:
-		var minval=1e4
-		var goal={"slime":Vector2(-24,40),"wolf":Vector2(-31,-32),"boss":Vector2(0,-45)}[id]
-		for u in units:
-			if u.id==id and u.hp>0 and a.distance_to(u.p)<minval:
-				minval=a.distance_to(u.p)
-				goal=u.p
-		return goal
+	if id in wild86.GOALS:return wild86.GOALS[id]
 	return START
 
 func walk_to(id):
+	route.clear()
 	show_screen("")
 	if room!="" and not id in npcs:leave()
 	if id in ["asgard","tavia","wagon","trailer","yuna","liora","oskar","rosen","dhoran","teren"] and (not gate_open or s.rose<0):id="ravna" if s.rose<0 else "brannok"
@@ -750,6 +781,12 @@ func walk_to(id):
 
 func update_cam(dt,snap=false):
 	var back=Vector3(sin(yaw)*cos(elev),sin(elev),cos(yaw)*cos(elev))
+	if worldbook.d.get("eye",false) and not moped.riding() and not company.riding:
+		hero.visible=false
+		cam.position=v3(a,1.58)
+		cam.look_at(cam.position-back)
+		return
+	elev=clampf(elev,.065,1.22)
 	var goal=v3(a,1.35 if moped.riding() else 1.68 if company.riding else 1.22)
 	var dist=zoom
 	var t=.44
@@ -777,6 +814,7 @@ func update_cam(dt,snap=false):
 func _process(d):
 	if not is_instance_valid(hud):return
 	var dt=minf(d,.07)
+	if menu=="fauna":hud.fauna.tick(hud,dt)
 	if msgtime>0:msgtime-=dt
 	hud.queue_redraw()
 	if menu!="" or not started:
@@ -849,7 +887,7 @@ func _process(d):
 	battle.tick(dt)
 	academy.tick(dt)
 	codex.tick(dt)
-	for mod in [domain,legion,moped,saga]:mod.tick(dt)
+	for mod in [domain,legion,moped,saga,city,hound,worldbook,change,world86,life86,wild86,routes86,loot86]:mod.tick(dt)
 	update_cam(dt)
 	near=""
 	var closest=2.92 if room=="" else 2.45
@@ -860,7 +898,8 @@ func _process(d):
 			n.ob.visible=false
 		if not n.ob.visible:continue
 		var dist=a.distance_to(n.p)
-		if n.item:
+		if n.get("fixed",false):pass
+		elif n.item:
 			n.ob.rotation.y+=dt*1.9
 			n.ob.position.y=height(n.p)+.79+.13*sin(age*2.7+n.p.x)
 		elif dist<22:
@@ -869,7 +908,13 @@ func _process(d):
 		if dist<closest:
 			closest=dist
 			near=k
-	if track in npcs and npcs[track].ob.visible and a.distance_to(npcs[track].p)<1.9 and closest>1.0:near=track
+	if track=="plant":
+		for herb in 6:
+			var id="plant"+str(herb)
+			if id in npcs and available(id) and a.distance_to(npcs[id].p)<1.9:
+				near=id
+				break
+	if track in npcs and npcs[track].ob.visible and a.distance_to(npcs[track].p)<1.9 and (closest>1.0 or near.begins_with("citizen") or track.begins_with("sniff")):near=track
 	if room=="" and near in ["tree","academy","observatory","pier","rift"] and "lina" in npcs and a.distance_to(npcs.lina.p)<2.9:near="lina"
 	for i in bridge.size():
 		var b=bridge[i]
@@ -882,15 +927,17 @@ func interact():
 	if menu!="" or not started:return
 	if near!="" and a.distance_to(npcs[near].p)<3.15 and available(near):
 		route.clear()
-		face=a.direction_to(npcs[near].p)
+		if not a.is_equal_approx(npcs[near].p):face=a.direction_to(npcs[near].p)
 		snd("tap")
-		if saga.greeting(near):return
+		if not near.begins_with("sniff") and saga.greeting(near):return
 		dispatch(near)
 	else:toast("Geh näher an die Person oder den Fund heran.")
 
 func dispatch(k):
 	if not k in npcs:return
 	near=k
+	if loot86.interact(k) or life86.interact(k) or world86.interact(k) or routes86.interact(k):return
+	if hound.interact(k) or city.interact(k) or change.interact(k) or worldbook.interact(k):return
 	if saga.interact(k) or moped.interact(k) or domain.interact(k) or legion.interact(k):return
 	if near in trail.KEYS:trail.meet()
 	elif near=="expedition":contracts.at_station()

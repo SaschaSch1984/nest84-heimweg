@@ -61,6 +61,7 @@ func hop(id:String,expected:String="")->bool:
 
 func visit(id:String,expected:String=""):
 	if hop(id,expected):g.interact()
+	if id=="box" and g.menu=="loot86":g.hud.action("loot86:all")
 
 func journey():
 	visit("mira")
@@ -98,7 +99,7 @@ func journey():
 		visit(id)
 	g.story.act("warn")
 	g.story.act("enemy")
-	check(g.s.rose==-1 and g.gate_open,"Feud grants access to courtyard")
+	check(g.s.rose==-1 and not g.gate_open,"Feud closes courtyard and moves fighters outside")
 	hop("asgard","ravna")
 	visit("ravna")
 	g.story.act("peace")
@@ -138,11 +139,11 @@ func journey():
 func atlas():
 	var cart=g.hud.cart
 	var before_rank=g.s.rank
-	check(g.bound==Rect2(-512,-512,1024,1024),"world size")
+	check(g.bound==Rect2(-1024,-1024,2048,2048),"world size")
 	g.hud.action("map")
 	cart.act("cart:sheet:4")
 	check(cart.places.size()>=9 and cart.region==g.bound,"world map coverage")
-	for x in [-365,-155,0,155,365]:
+	for x in [-880,-660,-365,-155,-80,0,80,155,365,660,880]:
 		for z in range(17,29):check(g.passable(Vector2(x,z)),"bridge %s,%s"%[x,z])
 	for id in g.landscape.SITES:
 		var at=g.landscape.SITES[id]
@@ -170,9 +171,14 @@ func atlas():
 	cart.act("cart:sheet:4")
 	cart.act("cart:pick:start")
 	cart.act("cart:travel")
+	ck_route(cart)
 	check(g.a.distance_to(g.START)<2. and g.menu=="","South Road quick travel")
 	check(g.s.rank==before_rank,"exploration is independent of rank")
 	g.battle=Peace.new()
+
+func ck_route(_cart):
+	check(g.menu=="worldbook" and g.worldbook.page=="routes","travel options")
+	g.hud.action("routes86:ride:1")
 
 func tests():
 	var temp=OS.get_environment("XDG_DATA_HOME").simplify_path()
@@ -210,6 +216,7 @@ func tests():
 		g.set_process(false)
 		g.optsound=false
 		g.battle=Peace.new()
+		g.battle.g=g
 		journey()
 		atlas()
 		if stress:

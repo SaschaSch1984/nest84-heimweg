@@ -40,7 +40,7 @@ func click(id,touch=false):
 	clicks+=1
 	await frames()
 func run():
-	if OS.get_environment("XDG_DATA_HOME")=="" or FileAccess.file_exists("user://heimweg_07_1.sav"):
+	if OS.get_environment("XDG_DATA_HOME")=="" or FileAccess.file_exists("user://heimweg_089_1.sav"):
 		quit(2)
 		return
 	g=load("res://main.tscn").instantiate()
@@ -53,6 +53,7 @@ func run():
 	await click("m:tab:4")
 	await click("m:set:sex:1")
 	await click("m:set:folk:6")
+	await click("m:past:1")
 	await click("m:tab:2")
 	await click("m:set:hair:1")
 	await click("startclass")
@@ -64,6 +65,41 @@ func run():
 	check(g.menu=="dialog" and g.s.build[0]==1,"Start")
 	await click("dialog:0")
 	check(not g.s.house and not g.theo.visible and not g.s.theo_found, "Solo")
+	check(g.worldbook.d.origin==0,"Vorleben")
+	var player_pos=g.a
+	g.a=g.npcs.find86_0.p
+	g._process(.01)
+	await key(KEY_E)
+	check(g.menu=="loot86","Truhe")
+	var initial=g.s.coins
+	var gift=g.loot86.rewards()[0][1]
+	await click("loot86:take:0")
+	check(g.s.coins==initial+gift,"ein Stapel")
+	await click("loot86:all")
+	check(g.loot86.rewards().is_empty(),"ganze Truhe")
+	await key(KEY_ESCAPE)
+	g.a=player_pos
+	g._process(.01)
+	await key(KEY_F1)
+	check(g.menu=="worldbook","F1")
+	for p in g.worldbook.TAB:
+		await click("worldbook:"+p)
+		check(g.worldbook.page==p,"Weltbuch "+p)
+	await click("worldbook:atlas")
+	await click("routes86:map:5")
+	await click("routes86:seat:1")
+	await click("routes86:section:1")
+	check(g.routes86.atlas_id==5 and g.routes86.seat==1 and g.routes86.section==1,"Nymara")
+	await click("worldbook:routes")
+	await click("routes86:tab:1")
+	await click("routes86:page:1")
+	await click("routes86:pick:kiln")
+	check(g.routes86.dest=="kiln","Feuertiegel")
+	await click("worldbook:guild")
+	await click("worldbook:name:guild")
+	await key(KEY_ESCAPE)
+	check(g.worldbook.typing=="" and g.menu=="worldbook","Namenswahl")
+	await click("close")
 	check(g.s.portrait.sex==1 and g.s.portrait.folk==6,"Herkunft")
 	await click("classes")
 	await click("cl:pick:10")

@@ -1,7 +1,7 @@
 extends SceneTree
 func _initialize():call_deferred("run")
 func run():
-	if not OS.get_environment("XDG_DATA_HOME").begins_with("/tmp/") or FileAccess.file_exists("user://heimweg_07_1.sav"):
+	if not OS.get_environment("XDG_DATA_HOME").begins_with("/tmp/") or FileAccess.file_exists("user://heimweg_089_1.sav"):
 		quit(2)
 		return
 	var g=load("res://main.tscn").instantiate()
@@ -29,7 +29,7 @@ func run():
 			if data.training[key]!=g.s.training.get(key):failures+=1
 		g.to_title()
 		await g.begin(-1)
-		if not g.s.theo_found or not g.s.house or FileAccess.get_sha256(path)!=prev or g.read_slot().schema!=3 or not FileAccess.file_exists("user://heimweg_07_%d.sav"%j):failures+=1
+		if not g.s.theo_found or not g.s.house or FileAccess.get_sha256(path)!=prev or g.read_slot().schema!=3 or not FileAccess.file_exists("user://heimweg_089_%d.sav"%j):failures+=1
 		print("Slot ",j," ",g.s.name,"   ",g.s.lina,"   ",g.s.weapon,"/",g.s.armor,"   ",prev==FileAccess.get_sha256(path))
 		g.to_title()
 	print("Migration failures ",failures)

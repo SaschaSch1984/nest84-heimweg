@@ -178,8 +178,10 @@ func act(id):
 			g.walk_to("lina")
 		"end":
 			advance(14,150)
-			g.inv.award(5 if s.ending==1 else 10)
-			tell("Für den Ehrengast","Theo bekommt eine Scheibe Leberwurst. Du erhältst "+("das Sternenschwert" if s.ending==1 else "die Kristallrüstung")+". Die Chronik bleibt unter L lesbar.",[["Inventar öffnen","pack"],["Am Baum bleiben","close"]])
+			var reward=5 if s.ending==1 else 10
+			g.inv.award(reward)
+			var place="im Gildendepot" if s.chest_items.get(reward,0)>0 else ("in der Itembox" if s.box.get(reward,0)>0 else ("bei deinem Gefährten" if s.vault.get(reward,0)>0 else "im Rucksack"))
+			tell("Für den Ehrengast","Theo bekommt eine Scheibe Leberwurst. "+("Das Sternenschwert" if s.ending==1 else "Die Kristallrüstung")+" liegt "+place+". Die Chronik bleibt unter L lesbar.",[["Inventar öffnen","pack"],["Am Baum bleiben","close"]])
 		"tea":
 			g.clockwork.rest(2)
 			g.show_screen("")

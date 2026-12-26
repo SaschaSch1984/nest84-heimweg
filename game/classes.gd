@@ -81,6 +81,28 @@ func label(c):
 	if c<0:return "Freie Nebenklasse"
 	return branch(c)[0] if is_trained(c,selected(c),0) else BOOK[c][0]
 
+# Both combat training and independent study use the same level thresholds.
+# The caller owns the XP split, toasts and save so neither path double counts.
+func _advance(c,points):
+	var r=training(c)
+	var old=r.level
+	if old>=MAX or points<=0:return 0
+	r.xp+=points
+	while r.level<MAX and r.xp>=need(r.level):
+		r.xp-=need(r.level)
+		r.level+=1
+	if r.level==MAX:r.xp=0
+	if old<2 and r.level>=2:
+		# Q components survive class changes, refunds and changes to the study goal.
+		for p in [[0,c],[1,BOOK[c][4]]]:
+			if p[1] not in g.s.known[p[0]]:g.s.known[p[0]].append(p[1])
+	return r.level-old
+
+func study(c,amount):
+	if state.is_empty() or not c is int or c<0 or c>=16 or active(c):return 0
+	if not (amount is float or amount is int) or amount<=0 or not is_finite(amount):return 0
+	return _advance(c,int(amount))
+
 func award(amount):
 	if amount<=0 or state.is_empty():return
 	changed_classes=[]
@@ -89,22 +111,12 @@ func award(amount):
 		if c<0:continue
 		var r=training(c)
 		if r.level==MAX:continue
-		var old=r.level
-		if i==0:r.xp+=int(amount)
-		else:
-			var total=int(amount)+r.remain
-			r.xp+=total>>1
+		var xp=int(amount)
+		if i==1:
+			var total=xp+r.remain
+			xp=total>>1
 			r.remain=total%2
-		while r.level<MAX and r.xp>=need(r.level):
-			r.xp-=need(r.level)
-			r.level+=1
-		if r.level==MAX:r.xp=0
-		if r.level>old:
-			changed_classes.append(BOOK[c][0]+" "+str(r.level))
-			if old<2:
-				# Keep learnt techniques when switching class or refunding a branch.
-				for p in [[0,c],[1,BOOK[c][4]]]:
-					if p[1] not in g.s.known[p[0]]:g.s.known[p[0]].append(p[1])
+		if _advance(c,xp)>0:changed_classes.append(BOOK[c][0]+" "+str(r.level))
 	if not changed_classes.is_empty():
 		recent="   ·   ".join(changed_classes)
 		g.toast(recent+"    ·    Talente [X]")
@@ -153,6 +165,58 @@ func learn(c,j,n):
 	if left(c)<1 or not available(c,j,n):return false
 	training(c).masks[j]|=1<<n
 	if n==0 and not is_trained(c,selected(c),0):training(c).selected=j
+	save()
+	return true
+# A single predecessor is enough. Parents are sorted topologically, so
+# taking the cheapest predecessor is optimal. A tie favors the left path.
+func _valid_node(c,j,n):
+	return not state.is_empty() and c is int and j is int and n is int and c>=0 and c<16 and j>=0 and j<7 and n>=0 and n<16
+func talent_route(c,j,n):
+	if not _valid_node(c,j,n):return []
+	var mask=training(c).masks[j]
+	if mask&(1<<n):return []
+	var costs=[]
+	var from_node=[]
+	for k in n+1:
+		var previous=-1
+		if (mask&(1<<k))==0:
+			for pred in Book.PARENTS[k]:
+				if previous<0 or costs[pred]<costs[previous]:previous=pred
+		from_node.append(previous)
+		costs.append(0 if mask&(1<<k) else (1 if previous<0 else costs[previous]+1))
+	var missing=[]
+	var step=n
+	while step>=0 and costs[step]>0:
+		missing.push_front(step)
+		step=from_node[step]
+	return missing
+func route_level(c,j,n):
+	if not _valid_node(c,j,n):return -1
+	var shortage=maxi(0,talent_route(c,j,n).size()-left(c))
+	return training(c).level+int((shortage+1)/2)
+func learn_route(c,j,n,confirmed_steps):
+	var steps=talent_route(c,j,n)
+	if steps.is_empty() or steps!=confirmed_steps or left(c)<steps.size():return false
+	# Validate against a scratch mask first, then commit exactly once.
+	var data=training(c)
+	var mask=data.masks[j]
+	for step in steps:
+		if not connects(mask,step):return false
+		mask|=1<<step
+	var first=steps[0]==0 and not is_trained(c,selected(c),0)
+	data.masks[j]=mask
+	if first:data.selected=j
+	save()
+	return true
+func dependent(c,j,n):
+	if not _valid_node(c,j,n) or not is_trained(c,j,n):return -1
+	var after=training(c).masks[j]&~(1<<n)
+	for k in range(n+1,16):
+		if (after&(1<<k)) and not connects(after,k):return k
+	return -1
+func unlearn(c,j,n):
+	if not _valid_node(c,j,n) or not is_trained(c,j,n) or dependent(c,j,n)>=0:return false
+	training(c).masks[j]&=~(1<<n)
 	save()
 	return true
 func refund(c,j):

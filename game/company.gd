@@ -108,19 +108,7 @@ func dawn():
 	if s.animals:s.eggs=mini(50,s.eggs+2)
 	if s.clan!="":s.fund+=2*s.friends.size()
 func travel(k):
-	var s=g.s
-	if k not in s.ways:
-		g.toast("Besuche den Wegstein zuerst persönlich.")
-		return
-	if g.room!="" or g.battle._nearest(g.a,11.)!=null:
-		g.toast("Zum Reisen brauchst du draußen einen sicheren Ort.")
-		return
-	var dest=g.START if k=="start" else g.landscape.SITES[k]
-	var hours=maxi(1,ceili(g.a.distance_to(dest)/(235. if s.carriage else 112.)))
-	if s.manapass and s.rose==1:hours=1
-	g.clockwork.advance(hours)
-	g.transition("",dest+Vector2(0,1.5),k)
-	g.toast("Angekommen   ·   %d Std. unterwegs"%hours)
+	g.routes86.open(k)
 func interact(k):
 	var s=g.s
 	if k in g.landscape.SITES:
@@ -188,6 +176,9 @@ func act(id):
 				if s.team.size()<2:s.team.append(n)
 				refresh()
 		"party":
+			if g.routes86.occupied(n):
+				message="Dein Gefährte ist noch mit einem Frachtbrief unterwegs."
+				return
 			if n not in s.friends:return
 			if n in s.team:s.team.erase(n)
 			elif s.team.size()<2:s.team.append(n)
@@ -373,7 +364,8 @@ func draw():
 				var dur=maxi(1,ceili(g.a.distance_to(dest)/(235. if s.carriage else 112.)))
 				var label="Südweg" if k=="start" else g.landscape.SITE_NAMES[k]
 				h.btn(x+(i%3)*356,y+152+(i/3)*62,344,53,label+("   ·   %d h"%(1 if s.manapass and s.rose==1 else dur) if known else "   ·   ?"),"p:go:"+k,0 if known else 3,16)
-			h.text(x,y+354,"Besuche einen Wegstein und drücke E, um ihn freizuschalten. Reisen beginnen im Freien.",17,h.sub)
+			h.text(x,y+354,"Schalte Wegsteine vor Ort mit E frei.",17,h.sub)
+			h.btn(x+619,y+345,433,46,"Alle Reiseziele und Frachtbriefe","routes86:to:haven",3,17)
 		4:
 			h.text(x,y,"Dein Banner",24,h.gold,h.serif)
 			for i in a.DYE.size():

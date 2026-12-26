@@ -59,11 +59,16 @@ var _settlement_origin := Vector2.ZERO
 # stay clear so quest characters can move in and out independently.
 const SITES={"anvilstead":Vector2(-343,137),"rosefield":Vector2(-358,348),"orchard":Vector2(-44,359),"haven":Vector2(301,325),"spire":Vector2(402,85),"vault":Vector2(367,-247),"wyrm":Vector2(90,-373),"bell":Vector2(-315,-336)}
 const SITE_NAMES={"anvilstead":"Schmiededorf","rosefield":"Rosental","orchard":"Apfelhof","haven":"Seenwacht","spire":"Leuchtturm","vault":"Königsruinen","wyrm":"Drachennest","bell":"Glockenkloster"}
-const BAYS = [Vector4(370,318,52,43), Vector4(475,115,53,51)]
-const HALF=512
-const CELLS=512
+const BAYS = [Vector4(370,318,52,43), Vector4(475,115,53,51), Vector4(853,685,43,56)]
+var works=preload("res://land_works.gd").new()
+const Routes=preload("res://land_routes.gd")
+const HALF=1024
+const CELLS=HALF
 const SIDE=CELLS+1
-const MID=256
+const MID=CELLS/2
+const BRIDGES=[-880,-660,-365,-155,-80,80,155,365,660,880]
+const SECTORS=CELLS/32
+const EDGE=CELLS-.0001
 var _lantern_room:Node3D
 var _arms:Array[Node3D]=[]
 func _ready() -> void:
@@ -89,6 +94,7 @@ func _ready() -> void:
 	_water_and_banks()
 	_outposts()
 	_borderlands()
+	works.make(self)
 	_forest()
 	_prototype_meshes()
 	_terrain_locked=true
@@ -248,9 +254,9 @@ func _ground() -> void:
 	_done("Wege",false)
 
 func _skyline() -> void:
-	for i in 121:
-		var theta := TAU*float(i)/121.
-		var radius := _r(591.,666.)/maxf(absf(cos(theta)),absf(sin(theta)))
+	for i in 208:
+		var theta := TAU*float(i)/208.
+		var radius := _r(1155.,1234.)/maxf(absf(cos(theta)),absf(sin(theta)))
 		var p := Vector3(cos(theta)*radius,-6,sin(theta)*radius)
 		var height := _r(47,159)
 		var w := _r(40,61)
@@ -839,6 +845,8 @@ func _woods() -> void:
 			if Vector2(x,z).distance_to(Vector2(-24,-41))<2.6: z+=3.8
 			if x>40. and z< -40.: z+=6.
 			var h:=_r(4.3,11.3)
+			if absf(x)<25 and z< -48:continue
+			if x< -45 and z>28.:continue
 			town_woods.append(Vector4(x,z,h,float(i%4!=3)))
 			_tree(x,z,h,i%4!=3)
 		_done("Wald")
@@ -995,7 +1003,7 @@ func set_gate(open:bool) -> void:
 ## diagonal for rendered terrain, walkers, creatures and streamed ground cover.
 const PLATEAUS = [
 	# centre x, z, inner radius, elevation
-	Vector4(63,71,11,0), Vector4(72,83,10,0),
+	Vector4(0,-115,12,10),Vector4(63,71,11,0), Vector4(72,83,10,0),
 	Vector4(-108,-111,27,9), Vector4(-110,80,18,4),
 	Vector4(0,-159,15,12), Vector4(152,-118,20,19),
 	Vector4(-194,-180,20,25), Vector4(191,75,15,10),
@@ -1006,7 +1014,9 @@ const PLATEAUS = [
 	Vector4(402,85,25,5),Vector4(367,-247,36,23),
 	Vector4(90,-373,34,49),Vector4(-315,-336,36,35)
 ]
-const TRAILS=[
+# Only used to reproduce the original RNG sequence while generating the
+# central trees of existing saves. The atlas and live terrain share TRAILS.
+const LEGACY_TRAILS=[
 	[Vector2(0,58),Vector2(-25,69),Vector2(-70,73),Vector2(-88,87),Vector2(-110,85),Vector2(-151,71),Vector2(-155,40),Vector2(-155,0),Vector2(-153,-46),Vector2(-140,-75),Vector2(-108,-102)],
 	[Vector2(0,57),Vector2(26,62),Vector2(63,71),Vector2(72,83),Vector2(89,86),Vector2(155,57),Vector2(155,5),Vector2(122,-32),Vector2(143,-83),Vector2(152,-118)],
 	[Vector2(72,83),Vector2(65,112),Vector2(59,134),Vector2(66,157),Vector2(76,157)],
@@ -1019,26 +1029,47 @@ const TRAILS=[
 	[Vector2(-108,-102),Vector2(-79,-117),Vector2(-32,-136),Vector2(0,-135),Vector2(58,-119),Vector2(115,-106),Vector2(152,-118)],
 	[Vector2(29,-40),Vector2(62,-55),Vector2(112,-62),Vector2(143,-83)],
 	[Vector2(-26,39),Vector2(-55,39),Vector2(-98,50),Vector2(-151,71)],
-	[Vector2(-151,71),Vector2(-247,111),Vector2(-281,108),Vector2(-343,137),Vector2(-339,228),Vector2(-378,274),Vector2(-358,348)],
-	[Vector2(-166,170),Vector2(-191,225),Vector2(-239,272),Vector2(-270,344),Vector2(-358,348)],
-	[Vector2(-108,-102),Vector2(-201,-121),Vector2(-307,-108),Vector2(-365,-44),Vector2(-365,58),Vector2(-343,137)],
-	[Vector2(-194,-180),Vector2(-211,-268),Vector2(-315,-336),Vector2(-372,-269),Vector2(-355,-201),Vector2(-307,-108)],
-	[Vector2(-315,-336),Vector2(-228,-389),Vector2(-115,-371),Vector2(-18,-347),Vector2(39,-377),Vector2(90,-373)],
-	[Vector2(0,-156),Vector2(-23,-231),Vector2(-4,-303),Vector2(39,-377)],
-	[Vector2(90,-373),Vector2(182,-329),Vector2(227,-340),Vector2(320,-309),Vector2(367,-247)],
-	[Vector2(152,-118),Vector2(239,-163),Vector2(284,-222),Vector2(367,-247)],
-	[Vector2(367,-247),Vector2(349,-186),Vector2(385,-130),Vector2(365,-36),Vector2(365,57),Vector2(402,85)],
+]
+const TRAILS=[
+	[Vector2(0,58),Vector2(-25,69),Vector2(-70,73),Vector2(-88,87),Vector2(-110,85),Vector2(-125,84),Vector2(-151,71),Vector2(-155,40),Vector2(-155,0),Vector2(-153,-46),Vector2(-140,-75),Vector2(-108,-102)],
+	[Vector2(0,57),Vector2(17,64),Vector2(24,63),Vector2(26,62),Vector2(50,70),Vector2(55,74),Vector2(63,71),Vector2(69,85),Vector2(72,83),Vector2(69,90),Vector2(72,91),Vector2(85,88),Vector2(89,86),Vector2(155,57),Vector2(155,5),Vector2(122,-32),Vector2(143,-83),Vector2(152,-118)],
+	[Vector2(72,83),Vector2(67,95),Vector2(65,112),Vector2(59,134),Vector2(66,157),Vector2(76,157)],
+	[Vector2(66,157),Vector2(45,180),Vector2(16,190),Vector2(-30,172),Vector2(-104,162),Vector2(-166,170),Vector2(-164,121),Vector2(-110,85)],
+	[Vector2(-30,172),Vector2(-6,204),Vector2(15,220),Vector2(31,218),Vector2(50,219),Vector2(96,212),Vector2(163,188),Vector2(184,143),Vector2(191,75),Vector2(155,57)],
+	[Vector2(45,12),Vector2(80,7),Vector2(89,14),Vector2(106,12),Vector2(129,6),Vector2(155,5),Vector2(203,-6),Vector2(190,-49),Vector2(152,-118)],
+	[Vector2(-32,-4),Vector2(-37,3),Vector2(-40,10),Vector2(-52,14),Vector2(-60,14),Vector2(-61,13),Vector2(-80,7),Vector2(-88,13),Vector2(-94,13),Vector2(-99,11),Vector2(-105,0),Vector2(-155,0)],
+	[Vector2(-32,-30),Vector2(-34,-43),Vector2(-49,-54),Vector2(-70,-58),Vector2(-93,-90),Vector2(-108,-102),Vector2(-115,-101),Vector2(-131,-109),Vector2(-129,-127),Vector2(-126,-137),Vector2(-149,-153),Vector2(-194,-180)],
+	[Vector2(0,-54),Vector2(0,-76),Vector2(5,-87),Vector2(0,-115),Vector2(0,-135),Vector2(0,-156)],
+	[Vector2(-108,-102),Vector2(-101,-101),Vector2(-84,-110),Vector2(-79,-117),Vector2(-32,-136),Vector2(0,-135),Vector2(58,-119),Vector2(115,-106),Vector2(122,-109),Vector2(145,-110),Vector2(152,-118)],
+	[Vector2(29,-40),Vector2(47,-40),Vector2(54,-41),Vector2(62,-55),Vector2(112,-62),Vector2(143,-83)],
+	[Vector2(-26,39),Vector2(-57,39),Vector2(-80,39),Vector2(-98,50),Vector2(-151,71)],
+	[Vector2(-151,71),Vector2(-247,111),Vector2(-281,108),Vector2(-302,128),Vector2(-320,140),Vector2(-330,140),Vector2(-334,137),Vector2(-343,137),Vector2(-339,228),Vector2(-362,257),Vector2(-378,274),Vector2(-381,333),Vector2(-369,341),Vector2(-363,341),Vector2(-358,348)],
+	[Vector2(-166,170),Vector2(-191,225),Vector2(-239,272),Vector2(-270,344),Vector2(-351,341),Vector2(-358,348)],
+	[Vector2(-108,-102),Vector2(-115,-101),Vector2(-201,-121),Vector2(-307,-108),Vector2(-365,-44),Vector2(-365,58),Vector2(-370,139),Vector2(-363,140),Vector2(-356,140),Vector2(-352,137),Vector2(-343,137)],
+	[Vector2(-194,-180),Vector2(-211,-268),Vector2(-269,-290),Vector2(-306,-320),Vector2(-315,-336),Vector2(-327,-317),Vector2(-372,-269),Vector2(-355,-201),Vector2(-307,-108)],
+	[Vector2(-315,-336),Vector2(-305,-319),Vector2(-296,-316),Vector2(-287,-318),Vector2(-274,-340),Vector2(-242,-368),Vector2(-228,-389),Vector2(-115,-371),Vector2(-18,-347),Vector2(39,-377),Vector2(71,-376),Vector2(90,-373)],
+	[Vector2(0,-156),Vector2(-4,-153),Vector2(-9,-153),Vector2(-14,-161),Vector2(-21,-188),Vector2(-21,-227),Vector2(-23,-231),Vector2(-4,-303),Vector2(39,-377)],
+	[Vector2(90,-373),Vector2(95,-353),Vector2(106,-347),Vector2(182,-329),Vector2(227,-340),Vector2(320,-309),Vector2(355,-255),Vector2(359,-255),Vector2(367,-247)],
+	[Vector2(152,-118),Vector2(161,-110),Vector2(164,-110),Vector2(177,-122),Vector2(185,-124),Vector2(212,-151),Vector2(239,-163),Vector2(284,-222),Vector2(326,-223),Vector2(360,-227),Vector2(367,-247)],
+	[Vector2(367,-247),Vector2(349,-186),Vector2(385,-130),Vector2(365,-36),Vector2(365,57),Vector2(397,71),Vector2(402,85)],
 	[Vector2(203,-6),Vector2(268,-45),Vector2(332,-34),Vector2(365,-36)],
 	[Vector2(191,75),Vector2(217,107),Vector2(281,126),Vector2(365,57)],
-	[Vector2(402,85),Vector2(383,138),Vector2(328,182),Vector2(330,226),Vector2(298,275),Vector2(301,325)],
-	[Vector2(163,188),Vector2(238,207),Vector2(257,270),Vector2(301,325)],
-	[Vector2(15,220),Vector2(12,284),Vector2(-29,321),Vector2(-44,359)],
-	[Vector2(-358,348),Vector2(-259,376),Vector2(-172,381),Vector2(-146,357),Vector2(-44,359),Vector2(71,387),Vector2(180,349),Vector2(230,366),Vector2(301,325)]
+	[Vector2(402,85),Vector2(383,138),Vector2(328,182),Vector2(330,226),Vector2(298,275),Vector2(305,311),Vector2(303,314),Vector2(301,325)],
+	[Vector2(163,188),Vector2(169,191),Vector2(230,203),Vector2(238,207),Vector2(257,270),Vector2(289,313),Vector2(289,316),Vector2(301,325)],
+	[Vector2(15,220),Vector2(12,284),Vector2(-29,321),Vector2(-20,345),Vector2(-21,355),Vector2(-25,358),Vector2(-42,358),Vector2(-44,359)],
+	[Vector2(-358,348),Vector2(-358,360),Vector2(-350,366),Vector2(-267,372),Vector2(-259,376),Vector2(-172,381),Vector2(-146,357),Vector2(-44,359),Vector2(-27,358),Vector2(18,363),Vector2(35,377),Vector2(71,387),Vector2(180,349),Vector2(230,366),Vector2(284,346),Vector2(298,345),Vector2(300,334),Vector2(301,325)]
 ]
 
 func _height_raw(x:float,z:float) -> float:
 	var edge:=maxf(absf(x),absf(z))
 	if edge<=64 or absf(z-22.)<=11.:return 0.
+	if edge>=553.:
+		var elevation:=Routes.height(x,z,edge)
+		if x>770. and absf(z-685.)<100.:
+			var r:=Vector2((x-853.)/43.,(z-685.)/56.).length()
+			if r<1.01:return -2.+7.*smoothstep(.77,1.005,r)
+			if r<1.58:return lerpf(5.,elevation,smoothstep(1.13,1.58,r))
+		return elevation
 	var p:=Vector2(x,z)
 	var shore_r:=((p-LAKE)/SHORE).length()
 	if shore_r<1.02:
@@ -1061,7 +1092,7 @@ func _height_raw(x:float,z:float) -> float:
 			rolls+=48.*smoothstep(270.,476.,-z)*(.51+.49*sin(x*.057+z*.024))
 			rolls+=46.*(1.-smoothstep(8.,74.,p.distance_to(Vector2(43,-428))))
 		if x>212 and z>30:rolls*=.53
-		rolls+=smoothstep(428.,531.,edge)*(50.+17.*n)
+		rolls+=smoothstep(428.,505.,edge)*(1.-smoothstep(505.,553.,edge))*(7.+4.*n)
 		h=lerpf(h,rolls*smoothstep(11.,62.,absf(z-22.)),outer)
 	for plateau:Vector4 in PLATEAUS:
 		var ds:=p.distance_squared_to(Vector2(plateau.x,plateau.y))
@@ -1075,14 +1106,27 @@ func _height_raw(x:float,z:float) -> float:
 			if r<1.71:h=lerpf(5.,h,smoothstep(1.17,1.71,r))
 	if shore_r<1.68:
 		h=lerpf(2.8,h,smoothstep(1.29,1.68,shore_r))
+	if edge>440.:
+		var join_at:=440.+93.*smoothstep(432.,466.,x)*(1.-smoothstep(56.,95.,absf(z-115.)))
+		if edge>join_at:h=lerpf(h,Routes.height(x,z,edge),smoothstep(join_at,553.,edge))
+	elif edge<124.:
+		# Flatten just the new city blocks. The academy and the old mill
+		# retain their original elevations.
+		var quay:=maxf(absf(x)-99.,absf(z+3.)-33.)
+		var gate:=maxf(absf(x)-31.,absf(z+56.)-24.)
+		var farm:=maxf(absf(x+66.)-23.,absf(z-45.)-17.)
+		h*=smoothstep(0.,14.,minf(quay,minf(gate,farm)))
 	return h
 
 func _bake_heightfield() -> void:
 	_heights.resize(SIDE*SIDE)
 	_roads.resize(SIDE*SIDE)
-	for ix in TRAILS.size():
-		if ix==12:_old_roads=_roads.duplicate()
-		var trail:Array=TRAILS[ix]
+	var network:=LEGACY_TRAILS+TRAILS+Routes.TRAILS
+	for ix in network.size():
+		if ix==LEGACY_TRAILS.size():
+			_old_roads=_roads.duplicate()
+			_roads.fill(0.)
+		var trail:Array=network[ix]
 		for j in range(1,trail.size()):
 			var a:Vector2=trail[j-1]
 			var b:Vector2=trail[j]
@@ -1102,8 +1146,8 @@ func height_at(p:Vector2) -> float:
 	if absf(p.x)<=64 and absf(p.y)<=64:return 0.
 	if p.x>=65. and p.x<=81. and absf(p.y-157.)<=2.51:return 2.8
 	if _heights.is_empty():return _height_raw(p.x,p.y)
-	var x:=clampf(p.x*.5+MID,0.,511.99996)
-	var z:=clampf(p.y*.5+MID,0.,511.99996)
+	var x:=clampf(p.x*.5+MID,0.,EDGE)
+	var z:=clampf(p.y*.5+MID,0.,EDGE)
 	var index:=int(z)*SIDE+int(x)
 	x-=floorf(x)
 	z-=floorf(z)
@@ -1112,6 +1156,8 @@ func height_at(p:Vector2) -> float:
 	return _heights[index+SIDE+1]*(x+z-1.)+_heights[index+1]*(1.-z)+_heights[index+SIDE]*(1.-x)
 
 func _palette(x:float,z:float,h:float,road:float) -> Color:
+	var edge:=maxf(absf(x),absf(z))
+	if edge>=553.:return _tone(Routes.color(x,z,h,road),.043)
 	var green:=.48+.165*sin(x*.12+z*.08)+.11*sin(z*.138+x*.17)+.14*sin(z*.05+x*.032)
 	var c:=Color("528948").lerp(Color("accc53"),green)
 	if x< -60:
@@ -1132,6 +1178,7 @@ func _palette(x:float,z:float,h:float,road:float) -> Color:
 			var r:=((Vector2(x,z)-Vector2(bay.x,bay.y))/Vector2(bay.z,bay.w)).length()
 			if r<1.27:c=c.lerp(Color("ebca8b"),1.-smoothstep(1.,1.27,r))
 	if maxf(absf(x),absf(z))>30:c=c.lerp(Color("d9b477"),road)
+	if edge>465.:c=c.lerp(Routes.color(x,z,h,road),smoothstep(465.,553.,edge))
 	return _tone(c,.052)
 
 func _terrain() -> void:
@@ -1154,7 +1201,7 @@ func _terrain() -> void:
 			var n:=_heights[index-SIDE] if j>0 else _heights[index]
 			var s:=_heights[index+SIDE] if j<CELLS else _heights[index]
 			field_normals[index]=Vector3(w-e,4,n-s).normalized()
-	for tz in 16:
+	for tz in SECTORS:
 		var indices:=PackedInt32Array()
 		for j in 32:
 			var z:=(32*tz+j)*2-HALF
@@ -1167,7 +1214,7 @@ func _terrain() -> void:
 				indices.append(k+34)
 				indices.append(k+33)
 				indices.append(k+1)
-		for tx in 16:
+		for tx in SECTORS:
 			var tile:=PackedVector3Array()
 			var ns:=PackedVector3Array()
 			var cs:=PackedColorArray()
@@ -1225,7 +1272,7 @@ func _water_plane(p:Vector3,w:int,d:int,river:bool,shore:Vector2=SHORE) -> void:
 	plane.material_override=water
 
 func _water_and_banks() -> void:
-	_water_plane(Vector3(0,-.8,22),514,5,true)
+	_water_plane(Vector3(0,-.8,22),HALF+2,5,true)
 	_water_plane(Vector3(112,2.25,157),44,33,false)
 	for bay:Vector4 in BAYS:
 		_water_plane(Vector3(bay.x,4.52,bay.y),int(bay.z+2),int(bay.w+2),false,Vector2(bay.z,bay.w))
@@ -1235,11 +1282,14 @@ func _water_and_banks() -> void:
 	for bank:int in [18,26]:
 		for i in range(-HALF,HALF,2):
 			_b(i,-.84,bank+(-.34 if bank==18 else .34),2.02,1.63,.66,_tone(Color("817361"),.16))
-			if absi(i)<6 or absi(absi(i)-155)<6 or absi(absi(i)-365)<6:continue
+			var clear:=absi(i)<6
+			for dx:int in BRIDGES:
+				if absi(i-dx)<6:clear=true;break
+			if clear:continue
 			_blob(Vector3(i,-.72,bank),Vector3(_r(.7,1.5),_r(.5,.91),.95),_tone(Color("838276")),5)
 			if i%64==0:_done("Ufer",false)
 	_done("Ufer",false)
-	for xx in [-365,-155,155,365]:
+	for xx in BRIDGES:
 		_space(xx,22)
 		for j in 19:
 			_b(0,-.106,(j-9)*.51,7.86,.224,.49,_tone(BOARD,.18))
@@ -1292,6 +1342,7 @@ func _water_and_banks() -> void:
 ## Two vegetation representations per sector. Trunks and obstruction rectangles
 ## are fixed at world generation. Workers only place detail instances. A worker
 ## never reads a live node, and the main thread commits one result per frame.
+const CLEARINGS=[Vector2(-760,-674),Vector2(18,-844),Vector2(747,-719),Vector2(828,-147),Vector2(788,676),Vector2(56,840),Vector2(-729,734),Vector2(-821,148)]
 const WAYPOINTS=[Vector2(30,126),Vector2(-122,-22),Vector2(-122,158),Vector2(16,218),Vector2(-190,66),Vector2(196,68),Vector2(162,158),Vector2(-210,-20),Vector2(50,-212),Vector2(220,-102),Vector2(-216,-116),Vector2(-198,-194)]
 func _in_bay(p:Vector2,radius:float,index:int=0) -> bool:
 	var bay:Vector4=BAYS[index]
@@ -1300,22 +1351,24 @@ func _in_bay(p:Vector2,radius:float,index:int=0) -> bool:
 func _forest() -> void:
 	rng.seed=87341051
 	var legacy_state:=rng.state
-	for zcell in range(-16,16):
-		for xcell in range(-16,16):
+	for zcell in range(-SECTORS,SECTORS):
+		for xcell in range(-SECTORS,SECTORS):
 			var legacy:=zcell>=-8 and zcell<8 and xcell>=-8 and xcell<8
 			if legacy:rng.state=legacy_state
 			else:rng.seed=820334+29*zcell+1207*xcell
 			var cell:=Vector2i(xcell,zcell)
 			var records := []
+			var remote:=absi(xcell)>=17 or absi(zcell)>=17 or xcell==16 or zcell==16
 			for j in 5:
 				for i in 5:
+					if remote and (j+i)%2==1:continue
 					var x:=xcell*32.+(i+.5)*6.4+_r(-1.93,1.93)
 					var z:=zcell*32.+(j+.5)*6.4+_r(-1.93,1.93)
 					if absf(x)<65 and absf(z)<65:continue
 					if absf(z-22)<6:continue
 					var p:=Vector2(x,z)
 					if ((p-LAKE)/SHORE).length()<1.15:continue
-					if x>265 and z>34 and (_in_bay(p,1.15) or _in_bay(p,1.15,1)):continue
+					if x>265 and z>34 and (_in_bay(p,1.15) or _in_bay(p,1.15,1) or _in_bay(p,1.15,2)):continue
 					var shade:=.266+.22*sin(.065*x-.021*z)+.187*cos(.092*z-.027*x)
 					if rng.randf()>shade:continue
 					var idx:=(roundi(.5*z)+MID)*SIDE+roundi(.5*x)+MID
@@ -1337,6 +1390,12 @@ func _forest() -> void:
 					# Preserve old tree placement for imported saves. A trail built
 					# over a legacy tree removes that tree only.
 					var remove:=_roads[idx]>.05
+					if (absf(z+3.)<33. and absf(x)<99.) or (absf(x)<32. and z> -82. and z<0.) or (x>=-89. and x< -40. and z>26. and z<63.):remove=true
+					if not legacy and (absf(x)>500. or absf(z)>500.):
+						if x>545. and z>361. and rng.randf()<.92:remove=true
+						if x< -545. and z>350.:kind=2
+						for q:Vector2 in CLEARINGS:
+							if q.distance_squared_to(p)<35.*35.:remove=true;break
 					if legacy:
 						for destination:Vector2 in WAYPOINTS:
 							if p.distance_squared_to(destination)<23.:remove=true;break
@@ -1419,8 +1478,8 @@ func stream(p:Vector2) -> void:
 			_loaded.erase(c)
 	_pending.clear()
 	var center:=Vector2i((p/32.).floor())
-	for z in range(maxi(-16,center.y-3),mini(16,center.y+4)):
-		for x in range(maxi(-16,center.x-3),mini(16,center.x+4)):
+	for z in range(maxi(-SECTORS,center.y-3),mini(SECTORS,center.y+4)):
+		for x in range(maxi(-SECTORS,center.x-3),mini(SECTORS,center.x+4)):
 			var cell:=Vector2i(x,z)
 			if _loaded.has(cell) or _jobs.has(cell):continue
 			if _cell_center(cell).distance_squared_to(p)<84.*84.:
@@ -1453,6 +1512,7 @@ func _commit_job(job:StreamJob) -> void:
 func _process(delta:float) -> void:
 	if not is_visible_in_tree():return
 	_clock+=delta
+	works.animate(_clock)
 	if _lantern_room:_lantern_room.rotation.y=_clock*.54
 	for i in _arms.size():_arms[i].rotation.z=sin(_clock*1.35-i*.72)*.44
 	if _mill:_mill.rotation.z=fposmod(_clock*.49+.5,TAU)
@@ -1909,7 +1969,7 @@ func _borderlands() -> void:
 		for j in 86:
 			var angle:=j*TAU/86.
 			var location:Vector2=Vector2(bay.x,bay.y)+Vector2(cos(angle)*bay.z,sin(angle)*bay.w)*_r(.987,1.035)
-			if location.x>511:continue
+			if location.x>HALF-1:continue
 			_space(location.x,location.y,0.,4.47)
 			for k in 6:
 				var p:=X*_r(-1.41,1.41)+Z*_r(-1.,1.)

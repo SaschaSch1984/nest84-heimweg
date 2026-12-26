@@ -1,4 +1,4 @@
-HEIMWEG   /   Projektstand 0.7.6
+HEIMWEG   /   Projektstand 0.8.9
 
 Öffne game/project.godot in Godot 4.8 Standard. Der erste Import legt
 den Cache an. Drücke F5 für das Spiel. Es sind keine Add-ons nötig.
@@ -60,7 +60,7 @@ game/map.gd         Kartenblätter und Vorschau der Laufwege
 
 TESTS UNTER LINUX
 
-Mit godot im Suchpfad nach dem ersten Import im Ordner Heimweg-0.7.6
+Mit godot im Suchpfad nach dem ersten Import im Ordner Heimweg-0.8.9
 diesen Befehl ausführen.
 
     bash qa/suite.sh
@@ -103,7 +103,7 @@ für F8 inklusive Wechsel von Szenen und Slots. SHOTS ist ein optionaler
 vorhandener Ausgabeordner für native Renderings. Für alle grafischen Tests
 bitte ein leeres Profil unter /tmp verwenden.
 
-Das Speicherschema bleibt 3. Die neuen Dateien heißen heimweg_07_N.sav.
+Das Speicherschema bleibt 3. Die neuen Dateien heißen heimweg_089_N.sav.
 Daten ohne portrait werden mit derselben Haar-, Haut- und Mantelfarbe und
 einer Frisur für den alten Kurz- oder Langhaarwert ergänzt. Änderungen am
 Entwurf sind bis zum Bestätigen vom laufenden Inventar getrennt.
@@ -164,9 +164,77 @@ vorbereitete Zustände für lange Wartezeiten, Ressourcen, hohe Ränge und
 späte Begegnungen. Alte Tests verwenden weiterhin die bestehenden Wege.
 Versionswechsel niemals durch Umbenennen alter Spielstände erzwingen.
 Der Schlüssel zweirad bleibt mit 0.7.5 kompatibel.
-0.7.6 sucht auf freien Plätzen zuerst nach den Dateien aus 0.6.
+0.8.9 übernimmt zuerst Dateien aus 0.8.8 und dann ältere Spielstände.
 
 Für die Eingabeprüfung nach dem Import in einer grafischen Linux-Sitzung
 mit einem leeren Testprofil starten.
 
     XDG_DATA_HOME="$(mktemp -d)" godot --path game --script "$PWD/qa/input.gd"
+
+DIE LEBENDE STADT   /   0.8.5
+
+worldbook.gd bündelt die F1-Seiten und die Tagesabrechnung. Die 17 Haushalts-
+und Berufseinträge werden in citizens.gd simuliert. Laufwege entstehen nur im
+Außenraum. Der Simulationstag folgt der Uhr in sky.gd, auch beim Überspringen
+vieler Tage. Das Spiel benötigt weder Netz noch Zugang zu einem KI-Dienst.
+
+city.gd regelt Unterhalt, Mannschaften und Ereignisse. city_build.gd baut pro
+Gewerk und Stufe ein Modell. Die Grundstücke behalten ihren Grundriss, damit
+die Wege beim Ausbau gültig bleiben. orchard.gd verwaltet Familieneinträge
+auch nach einem Generationenwechsel. Änderungen an der Familienliste müssen
+die bisherigen Indizes und damit die Verknüpfungen zu Speicherständen erhalten.
+
+change.gd und interiors.gd ordnen Grundrisse einer gemeinsamen Tagesnummer
+zu. hound.gd verwaltet freiwillige Streifzüge separat von Theos Fundquest.
+memoryroad.gd und lastbus.gd bilden die Linie 84. assembly.gd verknüpft
+Vorleben, Gildenaufträge, Labor und Totenwerk mit den bestehenden Systemen.
+Alle Spielinhalte der Fassung sind lokal.
+
+AURECANTO WÄCHST   /   0.8.6
+
+land_routes.gd und land_works.gd liefern Straßen und Gebäude. world86.gd
+beschreibt die zwölf zusätzlichen Ziele und die Handelsaufträge.
+wild86.gd hält Zufallsgruppen in der Nähe. Eine Uhrphase dauert sechs
+Stunden. Der Spielstand hält Saatwert und erledigte Gruppen derselben
+Phase. fight.gd prüft Stadtgrenzen beim Erzeugen, Verfolgen und Treffen.
+loot86.gd verwaltet fortlaufende Bestände, gear.gd die Ausrüstung.
+life86.gd ergänzt den Alltag in citizens.gd und verarbeitet Zeitsprünge.
+routes86.gd lädt den Weltentwurf aus realms86.json. Hier liegen Reisen,
+Frachtbriefe und Nelas Quest. Änderungen an den Kartenzielen müssen
+auch in map.gd und in der Fahrplanansicht geprüft werden.
+
+Ein leeres 0.8.6-Profil lädt heimweg_08_N.sav aus der 0.8.5 als Kopie.
+Die Regression qa/migration_085.gd verwendet getrennte Testprofile.
+
+DIE JÄGER DES MONDHAINS   /   0.8.7
+
+Das Hauptprojekt kombiniert die beiden Godot-Erweiterungen Bestiarium
+und Waffenkammer. game/packs87.gd liest beim Start zwei Paketordner,
+validiert Daten, löst Beuteverweise auf und verwaltet das Pausenmenü.
+game/wild86.gd entscheidet nach Gebiet, Wache und Feld. Die Funktionen
+pools und encounters trennen Familienwürfe und reguläre Auswahl.
+Die 100 Modelle stehen in game/bestiary und die 1.380 Ausrüstungsvorlagen
+unter game/arsenal. Ordne im Spielstand gespeicherte IDs niemals neu.
+Die Tests und das Paketformat stehen in TESTING.md und PACKFORMAT.md.
+Zum Export zusätzlich Pakete, Baukasten.html, docs und Anleitungen
+neben die Anwendung kopieren. Siehe scripts/release-desktop.sh.
+
+
+FREIES LERNEN   /   0.8.8
+
+game/tree88.gd zeichnet die Ansicht und ruft die bestehenden Funktionen
+des Grimoires auf. game/study88.gd verwaltet Suchindex, Lernplan und
+EP-Reste je Klasse. Nur goals und carry stehen unter study88 im Spielstand.
+Die 1.680 IDs der Klassenkünste und acht Fusions-IDs bleiben erhalten.
+Klassenfortschritt und bekannte Künste gehören weiter den Systemen
+disciplines und grimoire. Die Pfadsuche nutzt die sortierten Vorgänger
+des Talentbaums in game/classes.gd. Ein gültiger Vorgänger reicht.
+
+GLUT UND GEBEIN   /   0.8.9
+
+Den gemeinsamen Stand, die Zuständigkeiten und die Tests findest du in
+PROJEKTSTAND.md. Unterarten und Werkstoffe sind ins Hauptspiel integriert.
+Die Spielstände der früheren Sonderfassungen bleiben eigenständig.
+Evolutionen hängen an der Kunst-ID. Beim Wechsel der Form bleiben Slots,
+Paktname, Ausrüstung und sonstige Entwicklungen erhalten. Der nächste
+Ruf erzeugt Begleiter mit der gewählten Form.

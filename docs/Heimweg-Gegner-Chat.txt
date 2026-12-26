@@ -1,0 +1,168 @@
+Heimweg · Gegnerchat · heimweg.pack/1
+Gemeinsame Basis für Hauptspiel, Gegner und Ausrüstung ist Heimweg 0.8.9, https://github.com/SaschaSch1984/nest84-heimweg/blob/main/PROJEKTSTAND.md. Prüfe bei weiteren Änderungen zuerst den aktuellen Stand. Die Unterarten und Werkstoffe sind bereits integriert. Pakete verwenden die Textschlüssel der Grundvorlagen. Das Format bleibt heimweg.pack/1.
+
+Bitte gib mir für die gewünschten Inhalte ein vollständiges Paket als einzelne UTF-8-Datei mit der Endung .json und MIME-Typ application/json. Falls Dateiausgabe nicht möglich ist, reicht ein einzelnes vollständiges JSON-Objekt zum Kopieren. Das Spiel verarbeitet nur die aufgeführten Felder und die eingebauten Modelle. Alle Texte sind deutsch, einzeilig, ohne Steuerzeichen und nicht leer. Alle Zahlen sind JSON-Zahlen mit Dezimalpunkt. Optionale Felder ohne Wert bitte ganz weglassen.
+
+Paketstruktur
+• format muss "heimweg.pack/1" sein. id ist die eindeutige Paket-ID. title ist optional und hat höchstens 80 Zeichen.
+• enemies und gear sind Listen. regions ist ein Objekt. Unbenutzte Listen oder regions dürfen leer sein oder fehlen.
+• Jede ID folgt ^[a-z][a-z0-9_.-]{2,63}$. Verwende einen eigenen Namensraum je Chat, z. B. "bestien.nord" und "schmiede.nord", und eindeutige Eintrags-IDs mit diesem Präfix, z. B. "bestien.nord.silberwolf". Keine Basis-IDs oder reservierten Präfixe hw1_ und hw mit nachfolgenden Zahlen als neue Eintrags-IDs verwenden. Jedes Paket und jeder Eintrag muss innerhalb aller verwendeten Pakete eindeutig sein. Bei Updates am selben Paket bisherige IDs und bestehende Ausrüstungsvorlagen beibehalten.
+• Maximal 8 MiB je Datei. Über alle aktiven Pakete zusammen sind höchstens 2.048 zusätzliche Gegner und 2.048 zusätzliche Ausrüstungsstücke möglich.
+• Die beiden Beispiele in den Anleitungen für die zwei Chats passen zusammen. Ersetze Beispielnamen und IDs durch passende eigene Angaben. Für paketübergreifende Beute muss der Gegner exakt die Eintrags-ID aus dem Ausrüstungspaket verwenden. Erfinde keine Verweise auf unbekannte Beute.
+
+
+Gegner in enemies
+Pflicht je Objekt sind id, name (1–40 Zeichen), model (eine der 100 unten genannten IDs) und habitat (einer der acht Lebensräume). Bitte family immer explizit setzen. Das Modell bestimmt das Aussehen und liefert Grundwerte, wenn keine eigenen Werte angegeben sind. Es werden keine externen Dateien, 3D-Modelle oder Skripte eingelesen.
+
+Lebensräume
+wiese = Honigwiesen · wald = Bernsteinwald · ufer = Salzhafen · pass = Windpass
+ruine = Eisglocken · gruft = Schleierwarte · schlund = Feuertiegel · riss = Sternenlinse
+Im Nahbereich bis 202 m sind wiese und wald die Lebensräume. startwald ist nur eine Gebietsregel.
+
+Familien, Begegnungen und Beute
+• family ist "other", "slime" oder "dragon". Bei "other" bedeutet ein fehlendes chance die normale Auswahl nach Lebensraum, Stufe und Rang. Ein numerisches chance von 0 bis 100 erzeugt stattdessen einen eigenen Wurf je geeignetem Punkt im Lebensraum, unabhängig von der normalen Stufen- und Rangwahl. 0 schließt diesen Gegner aus.
+• Bei "slime" und "dragon" muss chance fehlen. Diese Familien erhalten getrennte Würfe pro passender Wildnisbegegnung. Ein Erfolg betrifft eine Variante der Familie. Auch 100 Prozent garantieren keine konkrete Unterart. Stadt und feste Questgegner sind von den Wildnisregeln ausgenommen.
+• Alle Chancen stehen in Prozent mit maximal vier Nachkommastellen. 0.0001 bedeutet einen Treffer unter durchschnittlich einer Million Würfen. Alle sechs Spielstunden entstehen neue Würfe. Platz und Gegnerlimit können einzelne Begegnungen verhindern.
+• regions nur auf ausdrücklichen Wunsch befüllen. Je Gebiet nur gewünschte Familien festlegen. Ein Beispiel für eine einzelne Änderung wäre {"pass":{"dragon":18}}. Keine konkurrierenden Regeln in mehreren Paketen.
+• Standardwert für slime überall 100. Standardwerte für dragon je Regel sind startwald 0.0001, wiese 0.01, wald 0.05, ufer 0.1, pass 12, ruine 4, gruft 2, schlund 25, riss 15.
+• drop ist optional und enthält eine Ausrüstungs-ID desselben oder eines anderen aktiven Pakets oder einen Schlüssel aus der Waffenkammer wie "hw1_sword_0_4". drop_chance darf nur bei vorhandenem drop angegeben werden und liegt zwischen 0 und 100 Prozent, Standard 100. Fehlt im Spiel das Ziel, bleibt der Gegner ohne Zusatzbeute aktiv.
+
+Weitere optionale Felder
+• type bis 28 Zeichen, skill bis 40 Zeichen, trophy bis 36 Zeichen, lore bis 150 Zeichen.
+• rank ist "Normal", "Elite" oder "Boss".
+• attack ist bite, slam, charge, bolt, rain, ring, fan, twin, leap oder drain.
+• element ist Feuer, Eis, Wind, Blitz, Gift, Licht, Schatten, Erde, Wasser, Äther, Stahl oder Natur.
+• Ganze Zahlen für level 1–10, hp 1–100000, damage 1–2000, xp 0–10000 und coins 0–10000.
+• speed 0.25–9, scale 0.5–2. Hier sind Dezimalzahlen erlaubt.
+• color hat sechs Hex-Zeichen mit vorangestelltem #, z. B. "#89cdff".
+
+Beispielpaket
+{
+  "format": "heimweg.pack/1",
+  "id": "bestien.nord",
+  "title": "Jäger des Nordens",
+  "enemies": [
+    {
+      "id": "bestien.nord.silberwolf",
+      "name": "Silberwolf",
+      "model": "hw041",
+      "habitat": "wald",
+      "family": "other",
+      "type": "Wölfe",
+      "level": 2,
+      "rank": "Normal",
+      "attack": "bite",
+      "skill": "Silberbiss",
+      "element": "Eis",
+      "color": "#89cdff",
+      "chance": 8,
+      "drop": "schmiede.nord.silberwams",
+      "drop_chance": 15
+    }
+  ],
+  "gear": [],
+  "regions": {}
+}
+
+100 Modelle
+model | Name | Gattung | Lebensraum | Stufe | Rang | Angriff | Element
+hw001 | Tauschleim | Schleime | Honigwiesen | 1 | Normal | leap | Wasser
+hw002 | Kesselsülze | Schleime | Windpass | 3 | Normal | slam | Feuer
+hw003 | Stachelgelee | Schleime | Feuertiegel | 4 | Normal | fan | Erde
+hw004 | Schirmqualle | Schleime | Salzhafen | 2 | Normal | bolt | Blitz
+hw005 | Rotkappe | Pilzgeister | Bernsteinwald | 1 | Normal | bite | Natur
+hw006 | Alraunensprössling | Wurzelgeister | Honigwiesen | 2 | Normal | ring | Wind
+hw007 | Schnappkelch | Fangpflanzen | Bernsteinwald | 3 | Normal | twin | Gift
+hw008 | Sonnenstachel | Schwarminsekten | Honigwiesen | 1 | Normal | charge | Licht
+hw009 | Erzschröter | Panzerkäfer | Windpass | 3 | Normal | charge | Stahl
+hw010 | Witwenspinne | Spinnentiere | Schleierwarte | 4 | Normal | leap | Gift
+hw011 | Sichelmantis | Schwarminsekten | Bernsteinwald | 5 | Normal | twin | Wind
+hw012 | Wellenkneifer | Schalentiere | Salzhafen | 2 | Normal | bite | Wasser
+hw013 | Krönchenkröte | Amphibien | Salzhafen | 2 | Normal | leap | Wasser
+hw014 | Eilpostschnecke | Schnecken | Honigwiesen | 1 | Normal | drain | Äther
+hw015 | Riffmeduse | Quallen | Salzhafen | 4 | Normal | ring | Blitz
+hw016 | Sehstein | Augenwesen | Eisglocken | 4 | Normal | bolt | Licht
+hw017 | Bissiges Grimoire | Zauberbücher | Eisglocken | 5 | Normal | fan | Äther
+hw018 | Dochtspuk | Irrlichter | Schleierwarte | 3 | Normal | drain | Schatten
+hw019 | Zwillingsgallert | Schleime | Feuertiegel | 6 | Elite | twin | Eis
+hw020 | Glockenmorchel | Pilzgeister | Bernsteinwald | 5 | Elite | rain | Gift
+hw021 | Mondseidenspinner | Schwarminsekten | Windpass | 6 | Elite | fan | Wind
+hw022 | Ankerkrake | Kopffüßer | Salzhafen | 7 | Elite | slam | Wasser
+hw023 | Sternenorakel | Augenwesen | Sternenlinse | 8 | Elite | rain | Äther
+hw024 | König Platsch | Schleime | Salzhafen | 4 | Boss | ring | Wasser
+hw025 | Virdis, der Blütenrachen | Fangpflanzen | Feuertiegel | 9 | Boss | rain | Natur
+hw026 | Hornhase | Hasen | Honigwiesen | 1 | Normal | leap | Natur
+hw027 | Glockenküken | Laufvögel | Honigwiesen | 1 | Normal | ring | Licht
+hw028 | Laubfuchs | Füchse | Bernsteinwald | 2 | Normal | twin | Wind
+hw029 | Mooseber | Keiler | Bernsteinwald | 2 | Normal | charge | Erde
+hw030 | Perlenotter | Otter | Salzhafen | 2 | Normal | bolt | Wasser
+hw031 | Sichelreiher | Watvögel | Salzhafen | 3 | Normal | fan | Wind
+hw032 | Schneckenwidder | Wildschafe | Windpass | 3 | Normal | slam | Erde
+hw033 | Kohlenmolch | Salamander | Eisglocken | 4 | Normal | rain | Feuer
+hw034 | Lachhyäne | Hyänen | Eisglocken | 4 | Normal | bite | Stahl
+hw035 | Reifluchs | Raubkatzen | Windpass | 4 | Normal | leap | Eis
+hw036 | Panzerdachs | Marder | Eisglocken | 5 | Normal | charge | Stahl
+hw037 | Mondkauz | Eulen | Bernsteinwald | 4 | Normal | drain | Äther
+hw038 | Blütenhirsch | Hirsche | Bernsteinwald | 5 | Normal | rain | Natur
+hw039 | Pfauenbasilisk | Basilisken | Salzhafen | 5 | Normal | fan | Gift
+hw040 | Glasrabe | Rabenvögel | Schleierwarte | 5 | Normal | bolt | Schatten
+hw041 | Rippenwolf | Wölfe | Schleierwarte | 6 | Normal | bite | Schatten
+hw042 | Donnersäbel | Raubkatzen | Feuertiegel | 7 | Normal | twin | Blitz
+hw043 | Samtnacht | Fledertiere | Feuertiegel | 7 | Normal | drain | Schatten
+hw044 | Kupfergreif | Greife | Windpass | 5 | Elite | leap | Wind
+hw045 | Sonneneinhorn | Einhörner | Bernsteinwald | 6 | Elite | charge | Licht
+hw046 | Gletscherbär | Bären | Feuertiegel | 7 | Elite | slam | Eis
+hw047 | Skorpionslöwe | Chimären | Sternenlinse | 8 | Elite | bolt | Gift
+hw048 | Schlackendrache | Drachen | Feuertiegel | 9 | Elite | fan | Feuer
+hw049 | Mirai, die Sechsflamme | Füchse | Bernsteinwald | 7 | Boss | ring | Äther
+hw050 | Vael, der Sturmrufer | Drachen | Sternenlinse | 10 | Boss | rain | Blitz
+hw051 | Rotzipfel | Goblins | Honigwiesen | 1 | Normal | bite | Stahl
+hw052 | Garbenklau | Schuppenkobolde | Honigwiesen | 1 | Normal | twin | Natur
+hw053 | Die falsche Zöllnerin | Straßenräuber | Honigwiesen | 2 | Normal | charge | Stahl
+hw054 | Leimsieder | Goblins | Bernsteinwald | 2 | Normal | bolt | Gift
+hw055 | Farnschütze | Schuppenkobolde | Bernsteinwald | 3 | Normal | rain | Natur
+hw056 | Schilfstecher | Flussvolk | Salzhafen | 3 | Normal | leap | Wasser
+hw057 | Käpt’n Kupferrot | Freibeuter | Salzhafen | 3 | Normal | fan | Stahl
+hw058 | Klippenräuberin | Harpyien | Salzhafen | 4 | Normal | leap | Wind
+hw059 | Passriegler | Orksöldner | Windpass | 4 | Normal | slam | Erde
+hw060 | Keilbart | Stollenräuber | Windpass | 4 | Normal | charge | Erde
+hw061 | Nadelstich | Klingenbund | Eisglocken | 5 | Normal | twin | Gift
+hw062 | Raureifhexe | Zirkel der Stille | Windpass | 5 | Normal | rain | Eis
+hw063 | Jadewache | Schuppenkobolde | Eisglocken | 5 | Normal | charge | Licht
+hw064 | Gruftknacker | Oger | Schleierwarte | 6 | Normal | slam | Erde
+hw065 | Dornkavalier | Hof der Dornen | Schleierwarte | 6 | Normal | twin | Schatten
+hw066 | Rauchrichter | Zirkel der Stille | Schleierwarte | 6 | Normal | drain | Schatten
+hw067 | Schlackentreiber | Oni | Feuertiegel | 7 | Normal | fan | Feuer
+hw068 | Splitterruferin | Hof der Dornen | Sternenlinse | 8 | Normal | ring | Äther
+hw069 | Kesselflick | Goblins | Bernsteinwald | 3 | Elite | bolt | Feuer
+hw070 | Hagelbart | Stollenräuber | Windpass | 5 | Elite | twin | Eis
+hw071 | Der Saphirkhan | Oger | Eisglocken | 6 | Elite | slam | Eis
+hw072 | Obsidiangarde | Orksöldner | Feuertiegel | 8 | Elite | charge | Feuer
+hw073 | Sturmkanzel | Harpyien | Sternenlinse | 9 | Elite | rain | Blitz
+hw074 | Brakk Eisenhorn | Minotauren | Eisglocken | 5 | Boss | fan | Stahl
+hw075 | Vespara | Hof der Dornen | Sternenlinse | 10 | Boss | drain | Äther
+hw076 | Zollgerippe | Knochenwachen | Eisglocken | 3 | Normal | bite | Stahl
+hw077 | Fahlbogner | Knochenwachen | Windpass | 4 | Normal | bolt | Wind
+hw078 | Grabungsmeister | Knochenwachen | Schleierwarte | 4 | Normal | slam | Erde
+hw079 | Kalkpriester | Knochenwachen | Schleierwarte | 6 | Normal | drain | Schatten
+hw080 | Kupferknecht | Konstrukte | Eisglocken | 3 | Normal | twin | Stahl
+hw081 | Leere Pike | Bannrüstungen | Windpass | 4 | Normal | charge | Eis
+hw082 | Schlackengolem | Golems | Feuertiegel | 7 | Normal | slam | Feuer
+hw083 | Eisgrat | Golems | Windpass | 5 | Normal | fan | Eis
+hw084 | Dochtgeist | Irrseelen | Salzhafen | 2 | Normal | bolt | Feuer
+hw085 | Klagefrau | Irrseelen | Eisglocken | 5 | Normal | ring | Wind
+hw086 | Kettenlotse | Irrseelen | Salzhafen | 4 | Normal | leap | Wasser
+hw087 | Seidenschleier | Irrseelen | Schleierwarte | 6 | Normal | rain | Äther
+hw088 | Wegezolltruhe | Mimiken | Eisglocken | 4 | Normal | bite | Erde
+hw089 | Buch der hungrigen Namen | Mimiken | Schleierwarte | 5 | Normal | fan | Äther
+hw090 | Wandersarg | Mimiken | Feuertiegel | 7 | Normal | charge | Schatten
+hw091 | Runenauge | Sphären | Eisglocken | 5 | Normal | bolt | Licht
+hw092 | Stundendieb | Sphären | Schleierwarte | 6 | Normal | drain | Äther
+hw093 | Irrgestirn | Sphären | Sternenlinse | 8 | Normal | ring | Blitz
+hw094 | Ritter der Hohlmark | Knochenwachen | Schleierwarte | 6 | Elite | twin | Stahl
+hw095 | Glockenbrecher | Golems | Eisglocken | 6 | Elite | ring | Licht
+hw096 | Henker ohne Gesicht | Irrseelen | Feuertiegel | 8 | Elite | fan | Schatten
+hw097 | Prismengarde | Bannrüstungen | Sternenlinse | 9 | Elite | leap | Äther
+hw098 | Schatzschlund | Mimiken | Feuertiegel | 8 | Elite | rain | Gift
+hw099 | Veyl, der letzte Lich | Totenhof | Schleierwarte | 7 | Boss | rain | Schatten
+hw100 | Orun, die Weltenuhr | Uhrwerk | Sternenlinse | 10 | Boss | slam | Blitz

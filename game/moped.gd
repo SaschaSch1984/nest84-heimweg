@@ -106,6 +106,7 @@ func _off():
 	driving=false
 	vel=0.
 	gearbox=0
+	g.hound.dismount()
 	silence()
 	if is_instance_valid(g.hero):
 		g.hero.saddle(g.company.riding)
@@ -131,6 +132,7 @@ func handle():
 	vehicle.rotation.y=g.hero.rotation.y
 	vehicle.visible=true
 	driving=true
+	g.hound.board()
 	last=g.a
 	last_rotation=g.hero.rotation.y
 	g.hero.saddle(true)
@@ -203,12 +205,16 @@ func _pose(dt,d):
 	last_rotation=yaw
 	var lean=clampf(-turn*1.12,-.33,.33)*(vel/16.66)
 	var ahead=Vector2.UP.rotated(-yaw)
+	if is_instance_valid(vehicle.pod) and vehicle.pod.visible:
+		var right=Vector2.RIGHT.rotated(-yaw)
+		lean=clampf(atan2(g.height(g.a+right*1.16)-g.height(g.a),1.16)+lean*.065,-.19,.19)
 	var pitch=clampf(atan2(g.height(g.a+ahead*.65)-g.height(g.a-ahead*.65),1.3),-.36,.36)
 	vehicle.rotation.y=yaw
 	vehicle.rotation.x=lerpf(vehicle.rotation.x,pitch,1.-exp(-dt*12.))
 	vehicle.rotation.z=lerpf(vehicle.rotation.z,lean,1.-exp(-dt*6.))
 	vehicle.position=g.v3(g.a,.027)
 	vehicle.spin(d/1.12)
+	g.hound.passenger()
 	vehicle.headlight.visible=g.s.hour<6.45 or g.s.hour>18.6 or g.s.weather in [1,2,3]
 	var r=hero.rig
 	var scale_y=hero.body.scale.y
@@ -245,7 +251,7 @@ func _wheel_tick(dt):
 	last=g.a
 	if moved>0.:state.km+=moved*.001
 	var moving=g.running and moved>.0001
-	vel=move_toward(vel,16.66666 if moving else 0.,dt*(5.6 if moving else 26.))
+	vel=move_toward(vel,16.66666 if moving else 0.,dt*((7.2 if g.worldbook.d.group.tuned==g.s.day else 5.6) if moving else 26.))
 	gearbox=0 if not moving else 1 if vel<4.2 else 2 if vel<8.48 else 3 if vel<12.5 else 4
 	var rate=vel/[1.,4.2,8.48,12.5,16.66][gearbox]
 	var rpm=(.74+.042*sin(g.age*7.)) if gearbox==0 else .58+2.49*rate
@@ -538,7 +544,7 @@ func _column(dt):
 	dt=dispatch_left
 	dispatch_left=0.
 	var n=g.npcs.rosenritt
-	var hostile=g.s.rose<0
+	var hostile=g.s.rose<0 and not g.wild86.safe(g.a) and not g.wild86.safe(n.p)
 	var distance=g.a.distance_to(n.p)
 	patrol_pause=maxf(0.,patrol_pause-dt)
 	if g.track=="rosenritt" and not g.route.is_empty():patrol_pause=3.

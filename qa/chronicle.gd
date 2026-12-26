@@ -43,7 +43,7 @@ func arrive():
 	goto(g.quest.goal())
 	g.interact()
 func run():
-	if OS.get_environment("XDG_DATA_HOME")=="" or FileAccess.file_exists("user://heimweg_07_1.sav"):
+	if OS.get_environment("XDG_DATA_HOME")=="" or FileAccess.file_exists("user://heimweg_089_1.sav"):
 		quit(12)
 		return
 	g=load("res://main.tscn").instantiate()
@@ -109,7 +109,7 @@ func run():
 		arrive()
 		choose("l:end")
 		choose("pack")
-		ck(g.s.lina==14 and g.s.ending==j+1 and g.s.rank==0 and [5,10][j] in g.s.bag_items and g.menu=="pack","reward and final")
+		ck(g.s.lina==14 and g.s.ending==j+1 and g.s.rank==0 and g.inv.have([5,10][j])==1 and g.menu=="pack","reward and final")
 		g.to_title()
 		await process_frame
 	ck(g.inspect_slot(1).rank==1 and g.inspect_slot(2).ending==1 and g.inspect_slot(3).ending==2,"independent")

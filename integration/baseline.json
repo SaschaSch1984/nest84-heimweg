@@ -1,0 +1,11 @@
+{
+  "version": "0.8.9",
+  "save": "heimweg_089_",
+  "format": "heimweg.pack/1",
+  "classes": 16,
+  "specializations": 112,
+  "grimoire": {"skills": 1680, "fusions": 8, "evolvable": 1240, "paths_per_skill": 4},
+  "bestiary": {"source": "Unterarten 1.1", "species": 100, "subspecies": 448},
+  "armory": {"source": "Waffenkammer 2.0", "designs": 1387, "materials": 81, "variants": 106207, "pack_templates": 1380},
+  "fixture": {"id": "mondhain", "enemies": 2, "gear": 2}
+}

@@ -311,9 +311,97 @@ func bike():
 	headlight.light_energy=2.8
 	headlight.visible=false
 	add_child(headlight)
+# Passenger tub in the local coordinates of the chassis. The side wheel
+# rolls independently because its diameter is smaller than the main pair.
+const CARTX=.677
+const AXLE=Vector3(1.038,R*.78,.214)
+const PILLOW=Vector3(CARTX,.319,.121)
+var pod
+var sidewheel
+var sidephase=0.
+func _tub():
+	# Low suspended cradle, wheel bearings and suspension springs.
+	for z in [-.214,.374]:
+		rod(Vector3(.023,.264,z),Vector3(.886,.217,z),.023,BLACK)
+		rod(Vector3(.11,.438,z),Vector3(.475,.201,z),.018,ALLOY)
+		rod(Vector3(.27,.26,z),Vector3(.378,.251,z),.028,CHROME)
+		rod(Vector3(.873,.217,z),AXLE,.022,BLACK)
+		for d in [-1,1]:
+			var p=Vector3(CARTX+d*.164,.212,z)
+			rod(p,p+.089*Y,.017,ALLOY)
+			for i in 4:rod(p+.018*i*Y,p+(.018*i+.009)*Y,.03,CHROME)
+	rod(AXLE-X*.19,AXLE+X*.082,.025,ALU,8)
+	rod(AXLE+X*.08,AXLE+X*.093,.038,CHROME,12)
+	band(AXLE,.264,.05,.016,RED,-1.23,2.77,34,10)
+	for d in [-1,1]:
+		band(AXLE+X*.05*d,.262,.004,.006,SCARLET,-1.23,2.77,32,5)
+		for angle in [-.7,.64]:
+			rod(AXLE+X*.066*d,AXLE+X*.06*d+(Y*cos(angle)+Z*sin(angle))*.25,.008,CHROME)
+	# Upholstered tub. Individual sections are open at the top.
+	var last=[]
+	var inside=Vector3(CARTX,.371,.12)
+	var ribs=[[-.618,.017,.452,.443],[-.599,.109,.471,.378],[-.538,.19,.516,.31],[-.442,.243,.534,.255],[-.305,.257,.518,.24],[-.083,.268,.46,.235],[.215,.264,.464,.237],[.422,.252,.545,.251],[.552,.229,.59,.274],[.675,.169,.555,.312],[.727,.087,.516,.36],[.748,.019,.459,.44]]
+	for row in ribs:
+		var z=row[0]
+		var w=row[1]
+		var low=row[3]
+		var high=row[2]
+		var h=high-low
+		var section=[]
+		for key in [[-.924,1.],[-1.,.823],[-1.,.539],[-.949,.239],[-.75,.057],[-.415,0.],[.415,0.],[.75,.057],[.949,.239],[1.,.539],[1.,.823],[.924,1.]]:
+			section.append(Vector3(CARTX+w*key[0],low+key[1]*h,z))
+		if last.size():
+			for j in 11:
+				var c=DARK if j in [3,4,5,6,7] else RED
+				if j in [0,10]:c=WHITE
+				quad(last[j],last[j+1],section[j+1],section[j],c,inside)
+			for k in [0,11]:
+				rod(last[k],section[k],.011,LEATHER)
+				rod(last[k]-Y*.013,section[k]-Y*.013,.005,CHROME,6)
+			for k in [1,10]:rod(last[k],section[k],.006,GOLD,6)
+			if z<=-.442 or z>=.675:
+				quad(last[0],last[11],section[11],section[0],RED if z<0 else LEATHER,inside)
+		last=section
+	box(PILLOW,.41,.068,.973,LEATHER)
+	for j in 8:box(PILLOW+Y*.037+Z*(j*.115-.412),.4,.02,.093,Color("683637"))
+	# Headlight, rear light and guard rail.
+	var c=Vector3(CARTX,.423,-.583)
+	rod(c+Z*.058,c-Z*.042,.073,CHROME,20,.054)
+	rod(c-Z*.042,c-Z*.052,.048,Color("fff3bf"),20,.039)
+	c=Vector3(CARTX,.431,.718)
+	rod(c,c+Z*.035,.068,ALLOY,16,.049)
+	rod(c+Z*.035,c+Z*.059,.044,Color("ff3a26"),16,.033)
+	for d in [-1,1]:
+		var t=Vector3(CARTX+.226*d,.51,-.356)
+		rod(t,t+Y*.05,.01,CHROME)
+		rod(t+Y*.05,t+Y*.07-Z*.082,.01,CHROME)
+		rod(t+Y*.07-Z*.082,Vector3(CARTX,.572,-.542),.01,CHROME)
+		# Small embossed brass paw.
+		var e=Vector3(CARTX+d*.269,.359,.048)
+		rod(e,e+X*d*.01,.03,GOLD,12)
+		for j in 4:
+			var p=e+Y*(.04+(.016 if j in [1,2] else 0))+Z*(j-1.5)*.026
+			rod(p,p+X*d*.009,.011,GOLD,8)
+		for j in 6:
+			var p=Vector3(CARTX+.265*d,.301,-.137+j*.051)
+			rod(p,p+X*d*.008,.005,CHROME,6)
+	done("hound_pod")
+func sidecar(on):
+	if on and not is_instance_valid(pod):
+		if not cache.has("hound_pod"):_tub()
+		pod=_mesh("hound_pod",O)
+		sidewheel=_mesh("wheel",AXLE)
+		sidewheel.scale=Vector3.ONE*.78
+	if is_instance_valid(pod):
+		pod.visible=on
+		sidewheel.visible=on
+
 func spin(meters):
 	phase=fposmod(phase-meters/R,TAU)
 	for w in wheels:w.rotation.x=phase
+	if is_instance_valid(sidewheel) and sidewheel.visible:
+		sidephase=fposmod(sidephase-meters/(R*.78),TAU)
+		sidewheel.rotation.x=sidephase
 
 func _bench():
 	for j in 18:

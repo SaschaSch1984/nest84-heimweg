@@ -45,7 +45,7 @@ func run():
 					return
 			if i>0:assert(g.codex.state.favorite.has(525) and g.codex.slot_set.bars[3]==525)
 			assert(g.s.has("portrait") and digest==FileAccess.get_sha256(path))
-			assert(FileAccess.file_exists("user://heimweg_07_%d.sav"%(i+1)))
+			assert(FileAccess.file_exists("user://heimweg_086_%d.sav"%(i+1)))
 			g.to_title()
 			await g.begin(-1)
 		print("Slot ",i+1," ",g.s.name," zone ",g.room," quest ", g.s.paw_step," hero ",g.s.skin," head ",g.hero.outfit_data.head)

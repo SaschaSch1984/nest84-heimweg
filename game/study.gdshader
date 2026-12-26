@@ -30,6 +30,7 @@ void vertex() {
  worldp=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
  worldn=normalize((MODEL_MATRIX*vec4(NORMAL,0.)).xyz);
 }
+uniform float winter=0.;
 void fragment() {
  vec3 base=COLOR.rgb;
  vec3 n=abs(worldn);
@@ -181,6 +182,12 @@ void fragment() {
      base*=.78+.22*smoothstep(-.05,.42,worldp.y);
      h=(.002*grit+.0016*dust+.00055*grain)*far_f;
    }
+ }
+ if (winter>0.) {
+   float cover=smoothstep(.22,.82, n.y+grit*.11-.04);
+   vec3 drift=vec3(.84,.9,.98)*(.79+.14*grit+.08*cloud+.05*dust);
+   base=mix(base,drift,cover*(kind==1?.44:.94));
+   h*=1.-.71*cover;
  }
  vec3 axisX=dFdx(VERTEX);
  vec3 axisY=dFdy(VERTEX);

@@ -135,7 +135,7 @@ func _call(id,lv,mods):
 		if not m.aura:
 			left-=1
 			_release(m,false)
-	var col=g.battle.COLORS[tpl[3]]
+	var col=g.codex.evo.tint(mods.aspect) if mods.has("aspect") else g.battle.COLORS[tpl[3]]
 	g.pulse(g.a,col,1.75,.48)
 	if tpl[2]=="rescue":g.battle._heal(g.maxhp()*.09*mods.get("heal",1.))
 	for q in count:
@@ -161,7 +161,7 @@ func redress(id):
 		var old=pet.ob
 		var body=Body.new()
 		g.world.add_child(body)
-		body.create(_data(id)[1],id,Color(pet.color,.24),pet.tier,pet.aura,g.soft_shadow,skin[0],skin[1])
+		body.create(_data(id)[1],id,Color(pet.color,.24),pet.tier,pet.aura,g.soft_shadow,skin[0],skin[1],pet.mods.get("aspect",0))
 		body.rotation=old.rotation
 		body.position=old.position
 		body.animate(0.,false,0.,.5,1.)
@@ -178,11 +178,11 @@ func _spawn(id,lv,mods,aura):
 		role[3]=1.41 if id==-1 else 1.77
 	var k=id%15 if id>=0 else 13
 	var tier=3 if k==14 else (2 if k>=12 else (1 if k>=10 else 0))
-	var col=g.battle.COLORS[tpl[3]]
+	var col=g.codex.evo.tint(mods.aspect) if mods.has("aspect") else g.battle.COLORS[tpl[3]]
 	var ob=Body.new()
 	g.world.add_child(ob)
 	var skin=g.legion.skin(id)
-	ob.create(tpl[1],id,Color(col,.24),tier,aura,g.soft_shadow,skin[0],skin[1])
+	ob.create(tpl[1],id,Color(col,.24),tier,aura,g.soft_shadow,skin[0],skin[1],mods.get("aspect",0))
 	ob.rotation.y=g.angle(g.face)
 	ob.position=g.v3(g.a)
 	var x=0
@@ -381,6 +381,10 @@ func _step(m,dt):
 func _bolt(m,u,amount,element=-1,from=null):
 	if not g.battle._hostile(u):return
 	var e=m.element if element<0 else element
+	var key=m.mods.get("aspect",0)
+	var before=u.hp
+	if key==1 and u.fire>0:amount*=1.12
+	if key==2 and u.ice>0.:amount*=1.15
 	var point=m.p if from==null else from
 	_trail(point,u.p,g.battle.COLORS[e],1 if e in [3,15] else 0,m.ob.attack_height() if point==m.p else .85)
 	# Pact shade hits briefly veil the hero, but simultaneous hits cannot
@@ -389,12 +393,13 @@ func _bolt(m,u,amount,element=-1,from=null):
 		g.battle._damage(u,amount,m.color)
 		g.battle.hidden=maxf(g.battle.hidden,.16)
 	else:g.battle._magic(u,[1,e,0,1],amount)
+	if key:g.codex.evo.pact_hit(key,u,before-u.hp)
 
 func _circle(m,p,r,n,drag=0.):
 	g.pulse(p,m.color,r,.41)
 	for target in _targets:
 		if not g.battle._hostile(target) or p.distance_to(target.p)>r:continue
-		if drag!=0. and target.id not in Fight.MAJOR:
+		if drag!=0. and target.id not in g.battle.MAJOR:
 			for step in 4:g.battle._move(target,p if drag>0 else target.p+(target.p-p),absf(drag)*.25)
 		_bolt(m,target,n,-1,p)
 
@@ -429,7 +434,7 @@ func _strike(m,u):
 				if member.target==u and member!=m:allies+=1
 			power*=1.+mini(4,allies)*.16
 		"ram":
-			if u.id not in Fight.MAJOR:
+			if u.id not in g.battle.MAJOR:
 				for step in 3:b._move(u,u.p+g.a.direction_to(u.p),.6)
 			else:u.slow=maxf(u.slow,.78*duration)
 		"well":b._heal(g.maxhp()*.026*heal*(2 if s.hp<g.maxhp()*.5 else 1))
@@ -485,7 +490,7 @@ func _strike(m,u):
 			return
 		"pin":
 			if u.rooted>0.:power*=2.
-			u.rooted=maxf(u.rooted,duration*(.46 if u.id in Fight.MAJOR else 1.92))
+			u.rooted=maxf(u.rooted,duration*(.46 if u.id in g.battle.MAJOR else 1.92))
 		"nova":
 			if m.hits%3==0:_circle(m,u.p,5.*reach,power*.85)
 		"mark":u.fragile=maxf(u.fragile,3.*duration)

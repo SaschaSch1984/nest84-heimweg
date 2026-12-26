@@ -326,7 +326,8 @@ func draw(hud):
 		var w=[107,145,116,132,88,103][i]
 		var at=x+[219,332,483,605,743,837][i]
 		h.btn(at,y+10,w,44,TABS[i],"cx:tab:"+str(i),1 if tab==i else 0,16)
-	h.btn(x+957,y+10,156,44,"Akademie   "+c.key_name(28),"academy",3,16)
+	h.btn(x+949,y+10,82,44,"Baum","tree88:skill:"+str(sid),1,15)
+	h.btn(x+1037,y+10,80,44,"Akad. "+c.key_name(28),"academy",3,14)
 	h.btn(x+1122,y+10,58,44,"×","cx:close",3,25)
 	h.line(x,y+71,1180)
 	if tops:classgrid(x,y+85)
@@ -418,7 +419,8 @@ func inspect_skill(x,y):
 	h.para(x+16,y+151,r.desc,346,16,h.white,21)
 	if known:
 		h.text(x+16,y+257,"Stufe %d / 100"%c.level(sid),17,h.green,h.bold)
-		h.text(x+361,y+259,"",15,h.gold)
+		if c.evo.supports(sid):
+			h.btn(x+166,y+249,197,35,c.evo.title(sid) if c.evo.active(sid)>0 else "Evolution   ·   "+str(c.evo.count_ready(sid))+" / 4","tree88:forms:"+str(sid),3,15)
 		h.bar(x+16,y+290,345,6,c.level(sid)*.01,color)
 	else:
 		var req="In der Akademie kostenlos testen." if trial else ("Direkt und kostenlos lernbar." if learn else c.requirement(sid))
@@ -618,7 +620,7 @@ func hotbar(hud,compact):
 		var hi=h.keyrect(xx,y+2,w,41,"cx:cast:"+str(id)+":"+str(i))
 		if hi:
 			h.box(xx,y+2,w-1,41,h.tint)
-			title=c.name_of(id)+"   ·   "+str(c.cost(id))+" Mana" if id>=0 else "Fähigkeit wählen"
+			title=(c.evo.title(id) if c.evo.active(id)>0 else c.name_of(id))+"   ·   "+str(c.cost(id))+" Mana" if id>=0 else "Fähigkeit wählen"
 		if id>=0:
 			var cd=c.cooldowns.get(id,0.)
 			if cd>0.:h.text(xx+w*.5,y+2,str(ceili(cd)),15,h.sub,h.bold,true)

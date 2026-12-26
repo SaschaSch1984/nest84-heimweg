@@ -80,7 +80,9 @@ func works(slot):
 
 func ring_count():
 	var n=0
-	for hand in g.s.rings:n+=hand.size()
+	for hand in g.s.rings:
+		for id in hand:
+			if id<g.inv.arsenal.start or g.s.tough.get(id,100)>0:n+=1
 	return n
 
 func pair_ready(idx):

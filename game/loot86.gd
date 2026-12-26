@@ -1,0 +1,253 @@
+extends RefCounted
+## Only the remaining rows are saved. Deposits share the real inventory backend.
+var g
+var key=""
+var caption=""
+var depot=""
+var note=""
+var pages=[0,0]
+const SIZE=7
+const WORDS={"metal":"Erz","pots":"Heiltrank","coins":"Kupfer","lp":"Lernpunkt","plant":"Quellkraut","xp":"Erfahrung","quest":"Miras Frachtbrief","cash":"Ersatz in Kupfer"}
+const NEAR=[Vector2(-13,34),Vector2(-76,11),Vector2(75,10),Vector2(-53,54),Vector2(-4,-65),Vector2(-44,99),Vector2(-127,-95),Vector2(91,100),Vector2(6,-119),Vector2(145,32),Vector2(5,-186),Vector2(-149,156)]
+func init_save():
+	g.s.merge({"treasures86":{}})
+func clear():
+	key=""
+	depot=""
+func tick(_dt):pass
+
+func spawn():
+	if g.room!="":return
+	var sites=NEAR.duplicate()
+	for k in g.landscape.SITES:sites.append(g.landscape.SITES[k]+Vector2(7,-7))
+	for line in g.landscape.Routes.TRAILS.slice(0,16):
+		sites.append(line[line.size()/2]+Vector2(4,4))
+		sites.append(line.back()+Vector2(4 if sites.size()%4==1 else -4,3))
+	for i in sites.size():
+		var id="find86_"+str(i)
+		var spot=g.freepoint(sites[i])
+		if spot.distance_to(sites[i])>14:continue
+		for offset in [Vector2(4,4),Vector2(-3,-6),Vector2(-8,0),Vector2(8,3)]:
+			if not g.lives.reserved(spot) and not g.npcs.values().any(func(n):return n.p.distance_squared_to(spot)<12):break
+			spot=g.freepoint(sites[i]+offset)
+		if spot.distance_to(sites[i])>16:continue
+		g.new_npc(id,spot,"","Reisetruhe" if i<12 else "Wegschatz")
+		model(id)
+	model("box")
+
+func plank(root,p,dim,c):
+	var b=BoxMesh.new()
+	b.size=dim
+	var material=StandardMaterial3D.new()
+	material.albedo_color=Color(c)
+	material.metallic=.59 if c=="dab36a" else .1
+	material.roughness=.56
+	b.material=material
+	var m=MeshInstance3D.new()
+	m.mesh=b
+	m.position=p
+	root.add_child(m)
+func model(id):
+	var n=g.npcs[id]
+	var base=n.ob
+	n.fixed=true
+	base.position=g.v3(n.p)
+	base.rotation.y=.33*sin(n.p.x)
+	var marker=base.get_child(0)
+	marker.position.y=1.27
+	marker.scale*=.52
+	plank(base,Vector3(0,.29,0),Vector3(1.31,.53,.77),"351e17")
+	for side in [-1,1]:
+		for i in 3:plank(base,Vector3(0,.122+i*.166,.39*side),Vector3(1.32,.151,.033),"83401d" if i!=1 else "995329")
+		plank(base,Vector3(.485*side,.29,0),Vector3(.096,.55,.849),"374149")
+		for face in [-1,1]:
+			for y in [.12,.42]:plank(base,Vector3(.485*side,y,.434*face),Vector3(.047,.048,.04),"dab36a")
+	var lid=Node3D.new()
+	base.add_child(lid)
+	n.lid=lid
+	lid.position=Vector3(0,.54,-.405)
+	for i in 4:
+		plank(lid,Vector3(0,.042+.068*i,.405),Vector3(1.34,.073,.827-.123*i),"844729" if i>0 else "dab36a")
+		for side in [-1,1]:plank(lid,Vector3(side*.485,.045+.068*i,.405),Vector3(.11,.08,.865-.123*i),"374149")
+	for side in [-1,1]:plank(lid,Vector3(0,.024,.405+side*.435),Vector3(.198,.238,.068),"dab36a")
+	plank(base,Vector3(0,.564,0),Vector3(1.07,.038,.61),"231910")
+	refresh(id)
+func refresh(id):
+	if id not in g.npcs or not g.npcs[id].has("lid"):return
+	var opened=g.s.treasures86.has(id) and g.s.treasures86[id].is_empty()
+	g.npcs[id].lid.rotation.x=-1.42 if opened else 0.
+	g.npcs[id].ob.get_child(0).visible=not opened
+	if opened:g.npcs[id].title="Leere Truhe"
+
+func interact(k):
+	if k=="box" and g.room=="" and g.available(k):
+		open(k,"Fundkiste am alten Posten",[["pots",1],["coins",15],["quest",1]])
+	elif k.begins_with("find86_") and g.room=="":
+		var rng=RandomNumberGenerator.new()
+		rng.seed=hash([k,g.s.wild_seed])
+		var distance=g.npcs[k].p.length()
+		var result=[["coins",rng.randi_range(6,23)+int(distance/48)],["pots",rng.randi_range(1,3)],["metal",rng.randi_range(1,4)]]
+		if distance>400:result.append(["xp",45])
+		var goods=[]
+		for i in g.inv.arsenal.start:
+			var row=g.inv.ITEMS[i]
+			if row[4] in ["food","ring"] and row[1]<=2 and not g.inv.locked(i):goods.append(i)
+		if not goods.is_empty():result.append([goods[rng.randi()%goods.size()],1])
+		# Old rewards keep their order. Roll one new design only at first opening.
+		if not k in g.s.treasures86:
+			var tier=clampi(int(distance/260.0),0,3)
+			# Four resources without a monster source, once per site.
+			var mat=["ebony","slate","antler","ruby"][int(k.get_slice("_",1))%4]
+			result.append(["mat_"+mat,2])
+			var pool=g.inv.arsenal.buckets[tier]
+			var begin=0 if pool.is_empty() else rng.randi_range(0,pool.size()-1)
+			for offset in pool.size():
+				var candidate=pool[(begin+offset)%pool.size()]
+				if g.inv.have(candidate)==0:
+					result.append([candidate,1])
+					break
+		open(k,"Reisetruhe" if distance<190 else "Wegschatz",result)
+	elif k=="depot" and g.room=="gilde":open("","Gildendepot",[],"chest_items")
+	elif k=="stockpile" and g.room in ["pocket","hof"]:
+		if g.room=="pocket" and not g.s.box_lv:
+			g.closet.open(3,"box")
+		else:open("","Itembox" if g.room=="pocket" else "Gildendepot",[],"box" if g.room=="pocket" else "chest_items")
+	else:return false
+	return true
+
+func house():
+	open("haus","Haustruhe",[] if "haus" in g.s.chests else [["metal",2],["pots",2]],"chest_items")
+
+func dungeon(n):
+	var item=[8,3,9,4,10,g.inv.find("pack",5),g.inv.find("cloak",7),g.inv.find("offhand",7),g.inv.find("head",7),g.inv.find("pack",6)][n-1]
+	var rows=[[item,1],["coins",20*n],["pots",1],["lp",1],["xp",25*n]]
+	open(g.room,"Schatz der Tiefe  ·  Etage "+str(n),[] if g.room in g.s.chests else rows)
+
+func open(id,title,rows,store=""):
+	key=id
+	caption=title
+	depot=store
+	note=""
+	pages=[0,0]
+	if id!="" and not id in g.s.treasures86:
+		g.s.treasures86[id]=rows
+		g.save_game()
+	g.route.clear()
+	g.show_screen("loot86")
+
+func rewards():
+	return g.s.treasures86.get(key,[])
+func list_for(right):
+	var rows=[]
+	if right:
+		for item in rewards():rows.append([item[0],item[1],"take"])
+		if depot!="":
+			for i in g.s[depot]:rows.append([i,g.s[depot][i],"out"])
+	else:
+		for i in g.s.bag_items:
+			var n=g.inv.freeqty(i)
+			if n>0:rows.append([i,n,"in" if depot!="" and i not in [0,6] else ""])
+		for label in ["pots","metal","plant","coins","lp"]:
+			if g.s[label]>0:rows.append([label,g.s[label],""])
+		for i in g.s.bag_items:
+			if g.inv.worn(i)>0:rows.append([i,g.inv.worn(i),"worn"])
+	return rows
+
+func take(row):
+	var obj=row[0]
+	var n=row[1]
+	if typeof(obj)==TYPE_INT:
+		if not g.inv.award(obj,n):
+			g.gain(0,15)
+			note="Bereits im Besitz. Händlerersatz von 15 Kupfer erhalten."
+		elif "Gildendepot" in g.inv.notice or "Itembox" in g.inv.notice:note=g.inv.notice
+	elif obj.begins_with("mat_"):
+		var mat=obj.trim_prefix("mat_")
+		g.s.hw_stock[mat]=g.s.hw_stock.get(mat,0)+n
+	elif obj=="xp":g.gain(n,0)
+	elif obj!="quest":g.s[obj]+=n
+	rewards().erase(row)
+	if rewards().is_empty():
+		if key==g.room and key not in g.s.chests:
+			g.s.chests.append(key)
+			if g.dungeon():
+				g.npcs.chest.title="Leere Truhe"
+				g.track="seal" if not key in g.s.events else "stairs"
+		if key=="box" and g.available("box"):
+			g.story.collect("box")
+			note="Fracht geborgen. Bring Mira den Frachtbrief."
+		refresh(key)
+
+func act(id):
+	if g.menu!="loot86":return
+	var op=id.get_slice(":",0)
+	var i=int(id.get_slice(":",1))
+	var dir=int(id.get_slice(":",2))
+	if op=="page":
+		pages[i]=maxi(0,pages[i]+dir)
+		return
+	note=""
+	if op=="all":
+		for row in rewards().duplicate():take(row)
+		if depot!="":
+			for item in g.s[depot].keys():
+				var msg=g.inv.transfer(item,depot,false,true)
+				if not msg.begins_with("Umgelagert"):note=msg
+	elif op=="take" and i>=0 and i<rewards().size():take(rewards()[i])
+	elif op in ["in","out"] and depot!="" and i>=0 and i<g.inv.ITEMS.size():note=g.inv.transfer(i,depot,op=="in",dir==1)
+	else:return
+	g.snd("loot")
+	if note=="":note="Alles eingepackt." if list_for(true).is_empty() else "Eingepackt."
+	g.save_game()
+
+func draw(h):
+	var p=h.pane(caption,"Freie Plätze   %d / %d      ·      %d Kupfer      ·      %d Erz      ·      %d Heiltränke"%[maxi(0,g.inv.capacity()-g.inv.carried()),g.inv.capacity(),g.s.coins,g.s.metal,g.s.pots])
+	var x=p.x
+	var y=p.y
+	for side in 2:
+		var a=x+side*544
+		var rows=list_for(side==1)
+		var color=h.gold if side else h.cyan
+		var end=maxi(1,ceili(rows.size()/float(SIZE)))
+		pages[side]=clampi(pages[side],0,end-1)
+		var page=pages[side]
+		h.box(a,y,518,401,Color("102432"),Color("334f60"),11)
+		h.text(a+17,y+12,"Truheninhalt" if side else "Mein Inventar",24,color,h.serif)
+		if end>1:
+			h.btn(a+351,y+8,43,35,"‹","loot86:page:%d:-1"%side if page>0 else "",3,24)
+			h.text(a+428,y+16,"%d / %d"%[page+1,end],15,h.white,h.bold,true)
+			h.btn(a+461,y+8,43,35,"›","loot86:page:%d:1"%side if page+1<end else "",3,24)
+		else:h.text(a+492,y+16,str(rows.size()),18,color,h.bold,true)
+		if rows.is_empty():
+			h.gem(a+259,y+154,18,color)
+			h.text(a+259,y+191,"Die Truhe ist leer." if side else "Dein Gepäck ist leer.",23,h.white,h.serif,true)
+			h.text(a+259,y+230,"Links kannst du Gegenstände einlagern." if depot!="" else "Du hast alles eingepackt.",16,h.sub,h.body,true)
+		for j in range(page*SIZE,mini(rows.size(),(page+1)*SIZE)):
+			var row=rows[j]
+			var id=row[0]
+			var b=y+53+(j%SIZE)*48
+			var action=row[2]
+			h.box(a+10,b,498,44,Color("1a3344") if j%2==0 else Color("152d3c"),Color.TRANSPARENT,6)
+			var pos=Vector2(a+37,b+22)
+			var label=""
+			if typeof(id)==TYPE_INT:
+				label=g.inv.label(id)
+				g.closet.icon(id,pos,color,.68)
+			else:
+				label=g.inv.arsenal.materials_by_key[id.trim_prefix("mat_")].name if id.begins_with("mat_") else WORDS[id]
+				if id=="pots":h.icon("potion",pos,h.green,.68)
+				elif id=="coins":
+					h.draw_circle(pos,10,h.gold)
+					h.draw_arc(pos,7,0,TAU,24,h.ink,1.3,true)
+				else:h.gem(pos.x,pos.y,11,color)
+			h.text(a+64,b+11,label,16,h.white,h.bold,false,225)
+			h.text(a+318,b+12,"×"+str(row[1]),15,color,h.bold,true,58)
+			if action=="worn":h.text(a+434,b+12,"Angelegt",15,h.muted,h.body,true)
+			elif action!="":
+				var prefix="loot86:"+action+":"+str(j if action=="take" else id)
+				var stack=row[1]>1 and action!="take"
+				h.btn(a+355,b+4,88 if stack else 145,36,"Lagern" if action=="in" else "Nehmen",prefix,0,15)
+				if stack:h.btn(a+449,b+4,51,36,"Alle",prefix+":1",3,14)
+	h.text(x+1,y+416,note if note!="" else "Jeder Fund bleibt in der Truhe, bis du ihn mitnimmst." if depot=="" else "Angelegte Ausrüstung bleibt am Körper.",16,h.sub,h.body,false,640)
+	h.text(x+1,y+454,"Esc   ·   Schließen",15,h.muted,h.bold)
+	h.btn(x+681,y+418,380,58,"Alles nehmen" if not list_for(true).is_empty() else "Schließen","loot86:all" if not list_for(true).is_empty() else "back",1,20)

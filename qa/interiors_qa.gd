@@ -112,6 +112,8 @@ func dungeon():
 		visit("stairs")
 		check(not id in g.s.events,id+" cannot skip seal")
 		visit("chest",true)
+		check(g.menu=="loot86",id+" chest preview")
+		g.hud.action("loot86:all")
 		check(id in g.s.chests,id+" treasure")
 		var coins=g.s.coins
 		visit("chest")

@@ -89,6 +89,7 @@ func work(i):
 	return scene(i)[4]
 func waypoint(i):
 	var j=work(i)
+	if j[0]=="hunt" and g.wild86.safe(j[2]):return Vector2(-85,102)
 	return j[5] if j[0]=="cost" else j[2]
 func required(i):
 	var j=work(i)

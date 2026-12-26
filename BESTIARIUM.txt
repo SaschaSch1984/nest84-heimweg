@@ -1,0 +1,130 @@
+HEIMWEG   /   DIE UNTERARTEN VON AURECANTO   /   0.8.9
+NEST84   ·   Bestiarium der Gilde
+
+Drücke nach dem Einstieg F12. Das Buch enthält 100 Grundarten und
+448 Unterarten. Das mitgelieferte Paket „Die Jäger des Mondhains“ ergänzt
+den Frostwolf und den Bernsteinschleim. Mit diesem Paket siehst du oben
+102 Arten und 448 Unterarten. Weitere Pakete zählen als eigene Arten.
+
+DEIN ERSTER EISENSCHLEIM
+
+1. Beginne eine Reise und öffne die Karte mit M. Suche die Windkluft,
+   den Höhleneingang im Nordwesten der Stadt. Im Inneren leben ein
+   Eisenschleim, ein junger Tauschleim und ein Wolf.
+2. Drücke in der Nähe der Schleime Umschalt + F12. Wähle mit den Pfeilen
+   neben dem Namen den Tauschleim. Die Zeit bleibt im Menü stehen.
+3. Wähle zuerst „Mischkost ×5“, falls er bereits Eisen gefressen hat.
+   Drücke dann fünfmal auf Eisen. Du kannst auch direkt „×5“ wählen.
+4. Über „Aktuelle Form in 3D“ siehst du das Ergebnis. Der Eisenschleim
+   hat 62 statt 39 LP. Er läuft langsamer und setzt den Eisenstampfer ein.
+   Weiche beim Kampf aus dem roten Kreis aus.
+5. Mit drei Portionen Quellglas erhältst du am selben Ort den Glasschleim.
+   Fünf Portionen Mischkost bringen die Grundform zurück.
+
+Die Windkluft bekommt am nächsten Spielmorgen um 6 Uhr neue Bewohner.
+Ein Schleim kann sich während deiner Erkundung bereits verwandelt haben.
+In der Tropfsteinhöhle findest du eine Gezeitenqualle.
+
+SO ENTSTEHEN UNTERARTEN
+
+Alle 100 Arten des Gildenbestands haben Unterarten. Für die sechs
+Schleimarten gibt es je zwölf, für die übrigen 94 Arten je vier.
+Mit den 100 Grundformen sind es 548 Einträge.
+
+Der Geburtsort bestimmt, welche Kost wirkt. Jede Kreatur merkt sich
+die letzten fünf Portionen. Ältere Mahlzeiten fallen links aus der Liste.
+Für Eisenformen müssen alle fünf zur Eisengruppe gehören. Sonst genügen
+drei passende Portionen. Die Reihenfolge innerhalb der fünf ist egal.
+Ein fremdes Futter kann eine alte Form verdrängen. Ohne passende
+Mehrheit bleibt oder wird das Wesen die Grundform.
+
+Spinnen fressen andere Dinge als Pilze. Bei Geistern, Untoten und
+Konstrukten kann die Nahrung auch aus Erinnerungen, Licht oder Rohstoffen
+bestehen. Bezeichnung und Menü passen sich der jeweiligen Art an.
+
+BESTIARIUM UND FÜTTERUNG
+
+F12                    Bestiarium öffnen oder schließen
+Pfeil links / rechts   Grundart wechseln
+Pfeil hoch / runter    Zwischen Grundform und Unterarten wechseln
+A und D                 3D-Modell drehen
+Umschalt + F12         Testfütterung in 32 m Umkreis öffnen oder schließen
+Esc                    Zurück ins Spiel
+
+Im Bestiarium öffnet der Knopf über dem Modell die Liste der Unterarten.
+Der Gebietsfilter links richtet sich nach der Heimat der Grundart. Bei
+einer Unterart stehen alle passenden Lebensräume rechts. „Füttern“ zeigt
+die Tiere in deiner Nähe, zuerst das nächste. Prüfe den Namen über den
+Mahlzeiten. Gold markiert wirksames Futter. „Fremd“ verdrängt eine
+Portion, kann am aktuellen Ort aber keine solche Unterart erzeugen.
+
+Die Testfütterung ist kostenlos und verbraucht keine Gegenstände.
+Ein Formwechsel unterbricht einen laufenden Angriff und erhält ungefähr
+den prozentualen Lebensstand. Beendest du das Menü, geht der Kampf weiter.
+
+Mit „Anlocken“ kannst du außerhalb der Stadt in der offenen Wildnis eine
+beliebige Form für einen echten Kampf herbeirufen. Die Auswahl im Buch
+übergeht für diesen Versuch den Lebensraum. Ab der nächsten Fütterung
+gilt der tatsächliche Geburtsort. Nur ein angelockter Gegner bleibt
+gleichzeitig da. Auch diese Testkämpfe geben Erfahrung und Trophäen.
+
+DREI VERSUCHE FÜR DEN ANFANG
+
+001  Tauschleim         Lauf vor dem Sprung aus dem roten Landekreis.
+051  Rotzipfel          Lass ihn ins Leere schlagen und kontere.
+024  König Platsch      Der erste Boss. Im inneren Kreis bist du sicher.
+
+Für später lohnt sich 049, Mirai, die Sechsflamme. Gib auf den Nachschuss
+acht. Unter 45 % Leben greifen Bosse schneller an. Jeder dritte Hauptangriff
+löst dann einen zweiten, eigens markierten Fernangriff aus.
+
+WILDE BEGEGNUNGEN
+
+72 normale Gegner, 20 Elitearten und 8 Bosse verteilen sich auf acht
+Freilandgebiete. Hinzu kommen zwei Höhlen. Die Stadt bleibt geschützt,
+auf der Karte sind keine Gegnerpunkte zu sehen. Bei den Begegnungen zählen
+Gebiet, Entfernung zu Aurecanto und Tageszeit. Auch Tiere aus anderen
+Regionen können einwandern, sofern sie dort Nahrung finden.
+
+Für Schleime und Drachen gibt es je einen eigenen Wurf pro geeigneter
+Wildniszelle in einer Sechs-Stunden-Wache. Die Nahrung bestimmt erst
+danach die Form des Wesens. So bleibt die Chance für einen Drachen im
+Startgebiet bei 0,0001 % und die für einen Schleim bei 100 %, sofern du
+keine anderen Gebietsregeln lädst. Das garantiert keine bestimmte Art.
+Im Gebiet muss es eine passende freie Stelle geben. Die Regeln gelten
+für neue Zufallsgruppen. Für einen bewusst über F12 angelockten Gegner
+brauchst du keinen glücklichen Wurf.
+
+Die Nahrung am Geburtsort wird beim Auftauchen simuliert. Außerhalb
+des Kampfes fressen die Kreaturen innerhalb von 64 m automatisch weiter.
+Die erste Mahlzeit folgt nach 19 bis 32 aktiven Sekunden, weitere alle
+32 Sekunden. Angelockte Testgegner warten auf deine Fütterung.
+Mahlzeiten in der Wildnis bleiben für die aktuelle Sechs-Stunden-Wache
+gespeichert, in den Höhlen bis zur nächsten Morgenglocke.
+
+TROPHÄEN, WERKSTOFFE UND AUFTRÄGE
+
+Ein Sieg über eine Unterart zählt einmal für die Grundart und zusätzlich
+im Unterartenregister. Beide Trophäen stehen dauerhaft im Gildenbuch,
+ohne Platz im Rucksack zu belegen. Im Bestiarium steht unter der Trophäe
+der Werkstoff, den die Waffenkammer erhält. Jede Unterart liefert den
+Werkstoff ihrer Grundart. Ein Eisenschleim liefert zum Beispiel wie der
+Tauschleim Quarz. Der Angriff, die Kampfwerte, die Erfahrung und die Münzen
+richten sich nach der aktuellen Form. Der Schaden im Buch ist der Grundwert
+vor Rüstung und Angriffsfaktoren. Elemente haben keine eigene Resistenztabelle.
+
+Mira zählt Quellschleime und Waldwölfe sowie passende Bestiariumsarten.
+Für einen Eisenschleim zählt sie genau einen Schleim. Paketgegner behalten
+ihre eigenen Kennungen, Trophäen, Farben, Beute und Wahrscheinlichkeiten.
+Für solche zusätzlichen Gegner gibt es aktuell keine Fütterung. Mit
+F12 → Pakete kannst du sie betrachten und außerhalb der Stadt anlocken.
+
+Mit Esc → Pakete kannst du den Baukasten öffnen. Die Dateien GEGNER.md
+und PACKFORMAT.md erklären, wie du neue Arten und Beute hinzufügst.
+
+SPIELSTÄNDE
+
+Die Hauptfassung verwendet die normalen Heimweg-Spielstände. Auf einem
+freien Platz übernimmt sie auch eine Figur aus der Hauptfassung 0.8.8.
+Die früheren, eigenständigen Testprofile aus Heimweg-Unterarten-086
+bleiben separat. Weitere Informationen findest du in ANLEITUNG.txt.

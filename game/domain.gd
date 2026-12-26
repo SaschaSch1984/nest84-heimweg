@@ -310,6 +310,7 @@ func _forge(n):
 				if g.s.tough.get(i,100)<100:
 					if fixed==0 and not _enough(0,1):return
 					g.s.tough[i]=100
+					g.s.hw_abrasion.erase(i)
 					fixed+=1
 			if fixed:
 				g.inv.trade_point(0)

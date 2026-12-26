@@ -50,7 +50,7 @@ func show_oath(ledger,pet,unit,leader,evo):
 		var tier=3 if k==14 else (2 if k>=12 else (1 if k>=10 else 0))
 		model=ledger.Body.new()
 		root.add_child(model)
-		model.create(tpl[1],id,globe.battle.COLORS[tpl[3]],tier,false,null,evo if evo>=0 else (pet.form if pet!=null else 0),pet.kit if pet!=null else 0)
+		model.create(tpl[1],id,globe.battle.COLORS[tpl[3]],tier,false,null,evo if evo>=0 else (pet.form if pet!=null else 0),pet.kit if pet!=null else 0,globe.codex.evo.active(id) if pet!=null else 0)
 	age=.6
 	root.rotation.y=PI+yaw
 	# Frame rotated meshes in camera space, including high antlers and wings.

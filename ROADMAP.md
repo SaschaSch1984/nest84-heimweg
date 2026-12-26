@@ -1,9 +1,37 @@
 # Heimweg development roadmap
 
-## Playable alpha 0.7.6
+## Alpha 0.8.9
 
-- [x] Integrate the 0.7.6 systems into the original Godot 4.8 project.
-- [x] Verify migration on three 0.6.5 test profiles while keeping old saves intact.
+- [x] Integrate the subspecies and material catalogs into the main project.
+- [x] Preserve legacy gear IDs and verify custom loot across save slots.
+- [x] Train, select, store and restore four forms per usable grimoire art.
+- [ ] Balance training times and material prices with feedback from normal play.
+
+## Private playtest 0.8.8
+
+- [x] Browse the grimoire as 112 skill trees with text search, favorites and eight fusion recipes.
+- [x] Save five learning goals and train one extra discipline without changing the active pair.
+- [x] Preview the cheapest connected route to a talent and refund single nodes safely.
+- [ ] Playtest the 25% study rate in regular play.
+- [x] Resolve catalog ID overlaps and compare regional encounter rules before merging the independent material and subspecies builds.
+
+## Private playtest 0.8.7
+
+- [x] Integrate the bestiary and armory into a single game.
+- [x] Load enemy and equipment JSON packs with stable IDs and named rewards.
+- [x] Add an offline pack editor and separate instructions for both content teams.
+- [x] Roll slime and dragon families independently with regional probabilities.
+
+## Private playtest 0.8.6
+
+- [x] Expand the valley, move hostile encounters out of town and remove hostile map markers.
+- [x] Integrate the resident economy, boat post, journeys, eight trade contracts and a six-continent planning atlas.
+- [x] Add persistent two-pane loot and equipment storage. Test saves from 0.8.5.
+
+## Private playtest 0.8.5
+
+- [x] Integrate the 0.8.5 systems into the original Godot 4.8 project.
+- [x] Verify migration on three 0.7.6 test profiles while keeping old saves intact.
 - [x] Cover the new quest lines, moped, summons, army and item box in automated checks.
 - [x] Build both desktop packages and run a graphical smoke test on Linux.
 

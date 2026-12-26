@@ -1,5 +1,6 @@
 extends RefCounted
 ## Active combat only. No guild rank is required or changed here.
+const ArsenalCombat=preload("res://arsenal/combat.gd")
 const SK = [
 	[
 		["Rundschlag","Schwertmeister","Trifft alle Feinde im Umkreis von 4 m."],
@@ -76,6 +77,7 @@ const SUFFIX = ["klinge","wolf","regen","wall","atem","griff","kreis","dolch","l
 const COLORS = [Color("94e6ff"),Color("ff782e"),Color("80ff92"),Color("fff69b"),Color("cea0ff"),Color("8ae352"),Color("8cafff"),Color("ff557b"),
 	Color("bfef49"),Color("ffeeb0"),Color("da946d"),Color("5af7dd"),Color("fd9bf9"),Color("a980ff"),Color("50abff"),Color("ffa629")]
 # LP, Tempo, Wahrnehmung, Angriffsreichweite, Schaden, EP, Münzen, Maßstab
+const Beasts=preload("res://bestiary/catalog.gd")
 const FOES = {
 	"slime":[52,2.1,7.8,1.35,9,16,6,1.16],
 	"wolf":[94,3.8,9.5,1.72,16,27,10,1.06],
@@ -89,7 +91,15 @@ const FOES = {
 	"titan":[6650,4.27,16.,3.45,72,920,325,1.],
 	"asgardfight":[12500,6.65,20.,2.74,115,1250,350,1.]
 }
-const MAJOR=["boss","asgardfight","dragon","titan"]
+var MAJOR=["boss","asgardfight","dragon","titan","hw024","hw025","hw049","hw050","hw074","hw075","hw099","hw100"]
+var combat_stats=FOES.duplicate()
+func _init():register_book()
+func register_book():
+	for j in Beasts.count():
+		var key=Beasts.id(j)
+		combat_stats[key]=Beasts.stats(key)
+		if Beasts.rank(key)=="Boss" and key not in MAJOR:MAJOR.append(key)
+
 const DANGER=Color("ff4b3b")
 var g
 var art_cd=[0.,0.]
@@ -129,7 +139,7 @@ func cost():
 	return -g.classes.amount("cost")*2 + [12,22,17,15,20,16,21,14,14,16,23,17,20,20,17,20][b[0]] + [3,4,5,6,5,2,4,5,4,4,3,2,6,6,4,5][b[1]] + [8,4,3,2,3,2,2,6,11,7,5,6,5,5,3,6][b[3]]
 
 func skill_name():
-	return PREFIX[g.s.build[1]]+SUFFIX[g.s.build[0]]
+	return g.worldbook.craft.skill_title(PREFIX[g.s.build[1]]+SUFFIX[g.s.build[0]])
 
 func spawn(id,p,code=""):
 	if id=="boss" and g.s.boss>0:return
@@ -137,7 +147,9 @@ func spawn(id,p,code=""):
 		if code in g.s.defeated:return
 		for other in g.units:
 			if other.code==code:return
-	var stats=FOES[id]
+	if g.room=="" and id not in ["armor","crossbow"]:p=g.wild86.outside(p)
+	if not combat_stats.has(id) and Beasts.matches(id):combat_stats[id]=Beasts.stats(id)
+	var stats=combat_stats[id]
 	# Deep floors keep the same enemies but change health, speed and rewards per encounter.
 	var depth=clampi(g.atlas.floor_no()-5,0,5) if g.dungeon() and id!="titan" else 0
 	var life=roundi(stats[0]*(1.+depth*.41))
@@ -148,13 +160,46 @@ func spawn(id,p,code=""):
 		"wind":0.,"r":0.,"aim":p,"warning":null,"duration":0.,"recover":.3,"strike":0.,
 		"anger":false,"slow":0.,"ice":0.,"rooted":0.,"fire":0,"burn_cd":0.,"turn":0,"heavy":false})
 
+	if Beasts.matches(id):
+		var unit=g.units.back()
+		# Family credit, boss controls and pack drops use the permanent ID.
+		# Only the model, physical stats and attack use the current form.
+		unit.id=Beasts.Eco.base(id)
+		unit.form=id
+		if not Beasts.extras.has(id):
+			unit.biome=g.room if g.room!="" else Beasts.habitat(p)
+			unit.meals=[]
+			unit.feed_cd=32.
+			for j in 5:unit.meals.append(Beasts.Eco.profile(id))
+		unit.species=Beasts.row(id)
+		unit.label=unit.species[0]+"  ·  "+str(unit.species[3])
+		unit.tag_y=ob.tag_height*ob.scale.y
+
+func adapt(u,key):
+	if not u.has("meals") or u.hp<=0 or u.form==key:return
+	if not Beasts.matches(key) or Beasts.Eco.base(key)!=u.id:return
+	if not combat_stats.has(key):combat_stats[key]=Beasts.stats(key)
+	_cancel(u)
+	var life=roundi(combat_stats[key][0]*(1.+u.depth*.41))
+	u.hp=clampi(roundi(life*float(u.hp)/u.maxhp),1,life)
+	u.maxhp=life
+	u.form=key
+	u.species=Beasts.row(key)
+	u.label=u.species[0]+"  ·  "+str(u.species[3])
+	u.ob.change_form(key)
+	u.tag_y=u.ob.tag_height*u.ob.scale.y
+	u.recover=maxf(u.recover,.72)
+	g.pulse(u.p,g.GOLD,1.3,.52)
+	_label(u.p,u.species[0],g.GOLD)
+
 func _defender(u):
 	return u.id in ["armor","crossbow","asgardfight"] or u.code.begins_with("shade")
 
 func _hostile(u):
 	if u.hp<=0:return false
+	if g.room=="" and (g.wild86.safe(g.a) or g.wild86.safe(u.p)):return false
 	if not _defender(u):return true
-	return g.s.rose==-1 and g.POP.has_point(g.a) and g.POP.has_point(u.p)
+	return g.s.rose==-1 and g.wild86.FIELD.has_point(g.a) and g.wild86.FIELD.has_point(u.p)
 
 func _rift(u,opening):
 	return g.s.lina==12 and g.s.opening==opening and u.code.begins_with("rift")
@@ -240,6 +285,10 @@ func _slash(p,dir,col):
 
 func attack():
 	if blade_cd>0. or roll>0:return
+	var piece=g.inv.arsenal.current()
+	if not piece.is_empty():
+		ArsenalCombat.attack(self,piece)
+		return
 	var target=_nearest(g.a,3.55)
 	if target!=null and target.p.distance_to(g.a)>.05:g.face=g.a.direction_to(target.p)
 	blade_cd=(.31 if haste>0. else .46)*(1.-g.classes.amount("tempo")*.07)
@@ -251,21 +300,27 @@ func attack():
 	for u in g.units:
 		if not _hostile(u):continue
 		var d=g.a.distance_to(u.p)
-		if d>(3.7 if u.id=="titan" else 3.42 if u.id=="dragon" else 3.22 if u.id=="boss" else 2.67):continue
+		if d>(3.7 if u.id=="titan" else 3.42 if u.id=="dragon" else 3.22 if u.id in MAJOR else 2.67):continue
 		if d>.82 and g.face.dot(g.a.direction_to(u.p))<.04:continue
-		_damage(u,(18+3*(g.s.lv-1)+g.inv.bonus())*(1.6 if blessings>0 else 1.)*(1.55+g.classes.amount("critical")*.25 if crit else 1.)*(1.+g.classes.amount("blade")*.08),g.GOLD if crit else Color.WHITE)
+		_damage(u,_weapon_power(crit),g.GOLD if crit else Color.WHITE)
 		if u.hp>0 and g.s.worn.get("weapon",-1)==g.inv.ritter+1 and g.s.tough.get(g.inv.ritter+1,100)>0:
 			u.fire=3
 			u.burn_cd=.65
 		connected=true
-	if connected:
-		g.codex.event(8)
-		g.saga.hit()
-		hits+=1
-		if hits%8==0:g.inv.wear("weapon",1)
-		blessings=maxi(0,blessings-1)
-		g.s.mp=minf(g.maxmp(),g.s.mp+2.+g.classes.amount("thirst")*2.)
-		if hits%3==0:_trigger(4)
+	if connected:_weapon_contact()
+
+func _weapon_power(crit):
+	return (18+3*(g.s.lv-1)+g.inv.bonus())*(1.6 if blessings>0 else 1.)*(1.55+g.classes.amount("critical")*.25 if crit else 1.)*(1.+g.classes.amount("blade")*.08)
+
+# Once per successful strike or shot, including piercing and area attacks.
+func _weapon_contact():
+	g.codex.event(8)
+	g.saga.hit()
+	hits+=1
+	if hits%8==0:g.inv.wear("weapon",1)
+	blessings=maxi(0,blessings-1)
+	g.s.mp=minf(g.maxmp(),g.s.mp+2.+g.classes.amount("thirst")*2.)
+	if hits%3==0:_trigger(4)
 
 func _damage(u,n,col):
 	if not _hostile(u):return
@@ -304,18 +359,27 @@ func _damage(u,n,col):
 	u.ob.visible=false
 	u.anger=false
 	u.dead=35.
+	g.wild86.down(u)
 	g.pulse(u.p,g.GOLD,1.5,.44)
-	if u.id!="armor":g.s[u.id]+=1
+	var credit=u.id
+	if u.has("species"):
+		credit=g.packs87.credit(u.id)
+		if credit!="":g.s[credit]+=1
+		g.s.trophies[u.id]=g.s.trophies.get(u.id,0)+1
+		if u.form!=u.id:g.s.trophies[u.form]=g.s.trophies.get(u.form,0)+1
+		_label(u.p+Vector2(0,1.05),"+1 "+u.species[6],g.GREEN)
+	elif u.id!="armor":g.s[u.id]+=1
 	g.s.kill+=1
 	g.academy.kill(u)
 	g.legion.kill(u)
 	g.saga.kill(u)
 	g.codex.event(4)
-	var xp=roundi(FOES[u.id][5]*(1.+.32*u.depth))
-	var coins=roundi(FOES[u.id][6]*(1.+.24*u.depth))*(2 if greed>0 else 1)
+	var xp=roundi(combat_stats[u.get("form",u.id)][5]*(1.+.32*u.depth))
+	var coins=roundi(combat_stats[u.get("form",u.id)][6]*(1.+.24*u.depth))*(2 if greed>0 else 1)
 	g.classes.kill_bonus()
 	g.gain(xp,coins)
 	g.inv.loot(u)
+	g.packs87.reward(g,u)
 	_label(u.p+Vector2(.23,-.8),"+%d EP · +%d Cu"%[xp,coins],g.GOLD)
 	if u.id=="boss":
 		g.track="portal"
@@ -324,7 +388,7 @@ func _damage(u,n,col):
 		g.snd("level")
 	else:
 		g.snd("loot")
-		if u.id in ["slime","wolf"] and g.track==u.id and g.s[u.id]==3:
+		if credit in ["slime","wolf"] and g.track==credit and g.s[credit]==3:
 			g.track="mira"
 			g.toast("Auftrag erfüllt · Hol deinen Lohn bei Mira ab.")
 	_trigger(6)
@@ -344,6 +408,7 @@ func cast():
 	g.contracts.use_magic()
 	cd=[5.7,9.,6.8,7.3,7.5,6.,8.5,6.,5.8,7.2,8.2,6.6,7.8,8.2,7.1,8.6][b[0]]-(2. if b[2]==0 else 0.)
 	cd*=1.-.08*g.classes.amount("echo")
+	g.worldbook.craft.sigil(b)
 	if g.classes.amount("castheal"):_heal(g.maxhp()*.04*g.classes.amount("castheal"))
 	var t=_nearest(g.a,15.)
 	var aim=g.face
@@ -643,7 +708,8 @@ func _delayed(job):
 
 func _move(u,to,step):
 	var next=g.shift(u.p,u.p.direction_to(to)*minf(step,u.p.distance_to(to)))
-	if _defender(u) and not g.POP.has_point(next):return
+	if g.room=="" and g.wild86.safe(next):return
+	if _defender(u) and not g.wild86.FIELD.has_point(next):return
 	u.p=next
 
 func _ring(color):
@@ -713,11 +779,16 @@ func _constellation(u):
 		if j>=u.omens.size():u.omens.append(_danger_ring(u))
 		_show_warning(u.omens[j],u.stars[j],2.08)
 
+const BestiaryHits=preload("res://bestiary/hits.gd")
+
 func _warn(u):
 	u.turn+=1
+	if u.has("species"):
+		BestiaryHits.warn(self,u,u.species[4])
+		return
 	u.aim=u.p
 	u.heavy=false
-	u.r=FOES[u.id][3]+.69
+	u.r=combat_stats[u.get("form",u.id)][3]+.69
 	u.duration=.57 if u.id in ["slime","goblin"] else .48
 	match u.id:
 		"titan":_constellation(u)
@@ -749,10 +820,34 @@ func _warn(u):
 
 func _cancel(u):
 	u.wind=0.
+	if u.has("species"):
+		u.hop=0.
+		u.ob.position=g.v3(u.p)
 	if u.warning!=null:u.warning.visible=false
 	for ring in u.omens:ring.visible=false
 
+func _species_strike(u):
+	if not _hostile(u) or not BestiaryHits.advance(g,u,1.):
+		_cancel(u)
+		u.recover=.52
+		return
+	_cancel(u)
+	var rage=u.id in MAJOR and u.hp<u.maxhp*.45
+	u.recover=(.69 if rage else .99)*(1.-u.depth*.045)
+	u.strike=.32
+	BestiaryHits.impact(self,u)
+	if BestiaryHits.contains(u,g.a):_deliver(u)
+	# Kein Nachschlag nach einem Sieg, einem Tod durch Spiegel oder bei Abbruch.
+	if not u.anger or not _hostile(u) or u.repeat_move:return
+	if u.move_name=="twin":
+		BestiaryHits.warn(self,u,"twin",true)
+	elif rage and u.turn%3==0:
+		BestiaryHits.warn(self,u,"bolt",true)
+
 func _strike(u):
+	if u.has("species"):
+		_species_strike(u)
+		return
 	_cancel(u)
 	if not _hostile(u):return
 	var rage=u.id in MAJOR and u.hp<u.maxhp*.45
@@ -787,15 +882,26 @@ func _strike(u):
 				hit=true
 				break
 	if not hit:return
+	_deliver(u)
+
+func _deliver(u):
 	if roll>0.:
 		_trigger(8)
 		return
 	if hidden>0. or hurts>.17:return
-	var hurt=FOES[u.id][4]*(1.32 if u.heavy else 1.)*(.5 if shield>0. else 1.)*g.inv.defense()
+	var hurt=combat_stats[u.get("form",u.id)][4]*(1.32 if u.heavy else 1.)*(.5 if shield>0. else 1.)*g.inv.defense()
 	hurt*=(1.+.18*u.depth)*g.classes.protection(u.heavy)
 	cd=maxf(0.,cd-g.classes.amount("counter")*.45)
 	if u.blinded>0.:hurt*=.65
 	if _rift(u,1):hurt*=.5
+	if u.has("species"):
+		if u.move_name=="twin":hurt*=.65
+		if u.move_name=="drain":
+			var gain=mini(u.maxhp-u.hp,roundi(minf(g.s.hp,roundi(hurt))*.5))
+			if gain>0:
+				u.hp+=gain
+				g.beam(g.a,u.p,g.GREEN)
+				_label(u.p,"+%d"%gain,g.GREEN)
 	hurts=.35
 	if u.id=="slime":g.saga.poison()
 	g.s.hp-=roundi(hurt)
@@ -887,12 +993,12 @@ func _revive():
 
 func _ai(u,dt):
 	if u.hp<=0:
-		if u.id in ["boss","titan"] or u.code!="":return
+		if u.id in ["boss","titan"] or u.code!="" or u.has("pack86") or u.has("lured"):return
 		u.dead-=dt
 		if u.dead<=0 and g.a.distance_to(u.home)>4.:_restore(u)
 		elif u.dead<0.:u.dead=.25
 		return
-	var stats=FOES[u.id]
+	var stats=combat_stats[u.get("form",u.id)]
 	var d=g.a.distance_to(u.p)
 	if not _hostile(u):
 		if u.anger or u.wind>0 or u.p!=u.home:_restore(u)
@@ -936,10 +1042,18 @@ func _ai(u,dt):
 		if u.wind>0.:
 			u.wind-=step
 			var fraction=clampf(1.-u.wind/u.duration,.05,1.)
-			u.warning.get_child(0).scale=Vector3(fraction,1.,fraction)
-			for ring in u.omens:
-				if ring.visible:ring.get_child(0).scale=Vector3(fraction,1.,fraction)
-			if u.wind<=0.:_strike(u)
+			if u.has("species"):
+				var before=u.p
+				if not BestiaryHits.advance(g,u,fraction):
+					_cancel(u)
+					u.recover=.52
+				elif u.wind<=0.:_strike(u)
+				moved=before!=u.p
+			else:
+				u.warning.get_child(0).scale=Vector3(fraction,1.,fraction)
+				for ring in u.omens:
+					if ring.visible:ring.get_child(0).scale=Vector3(fraction,1.,fraction)
+				if u.wind<=0.:_strike(u)
 		else:
 			if d>.06:u.ob.rotation.y=lerp_angle(u.ob.rotation.y,g.angle(g.a-u.p),1-exp(-11*dt))
 			if u.recover<=0. and (d<=stats[3] or (u.id in ["boss","dragon","titan"] and d<(17. if u.id=="titan" else 14.) and d>6.)):
@@ -955,6 +1069,7 @@ func _ai(u,dt):
 	elif u.hp<u.maxhp:
 		_restore(u)
 	u.ob.position=g.v3(u.p)
+	if u.has("species"):u.ob.position.y+=u.get("hop",0.)
 	u.ob.pose(dt,moved,clampf(u.strike/.32,0.,1.))
 
 func tick(dt):
@@ -982,6 +1097,11 @@ func tick(dt):
 		floats[i].time-=dt
 		if floats[i].time<=0.:floats.remove_at(i)
 	for job in jobs.duplicate():
+		if job.kind=="arsenal_shot":
+			if ArsenalCombat.advance(self,job,dt):
+				jobs.erase(job)
+				_clear_mark(job)
+			continue
 		job.wait-=dt
 		if job.kind=="mine" and job.wait<6.65 and _nearest(job.p,2.4)!=null:job.wait=0.
 		if job.kind=="meteor":job.orb.position.y=.12+8.*(1.-pow(1.-maxf(0.,job.wait)/1.2,2))

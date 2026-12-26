@@ -54,7 +54,7 @@ func old_version():
 	await g.begin(-1)
 	ck(g.s.house and g.room=="haus","old indoor save")
 	ck(g.s.theo_found and g.theo.visible and not g.s.dog,"legacy player retains Theo before meeting Asgard")
-	ck(FileAccess.file_exists("user://heimweg_07_3.sav") and FileAccess.get_sha256(path)==previous,"independent saves")
+	ck(FileAccess.file_exists("user://heimweg_089_3.sav") and FileAccess.get_sha256(path)==previous,"independent saves")
 func run():
 	var temp=OS.get_environment("XDG_DATA_HOME").simplify_path()
 	if not temp.begins_with("/tmp/") or not OS.get_user_data_dir().begins_with(temp+"/"):

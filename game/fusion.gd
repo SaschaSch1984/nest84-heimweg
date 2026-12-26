@@ -164,7 +164,7 @@ func tick(dt):
 			0:
 				for u in g.units:
 					if b._hostile(u) and u.id not in b.MAJOR and not u.get("dummy",false) and u.p.distance_to(at)<6.*m.range:
-						u.p=g.shift(u.p,u.p.direction_to(at)*1.1)
+						g.battle._move(u,at,1.1)
 				for r in 5:
 					var v=Vector2.UP.rotated(k*1.3+r*TAU/5.)
 					g.beam(at+v*1.3,at+v.rotated(.85)*3.,q.col)

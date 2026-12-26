@@ -76,11 +76,13 @@ func markers():
 		if d.stage>=1 and d.day!=g.s.day:g.new_npc("scentgold",LOOT[d.loot%LOOT.size()],"","Theos vergrabener Schatz")
 func pet():
 	if not g.s.theo_found:return
+	g.hound.pet()
 	g.s.saga.strokes+=1
 	g.saga.note="Theo lehnt sich an dein Bein.   ·   "+str(g.s.saga.strokes)+" Streicheleinheiten"
 	g.saga.discover()
 	g.save_game()
 func sleepover():
+	if g.hound.away():g.hound.recall(false)
 	if not g.s.theo_found:return
 	if g.room in ["haus","taverne","wagen"]:sleeping=30.
 	if g.s.day%3==0 and d.steal!=g.s.day:
@@ -103,7 +105,7 @@ func tick(dt):
 			g.theo.position=g.v3(bed,1.)
 			g.theo.rotation.y=1.6
 			g.theo.rig.head.rotation.x=.39
-	if d.stage<=0:return
+	if d.stage<=0 or g.hound.away():return
 	timer-=dt
 	caution=maxf(0.,caution-dt)
 	if timer>0.:return
@@ -142,6 +144,7 @@ func find_gold():
 	g.save_game()
 func interact(k):
 	if not g.s.theo_found or k not in ["scent","scentkey","scentgold"]:return false
+	if g.hound.away():g.hound.recall(false)
 	if k=="scentgold":
 		find_gold()
 		return true
@@ -162,6 +165,7 @@ func act(id):
 	if not g.s.theo_found:
 		g.trail.hint()
 		return
+	if g.hound.away() and cmd in ["walk","treasure","call"]:g.hound.recall(false)
 	match cmd:
 		"next":
 			var key="scentkey" if i>=5 else "scent"
@@ -218,6 +222,7 @@ func draw(h,x,y):
 		h.text(x+420,y+313,"Erledige erst einen Gildenauftrag für Mira. Dann folge den kleinen Pfoten.",18,h.sub,h.body,true,812)
 		h.btn(x+186,y+395,469,55,"Der Spur folgen   N","trail",1,19)
 		return
+	h.btn(x+368,y,193,43,"Streifzüge   N","worldbook:hound",1 if g.hound.away() else 0,16)
 	h.btn(x+574,y,276,43,"Streicheln   ·   "+str(g.s.saga.strokes),"saga:theo:pet",3,16)
 	h.box(x,y+64,416,461,h.panel,h.edge,12)
 	h.text(x+21,y+87,"Gemeinsame Fährten",22,h.white,h.serif)

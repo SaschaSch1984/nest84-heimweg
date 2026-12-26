@@ -1,51 +1,46 @@
-# Verification for 0.7.6
+# Heimweg 0.8.9 · Tests
 
-The release used Godot 4.8 Standard stable on Linux x86-64. The test scripts use simulated inputs, fast-forwarded time, supplied materials and prepared characters to cover late unlocks. They do not measure how long a normal playthrough takes.
+## Local regression
 
-## Reproduce the checks
-
-Run these commands from the extracted source directory with Godot on your PATH. The suite needs Bash, realpath and timeout.
+Use Godot 4.8 Standard. Run these commands from the source directory. Use isolated profiles for every test. Keep the shipped Mondhain file in place for the package integration test.
 
 ```bash
 godot --headless --path game --import
-bash qa/suite.sh game reports
+bash qa/suite.sh game "$(mktemp -d)"
+bash qa/cross87.sh
 ```
 
-The test runner creates an isolated temporary user data directory and deletes it on exit. Reports remain in `reports/`. Run the additional click test from a graphical Linux desktop using a fresh temporary profile.
+The cross-package smoke test loads the two example files in a temporary profile, checks the link from Silberwolf to Silberwams, then forces a successful drop in the test instance. The actual configured rate is 15 percent. Test files are removed on exit.
 
-```bash
-XDG_DATA_HOME="$(mktemp -d)" HEIM_TEST_UI_ONLY=1 godot --path game --script "$PWD/qa/input.gd"
-```
+## Integration in 0.8.9
 
-To test migration with the optional tool, open a fresh shell in this folder, export a new temporary XDG_DATA_HOME under /tmp, then run the following command twice in that shell. Use the absolute path to the old 0.6.5 pack first and the new 0.7.6 pack second.
+- `qa/evolution89.gd` covers all 1,240 usable arts and the four forms for each. `qa/evo_ui89.gd` casts the fire and necromancy combinations through the regular grimoire and checks selection, navigation and persistence. The fixture replenishes mana and clears cooldowns to exercise the transitions quickly.
+- `qa/materials_test.gd` covers all 106,207 generated combinations. `qa/materials89.gd` checks the previously colliding custom gear range and character switching. To replay the two-pass migration, use the same empty `/tmp/heim-mat89.XXXXXXXX` profile with the 0.8.8 release pack first and the current build second.
+- `qa/migration_088.gd` checks three actual 0.8.8 profiles, including two custom items and the saved learning plan. Use the same setup as the 0.8.7 migration test.
+- `qa/subspecies89.gd` covers the wild pools, base rewards, pack additions and 448 forms. The ecology suites test the models, the field guide and feeding.
+- In the normal tower test, the character visits the guild depot if necessary to retrieve the armor awarded at the end of the chronicle. Difficulty and enemy stats remain the same.
+- Past release results below include the original package editor and prior save formats.
 
-```bash
-export XDG_DATA_HOME="$(mktemp -d /tmp/heim-migrate.XXXXXXXX)"
-godot --headless --main-pack "/path/to/0.6.5/Heimweg.pck" --script "$PWD/tools/slots_065.gd"
-godot --headless --main-pack "/path/to/0.7.6/Heimweg.pck" --script "$PWD/tools/slots_065.gd"
-```
+## Freies Lernen
 
-## Results
+- `qa/study88.gd` runs in a fresh temporary profile. It exercises keyboard navigation, the 4/2/1 XP split with fractional carry, class swaps, a full plan, fusion prerequisites, room isolation, saving, loading and cross-class casts. It then advances the classes with test XP, checks eligibility before granting all remaining base skills and tests every fusion. This measures reachability. Normal campaign pacing still needs player feedback.
+- `qa/routes88.gd` checks all 5,195 legal masks of the 16-node graph against a separate reference, covering 83,120 mask/target pairs.
+- `qa/migration_087.gd` first creates three test characters using the original 0.8.7 pack. It then reads them in 0.8.9 and checks the new profiles and unchanged source files. Use the same fresh `XDG_DATA_HOME` under `/tmp/heim-migration.XXXXXXXX` for both runs.
 
-All 25 scripts in the main suite passed after importing a clean copy of the project. Selected results follow.
+## Release checks and retained package tests
 
-| Test | Result |
-| --- | --- |
-| saga_test | 244 checks covering names, Theo, pupils, equipment and talents |
-| moped_test | 41 checks covering workshop, ride, patrol and saves |
-| legion_test | 314 checks including 212 bonds and a simulated army of 5,040 |
-| domain_test | 80 checks covering pocket world upgrades, buildings and time |
-| nav | 591 successful routes |
-| tower | 126 kills, zero deaths and zero stalls |
-| input | 88 successful UI actions in a separate graphical test with the exported data |
+- The Linux x64 build was launched headless and with an X11 window using software OpenGL rendering. The Windows executable was checked as a PE32+ x64 export. It has no publisher signature. Native Windows startup and GPU performance still need a Windows device.
+- Both exported data packs passed the 1,739 checks in `study88.gd` as well as `valley86.gd` (including 52 chests, safe areas and the wild population budget) and all 71 checks in `packs87.gd` using desktop Godot. For a pack-based run, use the directory containing the pack and its sibling Pakete folder as the working directory.
+- `packs87.gd` checks parsing, reference resolution, duplicates, limits, ID rules and exact ticket boundaries. It simulates the window drop signal, checks that duplicate files remain untouched and reloads the staged file. Operating system shell integration differs by desktop environment.
+- All one million possible tickets were checked for the starter dragon. Only ticket zero succeeds. In a separate deterministic sample, the Feuertiegel rate produced 2,545 successes in 10,000 rolls. The Frostwolf rate produced 1,473 out of 10,000. These samples do not set a quota.
+- A real wild group in cell (-2, -3) on day 1 at 09:00 with seed 76954 contained a dragon, a slime and hw054. The test verifies that killing the dragon and reloading preserves the cleared encounter through that watch. The screenshot in docs was taken in photo mode at that encounter.
+- Source tests include both quest endings, a tower run, navigation, city and long-running changes, Theo, gear, professions, skills, classes, pacts, spells, village life and 118 user interface actions. Bestiary tests cover the original 100 models, attack timing, the book and custom variants. Armory tests cover 1,380 templates, weapon behavior, UI and retained items after pack removal.
+- Browser tests included importing and exporting JSON, rendering the enemy and item selections, and checking layouts from 320 to 1,280 pixels. The exported default file matched the installed example.
+- Three legacy slots each were read from actual 0.3.0, 0.8.5 and 0.8.6 game test runs. The 0.8.6 migration test also checked the old files and backups byte for byte. `qa/migration.gd` requires the three profiles produced by running the original 0.3.0 chronicle test first. For the later versions, use `qa/migration_085.gd` or `qa/migration_086.gd` twice, first with the respective old pack, then with the current project in the same disposable profile.
 
-The desktop archives passed ZIP integrity tests and contain byte-identical PCK files. The Linux executable was launched in a software-rendered X11 session. The character creation screens, outside world, adventure menu and F10 workshop were inspected. Three synthetic 0.6.5 profiles were migrated to new slots and reopened. Old save files were checked for changes, including their original file hashes. The old 0.6.5 migration run reported two Godot objects still alive at shutdown.
+## Manual playtest
 
-The Windows pack was loaded with the Linux engine. Launch on a native Windows desktop, sound on physical hardware, performance on dedicated GPUs and full game balance remain unverified.
-
-## Quick playtest
-
-1. Start a game named Theo or Asgard. Talk to Mira, continue, and try Brannok at the Rose gate. The first lines should differ. Rank and relations should stay unchanged.
-2. Open F10 outdoors, follow the marker to Karl and talk with E. Collect the parts, assemble the carburettor, kick-start and ride the marked loop. Return to Karl after all six.
-3. Reopen the slot. Check the key, mileage and bike storage. Check the same actions after a visit to the pocket world.
-4. Save on another slot under a different name. The original slot should still keep its progress. The special name dialogue should disappear in the new slot.
+1. Load a character. Open Esc → Pakete. Expect Mondhain, two extra enemies and two extra designs. Inspect the rates for Anfängerwald and Feuertiegel.
+2. Open F12 → Pakete and rotate the Frostwolf. Check that the town prevents luring. Walk outside to a clear area, lure the wolf and defeat it. Repeated practice fights can yield rewards and experience.
+3. Press I → Waffenkammer → Eigene. Inspect the weapon and armor. Try a custom color in the offline editor and use a new ID and filename.
+4. Drag the new file onto Esc → Pakete and restart. Edit the same file with the game closed for later updates. Check one malformed file separately and confirm the warning. Remove the malformed file afterwards.

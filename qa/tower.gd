@@ -46,6 +46,39 @@ func choose(id:String)->bool:
 			return true
 	return fail("Missing option "+id)
 
+# The two legal endings each grant a unique reward. Extra hunts on the way
+# can fill the bag and send it to the guild depot. Follow the route a player
+# would use to claim it. Never silently run the "normal" test in starter gear.
+func collect_reward(id:int)->bool:
+	var inventory=g.inv
+	if inventory.have(id)!=1:return fail("Missing unique chronicle reward "+str(id))
+	if id in g.s.bag_items:return true
+	var where="chest_items" if g.s.chest_items.get(id,0)>0 else "box"
+	if g.s[where].get(id,0)!=1:return fail("No reward in depot or itembox")
+	if not visit("gilde") or g.room!="gilde":return fail("Cannot reach guild depot")
+	if not visit("depot") or g.menu!="loot86" or g.loot86.depot!="chest_items":
+		return fail("Guild storage unavailable")
+	if inventory.carried()>=inventory.capacity():
+		for other in g.s.bag_items.duplicate():
+			if other in [0,1,2,3,4,5,6,7,8,9,10] or inventory.freeqty(other)<1:continue
+			var owned=inventory.have(other)
+			var moved=inventory.freeqty(other)
+			var stored=g.s.chest_items.get(other,0)
+			g.hud.action("loot86:in:%d:1"%other)
+			if inventory.have(other)!=owned or g.s.chest_items.get(other,0)!=stored+moved:
+				return fail("Depot swap lost a stack")
+			if inventory.carried()<inventory.capacity():break
+	if inventory.carried()>=inventory.capacity():return fail("No free bag slot after swap")
+	if where=="chest_items":g.hud.action("loot86:out:"+str(id))
+	else:
+		g.closet.open(3,"box")
+		inventory.transfer(id,where,false)
+	if inventory.have(id)!=1 or id not in g.s.bag_items:return fail("Reward retrieval failed")
+	print("DEPOT ",g.s.name," collected ",inventory.label(id)," from ",where)
+	g.show_screen("")
+	if not visit("leave") or g.room!="":return fail("Cannot leave guild")
+	return true
+
 func equip_best():
 	if basic:return
 	for i in [5,4,3,2,1]:
@@ -161,7 +194,10 @@ func route(slot:int)->bool:
 	await g.begin(-1)
 	if g.s.lina!=14 or g.s.unlocked!=1:return fail("Need fresh post-chronicle saves")
 	g.optsound=false
+	var reward=5 if g.s.ending==1 else 10
+	if not basic and not collect_reward(reward):return false
 	equip_best()
+	if not basic and g.s.worn["weapon" if reward==5 else "armor"]!=reward:return fail("Chronicle reward not equipped")
 	print("START ",g.s.name," level ",g.s.lv," ",g.battle.skill_name()," weapon ",g.s.weapon," armor ",g.s.armor," hp ",g.s.hp," pots ",g.s.pots)
 	if not visit("dungeon") or not choose("a:d1"):return false
 	dragon_start=-1.
@@ -191,6 +227,8 @@ func route(slot:int)->bool:
 		total_kills+=defeated
 		if defeated!=g.indoor.foes.size():return fail("Missing enemy kills")
 		if not visit("chest"):return false
+		if g.menu!="loot86":return fail("Missing chest preview")
+		g.hud.action("loot86:all")
 		if not id in g.s.chests:return fail("Chest locked")
 		g.show_screen("")
 		equip_best()

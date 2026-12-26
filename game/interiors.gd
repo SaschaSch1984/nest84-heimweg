@@ -220,9 +220,14 @@ func _begin_room(id:String) -> void:
 		mat.roughness=.94
 	glow.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
 
-func build(id:String) -> void:
+var eddy:=Vector2.ZERO
+var mineral:=Vector2.ZERO
+var shift_cycle:=0
+func build(id:String,_cycle:int=0) -> void:
+	shift_cycle=_cycle
 	_begin_room(id)
 	match theme:
+		"karst","quell":preload("res://change_shapes.gd").new().build(self,shift_cycle)
 		"rosen": _manor()
 		"gilde": _guildhouse()
 		"aula": _academy()
@@ -1391,6 +1396,13 @@ func _stars()->void:
 	_done("Sternenkreis")
 
 func _dungeon()->void:
+	if shift_cycle%4!=0:
+		preload("res://change_shapes.gd").new().build(self,shift_cycle)
+	else:
+		_traditional()
+	_doors()
+
+func _traditional()->void:
 	match tier:
 		1:_crypt()
 		2:_cistern()
@@ -1402,6 +1414,8 @@ func _dungeon()->void:
 		8:_ash()
 		9:_orchids()
 		10:_eternity()
+
+func _doors()->void:
 	var portal:Vector2=points.stairs
 	var seal:Vector2=points.seal
 	var chest:Vector2=points.chest
@@ -1409,8 +1423,8 @@ func _dungeon()->void:
 	_altar(seal.x,seal.y)
 	_box_loot(chest.x,chest.y-2.,1.88,OXBLOOD)
 	_runes(chest.x,chest.y-2.,1.64,28)
-	_arch(0.,hz-.91,2.43,3.4,PI,marble)
-	_space(0.,hz-.53,PI)
+	_arch(entry.x,hz-.91,2.43,3.4,PI,marble)
+	_space(entry.x,hz-.53,PI)
 	_door(0.,0.,false)
 	_space()
 

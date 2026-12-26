@@ -154,7 +154,7 @@ func run():
 	ck(g.s.portrait.sex==1 and g.s.portrait.folk==0,"0.3.1 defaults")
 	ck(g.s.name=="Färber" and g.s.skin==old.skin and g.s.portrait.haircut==4 and not g.s.outdoor_detail,"legacy appearance")
 	ck(not g.s.theo_found and not g.s.house and g.s.paw_step==1 and g.s.done==[0],"0.3.1 progress")
-	ck(FileAccess.get_sha256(path)==digest and FileAccess.file_exists("user://heimweg_07_2.sav"),"0.3.1 intact")
+	ck(FileAccess.get_sha256(path)==digest and FileAccess.file_exists("user://heimweg_089_2.sav"),"0.3.1 intact")
 	var older=g.s.duplicate(true)
 	older.skin=[0,5,0,2]
 	older.portrait=g.Identity.preset(5)
@@ -171,7 +171,7 @@ func run():
 	await g.begin(-1)
 	ck(g.s.portrait.sex==0 and g.s.portrait.folk==0 and g.s.skin==older.skin,"0.4 defaults")
 	for key in older.portrait:ck(g.s.portrait[key]==older.portrait[key],"0.4 keeps "+key)
-	ck(FileAccess.get_sha256(path)==digest and FileAccess.file_exists("user://heimweg_07_3.sav"),"0.4 intact")
+	ck(FileAccess.get_sha256(path)==digest and FileAccess.file_exists("user://heimweg_089_3.sav"),"0.4 intact")
 	g.queue_free()
 	await process_frame
 	print("Mirror checks ",checks," failures ",failures)

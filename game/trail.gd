@@ -17,9 +17,12 @@ func current():
 func hint():
 	var s=g.s
 	if s.theo_found:
+		if g.hound.away():
+			g.worldbook.open("hound")
+			return
 		var words="Ein kurzer Pfiff, dann ein zweiter." if s.paw_way==1 else "Deine Hand wartet dicht über dem Boden."
 		if s.paw_way<0:words="Du streckst die Hand aus."
-		g.story.dialog("Theo",words+" Theo stubst deine Hand mit der kalten Nase an. Du hast einen treuen Begleiter fürs Leben. Theos Bellen steht unter K als Auslöser bereit.",[["Streicheln","trail:pet"],["Lebenswege","lives"],["Weiter","close"]],"Begleiter   /   Unsterblich")
+		g.story.dialog("Theo",words+" Theo stubst deine Hand mit der kalten Nase an. Du hast einen treuen Begleiter fürs Leben. Theos Bellen steht unter K als Auslöser bereit.",[["Streicheln","trail:pet"],["Streifzüge","worldbook:hound"],["Lebenswege","lives"],["Weiter","close"]],"Begleiter   /   Unsterblich")
 	elif s.done.is_empty():
 		var target="walk:mira" if not s.talked else "jobs"
 		g.story.dialog("Eine fremde Stadt","Mira von der Gilde sieht jeden Tag die Reisenden am Südtor. Vielleicht hat sie etwas von deinem kleinen Freund gehört. Erledige einen beliebigen Gildenauftrag und hol bei ihr deinen Lohn ab.",[["Zu Mira" if not s.talked else "Auftragsbuch",target],["Später","close"]],"Prolog   /   Allein in Aurecanto")
@@ -32,6 +35,9 @@ func spawn():
 	var spot=g.freepoint(SPOTS[n])
 	g.new_npc(key,spot,"theo" if n==2 else "",LABEL[n])
 	if n==2:return
+	if n==0:
+		g.npcs[key].prints=paws(spot,spot.direction_to(SPOTS[n+1]),Color("ffcf68"))
+		return
 	# Small, fixed paw prints under the floating quest marker.
 	var marks=Node3D.new()
 	g.world.add_child(marks)
@@ -55,13 +61,16 @@ func spawn():
 			piece.position=g.v3(spot+offset.rotated(.43),.055+.013*cos(ix*.66) if j<13 else (.092 if j==13 else .108))
 			marks.add_child(piece)
 		return
+func paws(spot,dir,tint):
+	var marks=Node3D.new()
+	g.world.add_child(marks)
+	g.actor_pool.append(marks)
 	var bean=SphereMesh.new()
 	bean.radius=.092
 	bean.height=.05
 	bean.radial_segments=10
 	bean.rings=4
-	bean.material=g.solid(Color("ffcf68") if n==0 else Color("ef635b"))
-	var dir=spot.direction_to(SPOTS[n+1])
+	bean.material=g.solid(tint)
 	var side=dir.orthogonal()
 	for i in 6:
 		var mid=spot+dir*(i*.53-1.3)+side*(.14 if i%2 else -.14)
@@ -74,6 +83,7 @@ func spawn():
 				pad.scale=Vector3(.4,.8,.4)
 			pad.position=g.v3(pos,.033)
 			marks.add_child(pad)
+	return marks
 func remove_clue():
 	var id=current()
 	if id not in g.npcs:return

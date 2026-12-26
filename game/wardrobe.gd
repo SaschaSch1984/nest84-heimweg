@@ -15,12 +15,14 @@ var family=""
 var note=""
 var model=false
 var spin=-.34
-const TABS=["Ausrüstung","Gepäck","Ringe","Itembox","Werkstatt","Atelier"]
+var workshop=preload("res://arsenal/workshop.gd").new()
+const TABS=["Ausrüstung","Gepäck","Ringe","Itembox","Werkstatt","Atelier","Waffenkammer"]
 const FINGER=["Daumen","Zeigefinger","Mittelfinger","Ringfinger","Kleiner Finger"]
 func init_save():
 	h=g.hud
 	a=g.inv
-	item=g.s.weapon
+	workshop.setup(g)
+	item=g.s.worn.get("weapon",0)
 	tab=0
 	finger=1
 	job=0
@@ -45,18 +47,26 @@ func open(i=0,storage="box"):
 	vault=storage
 	family=""
 	select_first()
+func open_custom():
+	open(6)
+	workshop.reset()
+	workshop.custom_only=true
+	workshop.rebuild(self)
 func select_first():
 	page=0
-	if tab==0:
-		item=g.s.weapon
+	if tab==6:
+		workshop.enter(self)
+	elif tab==0:
+		item=g.s.worn.get("weapon",0)
 		show_doll()
 	elif tab==5:
-		if item<0 or item not in g.s.bag_items or a.ITEMS[item][4] not in a.SLOTS:item=g.s.weapon
+		if item<0 or item not in g.s.bag_items or a.ITEMS[item][4] not in a.SLOTS:item=g.s.worn.get("weapon",0)
 	else:
 		var list=choices()
 		item=list[0] if not list.is_empty() else -1
 func choices():
 	var out=[]
+	if tab==6:return workshop.rows
 	if tab==4:return a.recipes(job)
 	if tab==3 and reading:
 		if vault=="chest_items" and not a.home_access() or vault=="vault" and not g.company.buddy_access():return []
@@ -81,6 +91,14 @@ func act(id):
 		return
 	note=""
 	match verb:
+		"ars":
+			if tab==6:workshop.act(self,id)
+			return
+		"inspect":
+			if item>=a.arsenal.start:
+				tab=6
+				workshop.enter(self,item)
+			return
 		"tab":
 			open(n)
 			return
@@ -133,7 +151,7 @@ func act(id):
 							s.rings[i].append(k)
 							count+=1
 							break
-			a.recount()
+			a.dress()
 			note="%d schmale Ringe angelegt."%count
 		"take":note=a.unring(finger,n)
 		"clear":
@@ -143,7 +161,7 @@ func act(id):
 				s.rings=old
 				note="Für alle Ringe zusammen reicht der Platz nicht."
 			else:
-				a.recount()
+				a.dress()
 				note="Alle Ringe abgelegt."
 		"vault":
 			vault=arg
@@ -185,15 +203,18 @@ func act(id):
 			note="Name gespeichert."
 	g.save_game()
 func type_key(e):
+	if tab==6:
+		workshop.type_key(self,e)
+		return
 	if e.keycode==KEY_ESCAPE:editing=false
 	elif e.keycode==KEY_ENTER or e.keycode==KEY_KP_ENTER:act("i:finish")
 	elif e.keycode==KEY_BACKSPACE:draft=draft.left(-1)
 	elif e.unicode>=32 and e.unicode<0x250 and draft.length()<20 and not e.ctrl_pressed:draft+=String.chr(e.unicode)
-func per_page():return 6 if tab==2 else 7
+func per_page():return workshop.PER_PAGE if tab==6 else 6 if tab==2 else 7
 func draw():
 	var s=g.s
-	var p=h.pane("Reisegepäck","%d / %d Plätze   ·   %d Kupfer   ·   %d Erz   ·   %d Tränke   ·   Itembox Stufe %d"%[a.carried(),a.capacity(),s.coins,s.metal,s.pots,s.box_lv])
-	for j in 6:h.btn(p.x+178*j,p.y-4,170,44,TABS[j],"i:tab:"+str(j),1 if tab==j else 0,17)
+	var p=h.pane("Waffenkammer" if tab==6 else "Reisegepäck","%d / %d Plätze   ·   %d Kupfer   ·   %d Erz   ·   %d Tränke   ·   Itembox Stufe %d"%[a.carried(),a.capacity(),s.coins,s.metal,s.pots,s.box_lv])
+	for j in TABS.size():h.btn(p.x+150*j,p.y-4,162 if j==6 else 144,44,TABS[j],"i:tab:"+str(j),1 if tab==j else 0,17)
 	p.y+=53
 	match tab:
 		0:outfit(p)
@@ -202,6 +223,7 @@ func draw():
 		3:storage(p)
 		4:crafting(p)
 		5:atelier(p)
+		6:workshop.draw(self,p)
 	if note!="":
 		h.box(p.x,p.y+405,1061,34,h.ink,h.edge,8)
 		h.text(p.x+530,p.y+411,note,17,h.gold,h.bold,true,1020)
@@ -221,15 +243,41 @@ func outfit(p):
 		var id=s.worn.get(k,-1)
 		var hover=h.keyrect(xx,yy,331,38,"i:slot:"+k)
 		h.box(xx,yy,331,38,h.tint if hover else h.panel,Color.TRANSPARENT,6)
-		h.text(xx+11,yy+9,a.SLOTNAMES[i],15,h.muted,h.bold,false,99)
-		h.text(xx+118,yy+8,a.label(id) if id>=0 else "—",17,a.COLORS[a.ITEMS[id][1]] if id>=0 else h.muted,h.bold,false,202)
+		var has_icon=id>=a.arsenal.start
+		if has_icon:a.arsenal.draw_icon(h,id,Vector2(xx+18,yy+19),34)
+		h.text(xx+(38 if has_icon else 11),yy+9,a.SLOTNAMES[i],15,h.muted,h.bold,false,88 if has_icon else 99)
+		row_label(id,xx+132,yy,189,a.COLORS[a.ITEMS[id][1]] if id>=0 else h.muted)
 	h.btn(x+731,y+294,331,38,"Helm "+("ausblenden" if s.shown else "einblenden"),"i:helm",3,16)
 	h.text(x,y+345,"Angriff +%d   ·   Schutz %d %%   ·   Magie +%d %%   ·   Leben %d   ·   Mana %d"%[a.bonus(),mini(a.total.guard,75),a.total.magic,g.maxhp(),g.maxmp()],16,h.cyan,h.bold,false,840)
 	h.btn(x+885,y+338,177,30,"Berufe","profession",3,15)
 	for j in 3:
 		h.btn(x+j*353,y+373,160,32,"Set %d speichern"%(j+1),"i:set:"+str(j)+":save",3,15)
 		h.btn(x+j*353+166,y+373,176,32,"Set %d anlegen"%(j+1),"i:set:"+str(j)+":load",0,15)
+func row_label(id,x,y,width,color):
+	if a.arsenal.is_variant(id):
+		var d=a.arsenal.get_item(id)
+		var design=g.s.aliases.get(id,d.design)
+		h.text(x,y+2,fit_label(design,width),14,color,h.bold,false,width)
+		h.text(x,y+20,d.material,13,h.cyan,h.body,false,width)
+	else:h.text(x,y+9,short_label(id,width) if id>=0 else "—",17,color,h.bold,false,width)
+
+func short_label(id,width):
+	var label=a.label(id)
+	if a.arsenal.is_variant(id) and not id in g.s.aliases:
+		var d=a.arsenal.get_item(id)
+		if " · " in d.design:label=d.design.get_slice(" · ",1)+" · "+d.material
+	return fit_label(label,width)
+
+func fit_label(label,width):
+	if h.bold.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x<=width:return label
+	while label.length()>1 and h.bold.get_string_size(label+"…",HORIZONTAL_ALIGNMENT_LEFT,-1,12).x>width:
+		label=label.left(-1)
+	return label+"…"
+
 func icon(i,p,c,scale=1.):
+	if i>=a.arsenal.start:
+		a.arsenal.draw_icon(h,i,p,54*scale)
+		return
 	var k=a.ITEMS[i][4]
 	if k in ["weapon","armor"]:
 		h.itemicon(i,p,c,scale)
@@ -288,7 +336,7 @@ func list_items(p,w):
 		var over=h.keyrect(x,yy,w,39,"i:item:"+str(id))
 		h.box(x,yy,w,39,h.tint if over or id==item else h.panel,h.gold if item==id else Color.TRANSPARENT,7)
 		icon(id,Vector2(x+23,yy+20),col,.63)
-		h.text(x+46,yy+9,a.label(id),17,col,h.bold,false,w-138)
+		row_label(id,x+46,yy,w-138,col)
 		var num=a.qty(id)
 		var active=a.worn(id)
 		var info=("×%d"%num if num>1 else "") if not active else ("An" if num==1 else "%d / %d"%[active,num])
@@ -325,7 +373,7 @@ func bag(p):
 		return
 	detail(Vector2(x,y+8),583)
 	var r=a.ITEMS[item]
-	if r[4] in a.SLOTS:
+	if r[4] in a.SLOTS or item>=a.arsenal.start:
 		h.text(x,y+198,"Zustand %d / 100   ·   Verbesserung +%d"%( [g.s.tough.get(item,100),g.s.upgrades.get(item,0)] ),18,h.cyan,h.bold)
 		if item in g.s.enchanted:h.text(x,y+235,["Glut   +4 Angriff","Frost   +5 % Magie","Blüte   +12 Leben"][g.s.enchanted[item]],17,h.gold,h.bold)
 	var action="Ablegen" if a.worn(item) else "Anlegen"
@@ -334,7 +382,8 @@ func bag(p):
 	if a.locked(item):h.btn(x,y+280,283,50,"Freundschaft nötig","",3,17)
 	elif item in [0,6] and a.worn(item):h.btn(x,y+280,283,50,"Grundausrüstung","",3,17)
 	elif r[4]!="tool":h.btn(x,y+280,283,50,action,"i:wear",1,19)
-	if r[4] in a.SLOTS:h.btn(x+298,y+280,282,50,"Bearbeiten","i:adjust",0,18)
+	if item>=a.arsenal.start:h.btn(x+298,y+280,282,50,"Waffenkammer","i:inspect",0,18)
+	elif r[4] in a.SLOTS:h.btn(x+298,y+280,282,50,"Bearbeiten","i:adjust",0,18)
 	h.btn(x,y+343,580,46,"Zur Figur","i:tab:0",3,17)
 
 func jewels(p):
@@ -372,10 +421,11 @@ func jewels(p):
 	h.btn(x+506,y+215,194,37,"Alle ablegen","i:clear",3,16)
 	for j in s.rings[finger].size():
 		var id=s.rings[finger][j]
-		h.btn(x+j*235,y+264,228,41,"×  "+a.label(id),"i:take:"+str(j),0,15)
+		h.btn(x+j*235,y+264,228,41,"×  "+short_label(id,188),"i:take:"+str(j),0,15)
 	if item>=0:
 		h.text(x,y+322,a.label(item)+"   ·   "+a.describe(item),17,h.white,h.bold,false,680)
-		h.btn(x,y+352,700,44,"An diesem Finger anlegen   ·   %d im Gepäck"%a.freeqty(item),"i:ring",1,17)
+		h.btn(x,y+352,475 if item>=a.arsenal.start else 700,44,"An diesem Finger anlegen   ·   %d im Gepäck"%a.freeqty(item),"i:ring",1,17)
+		if item>=a.arsenal.start:h.btn(x+485,y+352,215,44,"Waffenkammer","i:inspect",0,16)
 func storage(p):
 	var x=p.x
 	var y=p.y
@@ -447,8 +497,12 @@ func atelier(p):
 	x+=386
 	var s=g.s
 	var k=a.ITEMS[item][4]
-	h.text(x,y+1,a.label(item)+"    /    "+a.describe(item),22,h.white,h.serif,false,661)
-	h.text(x,y+46,"Zustand %d / 100   ·   Verbesserung +%d"%( [s.tough.get(item,100),s.upgrades.get(item,0)] ),16,h.cyan,h.bold)
+	if item>=a.arsenal.start:
+		a.arsenal.draw_icon(h,item,Vector2(x+34,y+33),66)
+		h.text(x+78,y+1,a.label(item)+"    /    "+a.describe(item),22,h.white,h.serif,false,580)
+		h.btn(x+494,y+34,164,37,"Waffenkammer","i:inspect",0,15)
+	else:h.text(x,y+1,a.label(item)+"    /    "+a.describe(item),22,h.white,h.serif,false,661)
+	h.text(x+(78 if item>=a.arsenal.start else 0),y+46,"Zustand %d / 100   ·   Verbesserung +%d"%( [s.tough.get(item,100),s.upgrades.get(item,0)] ),16,h.cyan,h.bold,false,410)
 	var cost=a.repair_price(item)
 	if k not in ["pack","pouch"]:
 		h.btn(x,y+82,321,42,"Reparieren   ·   %d Cu"%cost,"i:repair",3,16)
