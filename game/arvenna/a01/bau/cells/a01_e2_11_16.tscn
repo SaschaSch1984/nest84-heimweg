@@ -1,0 +1,42 @@
+[gd_scene format=4]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yc5gx"]
+cull_mode = 2
+albedo_color = Color(0.52156866, 0.6, 0.34901962, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mo8du"]
+cull_mode = 2
+albedo_color = Color(0.5764706, 0.58431375, 0.45490196, 1)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_xq6j3"]
+_surfaces = [{
+"aabb": AABB(0, 41.986065, 0, 128, 3.8223305, 63.175507),
+"format": 34359738375,
+"material": SubResource("StandardMaterial3D_yc5gx"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 3,
+"vertex_data": PackedByteArray("AAAAAPp0LEIAAAAAAAAAQ8w7N0IUUgFCAAAAALvxJ0K4s3xC3Hyr+nEFab7cfKv6cQVpvtx8q/pxBWm+")
+}, {
+"aabb": AABB(0, 43.114235, 0, 256, 5.951481, 32.330154),
+"format": 34359738375,
+"material": SubResource("StandardMaterial3D_mo8du"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 9,
+"vertex_data": PackedByteArray("AAAAQ8w7N0IUUgFCAAAAAPp0LEIAAAAAAAAAQ7d8OUIAAAAAAACAQ3opREIIDr4/AAAAQ8w7N0IUUgFCAAAAQ7d8OUIAAAAAAAAAQ7d8OUIAAAAAAACAQ0tDREIAAAAAAACAQ3opREIIDr4/I33++hoFjL7ffLv6YAVqvjl9GPv+BJe+Z31H+84Err4jff76GgWMvjl9GPv+BJe+OX0Y+/4El75nfU77xwSuvmd9R/vOBK6+")
+}]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_14ahn"]
+data = PackedVector3Array(0, 43.114235, 0, 128, 45.808395, 32.330154, 0, 41.986065, 63.175507, 128, 45.808395, 32.330154, 0, 43.114235, 0, 128, 46.37179, 0, 256, 49.040504, 1.4848032, 128, 45.808395, 32.330154, 128, 46.37179, 0, 128, 46.37179, 0, 256, 49.065716, 0, 256, 49.040504, 1.4848032)
+
+[node name="a01_e2_11_16" type="Node3D" unique_id=244679247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2816, 0, 4096)
+
+[node name="a01_obj0" type="MeshInstance3D" parent="." unique_id=561175053]
+mesh = SubResource("ArrayMesh_xq6j3")
+
+[node name="a01_obj1" type="StaticBody3D" parent="." unique_id=1860389687]
+
+[node name="a01_obj0" type="CollisionShape3D" parent="a01_obj1" unique_id=971757562]
+shape = SubResource("ConcavePolygonShape3D_14ahn")

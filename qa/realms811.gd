@@ -94,6 +94,7 @@ func exercise():
 	for i in 12:ck(i in places,"caravan rotation")
 	ck(guilds==[59,61] and r.ruler(0)=="König Edric","charter")
 	h.action("map")
+	g.charts.book.owned["world"]=g.s.day # Besitz vor dem Atlas-Test
 	h.action("realms:map")
 	ck(g.menu=="realms","map opens")
 	await shot("Kronen")

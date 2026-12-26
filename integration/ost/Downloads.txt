@@ -1,0 +1,2 @@
+Heimweg-0.8.16-Osttor-Windows-x64.zip 77771038 1ff5cfd844f190d1a7af9844f27f16586d8a603a318afe3e1dc2f44ad8048f5a
+Heimweg-0.8.16-Osttor-Linux-x64.zip 70604505 03a3f26ec61aacc5be1c32c5e43eed71a1daf10f51f35b728d8646239d6065f7

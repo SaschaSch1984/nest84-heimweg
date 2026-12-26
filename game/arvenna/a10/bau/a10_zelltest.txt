@@ -1,0 +1,11 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+P07 Lauf 1 Zellen 3 Treffer kumuliert 429
+P07 Lauf 2 Zellen 3 Treffer kumuliert 858
+P08 Lauf 1 Zellen 2 Treffer kumuliert 429
+P08 Lauf 2 Zellen 2 Treffer kumuliert 858
+P15 Lauf 1 Zellen 4 Treffer kumuliert 429
+P15 Lauf 2 Zellen 4 Treffer kumuliert 858
+P19 Lauf 1 Zellen 6 Treffer kumuliert 429
+P19 Lauf 2 Zellen 6 Treffer kumuliert 858
+Fehler 0

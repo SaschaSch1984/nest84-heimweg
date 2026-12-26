@@ -1,0 +1,21 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Zellen 1525 Formen 1840 Überstand 0.0
+Fahrbahnproben 16110
+Torprofil 243 leer 0 max delta 0.00003051757812
+Rand 97983 leer innen inkl. Kante 1791 winding 1.0
+Vier Kernzellen einzeln entfernt und zurückgeladen
+Lauf (-5973.398, 384.0) -> (2688.0, -2688.0) Schritte 43183 Ende (2688.0, 182.0009, -2688.0)
+Lauf (2688.0, -2688.0) -> (-5973.398, 384.0) Schritte 43054 Ende (-5973.354, 52.00093, 384.0)
+Lauf (0.0, -256.0) -> (5357.356, 1280.0) Schritte 22343 Ende (5357.33, 45.00093, 1280.0)
+Lauf (5357.356, 1280.0) -> (0.0, -256.0) Schritte 22353 Ende (0.0, 56.00093, -256.0)
+Lauf (0.0, -256.0) -> (2304.0, 4290.794) Schritte 20462 Ende (2304.0, 43.00093, 4290.751)
+Lauf (2304.0, 4290.794) -> (0.0, -256.0) Schritte 20475 Ende (0.0, 56.00093, -256.0)
+Meter 42944.1212082356 Zellfenster 229 Neuladungen 668 Fehler 0
+
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Nacht false Regen false Voll true Fehler 0
+Nacht true Regen false Voll true Fehler 0
+Nacht true Regen true Voll true Fehler 0
+Nacht true Regen true Voll false Fehler 0

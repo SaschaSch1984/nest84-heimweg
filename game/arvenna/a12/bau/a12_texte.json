@@ -1,0 +1,18 @@
+{
+  "a12_pruefung": {
+    "a12_probe": "Mara · Nur ein Turm trägt Licht. Wo der zweite stehen soll, ist bloß ein Sockel.",
+    "a12_kopie": "Mara · Zwei Laternen am Wasser? Die zweite hat jemand dazugesetzt. Vergleiche den Sockel am Kai.",
+    "a12_notiz": "Auf der Karte stehen zwei Türme. Ich finde nur das Fundament des zweiten.",
+    "a12_blatt_kai": "Ostkap · Lotung am Abend",
+    "a12_blatt_abschrift": "Ostkap · Abschrift der Lotung"
+  },
+  "a12_posten": {
+    "a12_sichtung": "Zollhaus · Die Küstenwache vergleicht das Blatt mit dem Hafenbuch. Deine Karte bleibt bei dir."
+  },
+  "a12_tor": {
+    "a12_umkehr": "Das Tor ist verschüttet. Folge den beiden Glaspfeilern nach Osten."
+  },
+  "a12_netze": {
+    "a12_fischer": "Am Steg hängt nur ein Licht. Das zweite erlosch mit dem alten Turm."
+  }
+}

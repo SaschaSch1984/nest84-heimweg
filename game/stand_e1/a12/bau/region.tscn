@@ -1,0 +1,10 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="cells/a12_142_45.tscn" id="1"]
+[ext_resource type="PackedScene" path="cells/a12_143_45.tscn" id="2"]
+[ext_resource type="Script" path="a12_region.gd" id="3"]
+[node name="a12_ostkap" type="Node3D"]
+script = ExtResource("3")
+[node name="a12_142_45" parent="." instance=ExtResource("1")]
+position = Vector3(1792,0,1664)
+[node name="a12_143_45" parent="." instance=ExtResource("2")]
+position = Vector3(1792,0,1664)

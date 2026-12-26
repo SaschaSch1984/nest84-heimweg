@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="cells/a07_steinfurt.tscn" id="1"]
+
+[node name="a07_region" type="Node3D"]
+
+[node name="a07_steinfurt" parent="." instance=ExtResource("1")]
+position = Vector3(2176, 30, -2176)

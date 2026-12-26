@@ -1,0 +1,66 @@
+[gd_scene format=4]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_toy26"]
+cull_mode = 2
+albedo_color = Color(0.57254905, 0.6431373, 0.3254902, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2mu0p"]
+cull_mode = 2
+albedo_color = Color(0.8509804, 0.69803923, 0.46666667, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ihcia"]
+cull_mode = 2
+albedo_color = Color(0.52156866, 0.6, 0.34901962, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3y18e"]
+cull_mode = 2
+albedo_color = Color(0.25882354, 0.4117647, 0.3137255, 1)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_2fknv"]
+_surfaces = [{
+"aabb": AABB(0, 1, 0, 15.312299, 1e-05, 41.347435),
+"format": 34359738375,
+"material": SubResource("StandardMaterial3D_toy26"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 9,
+"vertex_data": PackedByteArray("noi5PwAAgD8AAAAAAAAAAAAAgD/+fnpAAAAAAAAAgD8AAAAAAAAAAAAAgD8ch6lBZiD7QAAAgD8AAAAALf90QQAAgD8AAAAAAAAAAAAAgD8ch6lBLf90QQAAgD8AAAAAAAAAAAAAgD/GYyVC/3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+/")
+}, {
+"aabb": AABB(0, 1, 0, 7.847705, 1e-05, 21.190971),
+"format": 34359738375,
+"material": SubResource("StandardMaterial3D_2mu0p"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 6,
+"vertex_data": PackedByteArray("AAAAAAAAgD/+fnpAnoi5PwAAgD8AAAAAZiD7QAAAgD8AAAAAAAAAAAAAgD/+fnpAZiD7QAAAgD8AAAAAAAAAAAAAgD8ch6lB/3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+/")
+}, {
+"aabb": AABB(0, 1, 0, 256, 16.752857, 256),
+"format": 34359738375,
+"material": SubResource("StandardMaterial3D_ihcia"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 21,
+"vertex_data": PackedByteArray("AAAAQ7qLKEEAAABDAAAAALtPH0AAAABDAAAAAAAAgD/HYyVCAAAAAAAAgD/HYyVCAAAAQ5WBAUEAAAAAAAAAQ7qLKEEAAABDAAAAAAAAgD/HYyVCLf90QQAAgD8AAAAAAAAAQ5WBAUEAAAAAAACAQ34beEEAAAAAAAAAQ7qLKEEAAABDAAAAQ5WBAUEAAAAAAAAAQ7qLKEEAAABDAACAQ34beEEAAAAAAACAQwFBh0EAAABDAACAQwFBh0EAAABDAAAAQ2TKRkEAAIBDAAAAQ7qLKEEAAABDAAAAQ2TKRkEAAIBDAACAQwFBh0EAAABDAACAQ9oFjkEAAIBDVndE+cUG1buDdoz4gAd1u0N2m/hyB1O7Q3ab+HIHU7tfdsz4Qwdeu1Z3RPnFBtW7Q3ab+HIHU7vVdZP4fgcbu192zPhDB167wHeM+XwGB7xWd0T5xQbVu192zPhDB167VndE+cUG1bvAd4z5fAYHvP94Tfq3BZ68/3hN+rcFnrwqeXX6jwWyvFZ3RPnFBtW7Knl1+o8Fsrz/eE36twWevBt66foYBSa9")
+}, {
+"aabb": AABB(0, 2.4892414, 128, 128, 9.93517, 128),
+"format": 34359738375,
+"material": SubResource("StandardMaterial3D_3y18e"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 6,
+"vertex_data": PackedByteArray("AAAAANpkrEAAAIBDAAAAQ7qLKEEAAABDAAAAQ2TKRkEAAIBDAAAAQ7qLKEEAAABDAAAAANpkrEAAAIBDAAAAALtPH0AAAABDx3b/+A0HkLvHdv/4DQeQu6d3avmdBvy7x3b/+A0HkLvHdv/4DQeQu+p1lfh8Bya7")
+}]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_uwvsg"]
+data = PackedVector3Array(1.4494817, 1, 0, 0, 1, 3.914001, 0, 1, 0, 0, 1, 21.190971, 7.847705, 1, 0, 15.312299, 1, 0, 0, 1, 21.190971, 15.312299, 1, 0, 0, 1, 41.347435, 0, 1, 3.914001, 1.4494817, 1, 0, 7.847705, 1, 0, 0, 1, 3.914001, 7.847705, 1, 0, 0, 1, 21.190971, 128, 10.534113, 128, 0, 2.4892414, 128, 0, 1, 41.34744, 0, 1, 41.34744, 128, 8.094136, 0, 128, 10.534113, 128, 0, 1, 41.34744, 15.312299, 1, 0, 128, 8.094136, 0, 256, 15.506712, 0, 128, 10.534113, 128, 128, 8.094136, 0, 128, 10.534113, 128, 256, 15.506712, 0, 256, 16.90674, 128, 256, 16.90674, 128, 128, 12.424412, 256, 128, 10.534113, 128, 128, 12.424412, 256, 256, 16.90674, 128, 256, 17.752857, 256, 0, 5.387311, 256, 128, 10.534113, 128, 128, 12.424412, 256, 128, 10.534113, 128, 0, 5.387311, 256, 0, 2.4892414, 128)
+
+[node name="a01_e2_m17_3" type="Node3D" unique_id=794543936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4352, 0, 768)
+
+[node name="a01_obj0" type="MeshInstance3D" parent="." unique_id=2098946305]
+mesh = SubResource("ArrayMesh_2fknv")
+
+[node name="a01_obj1" type="StaticBody3D" parent="." unique_id=269077542]
+
+[node name="a01_obj0" type="CollisionShape3D" parent="a01_obj1" unique_id=917611532]
+shape = SubResource("ConcavePolygonShape3D_uwvsg")

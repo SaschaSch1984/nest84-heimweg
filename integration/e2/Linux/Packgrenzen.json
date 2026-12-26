@@ -1,0 +1,4004 @@
+{
+  "add": 323,
+  "errors": [],
+  "free": 323,
+  "pairs": {
+    "P01": {
+      "a": "a01",
+      "b": "a02",
+      "cells": [
+        "a01_e2_20_1",
+        "a01_e2_20_2",
+        "a02_21_m32",
+        "a02_21_m33",
+        "a01_e2_19_1",
+        "a01_e2_19_2"
+      ],
+      "common": {
+        "clear_blocks": 0,
+        "edge": [
+          32.0,
+          32.0,
+          32.0,
+          32.0,
+          32.0,
+          32.0,
+          32.0,
+          32.0,
+          32.0
+        ],
+        "edge_hit": 13,
+        "footprint": 637,
+        "missing": [],
+        "road_bad": 0,
+        "road_y": 0.0,
+        "side_bad": 0
+      },
+      "gravity": [
+        {
+          "air_frames": 0,
+          "dir": 1,
+          "end_m": 20.0185546875,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        },
+        {
+          "air_frames": 0,
+          "dir": -1,
+          "end_m": 20.01513671875,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        }
+      ],
+      "isolated": [
+        {
+          "direct": 72,
+          "edge": [],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 9,
+          "missing_xz": [
+            [
+              0,
+              -16
+            ],
+            [
+              0,
+              -12
+            ],
+            [
+              0,
+              -8
+            ],
+            [
+              0,
+              -4
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              12
+            ],
+            [
+              0,
+              16
+            ]
+          ]
+        },
+        {
+          "direct": 81,
+          "edge": [
+            [
+              -16,
+              32.0
+            ],
+            [
+              -12,
+              32.0
+            ],
+            [
+              -8,
+              32.0
+            ],
+            [
+              -4,
+              32.0
+            ],
+            [
+              0,
+              32.0
+            ],
+            [
+              4,
+              32.0
+            ],
+            [
+              8,
+              32.0
+            ],
+            [
+              12,
+              32.0
+            ],
+            [
+              16,
+              32.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 0,
+          "missing_xz": []
+        }
+      ],
+      "reload": true,
+      "trips": [
+        {
+          "back": false,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": true,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": false,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true,
+          "reload": true
+        },
+        {
+          "back": true,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        }
+      ],
+      "world": [
+        5477.2386,
+        -8192.0
+      ],
+      "y": 32.0
+    },
+    "P02": {
+      "a": "a02",
+      "b": "a03",
+      "cells": [
+        "a02_61_m34",
+        "a03_61_m34",
+        "a03_62_m34",
+        "a02_61_m33",
+        "a02_61_m35",
+        "a03_61_m33",
+        "a03_61_m35"
+      ],
+      "common": {
+        "clear_blocks": 0,
+        "edge": [
+          52.0,
+          52.0,
+          52.0,
+          52.0,
+          52.0,
+          52.0,
+          52.0,
+          52.0,
+          52.0
+        ],
+        "edge_hit": 13,
+        "footprint": 637,
+        "missing": [],
+        "road_bad": 0,
+        "road_y": 0.0,
+        "side_bad": 0
+      },
+      "gravity": [
+        {
+          "air_frames": 0,
+          "dir": 1,
+          "end_m": 20.03125,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        },
+        {
+          "air_frames": 0,
+          "dir": -1,
+          "end_m": 20.0458984375,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        }
+      ],
+      "isolated": [
+        {
+          "direct": 79,
+          "edge": [
+            [
+              -16,
+              52.0
+            ],
+            [
+              -12,
+              52.0
+            ],
+            [
+              -8,
+              52.0
+            ],
+            [
+              0,
+              52.0
+            ],
+            [
+              8,
+              52.0
+            ],
+            [
+              12,
+              52.0
+            ],
+            [
+              16,
+              52.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 2,
+          "missing_xz": [
+            [
+              0,
+              -4
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        {
+          "direct": 81,
+          "edge": [
+            [
+              -16,
+              52.0
+            ],
+            [
+              -12,
+              52.0
+            ],
+            [
+              -8,
+              52.0
+            ],
+            [
+              -4,
+              52.0
+            ],
+            [
+              0,
+              52.0
+            ],
+            [
+              4,
+              52.0
+            ],
+            [
+              8,
+              52.0
+            ],
+            [
+              12,
+              52.0
+            ],
+            [
+              16,
+              52.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 0,
+          "missing_xz": []
+        }
+      ],
+      "reload": true,
+      "trips": [
+        {
+          "back": false,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": true,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": false,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true,
+          "reload": true
+        },
+        {
+          "back": true,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        }
+      ],
+      "world": [
+        15785.6016,
+        -8576.0
+      ],
+      "y": 52.0
+    },
+    "P03": {
+      "a": "a03",
+      "b": "a04",
+      "cells": [
+        "a03_105_m30",
+        "a03_105_m31",
+        "a04_105_m30",
+        "a04_105_m31",
+        "a04_106_m30",
+        "a04_106_m31"
+      ],
+      "common": {
+        "clear_blocks": 0,
+        "edge": [
+          45.0,
+          45.0,
+          45.0,
+          45.0,
+          45.0,
+          45.0,
+          45.0,
+          45.0,
+          45.0
+        ],
+        "edge_hit": 13,
+        "footprint": 637,
+        "missing": [],
+        "road_bad": 0,
+        "road_y": 0.0,
+        "side_bad": 0
+      },
+      "gravity": [
+        {
+          "air_frames": 0,
+          "dir": 1,
+          "end_m": 19.97265625,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        },
+        {
+          "air_frames": 0,
+          "dir": -1,
+          "end_m": 19.953125,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        }
+      ],
+      "isolated": [
+        {
+          "direct": 72,
+          "edge": [],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 9,
+          "missing_xz": [
+            [
+              0,
+              -16
+            ],
+            [
+              0,
+              -12
+            ],
+            [
+              0,
+              -8
+            ],
+            [
+              0,
+              -4
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              12
+            ],
+            [
+              0,
+              16
+            ]
+          ]
+        },
+        {
+          "direct": 81,
+          "edge": [
+            [
+              -16,
+              45.0
+            ],
+            [
+              -12,
+              45.0
+            ],
+            [
+              -8,
+              45.0
+            ],
+            [
+              -4,
+              45.0
+            ],
+            [
+              0,
+              45.0
+            ],
+            [
+              4,
+              45.0
+            ],
+            [
+              8,
+              45.0
+            ],
+            [
+              12,
+              45.0
+            ],
+            [
+              16,
+              45.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 0,
+          "missing_xz": []
+        }
+      ],
+      "reload": true,
+      "trips": [
+        {
+          "back": false,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": true,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": false,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true,
+          "reload": true
+        },
+        {
+          "back": true,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        }
+      ],
+      "world": [
+        27118.3565,
+        -7680.0
+      ],
+      "y": 45.0
+    },
+    "P04": {
+      "a": "a05",
+      "b": "a06",
+      "cells": [
+        "a05_e2_38_0",
+        "a06_38_0",
+        "a05_e2_37_0",
+        "a05_e2_38_1",
+        "a05_e2_38_m1",
+        "a06_38_1",
+        "a06_38_m1",
+        "a05_e2_37_1",
+        "a05_e2_37_m1"
+      ],
+      "common": {
+        "clear_blocks": 0,
+        "edge": [
+          16.0,
+          16.0,
+          16.0,
+          16.0,
+          16.0,
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "edge_hit": 13,
+        "footprint": 637,
+        "missing": [],
+        "road_bad": 0,
+        "road_y": 0.0,
+        "side_bad": 0
+      },
+      "gravity": [
+        {
+          "air_frames": 0,
+          "dir": 1,
+          "end_m": 20.00390625,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        },
+        {
+          "air_frames": 0,
+          "dir": -1,
+          "end_m": 19.984375,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        }
+      ],
+      "isolated": [
+        {
+          "direct": 81,
+          "edge": [
+            [
+              -16,
+              16.0
+            ],
+            [
+              -12,
+              16.0
+            ],
+            [
+              -8,
+              16.0
+            ],
+            [
+              -4,
+              16.0
+            ],
+            [
+              0,
+              16.0
+            ],
+            [
+              4,
+              16.0
+            ],
+            [
+              8,
+              16.0
+            ],
+            [
+              12,
+              16.0
+            ],
+            [
+              16,
+              16.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 0,
+          "missing_xz": []
+        },
+        {
+          "direct": 72,
+          "edge": [],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 9,
+          "missing_xz": [
+            [
+              0,
+              -16
+            ],
+            [
+              0,
+              -12
+            ],
+            [
+              0,
+              -8
+            ],
+            [
+              0,
+              -4
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              12
+            ],
+            [
+              0,
+              16
+            ]
+          ]
+        }
+      ],
+      "reload": true,
+      "trips": [
+        {
+          "back": false,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": true,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": false,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true,
+          "reload": true
+        },
+        {
+          "back": true,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        }
+      ],
+      "world": [
+        9730.7778,
+        128.0
+      ],
+      "y": 16.0
+    },
+    "P05": {
+      "a": "a06",
+      "b": "a07",
+      "cells": [
+        "a06_78_2",
+        "a07_78_2",
+        "a07_79_2",
+        "a06_78_1",
+        "a06_78_3",
+        "a07_78_1",
+        "a07_78_3"
+      ],
+      "common": {
+        "clear_blocks": 0,
+        "edge": [
+          23.0,
+          23.0,
+          23.0,
+          23.0,
+          23.0,
+          23.0,
+          23.0,
+          23.0,
+          23.0
+        ],
+        "edge_hit": 13,
+        "footprint": 637,
+        "missing": [],
+        "road_bad": 0,
+        "road_y": 0.0,
+        "side_bad": 0
+      },
+      "gravity": [
+        {
+          "air_frames": 0,
+          "dir": 1,
+          "end_m": 19.994140625,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        },
+        {
+          "air_frames": 0,
+          "dir": -1,
+          "end_m": 19.9921875,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        }
+      ],
+      "isolated": [
+        {
+          "direct": 81,
+          "edge": [
+            [
+              -16,
+              23.0
+            ],
+            [
+              -12,
+              23.0
+            ],
+            [
+              -8,
+              23.0
+            ],
+            [
+              -4,
+              23.0
+            ],
+            [
+              0,
+              23.0
+            ],
+            [
+              4,
+              23.0
+            ],
+            [
+              8,
+              23.0
+            ],
+            [
+              12,
+              23.0
+            ],
+            [
+              16,
+              23.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 0,
+          "missing_xz": []
+        },
+        {
+          "direct": 72,
+          "edge": [],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 9,
+          "missing_xz": [
+            [
+              0,
+              -16
+            ],
+            [
+              0,
+              -12
+            ],
+            [
+              0,
+              -8
+            ],
+            [
+              0,
+              -4
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              12
+            ],
+            [
+              0,
+              16
+            ]
+          ]
+        }
+      ],
+      "reload": true,
+      "trips": [
+        {
+          "back": false,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": true,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": false,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true,
+          "reload": true
+        },
+        {
+          "back": true,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        }
+      ],
+      "world": [
+        20133.42,
+        640.0
+      ],
+      "y": 23.0
+    },
+    "P06": {
+      "a": "a07",
+      "b": "a08",
+      "cells": [
+        "a07_119_7",
+        "a07_119_8",
+        "a08_119_7",
+        "a08_119_8",
+        "a07_118_7",
+        "a07_118_8"
+      ],
+      "common": {
+        "clear_blocks": 0,
+        "edge": [
+          14.0,
+          14.0,
+          14.0,
+          14.0,
+          14.0,
+          14.0,
+          14.0,
+          14.0,
+          14.0
+        ],
+        "edge_hit": 13,
+        "footprint": 637,
+        "missing": [],
+        "road_bad": 0,
+        "road_y": 0.0,
+        "side_bad": 0
+      },
+      "gravity": [
+        {
+          "air_frames": 0,
+          "dir": 1,
+          "end_m": 20.015625,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        },
+        {
+          "air_frames": 0,
+          "dir": -1,
+          "end_m": 19.955078125,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        }
+      ],
+      "isolated": [
+        {
+          "direct": 72,
+          "edge": [],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 9,
+          "missing_xz": [
+            [
+              0,
+              -16
+            ],
+            [
+              0,
+              -12
+            ],
+            [
+              0,
+              -8
+            ],
+            [
+              0,
+              -4
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              12
+            ],
+            [
+              0,
+              16
+            ]
+          ]
+        },
+        {
+          "direct": 81,
+          "edge": [
+            [
+              -16,
+              14.0
+            ],
+            [
+              -12,
+              14.0
+            ],
+            [
+              -8,
+              14.0
+            ],
+            [
+              -4,
+              14.0
+            ],
+            [
+              0,
+              14.0
+            ],
+            [
+              4,
+              14.0
+            ],
+            [
+              8,
+              14.0
+            ],
+            [
+              12,
+              14.0
+            ],
+            [
+              16,
+              14.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 0,
+          "missing_xz": []
+        }
+      ],
+      "reload": true,
+      "trips": [
+        {
+          "back": false,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "(30543.06, 14.0, 2048.0)",
+          "edge_fallbacks": 25,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": true,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "(30552.81, 14.0, 2048.0)",
+          "edge_fallbacks": 25,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": false,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true,
+          "reload": true
+        },
+        {
+          "back": true,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        }
+      ],
+      "world": [
+        30536.0622,
+        2048.0
+      ],
+      "y": 14.0
+    },
+    "P07": {
+      "a": "a09",
+      "b": "a10",
+      "cells": [
+        "a09_59_36",
+        "a10_59_36",
+        "a09_58_36",
+        "a09_59_35",
+        "a09_59_37",
+        "a10_59_35",
+        "a10_59_37"
+      ],
+      "common": {
+        "clear_blocks": 0,
+        "edge": [
+          24.0,
+          24.0,
+          24.0,
+          24.0,
+          24.0,
+          24.0,
+          24.0,
+          24.0,
+          24.0
+        ],
+        "edge_hit": 13,
+        "footprint": 637,
+        "missing": [],
+        "road_bad": 0,
+        "road_y": 0.0,
+        "side_bad": 0
+      },
+      "gravity": [
+        {
+          "air_frames": 0,
+          "dir": 1,
+          "end_m": 19.953125,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        },
+        {
+          "air_frames": 0,
+          "dir": -1,
+          "end_m": 19.955078125,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        }
+      ],
+      "isolated": [
+        {
+          "direct": 81,
+          "edge": [
+            [
+              -16,
+              24.0
+            ],
+            [
+              -12,
+              24.0
+            ],
+            [
+              -8,
+              24.0
+            ],
+            [
+              -4,
+              24.0
+            ],
+            [
+              0,
+              24.0
+            ],
+            [
+              4,
+              24.0
+            ],
+            [
+              8,
+              24.0
+            ],
+            [
+              12,
+              24.0
+            ],
+            [
+              16,
+              24.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 0,
+          "missing_xz": []
+        },
+        {
+          "direct": 81,
+          "edge": [
+            [
+              -16,
+              24.0
+            ],
+            [
+              -12,
+              24.0
+            ],
+            [
+              -8,
+              24.0
+            ],
+            [
+              -4,
+              24.0
+            ],
+            [
+              0,
+              24.0
+            ],
+            [
+              4,
+              24.0
+            ],
+            [
+              8,
+              24.0
+            ],
+            [
+              12,
+              24.0
+            ],
+            [
+              16,
+              24.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 0,
+          "missing_xz": []
+        }
+      ],
+      "reload": true,
+      "trips": [
+        {
+          "back": false,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": true,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": false,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true,
+          "reload": true
+        },
+        {
+          "back": true,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        }
+      ],
+      "world": [
+        15167.7356,
+        9344.0
+      ],
+      "y": 24.0
+    },
+    "P08": {
+      "a": "a10",
+      "b": "a11",
+      "cells": [
+        "a10_91_35",
+        "a10_91_36",
+        "a11_91_35",
+        "a11_91_36",
+        "a11_92_35",
+        "a11_92_36"
+      ],
+      "common": {
+        "clear_blocks": 0,
+        "edge": [
+          31.0,
+          31.0,
+          31.0,
+          31.0,
+          31.0,
+          31.0,
+          31.0,
+          31.0,
+          31.0
+        ],
+        "edge_hit": 13,
+        "footprint": 637,
+        "missing": [],
+        "road_bad": 0,
+        "road_y": 0.0,
+        "side_bad": 0
+      },
+      "gravity": [
+        {
+          "air_frames": 0,
+          "dir": 1,
+          "end_m": 19.966796875,
+          "max_air": 0,
+          "max_dy": 0.0349407196044922,
+          "ok": true
+        },
+        {
+          "air_frames": 0,
+          "dir": -1,
+          "end_m": 20.041015625,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        }
+      ],
+      "isolated": [
+        {
+          "direct": 81,
+          "edge": [
+            [
+              -16,
+              31.0
+            ],
+            [
+              -12,
+              31.0
+            ],
+            [
+              -8,
+              31.0
+            ],
+            [
+              -4,
+              31.0
+            ],
+            [
+              0,
+              31.0
+            ],
+            [
+              4,
+              31.0
+            ],
+            [
+              8,
+              31.0
+            ],
+            [
+              12,
+              31.0
+            ],
+            [
+              16,
+              31.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 0,
+          "missing_xz": []
+        },
+        {
+          "direct": 81,
+          "edge": [
+            [
+              -16,
+              31.0
+            ],
+            [
+              -12,
+              31.0
+            ],
+            [
+              -8,
+              31.0
+            ],
+            [
+              -4,
+              31.0
+            ],
+            [
+              0,
+              31.0
+            ],
+            [
+              4,
+              31.0
+            ],
+            [
+              8,
+              31.0
+            ],
+            [
+              12,
+              31.0
+            ],
+            [
+              16,
+              31.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 0,
+          "missing_xz": []
+        }
+      ],
+      "reload": true,
+      "trips": [
+        {
+          "back": false,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": true,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": false,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true,
+          "reload": true
+        },
+        {
+          "back": true,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        }
+      ],
+      "world": [
+        23550.3626,
+        9216.0
+      ],
+      "y": 31.0
+    },
+    "P09": {
+      "a": "a11",
+      "b": "a12",
+      "cells": [
+        "a11_119_42",
+        "a11_119_43",
+        "a12_119_42",
+        "a12_119_43",
+        "a12_120_42",
+        "a12_120_43"
+      ],
+      "common": {
+        "clear_blocks": 0,
+        "edge": [
+          26.0,
+          26.0,
+          26.0,
+          26.0,
+          26.0,
+          26.0,
+          26.0,
+          26.0,
+          26.0
+        ],
+        "edge_hit": 13,
+        "footprint": 637,
+        "missing": [],
+        "road_bad": 0,
+        "road_y": 0.0,
+        "side_bad": 0
+      },
+      "gravity": [
+        {
+          "air_frames": 0,
+          "dir": 1,
+          "end_m": 19.96484375,
+          "max_air": 0,
+          "max_dy": 0.0331058502197266,
+          "ok": true
+        },
+        {
+          "air_frames": 0,
+          "dir": -1,
+          "end_m": 20.017578125,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        }
+      ],
+      "isolated": [
+        {
+          "direct": 81,
+          "edge": [
+            [
+              -16,
+              26.0
+            ],
+            [
+              -12,
+              26.0
+            ],
+            [
+              -8,
+              26.0
+            ],
+            [
+              -4,
+              26.0
+            ],
+            [
+              0,
+              26.0
+            ],
+            [
+              4,
+              26.0
+            ],
+            [
+              8,
+              26.0
+            ],
+            [
+              12,
+              26.0
+            ],
+            [
+              16,
+              26.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 0,
+          "missing_xz": []
+        },
+        {
+          "direct": 81,
+          "edge": [
+            [
+              -16,
+              26.0
+            ],
+            [
+              -12,
+              26.0
+            ],
+            [
+              -8,
+              26.0
+            ],
+            [
+              -4,
+              26.0
+            ],
+            [
+              0,
+              26.0
+            ],
+            [
+              4,
+              26.0
+            ],
+            [
+              8,
+              26.0
+            ],
+            [
+              12,
+              26.0
+            ],
+            [
+              16,
+              26.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 0,
+          "missing_xz": []
+        }
+      ],
+      "reload": true,
+      "trips": [
+        {
+          "back": false,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": true,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": false,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true,
+          "reload": true
+        },
+        {
+          "back": true,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        }
+      ],
+      "world": [
+        30648.2969,
+        11008.0
+      ],
+      "y": 26.0
+    },
+    "P10": {
+      "a": "a01",
+      "b": "a05",
+      "cells": [
+        "a01_e2_6_17",
+        "a01_e2_7_17",
+        "a05_e2_7_m17",
+        "a05_e2_8_m17",
+        "a01_e2_6_16",
+        "a01_e2_7_16",
+        "a05_e2_8_m18"
+      ],
+      "common": {
+        "clear_blocks": 0,
+        "edge": [
+          13.0,
+          13.0,
+          13.0,
+          13.0,
+          13.0,
+          13.0,
+          13.0,
+          13.0,
+          13.0
+        ],
+        "edge_hit": 13,
+        "footprint": 637,
+        "missing": [],
+        "road_bad": 0,
+        "road_y": 0.0,
+        "side_bad": 0
+      },
+      "gravity": [
+        {
+          "air_frames": 0,
+          "dir": 1,
+          "end_m": 20.0283203125,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        },
+        {
+          "air_frames": 0,
+          "dir": -1,
+          "end_m": 20.02978515625,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        }
+      ],
+      "isolated": [
+        {
+          "direct": 76,
+          "edge": [
+            [
+              -16,
+              13.0
+            ],
+            [
+              -12,
+              13.0
+            ],
+            [
+              -8,
+              13.0
+            ],
+            [
+              -4,
+              13.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 1,
+          "missing_xz": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              12
+            ],
+            [
+              0,
+              16
+            ]
+          ]
+        },
+        {
+          "direct": 77,
+          "edge": [
+            [
+              0,
+              13.0
+            ],
+            [
+              4,
+              13.0
+            ],
+            [
+              8,
+              13.0
+            ],
+            [
+              12,
+              13.0
+            ],
+            [
+              16,
+              13.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 0,
+          "missing_xz": [
+            [
+              0,
+              -16
+            ],
+            [
+              0,
+              -12
+            ],
+            [
+              0,
+              -8
+            ],
+            [
+              0,
+              -4
+            ]
+          ]
+        }
+      ],
+      "reload": true,
+      "trips": [
+        {
+          "back": false,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": true,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": false,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true,
+          "reload": true
+        },
+        {
+          "back": true,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        }
+      ],
+      "world": [
+        2048.0,
+        -4298.0617
+      ],
+      "y": 13.0
+    },
+    "P11": {
+      "a": "a02",
+      "b": "a06",
+      "cells": [
+        "a02_50_m19",
+        "a02_51_m19",
+        "a06_50_m19",
+        "a06_51_m19",
+        "a06_50_m18",
+        "a06_51_m18"
+      ],
+      "common": {
+        "clear_blocks": 0,
+        "edge": [
+          38.0,
+          38.0,
+          38.0,
+          38.0,
+          38.0,
+          38.0,
+          38.0,
+          38.0,
+          38.0
+        ],
+        "edge_hit": 13,
+        "footprint": 637,
+        "missing": [],
+        "road_bad": 0,
+        "road_y": 0.0,
+        "side_bad": 0
+      },
+      "gravity": [
+        {
+          "air_frames": 0,
+          "dir": 1,
+          "end_m": 20.00927734375,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        },
+        {
+          "air_frames": 0,
+          "dir": -1,
+          "end_m": 20.0107421875,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        }
+      ],
+      "isolated": [
+        {
+          "direct": 79,
+          "edge": [
+            [
+              -16,
+              38.0
+            ],
+            [
+              -12,
+              38.0
+            ],
+            [
+              -8,
+              38.0
+            ],
+            [
+              0,
+              38.0
+            ],
+            [
+              8,
+              38.0
+            ],
+            [
+              12,
+              38.0
+            ],
+            [
+              16,
+              38.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 2,
+          "missing_xz": [
+            [
+              0,
+              -4
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        {
+          "direct": 81,
+          "edge": [
+            [
+              -16,
+              38.0
+            ],
+            [
+              -12,
+              38.0
+            ],
+            [
+              -8,
+              38.0
+            ],
+            [
+              -4,
+              38.0
+            ],
+            [
+              0,
+              38.0
+            ],
+            [
+              4,
+              38.0
+            ],
+            [
+              8,
+              38.0
+            ],
+            [
+              12,
+              38.0
+            ],
+            [
+              16,
+              38.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 0,
+          "missing_xz": []
+        }
+      ],
+      "reload": true,
+      "trips": [
+        {
+          "back": false,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": true,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": false,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true,
+          "reload": true
+        },
+        {
+          "back": true,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        }
+      ],
+      "world": [
+        13056.0,
+        -4668.2059
+      ],
+      "y": 38.0
+    },
+    "P12": {
+      "a": "a03",
+      "b": "a07",
+      "cells": [
+        "a03_93_m19",
+        "a03_94_m19",
+        "a07_93_m19",
+        "a07_94_m19",
+        "a07_93_m18",
+        "a07_94_m18"
+      ],
+      "common": {
+        "clear_blocks": 0,
+        "edge": [
+          43.0,
+          43.0,
+          43.0,
+          43.0,
+          43.0,
+          43.0,
+          43.0,
+          43.0,
+          43.0
+        ],
+        "edge_hit": 13,
+        "footprint": 637,
+        "missing": [],
+        "road_bad": 0,
+        "road_y": 0.0,
+        "side_bad": 0
+      },
+      "gravity": [
+        {
+          "air_frames": 0,
+          "dir": 1,
+          "end_m": 20.037109375,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        },
+        {
+          "air_frames": 0,
+          "dir": -1,
+          "end_m": 20.03955078125,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        }
+      ],
+      "isolated": [
+        {
+          "direct": 81,
+          "edge": [
+            [
+              -16,
+              43.0
+            ],
+            [
+              -12,
+              43.0
+            ],
+            [
+              -8,
+              43.0
+            ],
+            [
+              -4,
+              43.0
+            ],
+            [
+              0,
+              43.0
+            ],
+            [
+              4,
+              43.0
+            ],
+            [
+              8,
+              43.0
+            ],
+            [
+              12,
+              43.0
+            ],
+            [
+              16,
+              43.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 0,
+          "missing_xz": []
+        },
+        {
+          "direct": 72,
+          "edge": [],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 9,
+          "missing_xz": [
+            [
+              0,
+              -16
+            ],
+            [
+              0,
+              -12
+            ],
+            [
+              0,
+              -8
+            ],
+            [
+              0,
+              -4
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              12
+            ],
+            [
+              0,
+              16
+            ]
+          ]
+        }
+      ],
+      "reload": true,
+      "trips": [
+        {
+          "back": false,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": true,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": false,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true,
+          "reload": true
+        },
+        {
+          "back": true,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        }
+      ],
+      "world": [
+        24064.0,
+        -4668.2059
+      ],
+      "y": 43.0
+    },
+    "P13": {
+      "a": "a04",
+      "b": "a08",
+      "cells": [
+        "a04_129_m19",
+        "a08_129_m19",
+        "a08_129_m18",
+        "a04_128_m19",
+        "a04_130_m19",
+        "a08_128_m19",
+        "a08_130_m19"
+      ],
+      "common": {
+        "clear_blocks": 0,
+        "edge": [
+          29.0,
+          29.0,
+          29.0,
+          29.0,
+          29.0,
+          29.0,
+          29.0,
+          29.0,
+          29.0
+        ],
+        "edge_hit": 13,
+        "footprint": 637,
+        "missing": [],
+        "road_bad": 0,
+        "road_y": 0.0,
+        "side_bad": 0
+      },
+      "gravity": [
+        {
+          "air_frames": 0,
+          "dir": 1,
+          "end_m": 20.00537109375,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        },
+        {
+          "air_frames": 0,
+          "dir": -1,
+          "end_m": 20.0068359375,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        }
+      ],
+      "isolated": [
+        {
+          "direct": 81,
+          "edge": [
+            [
+              -16,
+              29.0
+            ],
+            [
+              -12,
+              29.0
+            ],
+            [
+              -8,
+              29.0
+            ],
+            [
+              -4,
+              29.0
+            ],
+            [
+              0,
+              29.0
+            ],
+            [
+              4,
+              29.0
+            ],
+            [
+              8,
+              29.0
+            ],
+            [
+              12,
+              29.0
+            ],
+            [
+              16,
+              29.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 0,
+          "missing_xz": []
+        },
+        {
+          "direct": 81,
+          "edge": [
+            [
+              -16,
+              29.0
+            ],
+            [
+              -12,
+              29.0
+            ],
+            [
+              -8,
+              29.0
+            ],
+            [
+              -4,
+              29.0
+            ],
+            [
+              0,
+              29.0
+            ],
+            [
+              4,
+              29.0
+            ],
+            [
+              8,
+              29.0
+            ],
+            [
+              12,
+              29.0
+            ],
+            [
+              16,
+              29.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 0,
+          "missing_xz": []
+        }
+      ],
+      "reload": true,
+      "trips": [
+        {
+          "back": false,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": true,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": false,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true,
+          "reload": true
+        },
+        {
+          "back": true,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        }
+      ],
+      "world": [
+        33152.0,
+        -4668.2059
+      ],
+      "y": 29.0
+    },
+    "P14": {
+      "a": "a05",
+      "b": "a09",
+      "cells": [
+        "a05_e2_6_17",
+        "a09_6_17",
+        "a05_e2_6_16",
+        "a05_e2_5_17",
+        "a05_e2_7_17",
+        "a09_5_17",
+        "a09_7_17"
+      ],
+      "common": {
+        "clear_blocks": 0,
+        "edge": [
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0
+        ],
+        "edge_hit": 13,
+        "footprint": 637,
+        "missing": [],
+        "road_bad": 0,
+        "road_y": 0.0,
+        "side_bad": 0
+      },
+      "gravity": [
+        {
+          "air_frames": 0,
+          "dir": 1,
+          "end_m": 20.0263671875,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        },
+        {
+          "air_frames": 0,
+          "dir": -1,
+          "end_m": 20.02734375,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        }
+      ],
+      "isolated": [
+        {
+          "direct": 81,
+          "edge": [
+            [
+              -16,
+              8.0
+            ],
+            [
+              -12,
+              8.0
+            ],
+            [
+              -8,
+              8.0
+            ],
+            [
+              -4,
+              8.0
+            ],
+            [
+              0,
+              8.0
+            ],
+            [
+              4,
+              8.0
+            ],
+            [
+              8,
+              8.0
+            ],
+            [
+              12,
+              8.0
+            ],
+            [
+              16,
+              8.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 0,
+          "missing_xz": []
+        },
+        {
+          "direct": 81,
+          "edge": [
+            [
+              -16,
+              8.0
+            ],
+            [
+              -12,
+              8.0
+            ],
+            [
+              -8,
+              8.0
+            ],
+            [
+              -4,
+              8.0
+            ],
+            [
+              0,
+              8.0
+            ],
+            [
+              4,
+              8.0
+            ],
+            [
+              8,
+              8.0
+            ],
+            [
+              12,
+              8.0
+            ],
+            [
+              16,
+              8.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 0,
+          "missing_xz": []
+        }
+      ],
+      "reload": true,
+      "trips": [
+        {
+          "back": false,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": true,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": false,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true,
+          "reload": true
+        },
+        {
+          "back": true,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        }
+      ],
+      "world": [
+        1664.0,
+        4462.9917
+      ],
+      "y": 8.0
+    },
+    "P15": {
+      "a": "a06",
+      "b": "a10",
+      "cells": [
+        "a06_69_17",
+        "a06_70_17",
+        "a10_69_17",
+        "a10_70_17",
+        "a06_69_16",
+        "a06_70_16"
+      ],
+      "common": {
+        "clear_blocks": 0,
+        "edge": [
+          19.0,
+          19.0,
+          19.0,
+          19.0,
+          19.0,
+          19.0,
+          19.0,
+          19.0,
+          19.0
+        ],
+        "edge_hit": 13,
+        "footprint": 637,
+        "missing": [],
+        "road_bad": 0,
+        "road_y": 0.0,
+        "side_bad": 0
+      },
+      "gravity": [
+        {
+          "air_frames": 0,
+          "dir": 1,
+          "end_m": 20.013671875,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        },
+        {
+          "air_frames": 0,
+          "dir": -1,
+          "end_m": 20.017578125,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        }
+      ],
+      "isolated": [
+        {
+          "direct": 81,
+          "edge": [
+            [
+              -16,
+              19.0
+            ],
+            [
+              -12,
+              19.0
+            ],
+            [
+              -8,
+              19.0
+            ],
+            [
+              -4,
+              19.0
+            ],
+            [
+              0,
+              19.0
+            ],
+            [
+              4,
+              19.0
+            ],
+            [
+              8,
+              19.0
+            ],
+            [
+              12,
+              19.0
+            ],
+            [
+              16,
+              19.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 0,
+          "missing_xz": []
+        },
+        {
+          "direct": 81,
+          "edge": [
+            [
+              -16,
+              19.0
+            ],
+            [
+              -12,
+              19.0
+            ],
+            [
+              -8,
+              19.0
+            ],
+            [
+              -4,
+              19.0
+            ],
+            [
+              0,
+              19.0
+            ],
+            [
+              4,
+              19.0
+            ],
+            [
+              8,
+              19.0
+            ],
+            [
+              12,
+              19.0
+            ],
+            [
+              16,
+              19.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 0,
+          "missing_xz": []
+        }
+      ],
+      "reload": true,
+      "trips": [
+        {
+          "back": false,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": true,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": false,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true,
+          "reload": true
+        },
+        {
+          "back": true,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        }
+      ],
+      "world": [
+        17920.0,
+        4462.9917
+      ],
+      "y": 19.0
+    },
+    "P16": {
+      "a": "a07",
+      "b": "a11",
+      "cells": [
+        "a07_102_17",
+        "a11_102_17",
+        "a07_102_16",
+        "a07_101_17",
+        "a07_103_17",
+        "a11_101_17",
+        "a11_103_17"
+      ],
+      "common": {
+        "clear_blocks": 0,
+        "edge": [
+          25.0,
+          25.0,
+          25.0,
+          25.0,
+          25.0,
+          25.0,
+          25.0,
+          25.0,
+          25.0
+        ],
+        "edge_hit": 13,
+        "footprint": 637,
+        "missing": [],
+        "road_bad": 0,
+        "road_y": 0.0,
+        "side_bad": 0
+      },
+      "gravity": [
+        {
+          "air_frames": 0,
+          "dir": 1,
+          "end_m": 20.03662109375,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        },
+        {
+          "air_frames": 0,
+          "dir": -1,
+          "end_m": 20.03759765625,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        }
+      ],
+      "isolated": [
+        {
+          "direct": 81,
+          "edge": [
+            [
+              -16,
+              25.0
+            ],
+            [
+              -12,
+              25.0
+            ],
+            [
+              -8,
+              25.0
+            ],
+            [
+              -4,
+              25.0
+            ],
+            [
+              0,
+              25.0
+            ],
+            [
+              4,
+              25.0
+            ],
+            [
+              8,
+              25.0
+            ],
+            [
+              12,
+              25.0
+            ],
+            [
+              16,
+              25.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 0,
+          "missing_xz": []
+        },
+        {
+          "direct": 81,
+          "edge": [
+            [
+              -16,
+              25.0
+            ],
+            [
+              -12,
+              25.0
+            ],
+            [
+              -8,
+              25.0
+            ],
+            [
+              -4,
+              25.0
+            ],
+            [
+              0,
+              25.0
+            ],
+            [
+              4,
+              25.0
+            ],
+            [
+              8,
+              25.0
+            ],
+            [
+              12,
+              25.0
+            ],
+            [
+              16,
+              25.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 0,
+          "missing_xz": []
+        }
+      ],
+      "reload": true,
+      "trips": [
+        {
+          "back": false,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": true,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": false,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true,
+          "reload": true
+        },
+        {
+          "back": true,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        }
+      ],
+      "world": [
+        26240.0,
+        4462.9917
+      ],
+      "y": 25.0
+    },
+    "P17": {
+      "a": "a08",
+      "b": "a12",
+      "cells": [
+        "a08_137_17",
+        "a08_138_17",
+        "a12_137_17",
+        "a12_138_17",
+        "a08_137_16",
+        "a08_138_16"
+      ],
+      "common": {
+        "clear_blocks": 0,
+        "edge": [
+          15.0,
+          15.0,
+          15.0,
+          15.0,
+          15.0,
+          15.0,
+          15.0,
+          15.0,
+          15.0
+        ],
+        "edge_hit": 13,
+        "footprint": 637,
+        "missing": [],
+        "road_bad": 0,
+        "road_y": 0.0,
+        "side_bad": 0
+      },
+      "gravity": [
+        {
+          "air_frames": 0,
+          "dir": 1,
+          "end_m": 20.0078125,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        },
+        {
+          "air_frames": 0,
+          "dir": -1,
+          "end_m": 20.00927734375,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        }
+      ],
+      "isolated": [
+        {
+          "direct": 81,
+          "edge": [
+            [
+              -16,
+              15.0
+            ],
+            [
+              -12,
+              15.0
+            ],
+            [
+              -8,
+              15.0
+            ],
+            [
+              -4,
+              15.0
+            ],
+            [
+              0,
+              15.0
+            ],
+            [
+              4,
+              15.0
+            ],
+            [
+              8,
+              15.0
+            ],
+            [
+              12,
+              15.0
+            ],
+            [
+              16,
+              15.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 0,
+          "missing_xz": []
+        },
+        {
+          "direct": 81,
+          "edge": [
+            [
+              -16,
+              15.0
+            ],
+            [
+              -12,
+              15.0
+            ],
+            [
+              -8,
+              15.0
+            ],
+            [
+              -4,
+              15.0
+            ],
+            [
+              0,
+              15.0
+            ],
+            [
+              4,
+              15.0
+            ],
+            [
+              8,
+              15.0
+            ],
+            [
+              12,
+              15.0
+            ],
+            [
+              16,
+              15.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 0,
+          "missing_xz": []
+        }
+      ],
+      "reload": true,
+      "trips": [
+        {
+          "back": false,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "(35328.0, 15.0, 4446.242)",
+          "edge_fallbacks": 3,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": true,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "(35328.0, 15.0, 4447.242)",
+          "edge_fallbacks": 3,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": false,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true,
+          "reload": true
+        },
+        {
+          "back": true,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        }
+      ],
+      "world": [
+        35328.0,
+        4462.9917
+      ],
+      "y": 15.0
+    },
+    "P18": {
+      "a": "a04",
+      "b": "a07",
+      "cells": [
+        "a04_111_m19",
+        "a04_112_m19",
+        "a07_111_m19",
+        "a07_112_m19",
+        "a07_111_m18",
+        "a07_112_m18"
+      ],
+      "common": {
+        "clear_blocks": 0,
+        "edge": [
+          32.0,
+          32.0,
+          32.0,
+          32.0,
+          32.0,
+          32.0,
+          32.0,
+          32.0,
+          32.0
+        ],
+        "edge_hit": 13,
+        "footprint": 637,
+        "missing": [],
+        "road_bad": 0,
+        "road_y": 0.0,
+        "side_bad": 0
+      },
+      "gravity": [
+        {
+          "air_frames": 0,
+          "dir": 1,
+          "end_m": 20.037109375,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        },
+        {
+          "air_frames": 0,
+          "dir": -1,
+          "end_m": 20.03857421875,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        }
+      ],
+      "isolated": [
+        {
+          "direct": 81,
+          "edge": [
+            [
+              -16,
+              32.0
+            ],
+            [
+              -12,
+              32.0
+            ],
+            [
+              -8,
+              32.0
+            ],
+            [
+              -4,
+              32.0
+            ],
+            [
+              0,
+              32.0
+            ],
+            [
+              4,
+              32.0
+            ],
+            [
+              8,
+              32.0
+            ],
+            [
+              12,
+              32.0
+            ],
+            [
+              16,
+              32.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 0,
+          "missing_xz": []
+        },
+        {
+          "direct": 72,
+          "edge": [],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 9,
+          "missing_xz": [
+            [
+              0,
+              -16
+            ],
+            [
+              0,
+              -12
+            ],
+            [
+              0,
+              -8
+            ],
+            [
+              0,
+              -4
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              12
+            ],
+            [
+              0,
+              16
+            ]
+          ]
+        }
+      ],
+      "reload": true,
+      "trips": [
+        {
+          "back": false,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": true,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": false,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true,
+          "reload": true
+        },
+        {
+          "back": true,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        }
+      ],
+      "world": [
+        28672.0,
+        -4668.2059
+      ],
+      "y": 32.0
+    },
+    "P19": {
+      "a": "a07",
+      "b": "a10",
+      "cells": [
+        "a07_86_17",
+        "a10_86_17",
+        "a07_86_16",
+        "a07_85_17",
+        "a07_87_17",
+        "a10_85_17",
+        "a10_87_17"
+      ],
+      "common": {
+        "clear_blocks": 0,
+        "edge": [
+          24.0,
+          24.0,
+          24.0,
+          24.0,
+          24.0,
+          24.0,
+          24.0,
+          24.0,
+          24.0
+        ],
+        "edge_hit": 13,
+        "footprint": 637,
+        "missing": [],
+        "road_bad": 0,
+        "road_y": 0.0,
+        "side_bad": 0
+      },
+      "gravity": [
+        {
+          "air_frames": 0,
+          "dir": 1,
+          "end_m": 20.03857421875,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        },
+        {
+          "air_frames": 0,
+          "dir": -1,
+          "end_m": 20.0380859375,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        }
+      ],
+      "isolated": [
+        {
+          "direct": 81,
+          "edge": [
+            [
+              -16,
+              24.0
+            ],
+            [
+              -12,
+              24.0
+            ],
+            [
+              -8,
+              24.0
+            ],
+            [
+              -4,
+              24.0
+            ],
+            [
+              0,
+              24.0
+            ],
+            [
+              4,
+              24.0
+            ],
+            [
+              8,
+              24.0
+            ],
+            [
+              12,
+              24.0
+            ],
+            [
+              16,
+              24.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 0,
+          "missing_xz": []
+        },
+        {
+          "direct": 81,
+          "edge": [
+            [
+              -16,
+              24.0
+            ],
+            [
+              -12,
+              24.0
+            ],
+            [
+              -8,
+              24.0
+            ],
+            [
+              -4,
+              24.0
+            ],
+            [
+              0,
+              24.0
+            ],
+            [
+              4,
+              24.0
+            ],
+            [
+              8,
+              24.0
+            ],
+            [
+              12,
+              24.0
+            ],
+            [
+              16,
+              24.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 0,
+          "missing_xz": []
+        }
+      ],
+      "reload": true,
+      "trips": [
+        {
+          "back": false,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": true,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": false,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true,
+          "reload": true
+        },
+        {
+          "back": true,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        }
+      ],
+      "world": [
+        22144.0,
+        4462.9917
+      ],
+      "y": 24.0
+    },
+    "P20": {
+      "a": "a05",
+      "b": "a09",
+      "cells": [
+        "a05_e2_29_17",
+        "a09_29_17",
+        "a05_e2_29_16",
+        "a05_e2_28_17",
+        "a05_e2_30_17",
+        "a09_28_17",
+        "a09_30_17"
+      ],
+      "common": {
+        "clear_blocks": 0,
+        "edge": [
+          14.0,
+          14.0,
+          14.0,
+          14.0,
+          14.0,
+          14.0,
+          14.0,
+          14.0,
+          14.0
+        ],
+        "edge_hit": 13,
+        "footprint": 637,
+        "missing": [],
+        "road_bad": 0,
+        "road_y": 0.0,
+        "side_bad": 0
+      },
+      "gravity": [
+        {
+          "air_frames": 0,
+          "dir": 1,
+          "end_m": 20.0263671875,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        },
+        {
+          "air_frames": 0,
+          "dir": -1,
+          "end_m": 20.02685546875,
+          "max_air": 0,
+          "max_dy": 0.0288887023925781,
+          "ok": true
+        }
+      ],
+      "isolated": [
+        {
+          "direct": 81,
+          "edge": [
+            [
+              -16,
+              14.0
+            ],
+            [
+              -12,
+              14.0
+            ],
+            [
+              -8,
+              14.0
+            ],
+            [
+              -4,
+              14.0
+            ],
+            [
+              0,
+              14.0
+            ],
+            [
+              4,
+              14.0
+            ],
+            [
+              8,
+              14.0
+            ],
+            [
+              12,
+              14.0
+            ],
+            [
+              16,
+              14.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 0,
+          "missing_xz": []
+        },
+        {
+          "direct": 81,
+          "edge": [
+            [
+              -16,
+              14.0
+            ],
+            [
+              -12,
+              14.0
+            ],
+            [
+              -8,
+              14.0
+            ],
+            [
+              -4,
+              14.0
+            ],
+            [
+              0,
+              14.0
+            ],
+            [
+              4,
+              14.0
+            ],
+            [
+              8,
+              14.0
+            ],
+            [
+              12,
+              14.0
+            ],
+            [
+              16,
+              14.0
+            ]
+          ],
+          "floors": 0,
+          "height_bad": 0,
+          "inward": 0,
+          "missing_xz": []
+        }
+      ],
+      "reload": true,
+      "trips": [
+        {
+          "back": false,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": true,
+          "cart": false,
+          "checks": 160,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        },
+        {
+          "back": false,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true,
+          "reload": true
+        },
+        {
+          "back": true,
+          "cart": true,
+          "checks": 640,
+          "dy": 0.0,
+          "edge_example": "",
+          "edge_fallbacks": 0,
+          "first": {},
+          "holes": 0,
+          "m": 40.0,
+          "ok": true
+        }
+      ],
+      "world": [
+        7552.0,
+        4462.9917
+      ],
+      "y": 14.0
+    }
+  },
+  "peak": 11
+}

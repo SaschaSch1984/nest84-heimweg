@@ -2,6 +2,7 @@ shader_type spatial;
 render_mode diffuse_burley, specular_schlick_ggx;
 uniform int kind = 0;
 uniform float dusk=0.;
+uniform sampler2D city_lamps : hint_default_black, filter_linear, repeat_disable;
 uniform float rain=0.;
 varying vec3 worldp;
 varying vec3 worldn;
@@ -225,6 +226,14 @@ void fragment() {
  vec3 deriv=dFdx(h)*t+dFdy(h)*b;
  NORMAL=normalize(max(abs(det),.0000001)*NORMAL-sign(det)*deriv*.29);
  EMISSION=vec3(1.,.616,.245)*emission+sheen;
+ if (dusk>.01 && kind<3 && worldp.y<5. && distance_m<65.) {
+    vec2 p=(worldp.xz+vec2(48.,24.))/64.;
+    float glow=texture(city_lamps,p).r;
+    float slope=1.-smoothstep(2.35,5.,worldp.y);
+    float shimmer=1.+.025*sin(4.5*TIME+worldp.x*.41);
+    float bounce=glow*slope*dusk*shimmer*(1.-smoothstep(49.,65.,distance_m));
+    EMISSION+=vec3(1.,.53,.174)*(.065+.57*base)*bounce*(.81+.24*grit+.18*wet);
+ }
  ALBEDO=OUTPUT_IS_SRGB?base:pow(base,vec3(2.2));
  ROUGHNESS=path?.82-.62*wet:.94-.49*wet;
  SPECULAR=path?.29+.42*wet:.16;

@@ -1,0 +1,538 @@
+[gd_scene format=3]
+[sub_resource type="StandardMaterial3D" id="m0"]
+albedo_color = Color(0.7725490196078432,0.6313725490196078,0.4823529411764706,1)
+[sub_resource type="BoxMesh" id="b0"]
+material = SubResource("m0")
+size = Vector3(256,2.2,6)
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(256,2.2,6)
+[sub_resource type="StandardMaterial3D" id="m1"]
+albedo_color = Color(0.5725490196078431,0.5254901960784314,0.5019607843137255,1)
+[sub_resource type="BoxMesh" id="b1"]
+material = SubResource("m1")
+size = Vector3(256,0.84,0.18)
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(256,0.84,0.18)
+[sub_resource type="StandardMaterial3D" id="m2"]
+albedo_color = Color(0.5058823529411764,0.3176470588235294,0.23529411764705882,1)
+[sub_resource type="BoxMesh" id="b2"]
+material = SubResource("m2")
+size = Vector3(0.24,1.3,0.24)
+[sub_resource type="BoxShape3D" id="s2"]
+size = Vector3(0.24,1.3,0.24)
+[sub_resource type="StandardMaterial3D" id="m3"]
+albedo_color = Color(0.9764705882352941,0.7176470588235294,0.2627450980392157,1)
+[sub_resource type="BoxMesh" id="b3"]
+material = SubResource("m3")
+size = Vector3(0.3,0.1,0.3)
+
+[node name="a11_107_66" type="Node3D"]
+[node name="a11_terrain" parent="." type="Node3D"]
+[node name="a11_objects" parent="." type="Node3D"]
+[node name="a11_structures" parent="." type="Node3D"]
+[node name="a11_paths" parent="." type="Node3D"]
+[node name="a11_0" type="MeshInstance3D" parent="a11_terrain"]
+position = Vector3(384.0,-0.09999999999999998,5760)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b0")
+[node name="a11_body" type="StaticBody3D" parent="a11_terrain/a11_0"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_terrain/a11_0/a11_body"]
+shape = SubResource("s0")
+[node name="a11_1" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(384.0,1.42,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b1")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_1"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_1/a11_body"]
+shape = SubResource("s1")
+[node name="a11_2" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(259,1.65,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_2"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_2/a11_body"]
+shape = SubResource("s2")
+[node name="a11_3" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(259,2.34,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_4" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(271,1.65,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_4"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_4/a11_body"]
+shape = SubResource("s2")
+[node name="a11_5" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(271,2.34,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_6" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(283,1.65,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_6"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_6/a11_body"]
+shape = SubResource("s2")
+[node name="a11_7" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(283,2.34,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_8" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(295,1.65,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_8"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_8/a11_body"]
+shape = SubResource("s2")
+[node name="a11_9" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(295,2.34,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_10" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(307,1.65,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_10"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_10/a11_body"]
+shape = SubResource("s2")
+[node name="a11_11" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(307,2.34,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_12" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(319,1.65,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_12"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_12/a11_body"]
+shape = SubResource("s2")
+[node name="a11_13" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(319,2.34,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_14" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(331,1.65,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_14"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_14/a11_body"]
+shape = SubResource("s2")
+[node name="a11_15" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(331,2.34,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_16" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(343,1.65,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_16"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_16/a11_body"]
+shape = SubResource("s2")
+[node name="a11_17" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(343,2.34,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_18" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(355,1.65,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_18"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_18/a11_body"]
+shape = SubResource("s2")
+[node name="a11_19" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(355,2.34,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_20" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(367,1.65,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_20"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_20/a11_body"]
+shape = SubResource("s2")
+[node name="a11_21" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(367,2.34,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_22" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(379,1.65,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_22"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_22/a11_body"]
+shape = SubResource("s2")
+[node name="a11_23" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(379,2.34,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_24" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(391,1.65,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_24"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_24/a11_body"]
+shape = SubResource("s2")
+[node name="a11_25" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(391,2.34,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_26" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(403,1.65,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_26"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_26/a11_body"]
+shape = SubResource("s2")
+[node name="a11_27" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(403,2.34,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_28" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(415,1.65,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_28"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_28/a11_body"]
+shape = SubResource("s2")
+[node name="a11_29" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(415,2.34,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_30" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(427,1.65,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_30"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_30/a11_body"]
+shape = SubResource("s2")
+[node name="a11_31" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(427,2.34,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_32" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(439,1.65,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_32"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_32/a11_body"]
+shape = SubResource("s2")
+[node name="a11_33" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(439,2.34,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_34" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(451,1.65,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_34"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_34/a11_body"]
+shape = SubResource("s2")
+[node name="a11_35" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(451,2.34,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_36" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(463,1.65,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_36"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_36/a11_body"]
+shape = SubResource("s2")
+[node name="a11_37" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(463,2.34,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_38" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(475,1.65,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_38"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_38/a11_body"]
+shape = SubResource("s2")
+[node name="a11_39" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(475,2.34,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_40" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(487,1.65,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_40"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_40/a11_body"]
+shape = SubResource("s2")
+[node name="a11_41" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(487,2.34,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_42" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(499,1.65,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_42"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_42/a11_body"]
+shape = SubResource("s2")
+[node name="a11_43" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(499,2.34,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_44" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(511,1.65,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_44"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_44/a11_body"]
+shape = SubResource("s2")
+[node name="a11_45" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(511,2.34,5757.1)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_46" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(384.0,1.42,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b1")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_46"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_46/a11_body"]
+shape = SubResource("s1")
+[node name="a11_47" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(259,1.65,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_47"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_47/a11_body"]
+shape = SubResource("s2")
+[node name="a11_48" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(259,2.34,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_49" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(271,1.65,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_49"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_49/a11_body"]
+shape = SubResource("s2")
+[node name="a11_50" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(271,2.34,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_51" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(283,1.65,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_51"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_51/a11_body"]
+shape = SubResource("s2")
+[node name="a11_52" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(283,2.34,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_53" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(295,1.65,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_53"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_53/a11_body"]
+shape = SubResource("s2")
+[node name="a11_54" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(295,2.34,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_55" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(307,1.65,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_55"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_55/a11_body"]
+shape = SubResource("s2")
+[node name="a11_56" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(307,2.34,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_57" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(319,1.65,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_57"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_57/a11_body"]
+shape = SubResource("s2")
+[node name="a11_58" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(319,2.34,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_59" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(331,1.65,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_59"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_59/a11_body"]
+shape = SubResource("s2")
+[node name="a11_60" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(331,2.34,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_61" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(343,1.65,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_61"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_61/a11_body"]
+shape = SubResource("s2")
+[node name="a11_62" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(343,2.34,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_63" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(355,1.65,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_63"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_63/a11_body"]
+shape = SubResource("s2")
+[node name="a11_64" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(355,2.34,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_65" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(367,1.65,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_65"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_65/a11_body"]
+shape = SubResource("s2")
+[node name="a11_66" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(367,2.34,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_67" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(379,1.65,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_67"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_67/a11_body"]
+shape = SubResource("s2")
+[node name="a11_68" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(379,2.34,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_69" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(391,1.65,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_69"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_69/a11_body"]
+shape = SubResource("s2")
+[node name="a11_70" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(391,2.34,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_71" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(403,1.65,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_71"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_71/a11_body"]
+shape = SubResource("s2")
+[node name="a11_72" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(403,2.34,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_73" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(415,1.65,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_73"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_73/a11_body"]
+shape = SubResource("s2")
+[node name="a11_74" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(415,2.34,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_75" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(427,1.65,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_75"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_75/a11_body"]
+shape = SubResource("s2")
+[node name="a11_76" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(427,2.34,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_77" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(439,1.65,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_77"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_77/a11_body"]
+shape = SubResource("s2")
+[node name="a11_78" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(439,2.34,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_79" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(451,1.65,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_79"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_79/a11_body"]
+shape = SubResource("s2")
+[node name="a11_80" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(451,2.34,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_81" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(463,1.65,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_81"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_81/a11_body"]
+shape = SubResource("s2")
+[node name="a11_82" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(463,2.34,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_83" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(475,1.65,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_83"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_83/a11_body"]
+shape = SubResource("s2")
+[node name="a11_84" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(475,2.34,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_85" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(487,1.65,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_85"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_85/a11_body"]
+shape = SubResource("s2")
+[node name="a11_86" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(487,2.34,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_87" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(499,1.65,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_87"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_87/a11_body"]
+shape = SubResource("s2")
+[node name="a11_88" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(499,2.34,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_89" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(511,1.65,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_89"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_89/a11_body"]
+shape = SubResource("s2")
+[node name="a11_90" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(511,2.34,5762.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")

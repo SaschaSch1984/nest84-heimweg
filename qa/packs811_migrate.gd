@@ -1,9 +1,9 @@
 extends SceneTree
-# Run once with the released 0.8.10 project and then with 0.8.14 in the
+# Run once with the released 0.8.10 project and then with 0.8.16 in the
 # SAME isolated /tmp/heim-test.* profile. No edits to either save file.
 const VICTIM="-2/-3/dragon"
 const OLD="user://heimweg_0810_1.sav"
-const NEXT="user://heimweg_0813_1.sav"
+const NEXT="user://heimweg_e2_0816_1.sav"
 const AT=Vector2(-85.79539,-105.1336)
 var g
 var failures=0

@@ -1,0 +1,80 @@
+ufer
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Uhr 10 Schilder 12 Zellen 1495
+Ortsraster 196/196
+Ufer 42 Knoten, 84/84 Strahlen von beiden Seiten
+Kapsel an Abschnittsmitten 42/42
+a10_hofgasse Eingang und Ausgang geprüft
+a10_gastweg Eingang und Ausgang geprüft
+a10_waagweg Eingang und Ausgang geprüft
+Ufer X 896 schräg 0.0 Halt (896.0001, 20.34541, 2336.062) Rückkehr (896.0114, 23.17465, 2297.993)
+Ufer X 880 schräg 0.48 Halt (885.0992, 20.35049, 2339.69) Rückkehr (885.2172, 23.4271, 2297.989)
+Ufer X 908 schräg -0.48 Halt (903.7939, 20.34912, 2337.828) Rückkehr (903.7451, 23.20586, 2297.962)
+Uhr 18 Schilder 12 Zellen 1495
+Ortsraster 196/196
+Ufer 42 Knoten, 84/84 Strahlen von beiden Seiten
+Kapsel an Abschnittsmitten 42/42
+a10_hofgasse Eingang und Ausgang geprüft
+a10_gastweg Eingang und Ausgang geprüft
+a10_waagweg Eingang und Ausgang geprüft
+Ufer X 896 schräg 0.0 Halt (896.0001, 20.34541, 2336.062) Rückkehr (896.0115, 23.1746, 2297.993)
+Ufer X 880 schräg 0.48 Halt (885.0992, 20.35049, 2339.69) Rückkehr (885.2172, 23.43459, 2297.989)
+Ufer X 908 schräg -0.48 Halt (903.7939, 20.34912, 2337.828) Rückkehr (903.7451, 23.20586, 2297.962)
+Fehler 0
+test
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+A10 Straße erreicht
+10 Der Abzug zeigt die Marktgasse. Die rote Randnotiz bleibt auf der Vorlage.
+10 Lina: Soll ich auch deine Vermerke übernehmen? Ich lasse sie sonst fort.
+10 Trockenes Hadernpapier. Die Bögen liegen zwischen zwei Brettern.
+10 Lina: Soll ich auch deine Vermerke übernehmen? Ich lasse sie sonst fort.
+10 Wagenhof · Die Durchfahrt bleibt frei.
+22 Der Abzug zeigt die Marktgasse. Die rote Randnotiz bleibt auf der Vorlage.
+22 Trockenes Hadernpapier. Die Bögen liegen zwischen zwei Brettern.
+22 Wagenhof · Die Durchfahrt bleibt frei.
+18 Der Abzug zeigt die Marktgasse. Die rote Randnotiz bleibt auf der Vorlage.
+18 Trockenes Hadernpapier. Die Bögen liegen zwischen zwei Brettern.
+18 Wagenhof · Die Durchfahrt bleibt frei.
+6 Der Abzug zeigt die Marktgasse. Die rote Randnotiz bleibt auf der Vorlage.
+6 Trockenes Hadernpapier. Die Bögen liegen zwischen zwei Brettern.
+6 Wagenhof · Die Durchfahrt bleibt frei.
+8 Testpositionen auf Boden
+A10 Prüfende
+probe
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Zellen 1495 Meshes 2850 Formen 1558 Blockmitten 48 Überstand m 0.0
+Profile.csv Treffer 324 leer 0 davon 5 mm innen getroffen 0 maximale Torabweichung 0.00000381469727
+border.csv Treffer 93148 leer 1253 davon 5 mm innen getroffen 1188 maximale Torabweichung 0.0
+a10_road_01 zurück=false Schritte 87599 Steigung max. 0.00513037462612
+a10_road_01 zurück=true Schritte 87599 Steigung max. 0.00513037462612
+a10_road_02 zurück=false Schritte 58415 Steigung max. 0.01754122921684
+a10_road_02 zurück=true Schritte 58415 Steigung max. 0.01754504418623
+a10_road_03 zurück=false Schritte 27400 Steigung max. 0.00726968855727
+a10_road_03 zurück=true Schritte 27400 Steigung max. 0.00726968855727
+a10_hofgasse zurück=false Schritte 479 Steigung max. 0.0
+a10_hofgasse zurück=true Schritte 479 Steigung max. 0.0
+a10_gastweg zurück=false Schritte 418 Steigung max. 0.0
+a10_gastweg zurück=true Schritte 418 Steigung max. 0.0
+a10_waagweg zurück=false Schritte 471 Steigung max. 0.0
+a10_waagweg zurück=true Schritte 471 Steigung max. 0.0
+Kapselstrecke m 40199.1624627262 Schritte 349564 Zellwechsel 195 max. vertikaler Schrittquotient 0.3251819090406
+a10_85_26 entladen und neu geladen
+a10_85_27 entladen und neu geladen
+a10_74_33 entladen und neu geladen
+a10_75_43 entladen und neu geladen
+Fehler 0
+gates
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+P07 Lauf 1 Zellen 3 Treffer kumuliert 429
+P07 Lauf 2 Zellen 3 Treffer kumuliert 858
+P08 Lauf 1 Zellen 2 Treffer kumuliert 429
+P08 Lauf 2 Zellen 2 Treffer kumuliert 858
+P15 Lauf 1 Zellen 4 Treffer kumuliert 429
+P15 Lauf 2 Zellen 4 Treffer kumuliert 858
+P19 Lauf 1 Zellen 6 Treffer kumuliert 429
+P19 Lauf 2 Zellen 6 Treffer kumuliert 858
+Fehler 0

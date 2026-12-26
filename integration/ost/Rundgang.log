@@ -1,0 +1,19 @@
+PHASE both
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Heimweg 0.8.16 · Osttor privat | Pakete 1 | Gegner +2 | Ausrüstung +2 | Hinweise 0
+CITY (828.2751, -147.0) back false frames 3232 HP 116.0 dog 1.6478111743927
+01-Osttor (858.4885, 20.52982, -147.0) t 30.49 frame 3243 dog 1.65 wait 0 at Tag 1   ·   09:43   ·   Sonne
+02-Rand (1015.049, 9.926739, -147.0) t 187.05 frame 3300 dog 1.65 wait 0 at Tag 1   ·   09:44   ·   Sonne
+03-Wegehaus (5621.214, 8.0, 127.3519) t 4801.45 frame 5017 dog 1.65 wait 0 at Tag 1   ·   10:06   ·   Sonne
+04-P04 (9741.197, 15.99997, 128.0) t 8921.45 frame 6517 dog 1.65 wait 0 at Tag 1   ·   10:26   ·   Regen
+Kehrprobe (9678.023, 15.99994, 128.0) t 8858.28 frame 6540 dog 1.65 wait 0 at Tag 1   ·   10:27   ·   Regen
+05-Markthalle (12155.46, 23.99, 512.0) t 11719.72 frame 7660 dog 1.65 wait 0 at Tag 1   ·   10:42   ·   Regen
+06-Kleehagen (14159.54, 23.99, -1499.0) t 15734.79 frame 9200 dog 1.65 wait 0 at Tag 1   ·   11:02   ·   Regen
+07-Treppe (14207.64, 23.99, -1500.282) t 15784.18 frame 9265 dog 1.65 wait 0 at Tag 1   ·   11:03   ·   Regen
+08-Fenster (14199.0, 27.0, -1518.0) t 15811.26 frame 9362 dog 1.65 wait 0 at Tag 1   ·   11:04   ·   Regen
+FREE Das kleine Fenster über der Werkstatt gehört schon zur Wohnung. Die Besichtigung ist kostenlos.
+10-Heimweg (9739.727, 15.99997, 128.0) t 8919.98 frame 12163 dog 1.65 wait 0 at Tag 1   ·   11:42   ·   Regen
+11-Windpass (828.0, 21.0, -147.0) t 0.0 frame 15411 dog 1.65 wait 0 at Tag 1   ·   12:25   ·   Regen
+CITY (0.0, 41.59119) back true frames 3227 HP 116.0 dog 1.6497437953949
+FINISH 0 errors, maxstep 2.75081896781921 dog 1.6497437953949 road probes 92921 waits 0 wait time 0.0 frames 18638

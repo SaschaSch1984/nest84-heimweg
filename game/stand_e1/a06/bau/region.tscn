@@ -1,0 +1,10 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="cells/a06_55_m7.tscn" id="a06_55_m7"]
+[ext_resource type="PackedScene" path="cells/a06_55_m6.tscn" id="a06_55_m6"]
+[ext_resource type="Script" path="a06_local.gd" id="a06_local"]
+[node name="a06_Kleehagen" type="Node3D"]
+script = ExtResource("a06_local")
+[node name="a06_55_m7" parent="." instance=ExtResource("a06_55_m7")]
+position = Vector3(-640, 24, -1536)
+[node name="a06_55_m6" parent="." instance=ExtResource("a06_55_m6")]
+position = Vector3(-640, 24, -1536)

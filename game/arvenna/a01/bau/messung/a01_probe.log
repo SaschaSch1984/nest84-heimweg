@@ -1,0 +1,23 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Cells 1543
+a01_road_01 cumulative errors 0
+a01_road_02 cumulative errors 0
+a01_road_03 cumulative errors 0
+a01_road_04 cumulative errors 0
+a01_road_05 cumulative errors 0
+a01_dorfanschluss cumulative errors 0
+Steps 75496 shoulders 50352 grid transitions 229 errors 0
+Gate center (5221.239, 512.0) <null>
+Gate center (1792.0, 4405.938) <null>
+Inner 32 0.01 (5221.229, 32.0, 512.0)
+Inner 32 0.1 (5221.139, 32.0, 512.0)
+Inner 32 0.5 (5220.739, 32.0, 512.0)
+Inner 32 1.0 (5220.239, 32.0, 512.0)
+Inner 13 0.01 (1792.0, 12.99999, 4405.928)
+Inner 13 0.1 (1792.0, 12.99999, 4405.838)
+Inner 13 0.5 (1792.0, 12.99999, 4405.438)
+Inner 13 1.0 (1792.0, 12.99999, 4404.938)
+Unload/reload errors cumulative 0
+Profile.csv total 162 misses 14
+A01-Rand.csv total 89775 misses 6156

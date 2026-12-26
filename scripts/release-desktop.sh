@@ -12,6 +12,9 @@ project=game
 product=Heimweg
 # Prevent packaging a different game version under this tag.
 grep -Fxq "config/version=\"$version\"" "$project/project.godot" || { echo "Version mismatch for $tag" >&2; exit 1; }
+godot --headless --path "$root/$project" --import
+HEIM_BAKE_E2=1 godot --headless --path "$root/$project" --script "$root/qa/figures813/e2_bake.gd"
+test -s "$root/$project/figures813/e2_meshes.bin"
 temp=$(mktemp -d)
 trap 'rm -rf -- "$temp"' EXIT
 # Preserve the project and engine license notices in the standalone archives.
@@ -32,7 +35,7 @@ for platform in Windows Linux; do
   else
     file "$exe" | grep -q 'PE32+'
   fi
-  cp "$root/NEU-0810.md" "$root/NEU-0811.md" "$root/NEU-0812.md" "$root/NEU-0813.md" "$root/NEU-0814.md" "$root/SPRACHEN.md" "$root/PROJEKTSTAND.md" "$root/ANLEITUNG.txt" "$root/LICENSE" "$root/THIRD_PARTY_NOTICES.md" "$folder/"
+  cp "$root/HAFEN.md" "$root/OSTTOR.md" "$root/ARVENNA-E2.md" "$root/NEU-0810.md" "$root/NEU-0811.md" "$root/NEU-0812.md" "$root/NEU-0813.md" "$root/NEU-0814.md" "$root/NEU-0815.md" "$root/NEU-0816.md" "$root/SPRACHEN.md" "$root/PROJEKTSTAND.md" "$root/ANLEITUNG.txt" "$root/LICENSE" "$root/THIRD_PARTY_NOTICES.md" "$folder/"
   cp -r "$root/$project/LICENSES" "$root/Pakete" "$root/Sprachen" "$root/docs" "$folder/"
   cp "$root/Baukasten.html" "$root/PACKFORMAT.md" "$root/GEGNER.md" "$root/AUSRUESTUNG.md" "$root/BESTIARIUM.txt" "$folder/"
   cp "$root/docs/Weltentwurf.html" "$folder/"

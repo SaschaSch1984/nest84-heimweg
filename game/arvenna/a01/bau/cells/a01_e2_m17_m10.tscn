@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jyxou"]
+cull_mode = 2
+albedo_color = Color(0.15686275, 0.5411765, 0.6117647, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8c1v7"]
+cull_mode = 2
+albedo_color = Color(0.8980392, 0.7529412, 0.54901963, 1)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_nal4s"]
+_surfaces = [{
+"aabb": AABB(248.58948, 0, 220.8, 7.4105225, 1e-05, 35.199997),
+"format": 34359738375,
+"material": SubResource("StandardMaterial3D_jyxou"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 3,
+"vertex_data": PackedByteArray(0, 0, 128, 67, 0, 0, 0, 0, 0, 0, 128, 67, 232, 150, 120, 67, 0, 0, 0, 0, 0, 0, 128, 67, 0, 0, 128, 67, 0, 0, 0, 0, 205, 204, 92, 67, 255, 127, 255, 255, 0, 0, 255, 191, 255, 127, 255, 255, 0, 0, 255, 191, 255, 127, 255, 255, 0, 0, 255, 191)
+}, {
+"aabb": AABB(248.58948, 2.0538088e-15, 220.8, 7.4105225, 0.6588074, 35.199997),
+"format": 34359738375,
+"material": SubResource("StandardMaterial3D_8c1v7"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 3,
+"vertex_data": PackedByteArray(0, 0, 128, 67, 154, 167, 40, 63, 0, 0, 128, 67, 232, 150, 120, 67, 131, 125, 177, 52, 0, 0, 128, 67, 0, 0, 128, 67, 22, 254, 19, 39, 205, 204, 92, 67, 143, 115, 184, 245, 94, 10, 47, 186, 143, 115, 184, 245, 94, 10, 47, 186, 143, 115, 184, 245, 94, 10, 47, 186)
+}]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_u8rw4"]
+data = PackedVector3Array(256, 0.6588074, 256, 248.58948, 3.306014e-07, 256, 256, 2.0538088e-15, 220.8)
+
+[node name="a01_e2_m17_m10" type="Node3D" unique_id=191831427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4352, 0, -2560)
+
+[node name="a01_obj0" type="MeshInstance3D" parent="." unique_id=1189093366]
+mesh = SubResource("ArrayMesh_nal4s")
+
+[node name="a01_obj1" type="StaticBody3D" parent="." unique_id=2110975219]
+
+[node name="a01_obj0" type="CollisionShape3D" parent="a01_obj1" unique_id=1567262195]
+shape = SubResource("ConcavePolygonShape3D_u8rw4")

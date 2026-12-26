@@ -5,7 +5,7 @@ const BOOK=preload("res://bestiary/catalog.gd")
 const KEY="mondhain.winterzahn"
 const BLADE="user/"+KEY
 const SOURCE="user://heimweg_089_1.sav"
-const TARGET="user://heimweg_0813_1.sav"
+const TARGET="user://heimweg_e2_0816_1.sav"
 const REFERENCE="user://after-forge.bin"
 var stage=""
 var g
@@ -112,7 +112,7 @@ func run():
 		quit(3)
 		return
 	stage=args[0]
-	var version="0.8.9" if stage=="legacy" else "0.8.14"
+	var version="0.8.9" if stage=="legacy" else "0.8.16"
 	if ProjectSettings.get_setting("application/config/version")!=version:
 		quit(3)
 		return

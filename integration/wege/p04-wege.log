@@ -1,0 +1,34 @@
+MIGRATION816 create checks=34 failures=0
+db76ad4da557d00f9d097377b558180125e8bc31b3af77749c82b1d909fb07ba  vorlauf.gd
+0c04275aeac78b3c5103e03c1320e482a702fb79487ac08dedc51d1d2dea2fdd  zellen.json
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Heimweg 0.8.16 · E2 privat | Pakete 1 | Gegner +2 | Ausrüstung +2 | Hinweise 0
+P04 process 1558 out
+P04 1 at (-5116.842, 16.00094, 128.0) live 9
+Markthalle (-2688.0, 23.99094, 512.0)
+Window (-649.0, 27.00084, -1518.0) Das kleine Fenster über der Werkstatt gehört schon zur Wohnung. Die Besichtigung ist kostenlos.
+marker written 1 (-649.0, 27.00084, -1518.0)
+Slot 1 house true copper 12345 campaign haus pos (0.0, 5.0)
+P04 2 at (-5116.842, 16.00094, 128.0) live 9
+Markthalle (-2688.0, 23.99094, 512.0)
+Window (-649.0, 27.00084, -1518.0) Das kleine Fenster über der Werkstatt gehört schon zur Wohnung. Die Besichtigung ist kostenlos.
+marker written 2 (-649.0, 27.00084, -1518.0)
+Slot 2 house false copper 9999 campaign  pos (0.0, 40.0)
+P04 ASYNC out distance3D=21999.8035312295 grid_visits=92 peak=12 peak_io=5 created=246 wait_ticks_after_start=0 checks=638 failures=0
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Heimweg 0.8.16 · E2 privat | Pakete 1 | Gegner +2 | Ausrüstung +2 | Hinweise 0
+P04 process 1576 back
+read marker 1 (-649.0, 27.00084, -1518.0)
+Window (-649.0, 27.00084, -1518.0) Das kleine Fenster über der Werkstatt gehört schon zur Wohnung. Die Besichtigung ist kostenlos.
+Markthalle (-2687.988, 23.99094, 512.0)
+P04 1 at (-5117.622, 16.00084, 128.0) live 9
+Slot 1 house true copper 12345 campaign haus pos (0.0, 5.0)
+read marker 2 (-649.0, 27.00084, -1518.0)
+Window (-649.0, 27.00084, -1518.0) Das kleine Fenster über der Werkstatt gehört schon zur Wohnung. Die Besichtigung ist kostenlos.
+Markthalle (-2687.993, 23.99094, 512.0)
+P04 2 at (-5117.623, 16.00082, 128.0) live 9
+Slot 2 house false copper 9999 campaign  pos (0.0, 40.0)
+P04 ASYNC back distance3D=22000.2574814707 grid_visits=92 peak=12 peak_io=5 created=240 wait_ticks_after_start=0 checks=638 failures=0
+Verified SHA-256 of both old test profiles, their backups, and all four copies.

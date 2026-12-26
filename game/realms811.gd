@@ -396,7 +396,11 @@ func _show(tab):
 	if g.menu!="realms":g.show_screen("realms")
 	else:g.hud.queue_redraw()
 
-func open():_show("map")
+func open():
+	if g.started and not g.charts.world_access():
+		g.charts.browse("world")
+		return
+	_show("map")
 func open_trade():_show("trade")
 func open_news():_show("news")
 

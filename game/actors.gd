@@ -85,7 +85,12 @@ var canine:=false
 var bulky:=false
 var seated:=false
 
-func setup(id:String)->void:
+const E1=preload("res://figures813/e1_model.gd")
+var e1_role:=""
+var e1_model
+
+func setup(id:String,sample:String="")->void:
+	e1_role=E1.role_for(self,id,sample)
 	kind=id
 	canine=id in ["theo","wolf","spirit"]
 	bulky=id in ["brannok","kareth","dhoran"]
@@ -158,6 +163,7 @@ func outfit(config:Dictionary)->void:
 
 func _refresh()->void:
 	if figures813!=null:figures813.release()
+	e1_model=null
 	body.visible=false
 	body.queue_free()
 	rig.clear()
@@ -178,23 +184,13 @@ func _build()->void:
 	mesh_key=id
 	if id in VILLAGERS:mesh_key=id+str(heritage)
 	if id=="hero" and (costume!=[0,0,0,0,0,0] or not outfit_data.is_empty()):
-		mesh_key="outfit"+str(costume)+str(outfit_data)
+		mesh_key="outfit"+str(costume)+str(outfit_data)+(":e2:hero" if e1_role=="hero" else "")
 		for slot:String in stored.keys():
 			if slot.begins_with("outfit") and slot!=mesh_key:stored.erase(slot)
+	if e1_role!="" and not mesh_key.begins_with("outfit"):mesh_key+=":e2:"+e1_role
 	body=Node3D.new()
 	add_child(body)
 	rig["base"]=body
-	if stored.has(mesh_key):
-		for t in stored[mesh_key]:
-			var n:=MeshInstance3D.new()
-			rig[t[1]].add_child(n)
-			n.position=t[2]
-			n.mesh=t[3]
-			n.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			rig[t[0]]=n
-		_adjust_portrait()
-		pose(0.,false,0.)
-		return
 	if mat==null:
 		tailoring812=ShaderMaterial.new()
 		tailoring812.shader=preload("res://tailoring812.gdshader")
@@ -265,6 +261,18 @@ void fragment(){
 	ROUGHNESS=.72;
 	EMISSION=ALBEDO*(1.-COLOR.a)*(1.4+.37*sin(TIME*3.7+VERTEX.y*6.));
 }"""
+	if e1_role!="" and not stored.has(mesh_key):E1.fetch(self)
+	if stored.has(mesh_key):
+		for t in stored[mesh_key]:
+			var n:=MeshInstance3D.new()
+			rig[t[1]].add_child(n)
+			n.position=t[2]
+			n.mesh=t[3]
+			n.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			rig[t[0]]=n
+		_adjust_portrait()
+		pose(0.,false,0.)
+		return
 	stored[mesh_key]=[]
 	if canine:
 		_hound()
@@ -292,6 +300,10 @@ void fragment(){
 	pose(0.,false,0.)
 
 func _adjust_portrait()->void:
+	if e1_role!="" and not baby:
+		e1_model=E1.new()
+		e1_model.fit(self)
+		return
 	# Propagate to cached duplicates as well. The helmet and ornaments
 	# remain in the head's local space. Children's silhouettes stay distinct.
 	if kind in ["hero","lina1","boy","girl"] or not rig.has("head"):return
@@ -417,7 +429,8 @@ func _gem(p:Vector3,x:float,y:float,z:float,c:Color)->void:
 
 func _face(p:Vector3,eyes:Color,skin:Color,hair:Color,fem:bool)->void:
 	if kind!="hero":p+=Y*.039
-	preload("res://portrait.gd").new().make(self,p,eyes,skin,hair,fem)
+	if e1_role!="":E1.portrait(self,p,eyes,skin,hair,fem)
+	else:preload("res://portrait.gd").new().make(self,p,eyes,skin,hair,fem)
 	if kind=="liora":
 		for i in [-1,1]:
 			_rod(p+X*i*.12-Y*.04,p+X*i*.25+Y*.05+Z*.05,.039,.001,skin,8)
@@ -657,6 +670,9 @@ func _daily_sleeve(arm:Vector3,elbow:Vector3,hand:Vector3,side:Vector3,jacket:Co
 	_rod(elbow.lerp(hand,.814),elbow.lerp(hand,.862),.081,.081,metal,sample)
 	if (robe or work) and kind!="grandma":
 		_rod(arm.lerp(elbow,.248),arm.lerp(elbow,.339),.125,.126,cloth,sample)
+	if e1_role!="":
+		E1.hand(self,hand,side,glove,e1_role in ["falk","borik"])
+		return
 	_egg(hand,.052,.066,.059,glove,7)
 	if kind not in VILLAGERS:
 		for i in 4:
@@ -963,7 +979,7 @@ func _person()->void:
 			_form(a0,[[-.146,.146,.147],[-.079,.148,.154],[.048,.125,.129],[.095,.071,.073]],plate.darkened(.24))
 			_form(a0,[[-.157,.151,.152],[-.133,.154,.157]],trim)
 			_rod(a0+s*.129-Y*.084,a0+s*.129-Y*.065,.023,.023,trim)
-		_egg(hand-s*.037+Y*.015-Z*.041,.023,.039,.024,glove,6)
+		if e1_role=="" or not tailored_rig:_egg(hand-s*.037+Y*.015-Z*.041,.023,.039,.024,glove,6)
 		if steel or enemy or kind in ["asgard","asgardfight"]:
 			_battle_arm(a0,elbow,hand,s,steel,enemy,right)
 		if kind in ["hasko","smith","innkeeper","rike","elou","elin","sabela","lina2","lina3","lina4","mareva","goblin"] or ghoul:
@@ -1757,6 +1773,7 @@ func pose(delta:float,moving:bool,attack:float)->void:
 		figures813.present(self,delta,moving,attack)
 	else:
 		_native_pose813(delta,moving,attack)
+	if e1_model!=null:e1_model.present(self,delta,attack)
 
 func _native_pose813(delta:float,moving:bool,attack:float)->void:
 	clock+=delta
@@ -2395,6 +2412,7 @@ func _cradle()->void:
 		_rod(eye-X*.019,eye+X*.019,.005,.005,LEATHER,5)
 	_egg(p+Vector3(0,.047,-.089),.015,.009,.012,Color("c56f55"))
 	_gem(Y*.619-Z*.127,.032,.029,.039,LINEN)
+	if e1_role!="":E1.cradle(self,p,c)
 
 # Forged edges catch the light; a bevel and a dark recess define each
 # overlapping plate. House emblems sit above the armour, never underneath.
@@ -2982,6 +3000,9 @@ func _sleeve(p:Vector3,q:Vector3,rings:Array,tone:Color,samples:int=14)->void:
 	_sew(pts,colors,samples+1,Color.TRANSPARENT,true)
 
 func _fingers(p:Vector3,side:Vector3,tone:Color,closed:bool)->void:
+	if e1_role=="hero":
+		E1.hand(self,p,side,tone,closed)
+		return
 	var width:=.048 if closed else .041
 	var rings:Array=outfit_data.get("ring_models",[])
 	var hand_index:=5 if side.x>0 else 0

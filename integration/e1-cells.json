@@ -1,0 +1,1083 @@
+{
+  "a01": {
+    "cells": {
+      "cells/a01_bucht.tscn": {
+        "grid": [
+          -15,
+          -38
+        ],
+        "local_position": [
+          -3884.0,
+          0.0,
+          -896.0
+        ]
+      }
+    },
+    "rays": [],
+    "reused_across_tables": [],
+    "mesh": {
+      "nodes": 2979,
+      "overhangs": 0,
+      "maximum_m": 0.0
+    },
+    "shape": {
+      "nodes": 285,
+      "overhangs": 0,
+      "maximum_m": 0.0
+    },
+    "batch": {
+      "nodes": 0,
+      "overhangs": 0,
+      "maximum_m": 0.0
+    }
+  },
+  "a02": {
+    "cells": {
+      "cells/a02_kessel.tscn": {
+        "grid": [
+          41,
+          -36
+        ],
+        "local_position": [
+          -128.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "rays": [],
+    "reused_across_tables": [],
+    "mesh": {
+      "nodes": 1559,
+      "overhangs": 6,
+      "maximum_m": 0.04,
+      "example_cell": "cells/a02_kessel.tscn",
+      "example_node": "@MeshInstance3D@1439",
+      "affected_cells": [
+        "cells/a02_kessel.tscn"
+      ]
+    },
+    "shape": {
+      "nodes": 95,
+      "overhangs": 0,
+      "maximum_m": 0.0
+    },
+    "batch": {
+      "nodes": 0,
+      "overhangs": 0,
+      "maximum_m": 0.0
+    }
+  },
+  "a03": {
+    "cells": {
+      "cells/a03_84_m37.tscn": {
+        "grid": [
+          84,
+          -37
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a03_84_m36.tscn": {
+        "grid": [
+          84,
+          -36
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a03_85_m37.tscn": {
+        "grid": [
+          85,
+          -37
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a03_85_m36.tscn": {
+        "grid": [
+          85,
+          -36
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "rays": [],
+    "reused_across_tables": [],
+    "mesh": {
+      "nodes": 841,
+      "overhangs": 62,
+      "maximum_m": 20.0,
+      "example_cell": "cells/a03_85_m37.tscn",
+      "example_node": "a03_Bauten/a03_40/a03_40",
+      "affected_cells": [
+        "cells/a03_84_m36.tscn",
+        "cells/a03_84_m37.tscn",
+        "cells/a03_85_m36.tscn",
+        "cells/a03_85_m37.tscn"
+      ]
+    },
+    "shape": {
+      "nodes": 215,
+      "overhangs": 9,
+      "maximum_m": 20.0,
+      "example_cell": "cells/a03_85_m37.tscn",
+      "example_node": "a03_Bauten/a03_40/a03_Kollision",
+      "affected_cells": [
+        "cells/a03_84_m36.tscn",
+        "cells/a03_85_m37.tscn"
+      ]
+    },
+    "batch": {
+      "nodes": 0,
+      "overhangs": 0,
+      "maximum_m": 0.0
+    }
+  },
+  "a04": {
+    "cells": {
+      "cells/a04_125_m30.tscn": {
+        "grid": [
+          125,
+          -30
+        ],
+        "local_position": [
+          -1280.0,
+          36.0,
+          768.0
+        ]
+      },
+      "cells/a04_126_m30.tscn": {
+        "grid": [
+          126,
+          -30
+        ],
+        "local_position": [
+          -1280.0,
+          36.0,
+          768.0
+        ]
+      },
+      "cells/a04_125_m29.tscn": {
+        "grid": [
+          125,
+          -29
+        ],
+        "local_position": [
+          -1280.0,
+          36.0,
+          768.0
+        ]
+      },
+      "cells/a04_126_m29.tscn": {
+        "grid": [
+          126,
+          -29
+        ],
+        "local_position": [
+          -1280.0,
+          36.0,
+          768.0
+        ]
+      }
+    },
+    "rays": [
+      [
+        "a04_weg_2",
+        2,
+        0,
+        -1221.73999023438,
+        37.0,
+        765.900024414062
+      ],
+      [
+        "a04_weg_2",
+        2,
+        1,
+        -1169.37158203125,
+        37.0,
+        731.198059082031
+      ]
+    ],
+    "reused_across_tables": [],
+    "mesh": {
+      "nodes": 5066,
+      "overhangs": 51,
+      "maximum_m": 12.509,
+      "example_cell": "cells/a04_126_m30.tscn",
+      "example_node": "a04_Boden/@MeshInstance3D@5545",
+      "affected_cells": [
+        "cells/a04_125_m29.tscn",
+        "cells/a04_125_m30.tscn",
+        "cells/a04_126_m29.tscn",
+        "cells/a04_126_m30.tscn"
+      ]
+    },
+    "shape": {
+      "nodes": 899,
+      "overhangs": 0,
+      "maximum_m": 0.0
+    },
+    "batch": {
+      "nodes": 0,
+      "overhangs": 0,
+      "maximum_m": 0.0
+    }
+  },
+  "a05": {
+    "cells": {
+      "cells/a05_8_6.tscn": {
+        "grid": [
+          -8,
+          -6
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a05_8_5.tscn": {
+        "grid": [
+          -8,
+          -5
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a05_7_5.tscn": {
+        "grid": [
+          -7,
+          -5
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a05_7_4.tscn": {
+        "grid": [
+          -7,
+          -4
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a05_6_4.tscn": {
+        "grid": [
+          -6,
+          -4
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a05_6_3.tscn": {
+        "grid": [
+          -6,
+          -3
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a05_5_3.tscn": {
+        "grid": [
+          -5,
+          -3
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a05_5_2.tscn": {
+        "grid": [
+          -5,
+          -2
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a05_5_1.tscn": {
+        "grid": [
+          -5,
+          -1
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "rays": [
+      [
+        -1024.59997558594,
+        2.0,
+        -220.0
+      ],
+      [
+        -1024.59997558594,
+        0.139999985694885,
+        -220.0
+      ]
+    ],
+    "reused_across_tables": [],
+    "mesh": {
+      "nodes": 1217,
+      "overhangs": 53,
+      "maximum_m": 10.0,
+      "example_cell": "cells/a05_8_6.tscn",
+      "example_node": "Rand/a05_8_6_165",
+      "affected_cells": [
+        "cells/a05_5_1.tscn",
+        "cells/a05_5_2.tscn",
+        "cells/a05_5_3.tscn",
+        "cells/a05_6_3.tscn",
+        "cells/a05_6_4.tscn",
+        "cells/a05_7_4.tscn",
+        "cells/a05_7_5.tscn",
+        "cells/a05_8_5.tscn",
+        "cells/a05_8_6.tscn"
+      ]
+    },
+    "shape": {
+      "nodes": 250,
+      "overhangs": 30,
+      "maximum_m": 10.0,
+      "example_cell": "cells/a05_8_6.tscn",
+      "example_node": "Rand/a05_8_6_165/@StaticBody3D@8652/@CollisionShape3D@8653",
+      "affected_cells": [
+        "cells/a05_5_1.tscn",
+        "cells/a05_5_2.tscn",
+        "cells/a05_5_3.tscn",
+        "cells/a05_6_3.tscn",
+        "cells/a05_6_4.tscn",
+        "cells/a05_7_4.tscn",
+        "cells/a05_7_5.tscn",
+        "cells/a05_8_5.tscn",
+        "cells/a05_8_6.tscn"
+      ]
+    },
+    "batch": {
+      "nodes": 0,
+      "overhangs": 0,
+      "maximum_m": 0.0
+    }
+  },
+  "a06": {
+    "cells": {
+      "cells/a06_55_m7.tscn": {
+        "grid": [
+          55,
+          -7
+        ],
+        "local_position": [
+          -640.0,
+          24.0,
+          -1536.0
+        ]
+      },
+      "cells/a06_55_m6.tscn": {
+        "grid": [
+          55,
+          -6
+        ],
+        "local_position": [
+          -640.0,
+          24.0,
+          -1536.0
+        ]
+      }
+    },
+    "rays": [
+      [
+        -640.0,
+        27.0,
+        -1518.0
+      ],
+      [
+        -640.0,
+        23.9900016784668,
+        -1518.0
+      ]
+    ],
+    "reused_across_tables": [
+      "a06_laden",
+      "a06_stube",
+      "a06_tafel",
+      "a06_web",
+      "a06_zimmer"
+    ],
+    "mesh": {
+      "nodes": 1703,
+      "overhangs": 0,
+      "maximum_m": 0.0
+    },
+    "shape": {
+      "nodes": 364,
+      "overhangs": 0,
+      "maximum_m": 0.0
+    },
+    "batch": {
+      "nodes": 0,
+      "overhangs": 0,
+      "maximum_m": 0.0
+    }
+  },
+  "a07": {
+    "cells": {
+      "cells/a07_steinfurt.tscn": {
+        "grid": [
+          107,
+          -9
+        ],
+        "local_position": [
+          2176.0,
+          30.0,
+          -2176.0
+        ]
+      }
+    },
+    "rays": [],
+    "reused_across_tables": [],
+    "mesh": {
+      "nodes": 701,
+      "overhangs": 0,
+      "maximum_m": 0.0
+    },
+    "shape": {
+      "nodes": 34,
+      "overhangs": 0,
+      "maximum_m": 0.0
+    },
+    "batch": {
+      "nodes": 0,
+      "overhangs": 0,
+      "maximum_m": 0.0
+    }
+  },
+  "a08": {
+    "cells": {
+      "cells/a08_121_13.tscn": {
+        "grid": [
+          121,
+          13
+        ],
+        "local_position": [
+          -4608.0,
+          20.0,
+          3328.0
+        ]
+      },
+      "cells/a08_122_13.tscn": {
+        "grid": [
+          122,
+          13
+        ],
+        "local_position": [
+          -4608.0,
+          20.0,
+          3328.0
+        ]
+      },
+      "cells/a08_121_14.tscn": {
+        "grid": [
+          121,
+          14
+        ],
+        "local_position": [
+          -4608.0,
+          20.0,
+          3328.0
+        ]
+      },
+      "cells/a08_122_14.tscn": {
+        "grid": [
+          122,
+          14
+        ],
+        "local_position": [
+          -4608.0,
+          20.0,
+          3328.0
+        ]
+      }
+    },
+    "rays": [],
+    "reused_across_tables": [],
+    "mesh": {
+      "nodes": 974,
+      "overhangs": 20,
+      "maximum_m": 3.6,
+      "example_cell": "cells/a08_122_13.tscn",
+      "example_node": "a08_bauten/@MeshInstance3D@10433",
+      "affected_cells": [
+        "cells/a08_121_13.tscn",
+        "cells/a08_122_13.tscn",
+        "cells/a08_122_14.tscn"
+      ]
+    },
+    "shape": {
+      "nodes": 16,
+      "overhangs": 0,
+      "maximum_m": 0.0
+    },
+    "batch": {
+      "nodes": 0,
+      "overhangs": 0,
+      "maximum_m": 0.0
+    }
+  },
+  "a09": {
+    "cells": {
+      "cells/a09_caldris.tscn": {
+        "grid": [
+          37,
+          44
+        ],
+        "local_position": [
+          -896.0,
+          0.0,
+          2048.0
+        ]
+      }
+    },
+    "rays": [
+      [
+        -879.0,
+        11.5699987411499,
+        2060.0
+      ],
+      [
+        -879.0,
+        4.0,
+        2060.0
+      ]
+    ],
+    "reused_across_tables": [
+      "a09_tresen"
+    ],
+    "mesh": {
+      "nodes": 917,
+      "overhangs": 0,
+      "maximum_m": 0.0
+    },
+    "shape": {
+      "nodes": 93,
+      "overhangs": 0,
+      "maximum_m": 0.0
+    },
+    "batch": {
+      "nodes": 0,
+      "overhangs": 0,
+      "maximum_m": 0.0
+    }
+  },
+  "a10": {
+    "cells": {
+      "cells/a10_85_26.tscn": {
+        "grid": [
+          85,
+          26
+        ],
+        "local_position": [
+          2304.0,
+          26.0,
+          -3584.0
+        ]
+      }
+    },
+    "rays": [],
+    "reused_across_tables": [
+      "a10_druck"
+    ],
+    "mesh": {
+      "nodes": 538,
+      "overhangs": 2,
+      "maximum_m": 2.683,
+      "example_cell": "cells/a10_85_26.tscn",
+      "example_node": "a10_boden/@MeshInstance3D@10932",
+      "affected_cells": [
+        "cells/a10_85_26.tscn"
+      ]
+    },
+    "shape": {
+      "nodes": 20,
+      "overhangs": 0,
+      "maximum_m": 0.0
+    },
+    "batch": {
+      "nodes": 0,
+      "overhangs": 0,
+      "maximum_m": 0.0
+    }
+  },
+  "a11": {
+    "cells": {
+      "cells/a11_112_66.tscn": {
+        "grid": [
+          112,
+          66
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a11_103_66.tscn": {
+        "grid": [
+          103,
+          66
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a11_104_66.tscn": {
+        "grid": [
+          104,
+          66
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a11_105_66.tscn": {
+        "grid": [
+          105,
+          66
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a11_106_66.tscn": {
+        "grid": [
+          106,
+          66
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a11_107_66.tscn": {
+        "grid": [
+          107,
+          66
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a11_108_66.tscn": {
+        "grid": [
+          108,
+          66
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a11_109_66.tscn": {
+        "grid": [
+          109,
+          66
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a11_110_66.tscn": {
+        "grid": [
+          110,
+          66
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a11_111_66.tscn": {
+        "grid": [
+          111,
+          66
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a11_103_67.tscn": {
+        "grid": [
+          103,
+          67
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a11_103_68.tscn": {
+        "grid": [
+          103,
+          68
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a11_103_69.tscn": {
+        "grid": [
+          103,
+          69
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a11_103_70.tscn": {
+        "grid": [
+          103,
+          70
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a11_103_71.tscn": {
+        "grid": [
+          103,
+          71
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a11_103_72.tscn": {
+        "grid": [
+          103,
+          72
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a11_103_73.tscn": {
+        "grid": [
+          103,
+          73
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a11_103_65.tscn": {
+        "grid": [
+          103,
+          65
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a11_95_65.tscn": {
+        "grid": [
+          95,
+          65
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a11_96_65.tscn": {
+        "grid": [
+          96,
+          65
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a11_97_65.tscn": {
+        "grid": [
+          97,
+          65
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a11_98_65.tscn": {
+        "grid": [
+          98,
+          65
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a11_99_65.tscn": {
+        "grid": [
+          99,
+          65
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a11_100_65.tscn": {
+        "grid": [
+          100,
+          65
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a11_101_65.tscn": {
+        "grid": [
+          101,
+          65
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a11_102_65.tscn": {
+        "grid": [
+          102,
+          65
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a11_103_74.tscn": {
+        "grid": [
+          103,
+          74
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a11_102_74.tscn": {
+        "grid": [
+          102,
+          74
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a11_102_73.tscn": {
+        "grid": [
+          102,
+          73
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a11_94_65.tscn": {
+        "grid": [
+          94,
+          65
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cells/a11_94_66.tscn": {
+        "grid": [
+          94,
+          66
+        ],
+        "local_position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "rays": [
+      [
+        1639.76000976562,
+        8.91998100280762,
+        5760.0
+      ],
+      [
+        1639.76000976562,
+        7.65333318710327,
+        5760.0
+      ]
+    ],
+    "reused_across_tables": [],
+    "mesh": {
+      "nodes": 2869,
+      "overhangs": 19,
+      "maximum_m": 9.0,
+      "example_cell": "cells/a11_102_74.tscn",
+      "example_node": "a11_terrain/a11_22",
+      "affected_cells": [
+        "cells/a11_102_74.tscn",
+        "cells/a11_103_74.tscn",
+        "cells/a11_112_66.tscn",
+        "cells/a11_94_66.tscn"
+      ]
+    },
+    "shape": {
+      "nodes": 1493,
+      "overhangs": 7,
+      "maximum_m": 9.0,
+      "example_cell": "cells/a11_102_74.tscn",
+      "example_node": "a11_terrain/a11_22/a11_body/a11_shape",
+      "affected_cells": [
+        "cells/a11_102_74.tscn",
+        "cells/a11_103_74.tscn",
+        "cells/a11_112_66.tscn",
+        "cells/a11_94_66.tscn"
+      ]
+    },
+    "batch": {
+      "nodes": 0,
+      "overhangs": 0,
+      "maximum_m": 0.0
+    }
+  },
+  "a12": {
+    "cells": {
+      "cells/a12_142_45.tscn": {
+        "grid": [
+          142,
+          45
+        ],
+        "local_position": [
+          1792.0,
+          0.0,
+          1664.0
+        ]
+      },
+      "cells/a12_143_45.tscn": {
+        "grid": [
+          143,
+          45
+        ],
+        "local_position": [
+          1792.0,
+          0.0,
+          1664.0
+        ]
+      }
+    },
+    "rays": [],
+    "reused_across_tables": [],
+    "mesh": {
+      "nodes": 843,
+      "overhangs": 4,
+      "maximum_m": 3.0,
+      "example_cell": "cells/a12_143_45.tscn",
+      "example_node": "a12_weg/@MeshInstance3D@12197",
+      "affected_cells": [
+        "cells/a12_142_45.tscn",
+        "cells/a12_143_45.tscn"
+      ]
+    },
+    "shape": {
+      "nodes": 173,
+      "overhangs": 0,
+      "maximum_m": 0.0
+    },
+    "batch": {
+      "nodes": 0,
+      "overhangs": 0,
+      "maximum_m": 0.0
+    }
+  }
+}

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="940" viewBox="0 0 1240 940">
+<rect width="1240" height="940" fill="#102c33"/>
+<style>text{font:17px sans-serif;fill:#fcf5dc}.title{font:bold 36px sans-serif}.small{font:14px sans-serif;fill:#b5d5c9}.tag{font:bold 17px sans-serif;paint-order:stroke;stroke:#294844;stroke-width:5px}</style>
+<text x="54" y="55" class="title">Kesselbrück</text><text x="54" y="85" class="small">A02    /    E2    ·    Technische Draufsicht aus den Wegpunkten    ·    Norden oben</text>
+<polygon points="783.08,262.62 754.82,247.61 739.81,220.23 709.78,214.93 687.70,194.62 658.55,196.38 629.41,197.27 602.91,181.37 589.66,153.11 557.87,158.41 530.49,143.39 506.64,160.17 486.33,181.37 456.30,173.42 428.04,185.79 398.01,186.67 368.86,189.32 346.78,170.77 320.29,156.64 272.59,185.79 251.40,237.01 217.84,279.40 168.38,302.37 123.33,282.05 87.04,273.99 87.04,845.80 798.32,845.80 798.32,262.62" fill="#294844" stroke="#77a599" stroke-width="2"/>
+<polyline points="87.04,602.66 88.70,602.66 256.70,602.66 332.87,602.66 332.87,570.64 393.59,570.64 393.59,535.86 433.34,535.86 442.17,535.86 451.00,535.86 481.91,535.86 547.05,535.86 547.05,576.16 609.98,576.16 796.66,576.16 798.32,576.16" fill="none" stroke="#f3c481" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="442.17,535.86 451.00,535.86 481.91,535.86 481.91,453.62 512.82,453.62 512.82,346.53 512.82,337.70" fill="none" stroke="#9bdcd8" stroke-width="5" stroke-linejoin="round"/>
+<polyline points="442.17,535.86 451.00,535.86 481.91,535.86 547.05,535.86 547.05,576.16 609.98,576.16 609.98,844.14 609.98,845.80" fill="none" stroke="#e19580" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="512.82,346.53 506.20,346.53 506.20,337.70 510.06,337.70" fill="none" stroke="#eeeeee" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="256.69599999999997" cy="602.656" r="7" fill="#fff4ce" stroke="#122f38" stroke-width="3"/><text x="211.69599999999997" y="636.656" class="tag">Steinlager</text>
+<circle cx="442.168" cy="535.864" r="7" fill="#fff4ce" stroke="#122f38" stroke-width="3"/><text x="357.168" y="515.864" class="tag">Kesselbrück</text>
+<circle cx="512.824" cy="337.69599999999997" r="7" fill="#fff4ce" stroke="#122f38" stroke-width="3"/><text x="526.824" y="329.69599999999997" class="tag">Fallsteg</text>
+<circle cx="87.04146339999994" cy="602.656" r="7" fill="#fff4ce" stroke="#122f38" stroke-width="3"/><text x="47.04146339999994" y="582.656" class="tag">P01 · A01</text>
+<circle cx="798.3185104" cy="576.16" r="7" fill="#fff4ce" stroke="#122f38" stroke-width="3"/><text x="748.3185104" y="610.16" class="tag">P02 · A03</text>
+<circle cx="609.976" cy="845.7977929000001" r="7" fill="#fff4ce" stroke="#122f38" stroke-width="3"/><text x="569.976" y="877.7977929000001" class="tag">P11 · A06</text>
+<path d="M90 886h69m-69 -4v8m69 -8v8" stroke="#d9e9dd" stroke-width="2"/><text x="172" y="891" class="small">1 km</text>
+<path d="M850 130V865" stroke="#4f746d"/>
+<text x="885" y="164" class="small">01    /    ABNAHMEWEG</text>
+<text x="885" y="205">Steinlager → Kesselbrück</text><text x="885" y="234">→ Fallsteg und zurück</text>
+<text x="885" y="274" class="small">7,55 km je Richtung</text>
+<text x="885" y="345" class="small">02    /    STRASSEN</text>
+<path d="M886 383h35" stroke="#f3c481" stroke-width="5"/><text x="939" y="389">P01 – Stadt – P02</text>
+<path d="M886 422h35" stroke="#9bdcd8" stroke-width="5"/><text x="939" y="428">Stadt – Fallsteg</text>
+<path d="M886 461h35" stroke="#e19580" stroke-width="5"/><text x="939" y="467">Stadt – P11</text>
+<path d="M886 500h35" stroke="#eeeeee" stroke-width="5"/><text x="939" y="506">Wartungssteig</text>
+<text x="885" y="598" class="small">03    /    BRÜCKENSCHNITT</text>
+<path d="M890 665h282M920 665v105M1140 665v105" fill="none" stroke="#f3c481" stroke-width="8"/>
+<path d="M1000 739h60" stroke="#9bdcd8" stroke-width="8"/>
+<text x="890" y="646">Lastenweg · Y 48</text><text x="964" y="721">Steg · Y 40</text>
+<text x="885" y="820" class="small">Schematisch, keine Spielkarte.</text><text x="885" y="846" class="small">Alle drei Tore bleiben ungeprüft</text><text x="885" y="867" class="small">auf der jeweiligen Gegenseite.</text></svg>

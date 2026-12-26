@@ -1,0 +1,4 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="a03_ort.gd" id="ort"]
+[node name="a03_Grauwehr" type="Node3D"]
+script = ExtResource("ort")

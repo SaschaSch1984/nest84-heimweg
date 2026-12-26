@@ -9,7 +9,7 @@ fi
 root="$(cd "$(dirname "$0")/.." && pwd)"
 previous="$(cd "$1" && pwd)"
 grep -q '^config/version="0.8.9"$' "$previous/project.godot"
-grep -q '^config/version="0.8.14"$' "$root/game/project.godot"
+grep -q '^config/version="0.8.16"$' "$root/game/project.godot"
 work="$(mktemp -d /tmp/heim-pack810.XXXXXXXX)"
 trap 'rm -rf -- "$work"' EXIT
 export GODOT_SILENCE_ROOT_WARNING=1
@@ -49,7 +49,7 @@ verify_original() {
 }
 run_phase migrate
 verify_original
-cp -- "$profile/heimweg_0813_1.sav" "$profile/after-forge.bin"
+cp -- "$profile/heimweg_e2_0816_1.sav" "$profile/after-forge.bin"
 mv -- "$base/Pakete/mondhain.json" "$work/suspended.json"
 run_phase absent
 verify_original

@@ -87,7 +87,7 @@ func _select():
 	match g.room:
 		"taverne":return 4
 		"rosen":return 5
-		"haus":return 6
+		"haus":return 6 if g.atlas.lease.home_access() else -1
 		"":
 			if not AUTO_RECT.has_point(g.a):return -1
 			var initial=[0,1,2,7]
@@ -104,6 +104,7 @@ func _why(auto):
 	if not g.s.theo_found:return "Theo wartet noch auf eure erste Begegnung."
 	if g.moped.riding() or g.company.riding:return "Steig für eine Gassirunde erst ab."
 	if g.room=="rosen" and g.s.rose<0:return "In diesem Haus muss Theo heute bei dir bleiben."
+	if g.room=="haus" and not g.atlas.lease.home_access():return "Bei der Besichtigung bleibt Theo an deiner Seite."
 	if _select()<0:return "Freilauf gibt es in Aurecanto, der Taverne, dem Stadthaus und bei den Rosen."
 	if g.saga.nose.sleeping>0.:return "Lauf ein paar Schritte, damit Theo wach wird."
 	if d.started==g.s.day:return "Ein Ausflug reicht für heute. Morgen geht es weiter."

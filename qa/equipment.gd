@@ -9,7 +9,7 @@ func ck(condition,label):
 		print("FAIL ",label)
 func _initialize():call_deferred("run")
 func run():
-	if not OS.get_environment("XDG_DATA_HOME").begins_with("/tmp/") or FileAccess.file_exists("user://heimweg_0813_1.sav"):
+	if not OS.get_environment("XDG_DATA_HOME").begins_with("/tmp/") or FileAccess.file_exists("user://heimweg_e2_0816_1.sav"):
 		quit(2)
 		return
 	g=load("res://main.tscn").instantiate()
@@ -171,6 +171,7 @@ func run():
 	c.clan="Theos Bande"
 	c.act("p:found")
 	g.a=g.npcs.haus.p
+	s.coins+=preload("res://coins810.gd").ESTATE
 	c.act("p:estate")
 	g.enter("hof")
 	c.act("p:plant")

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="../a11_land.gd" id="land"]
+[sub_resource type="ConcavePolygonShape3D" id="ground"]
+data = PackedVector3Array(-3585.6374,27.2378,-6144,-3584,27.1552,-6144.0,-3584,24.1509,-6080.0,-3585.6374,27.2378,-6144,-3584,24.1509,-6080.0,-3585.6374,24.2359,-6080,-3585.6374,24.2359,-6080,-3584,24.1509,-6080.0,-3584,21.1471,-6016.0,-3585.6374,24.2359,-6080,-3584,21.1471,-6016.0,-3585.6374,21.2277,-6016,-3585.6374,21.2277,-6016,-3584,21.1471,-6016.0,-3584,18.2838,-5952.0,-3585.6374,21.2277,-6016,-3584,18.2838,-5952.0,-3585.6374,18.3533,-5952,-3585.6374,18.3533,-5952,-3584,18.2838,-5952.0,-3584,15.691,-5888.0,-3585.6374,18.3533,-5952,-3584,15.691,-5888.0,-3585.6374,15.7435,-5888)
+
+[node name="a11_91_20" type="Node3D"]
+[node name="a11_terrain" parent="." type="Node3D"]
+[node name="a11_objects" parent="." type="Node3D"]
+[node name="a11_structures" parent="." type="Node3D"]
+[node name="a11_paths" parent="." type="Node3D"]
+[node name="a11_land" parent="a11_terrain" type="StaticBody3D"]
+script = ExtResource("land")
+[node name="a11_boden" parent="a11_terrain/a11_land" type="CollisionShape3D"]
+shape = SubResource("ground")

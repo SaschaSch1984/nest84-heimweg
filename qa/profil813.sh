@@ -1,18 +1,20 @@
 #!/usr/bin/env bash
 # Run bash qa/profil813.sh /path/to/Heimweg-0.8.13-Gesamt-Godot.
-# Both games save under the same name. Only disposable working copies see a save.
+# The older game uses a separate save prefix. Only disposable working copies see a save.
 set -euo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
-old=$(cd "${1:?Pass the 0.8.13 project root}" && pwd)
+old=$(cd "${1:?Pass the 0.8.13 or 0.8.14 project root}" && pwd)
+previous=0.8.13
+if [[ -e "$old/game/guide814.gd" ]]; then previous=0.8.14; fi
 for src in "$old" "$here"; do
-    version=0.8.14
-    if [[ "$src" == "$old" ]]; then version=0.8.13; fi
+    version=0.8.16
+    if [[ "$src" == "$old" ]]; then version=$previous; fi
     grep -Fxq "config/version=\"$version\"" "$src/game/project.godot"
     test -f "$src/game/rivals813.gd"
     test -f "$src/Pakete/mondhain.json"
 done
-test ! -e "$old/game/guide814.gd"
-test -f "$here/game/guide814.gd"
+test ! -e "$old/game/stadtzeichen815.gd"
+test -f "$here/game/stadtzeichen815.gd"
 work=$(mktemp -d /tmp/heim-test.XXXXXXXX)
 trap 'rm -rf -- "$work"' EXIT
 for stage in vorab integriert; do
@@ -44,4 +46,4 @@ for stage in vorab integriert; do
     fi
 done
 sha256sum --quiet -c "$work/original.sha256"
-echo 'PROFILE813 OK. 0.8.13 save and backup byte-identical.'
+echo "PROFILE813 OK. $previous save and backup byte-identical."

@@ -63,7 +63,7 @@ func run():
 	ck(g.s.lina==3 and not g.quest.waiting() and "lina" not in g.s.chapter814.until,"first permitted letter")
 	g.quest.act("jump")
 	ck(g.s.lina==3,"cannot replay")
-	# Simulate a 0.8.13 slot with pending chapters and an existing apprenticeship.
+	# Simulate a 0.8.16 slot with pending chapters and an existing apprenticeship.
 	g.s.lina=6
 	g.s.lives.paths[0].waiting=true
 	g.s.lives.paths[0].chapter=1

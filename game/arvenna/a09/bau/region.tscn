@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="a09_region.gd" id="1"]
+
+[node name="a09_region" type="Node3D"]
+script = ExtResource("1")

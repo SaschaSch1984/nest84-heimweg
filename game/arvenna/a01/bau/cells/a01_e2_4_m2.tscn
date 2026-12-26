@@ -1,0 +1,42 @@
+[gd_scene format=4]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_72y4j"]
+cull_mode = 2
+albedo_color = Color(0.5764706, 0.58431375, 0.45490196, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h85tj"]
+cull_mode = 2
+albedo_color = Color(0.52156866, 0.6, 0.34901962, 1)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_rlgdw"]
+_surfaces = [{
+"aabb": AABB(0, 43.02613, 0, 256, 7.9231796, 256),
+"format": 34359738375,
+"material": SubResource("StandardMaterial3D_72y4j"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 18,
+"vertex_data": PackedByteArray("AAAAAIbaPEIAAAAAAAAAQ8etOUIAAABDAAAAAGRiRUIAAABDAAAAQ8etOUIAAABDAAAAAIbaPEIAAAAAAAAAQy8fMUIAAAAAAAAAQwkcQEIAAIBDAAAAAGRiRUIAAABDAAAAQ8etOUIAAABDAAAAAGRiRUIAAABDAAAAQwkcQEIAAIBDAAAAABjMS0IAAIBDAACAQyeMMkIAAIBDAAAAQ8etOUIAAABDAACAQ8IaLEIAAABDAAAAQ8etOUIAAABDAACAQyeMMkIAAIBDAAAAQwkcQEIAAIBD3oQt/ckCY8K/hP/8+gJTwomELP3MAjnCv4T//PoCU8LehC39yQJjwuCELP3KAmPChIQG/fQCNsKJhCz9zAI5wr+E//z6AlPCiYQs/cwCOcKEhAb99AI2wl6ELP3OAiTCz4S7/D8DWsK/hP/8+gJTwtCEuvxAA1rCv4T//PoCU8LPhLv8PwNawoSEBv30AjbC")
+}, {
+"aabb": AABB(128, 40.882366, 0, 128, 5.5373383, 128),
+"format": 34359738375,
+"material": SubResource("StandardMaterial3D_h85tj"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 6,
+"vertex_data": PackedByteArray("AACAQ4uHI0IAAAAAAAAAQ8etOUIAAABDAAAAQy8fMUIAAAAAAAAAQ8etOUIAAABDAACAQ4uHI0IAAAAAAACAQ8IaLEIAAABDToW9/DkDmMJOhb38OQOYwk6Fvfw6A5jCToW9/DkDmMJOhb38OQOYwk6Fvvw5A5jC")
+}]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_3jdc0"]
+data = PackedVector3Array(0, 47.2134, 0, 128, 46.419704, 128, 0, 49.346085, 128, 128, 46.419704, 128, 0, 47.2134, 0, 128, 44.280453, 0, 128, 48.027378, 256, 0, 49.346085, 128, 128, 46.419704, 128, 0, 49.346085, 128, 128, 48.027378, 256, 0, 50.94931, 256, 256, 44.636868, 256, 128, 46.419704, 128, 256, 43.02613, 128, 128, 46.419704, 128, 256, 44.636868, 256, 128, 48.027378, 256, 256, 40.882366, 0, 128, 46.419704, 128, 128, 44.280453, 0, 128, 46.419704, 128, 256, 40.882366, 0, 256, 43.02613, 128)
+
+[node name="a01_e2_4_m2" type="Node3D" unique_id=390434568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1024, 0, -512)
+
+[node name="a01_obj0" type="MeshInstance3D" parent="." unique_id=469244985]
+mesh = SubResource("ArrayMesh_rlgdw")
+
+[node name="a01_obj1" type="StaticBody3D" parent="." unique_id=1325477154]
+
+[node name="a01_obj0" type="CollisionShape3D" parent="a01_obj1" unique_id=690543886]
+shape = SubResource("ConcavePolygonShape3D_3jdc0")

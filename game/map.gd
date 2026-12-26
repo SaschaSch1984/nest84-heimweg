@@ -19,12 +19,12 @@ var centre:=Vector2.ZERO
 var marks:=[]
 const PAGES=[
 	["lina","dungeon","academy_gate","observatory","mill","tree","pier","start","karst","quell"],
-	["mira","jorin","gilde","schmiede","taverne","haus","brannok","westkai","ostmarkt","nordtor","garten"],
+	["mira","jorin","gilde","schmiede","taverne","haus","brannok","westkai","ostmarkt","nordtor","garten","kai816_form"],
 	["brannok","ravna","rosen","wagon","dhoran","teren","asgard","yuna","liora","tavia"]]
 const NAMES={"academy_gate":"Abenteurerakademie","mira":"Mira · Gilde","jorin":"Jorin · Markt","brannok":"Brannok · Südtor","start":"Südweg","boss":"Nordruine","slime":"Quellschleime","wolf":"Wölfe","lina":"Linas Spur"}
 const SITES=[
 	[Vector2(112,82),Vector2(0,-156),Vector2(-108,-102),Vector2(152,-118),Vector2(-110,85),Vector2(68,77),Vector2(76,157),Vector2(-30,56)],
-	[Vector2(-24,-4),Vector2(4,-4),Vector2(-26,-15),Vector2(-9,-16),Vector2(-18,8),Vector2(8,7),Vector2(30,10),Vector2(-80,7),Vector2(80,7),Vector2(0,-68),Vector2(-57,52)],
+	[Vector2(-24,-4),Vector2(4,-4),Vector2(-26,-15),Vector2(-9,-16),Vector2(-18,8),Vector2(8,7),Vector2(30,10),Vector2(-80,7),Vector2(80,7),Vector2(0,-68),Vector2(-57,52),Vector2(-126.52,1.35)],
 	[Vector2(28,11),Vector2(21,12),Vector2(30,-14),Vector2(42,-3),Vector2(18,3),Vector2(39,5),Vector2(29,1),Vector2(34,-6),Vector2(25,-6),Vector2(34,1)]]
 const ATLAS=Rect2(-1024,-1024,2048,2048)
 const TABS=[4,0,1,2,5]
@@ -47,14 +47,28 @@ func open():
 				if g.track in PAGES[i]:
 					start=i
 					break
+		if not g.charts.has_sheet(start):start=6
 		_switch(start,g.track)
 	else:_switch(3,g.track)
 
 func _switch(index:int,focus:String=""):
+	if (index==3 and g.room=="") or (index!=3 and g.room!=""):return
+	if not g.charts.has_sheet(index):
+		g.charts.browse(g.charts.sheet_key(index))
+		return
 	sheet=index
 	page=0
 	page_size=14 if sheet==0 else 12 if sheet in [5,1] else 10
-	if sheet==3:
+	if sheet==6:
+		# A folded route slip is always available, never a free terrain map.
+		region=ATLAS
+		places=["mira","gilde","jorin","start","nela86","mill","brannok","haus"]
+		if focus!="" and focus not in places and (focus in g.npcs or focus in ["lina","gate"]) and not focus.begins_with("find86_"):
+			places.append(focus)
+		for point in g.charts.LANDMARKS:
+			if g.charts.book.accepted and point not in g.charts.book.survey and point not in places:places.append(point)
+		page_size=12
+	elif sheet==3:
 		places=["leave"]
 		for k in g.npcs:
 			if k!="leave" and g.available(k):places.append(k)
@@ -78,7 +92,7 @@ func _switch(index:int,focus:String=""):
 		places.append("lina")
 	else:
 		places=PAGES[index].duplicate()
-		region=[Rect2(-256,-256,512,512),Rect2(-112,-112,224,224),Rect2(10,-25,43,43)][index]
+		region=[Rect2(-256,-256,512,512),Rect2(-164,-146,292,292),Rect2(10,-25,43,43)][index]
 		if sheet==0 and "expedition" in g.npcs and region.has_point(g.target("expedition")):places.append("expedition")
 	if sheet==0 and "emberwing" in g.npcs:places.append("emberwing")
 	if sheet in [0,5] and g.trail.current()!="":places.push_front(g.trail.current())
@@ -107,14 +121,18 @@ func _select(k:String):
 		trail.append(dest)
 
 func act(id):
+	if g.menu!="map":return
 	var op=id.get_slice(":",1)
 	var arg=id.get_slice(":",2)
 	match op:
-		"sheet":_switch(int(arg))
+		"sheet":
+			if arg.is_valid_int() and int(arg) in TABS:_switch(int(arg))
 		"page":
+			if not arg.is_valid_int() or int(arg)<0 or int(arg)*page_size>=places.size():return
 			page=int(arg)
 			_select(places[page*page_size])
-		"pick":_select(arg)
+		"pick":
+			if arg in places or (sheet!=6 and arg in g.npcs and g.available(arg)):_select(arg)
 		"walk":g.walk_to(selected)
 		"travel":
 			if selected in g.s.ways:g.routes86.open(selected)
@@ -167,6 +185,7 @@ func _world():
 	var y:=_xy(Vector2(0,22)).y
 	var river:=4.3*scale
 	h.draw_rect(Rect2(area.position.x,y-river,458,2*river),LAKE)
+	if not large:_quay()
 	var home:=Rect2(_xy(Vector2(-43,-26)),Vector2(88,42)*scale)
 	h.draw_rect(home,Color("836649"))
 	h.draw_rect(home,Color("d8b27b"),false,1.4)
@@ -200,6 +219,19 @@ func _pines(v:Vector2):
 			var b:=a-Vector2(0,4*j)
 			h.draw_colored_polygon(PackedVector2Array([b-Vector2(0,10),b+Vector2(6,5),b+Vector2(-6,5)]),Color("183e33") if j==0 else Color("59825b"))
 
+func _quay():
+	var wet=Rect2(_xy(Vector2(-146.,4.)),Vector2(46.,40.)*scale)
+	h.draw_rect(wet,LAKE)
+	for z in [4.,44.]:
+		h.draw_line(_xy(Vector2(-146,z)),_xy(Vector2(-100,z)),Color("d6bc8c"),2.,true)
+	for z in [6.,14.,28.,36.]:
+		h.draw_line(_xy(Vector2(-104,z)),_xy(Vector2(-104,z+5.)),Color("fff0b5"),1.6,true)
+	var ship=_xy(Vector2(-125.,9.5))
+	var extent=Vector2(12.,3.25)*scale
+	h.draw_colored_polygon(PackedVector2Array([ship-extent*Vector2(1.,0),ship-extent*Vector2(.69,1),ship+extent*Vector2(1,-1),ship+extent,ship+extent*Vector2(-.69,1)]),Color("e2af6f"))
+	h.draw_circle(ship,scale*2.,Color("3b2338"))
+	h.draw_line(_xy(Vector2(-139.,51.)),_xy(Vector2(-112.,51.)),Color("9c522e"),6.,true)
+
 func _city():
 	if sheet==1:
 		for patch in [[-147,-131,72],[-157,149,67],[113,152,59],[136,-140,59],[1,-161,59]]:
@@ -212,7 +244,8 @@ func _city():
 		for i in 20:
 			var start=Vector2(area.position.x+6+i*22,y+sin(i*4.2)*8)
 			h.draw_line(start,start+Vector2(15,0),Color("528b9d"),1.7)
-		for seg in [[0,60,0,-38],[-80,13,-35,13],[45,12,80,8],[0,-38,0,-83],[-80,-28,-80,41],[-80,39,-26,39],[-57,39,-57,53],[80,-28,80,41],[-32,-4,12,-4],[-22,-4,-32,-30],[0,12,45,12],[30,12,30,-12],[0,36,-25,39]]:
+		_quay()
+		for seg in [[-144,0,-98,0],[-98,0,-98,13],[-98,13,-80,13],[0,60,0,-38],[-80,13,-35,13],[45,12,80,8],[0,-38,0,-83],[-80,-28,-80,41],[-80,39,-26,39],[-57,39,-57,53],[80,-28,80,41],[-32,-4,12,-4],[-22,-4,-32,-30],[0,12,45,12],[30,12,30,-12],[0,36,-25,39]]:
 			var a:=_xy(Vector2(seg[0],seg[1]))
 			var b:=_xy(Vector2(seg[2],seg[3]))
 			h.draw_line(a,b,Color("766649"),9,true)
@@ -225,9 +258,10 @@ func _city():
 			h.draw_circle(_xy(g.world86.PLACES[k][0]),13,Color("b99d71"))
 		for i in 3:
 			h.draw_rect(Rect2(_xy(Vector2(-67-i*3.5,43.7)),Vector2(5,9)),Color("94b459"))
-		h.draw_circle(centre-Vector2(0,7),34,Color("967c5d"))
-		h.box(centre.x-13,y-19,26,38,Color("b7986a"),Color("e0c58f"),2,2)
-		for j in 6:h.draw_line(Vector2(centre.x-11,y-14+j*6),Vector2(centre.x+11,y-14+j*6),Color("7a6045"),1.4)
+		var town=_xy(Vector2.ZERO)
+		h.draw_circle(town-Vector2(0,7),34,Color("967c5d"))
+		h.box(town.x-13,y-19,26,38,Color("b7986a"),Color("e0c58f"),2,2)
+		for j in 6:h.draw_line(Vector2(town.x-11,y-14+j*6),Vector2(town.x+11,y-14+j*6),Color("7a6045"),1.4)
 		var ruin:=_xy(Vector2(0,-45))
 		h.draw_circle(ruin,36,Color("454b56"))
 		h.draw_arc(ruin,32,0,TAU,32,Color("857992"),3,true)
@@ -282,19 +316,6 @@ func _route():
 			_draw_path(path)
 			path.clear()
 	_draw_path(path)
-	for id in g.npcs:
-		if not g.available(id) or id.begins_with("find86_"):continue
-		var n=g.npcs[id]
-		if not region.has_point(n.p):continue
-		if sheet in [0,4,5] and g.wild86.safe(n.p):continue
-		var dot:=_xy(n.p)
-		if n.item:
-			h.gem(dot.x,dot.y,4.5,h.gold)
-		else:
-			h.draw_circle(dot,4.9,h.ink)
-			h.draw_circle(dot,3.5,h.green)
-		var go=not id in places and sheet!=3
-		if go:h.keyrect(dot.x-5,dot.y-5,10,10,"cart:pick:"+id)
 	marks.clear()
 	for i in range(page*page_size,mini(places.size(),(page+1)*page_size)):
 		var key=places[i]
@@ -311,14 +332,35 @@ func _route():
 			h.draw_line(dot,marker,h.ink,3.7,true)
 			h.draw_line(dot,marker,h.gold,1.34,true)
 		marks.append(marker)
+	# Keep every secondary hotspot separate from the numbered pins. At busy
+	# street corners a short leader line still shows the real position.
+	var occupied:Array[Rect2]=[]
+	for p:Vector2 in marks:occupied.append(Rect2(p-Vector2(15,15),Vector2(30,30)))
+	occupied.append(Rect2(area.position+Vector2(5,12),Vector2(42,42)))
+	if region.has_point(g.a):occupied.append(Rect2(_xy(g.a)-Vector2(10,10),Vector2(20,20)))
+	for id in g.npcs:
+		if id in places or sheet==3 or not g.available(id) or id.begins_with("find86_"):continue
+		var n=g.npcs[id]
+		if not region.has_point(n.p):continue
+		if sheet in [0,4,5] and g.wild86.safe(n.p):continue
+		var origin:=_xy(n.p)
+		var dot:=_marker_dot(origin,occupied)
+		if not dot.is_finite():continue
+		if origin!=dot:h.draw_line(origin,dot,Color("d4c1958c"),1.,true)
+		if n.item:h.gem(dot.x,dot.y,5.,g.signs.color(g.signs.kind(id)))
+		else:
+			h.draw_circle(dot,4.9,h.ink)
+			h.draw_circle(dot,3.5,h.green)
+		h.keyrect(dot.x-5,dot.y-5,10,10,"cart:pick:"+id)
 	for i in marks.size():
 		var marker:Vector2=marks[i]
 		var j:=page*page_size+i
 		var over=h.keyrect(marker.x-15,marker.y-15,30,30,"cart:pick:"+places[j])
 		var active=selected==places[j]
 		h.draw_circle(marker,16 if active else 14,h.ink)
-		h.draw_circle(marker,13.8 if active else 12, h.gold if active else h.tint)
-		h.draw_arc(marker,14.4 if active else 12.8,0,TAU,24,h.white if over else h.gold,1.4,true)
+		var shade=g.signs.color(g.signs.kind(places[j]))
+		h.draw_circle(marker,13.8 if active else 12, shade if active else h.tint)
+		h.draw_arc(marker,14.4 if active else 12.8,0,TAU,24,h.white if over else shade,1.8,true)
 		h.text(marker.x,marker.y-11,str(j+1),17,h.ink if active else h.white,h.bold,true)
 	if region.has_point(g.a):
 		var pos:=_xy(g.a)
@@ -326,6 +368,23 @@ func _route():
 		h.draw_circle(pos,9,h.ink)
 		h.draw_circle(pos,6,h.cyan)
 		h.draw_colored_polygon(PackedVector2Array([pos+dir*15,pos+dir*3+dir.orthogonal()*6,pos+dir*3-dir.orthogonal()*6]),h.cyan)
+
+func _marker_dot(origin:Vector2,occupied:Array[Rect2])->Vector2:
+	for ring in 7:
+		var count:=maxi(1,ring*7)
+		for j in count:
+			var at:=origin+Vector2.from_angle(j*TAU/count)*ring*11.
+			var rect:=Rect2(at-Vector2(5,5),Vector2(10,10))
+			if not area.encloses(rect):continue
+			var clear:=true
+			for r in occupied:
+				if r.intersects(rect):
+					clear=false
+					break
+			if clear:
+				occupied.append(rect)
+				return at
+	return Vector2.INF
 
 func _move_pin(desired:Vector2) -> Vector2:
 	# Several people can share a village and several quests can share a route.
@@ -340,7 +399,7 @@ func _move_pin(desired:Vector2) -> Vector2:
 			if sheet==0 and Rect2(centre-Vector2(67,69),Vector2(134,61)).has_point(point):continue
 			var clear:=true
 			for other:Vector2 in marks:
-				if point.distance_to(other)<32.:
+				if absf(point.x-other.x)<30. and absf(point.y-other.y)<30. or point.distance_to(other)<32.:
 					clear=false
 					break
 			if clear:return point
@@ -352,14 +411,17 @@ func _draw_path(path:PackedVector2Array):
 		h.draw_polyline(path,h.gold,2.4,true)
 
 func _name(key):
+	if key=="kai816_form":return "Heimkehr · Hafen"
 	if sheet==3:return g.title_for(key)
+	if key=="nela86":return "Nela · Westkai"
 	if key.begins_with("lifejob"):return "◆ "+g.title_for(key.replace("job",""))
 	return NAMES.get(key,g.title_for(key))
 
 func draw():
 	var title="Karte von Aurecanto" if sheet!=3 else g.atlas.title()
 	if sheet==5:title="Lebensgeschichten"
-	var p:Vector2=h.pane(title,"Wähle ein Ziel auf der Karte oder in der Liste. Sobald du selbst läufst, endet die Wegführung.")
+	if sheet==6:title="Meine Wegskizze"
+	var p:Vector2=h.pane(title,"Fehlende Blätter findest du über die Mappe. In der Liste kannst du auch ohne Karte ein Ziel wählen." if sheet==6 else "Wähle ein Ziel auf der Karte oder in der Liste. Sobald du selbst läufst, endet die Wegführung.")
 	centre=p+Vector2(238,238)
 	area=Rect2(p+Vector2(9,9),Vector2(458,458))
 	h.box(p.x,p.y,476,476,Color("193332"),h.edge,14,2)
@@ -368,37 +430,45 @@ func draw():
 		0,4,5:_world()
 		1,2:_city()
 		3:_floor()
+		6:g.charts.sketch(h,p)
 	var compass:=p+Vector2(35,42)
-	h.draw_circle(compass,21,h.ink)
-	h.draw_arc(compass,20,0,TAU,30,h.edge,1.5,true)
-	h.draw_colored_polygon(PackedVector2Array([compass+Vector2(0,-16),compass+Vector2(-6,0),compass+Vector2(6,0)]),h.gold)
-	h.text(compass.x,compass.y-1,"N",14,h.white,h.bold,true)
-	_route()
+	if sheet!=6:
+		h.draw_circle(compass,21,h.ink)
+		h.draw_arc(compass,20,0,TAU,30,h.edge,1.5,true)
+		h.draw_colored_polygon(PackedVector2Array([compass+Vector2(0,-16),compass+Vector2(-6,0),compass+Vector2(6,0)]),h.gold)
+		h.text(compass.x,compass.y-1,"N",14,h.white,h.bold,true)
+		_route()
 	var x:=p.x+503
 	if sheet==0 and places.size()<=8:
 		h.text(x,p.y+276,"Höhe  %d m     ·     Ost  %d     ·     Süd  %d" % [roundi(g.landscape.height_at(g.a)),roundi(g.a.x),roundi(g.a.y)],18,h.muted,h.body,false,545)
 	if sheet!=3:
 		for i in TABS.size():
 			h.btn(x+93*i,p.y,89,43,["Umland","Tal","Stadt","Rosenhof","Leben"][i],"cart:sheet:"+str(TABS[i]),1 if TABS[i]==sheet else 0,16)
-		h.btn(x+465,p.y,92,43,"Atlas","realms:map",3,16)
+		h.btn(x+465,p.y,92,43,"Mappe","charts816:book",3,16)
 	else:
 		h.btn(x,p.y,256,43,"Zur Oberfläche" if g.dungeon() else "Nach draußen","cart:out",3,18)
+		if places.size()<=10:h.btn(x+271,p.y,286,43,"Kartenmappe","charts816:book",3,18)
 	if sheet==4 and places.size()>10:
 		for i in ceili(places.size()/10.):h.btn(x+205+i*42,p.y+319,38,33,str(1+i),"cart:page:"+str(i),1 if page==i else 0,15)
 	elif sheet==3 and places.size()>10:
 		for i in 2:h.btn(x+279+143*i,p.y,135,43,"Seite %d"%(i+1),"cart:page:"+str(i),1 if page==i else 0,18)
 	for i in range(page*page_size,mini(places.size(),(page+1)*page_size)):
 		var a:=x+(i%2)*284.
-		var row:=37. if sheet==0 and places.size()>12 else 43. if sheet in [5,1] or places.size()>10 and sheet==0 else 52.
+		var row:=37. if sheet==0 and places.size()>12 else 43. if sheet in [5,1,6] or places.size()>10 and sheet==0 else 52.
 		var b:=p.y+56.+floori((i%page_size)/2.)*row
 		var m:=b+(row-6.)*.5
 		var active=places[i]==selected
 		var over=h.keyrect(a,b,273,row-6.,"cart:pick:"+places[i])
 		h.box(a,b,273,row-6.,h.tint if active or over else h.panel,h.gold if active else Color("334958"),9,2 if active else 1)
-		h.draw_circle(Vector2(a+25,m),14,h.gold if active else h.ink)
-		h.text(a+25,m-11,str(i+1),17,h.ink if active else h.gold,h.bold,true)
-		h.text(a+49,m-12,_name(places[i]),18,h.white if active else h.sub,h.bold,false,216)
-	for item in [[0,h.cyan,"Du"],[83,h.green,"Bewohner"],[388,h.gold,"Funde"]]:
+		var seal=g.signs.kind(places[i])
+		var shade=g.signs.color(seal)
+		h.draw_circle(Vector2(a+25,m),14,shade if active else h.ink)
+		h.text(a+25,m-11,str(i+1),17,h.ink if active else shade,h.bold,true)
+		g.signs.put(h,seal,Vector2(a+55,m-1),26)
+		h.text(a+74,m-12,_name(places[i]),17,h.white if active else h.sub,h.bold,false,193)
+	if sheet==6:
+		h.text(x,p.y+323,"Kostenlose Wegführung    ·    Strg + M öffnet die Mappe",16,h.gold,h.bold,false,550)
+	for item in [] if sheet==6 else [[0,h.cyan,"Du"],[83,h.green,"Bewohner"],[388,h.gold,"Orte"]] :
 		var pin=Vector2(x+item[0]+7,p.y+335)
 		if item[0]==388:h.gem(pin.x,pin.y,6,item[1])
 		else:h.draw_circle(pin,5.2,item[1])

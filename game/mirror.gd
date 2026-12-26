@@ -126,7 +126,7 @@ func stage(dimensions):
 	var model=load("res://actors.gd").new()
 	model.name="Model"
 	scene.add_child(model)
-	model.setup("hero")
+	model.setup("hero","hero")
 	model.clock=0.
 	model.pose(0.,false,0.)
 	lights(scene,0)

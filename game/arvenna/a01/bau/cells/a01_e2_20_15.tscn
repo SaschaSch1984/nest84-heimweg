@@ -1,0 +1,30 @@
+[gd_scene format=4]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xhenr"]
+cull_mode = 2
+albedo_color = Color(0.25882354, 0.4117647, 0.3137255, 1)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_b3f1n"]
+_surfaces = [{
+"aabb": AABB(0, 33.577538, 0, 101.2386, 4.696213, 195.7941),
+"format": 34359738375,
+"material": SubResource("StandardMaterial3D_xhenr"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("KnrKQlIYGUIAAAAAAAAAAOMXCkIAAABDAAAAACBvD0IAAAAAAAAAAOMXCkIAAABDKnrKQlIYGUIAAAAAKnrKQhXBE0IAAABDKnrKQhXBE0IAAABDAAAAAGZPBkJKy0NDAAAAAOMXCkIAAABDAAAAAGZPBkJKy0NDKnrKQhXBE0IAAABDKnrKQpj4D0JKy0NDC33A+1MEg74MfZz7dwSDvgt9wPtTBIO+DH2c+3cEg74LfcD7UwSDvg19efucBIO+DX15+5wEg74OfVX7wQSDvgx9nPt3BIO+Dn1V+8EEg74NfXn7nASDvg59VfvBBIO+")
+}]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_cgxvn"]
+data = PackedVector3Array(101.2386, 38.27375, 0, 0, 34.523327, 128, 0, 35.85852, 0, 0, 34.523327, 128, 101.2386, 38.27375, 0, 101.2386, 36.938557, 128, 101.2386, 36.938557, 128, 0, 33.577538, 195.7941, 0, 34.523327, 128, 0, 33.577538, 195.7941, 101.2386, 36.938557, 128, 101.2386, 35.992767, 195.7941)
+
+[node name="a01_e2_20_15" type="Node3D" unique_id=1970045580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5120, 0, 3840)
+
+[node name="a01_obj0" type="MeshInstance3D" parent="." unique_id=919433730]
+mesh = SubResource("ArrayMesh_b3f1n")
+
+[node name="a01_obj1" type="StaticBody3D" parent="." unique_id=355252875]
+
+[node name="a01_obj0" type="CollisionShape3D" parent="a01_obj1" unique_id=1461256777]
+shape = SubResource("ConcavePolygonShape3D_cgxvn")

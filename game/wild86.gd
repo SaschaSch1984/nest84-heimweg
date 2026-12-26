@@ -16,7 +16,7 @@ var last=Vector2.INF
 var watch=-1
 
 func safe(p):
-	return CITY.has_point(p) or WEST.has_point(p)
+	return CITY.has_point(p) or WEST.has_point(p) or Rect2(-154,-14,58,76).has_point(p)
 func init_save():
 	g.s.merge({"wild_seed":randi(),"wild_taken":{},"wild_watch":-1,"wild_meals":{},"cave_meals":{},"cave_morning":-1})
 	for field in ["wild_meals","cave_meals"]:

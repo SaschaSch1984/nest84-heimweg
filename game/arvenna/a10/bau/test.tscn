@@ -1,0 +1,19 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="region.tscn" id="1"]
+[ext_resource type="Script" path="a10_test.gd" id="2"]
+[node name="a10_test" type="Node3D"]
+script = ExtResource("2")
+[node name="a10_region" parent="." instance=ExtResource("1")]
+[node name="a10_spieler" type="CharacterBody3D" parent="."]
+position = Vector3(2336,26.05,-3552)
+[node name="a10_blick" type="Camera3D" parent="a10_spieler"]
+position = Vector3(0,1.55,0)
+current = true
+[node name="a10_sonne" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-54,-32,0)
+shadow_enabled = true
+[node name="a10_text" type="Label" parent="."]
+offset_left = 22.0
+offset_top = 18.0
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20

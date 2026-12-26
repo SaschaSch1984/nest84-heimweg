@@ -1,0 +1,5 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="../a08_surface.gd" id="1"]
+[node name="a08_164_6" type="Node3D"]
+script = ExtResource("1")
+a08_payload = "[[6144.0,0.305042,1536.0,6144.0,0.0,1528.888889,6154.378378,0.0,1536.0],[],[],[],[]]"

@@ -2,7 +2,9 @@ extends RefCounted
 const Coins=preload("res://coins810.gd")
 
 var g
-const HOUSE_PRICE=120
+const Lease=preload("res://lease816.gd")
+const HOUSE_PRICE=Lease.PRICE
+var lease=Lease.new()
 const OUT={"gilde":Vector2(-22,-9),"rosen":Vector2(30,-9),"taverne":Vector2(-16,1),"schmiede":Vector2(-8,-11),"haus":Vector2(5,4),"dungeon":Vector2(0,-156),"tree":Vector2(72,83),"pier":Vector2(76,157),"academy":Vector2(-108,-102),"mill":Vector2(-110,85),"observatory":Vector2(152,-118),"dhoran":Vector2(18,3),"teren":Vector2(39,4)}
 const LABELS={"karst":"Windkluft","quell":"Tropfsteinhöhle","echo":"Kammer der Heimkehr","scentkey":"Der alte Schlüssel","aula":"Abenteurerakademie","garden":"Feld","stable":"Hühnerstall","work":"Werkbank","decor":"Einrichtung","relic":"Erinnerungsaltar","stockpile":"Lagertruhe","lina":"Lina","rift":"Schattenriss","gilde":"Gildenhalle","rosen":"Rosenhaus","taverne":"Zur Laterne","schmiede":"Schmiede","haus":"Stadthaus","depot":"Gildendepot","dungeon":"Sternentief","tree":"Alter Baum","pier":"Seesteg","academy":"Akademie","mill":"Windmühle","observatory":"Sternwarte","dhoran":"Dhoran","teren":"Teren","innkeeper":"Wirt","smith":"Silja","leave":"Ausgang","clerk":"Mira","board":"Auftragsbrett","maptable":"Kartentisch","hearth":"Kamin","bed":"Bett","anvil":"Amboss","rack":"Waffenständer","chest":"Truhe","desk":"Schreibtisch","stove":"Herd","driver":"Fahrersitz","gauge":"Manaanzeige","phone":"Kupfertelefon","bunk":"Liege","stairs":"Treppe","seal":"Sternensiegel","archive":"Hausbuch","library":"Bibliothek","kitchen":"Küche","goblin":"Goblin","dragon":"Sternendrache","asgardfight":"Asgard · Stufe 125","skeleton":"Knochenwache","wraith":"Schatten","crossbow":"Armbrustwächter","wagen":"Manawagen","elian":"Elian","alva":"Alva","mareva":"Mareva","rike":"Rike","elin":"Elin","hasko":"Hasko","elou":"Elou","sabela":"Sabela","kuno":"Kuno","birk":"Birk","mats":"Mats","hannes":"Hannes"}
 const FAMILIE=["asgard","yuna","liora","elian","alva","tavia","elou","sabela","mareva","rike","elin","hasko","brannok","kareth","ravna","dhoran","teren"]
@@ -26,7 +28,7 @@ const ROUTES={"mira":[Vector2(-20,-6),Vector2(-24,-5)],"jorin":[Vector2(7,-4),Ve
 func title():
 	if g.dungeon():return "E%d  ·  "%floor_no()+FLOORS[floor_no()-1]
 	if g.room=="":return "Aurecanto"
-	if g.room=="haus" and g.s.house:return "Dein Stadthaus"
+	if g.room=="haus":return lease.title()
 	if g.room=="hof" and g.s.estate:return "Dein Landgut"
 	if g.room=="pocket":return "Taschendimension"
 	return LABELS.get(g.room,"Aurecanto")
@@ -54,7 +56,7 @@ func schedule():
 				n.ob.position=g.v3(p)
 
 func populate_world():
-	g.npcs.haus.title="Dein Stadthaus" if g.s.house else "Stadthaus"
+	g.npcs.haus.title=lease.title()
 	var used=[]
 	for k in g.npcs:used.append(g.npcs[k].p)
 	var guards=[Vector2(28,5),Vector2(32,5),Vector2(35,-10),Vector2(23,-7)]
@@ -136,20 +138,12 @@ func say(who,words,choices=[]):
 func at_house():
 	return g.room=="" and "haus" in g.npcs and g.a.distance_to(g.npcs.haus.p)<=3.15
 
-func house_door():
-	var s=g.s
-	if not at_house():return
-	if s.house:
-		g.enter("haus")
-		return
-	if s.done.is_empty():
-		say("Ein Schlüssel am roten Band","Am Türgriff hängt ein Schild. „Stadthaus mit Bett und Truhe für %s. Die Gilde bürgt für alle, die bei Mira einen Auftrag abgerechnet haben. Rang F genügt.“"%Coins.full(HOUSE_PRICE),[["Zu Mira","walk:mira"],["Zur Taverne","walk:taverne"],["Später","close"]])
-	elif s.coins<HOUSE_PRICE:
-		say("Noch ein paar Münzen","Miras Siegel öffnet dir den Weg zum Kauf. Für das Stadthaus fehlen dir noch %s. Der Wirt der Taverne bietet ein Bett für sechs Kupfer an."%Coins.full(HOUSE_PRICE-s.coins),[["Aufträge","jobs"],["Zur Taverne","walk:taverne"],["Später","close"]])
-	else:
-		say("Der Schlüssel zum Stadthaus","Die Gilde hat für dich gebürgt. Für %s bekommst du den Schlüssel, ein Bett und Zugang zum Gildendepot. Danach bleiben dir %s."%[Coins.full(HOUSE_PRICE),Coins.full(s.coins-HOUSE_PRICE)],[["Für %s kaufen"%Coins.full(HOUSE_PRICE),"a:buy_house"],["Später","close"]])
+func house_door():lease.door()
 
 func interact(k):
+	if g.room=="haus" and k!="leave" and not lease.home_access():
+		say("Das Haus am Markt","Ein Mietvertrag oder ein eigener Schlüssel schaltet Bett, Herd und Lager frei. Dein kostenloses Depot findest du in der Gilde.",[["Zur Tür","walk:leave"],["Weiter","close"]])
+		return true
 	if g.inv.work.interact(k):return true
 	if g.academy.interact(k):return true
 	var s=g.s
@@ -187,6 +181,7 @@ func interact(k):
 			if g.dungeon() and floor_no()>1:say("Treppe nach oben","Der Weg zur Oberfläche bleibt jederzeit offen.",[["Zur Oberfläche","a:leave"],["Eine Etage hoch","a:d"+str(floor_no()-1)],["Bleiben","close"]])
 			else:g.leave()
 		"mill":
+			g.charts.find_mill()
 			if s.lina==8 and not s.theo_found:g.trail.hint()
 			elif s.lina==8:
 				g.quest.advance(9,45)
@@ -196,10 +191,12 @@ func interact(k):
 		"tree","pier","observatory":
 			say(g.title_for(k),{"tree":"An einem Ast baumelt ein Stück ausgeblichenes Garn."+(" Theo setzt sich darunter und wartet." if s.theo_found else ""),"pier":"Das Wasser unter den Planken ist so klar, dass du die Steine zählen kannst.","observatory":"Auf der Sternenkarte fehlt ein einziges Feld. Es hat die Form einer geöffneten Tür."}[k],[["Linas Chronik","chronicle"],["Weiter","close"]])
 		"innkeeper","bed","bunk":
-			var price=6 if g.room=="taverne" else 0
-			say("Eine ruhige Nacht","Schlaf füllt Leben und Mana auf. Die Welt wacht in acht Stunden wieder auf. "+("Ein Zimmer kostet sechs Kupfer." if price else ("Theo hat es sich schon bequem gemacht." if s.theo_found else "Du kannst hier kostenlos übernachten.")),[["Übernachten","a:sleep"],["Weiter","close"]])
+			if g.room=="taverne":
+				lease.inn_dialog(k)
+				return true
+			say("Eine ruhige Nacht","Schlaf füllt Leben und Mana auf. Die Welt wacht in acht Stunden wieder auf. "+("Theo hat es sich schon bequem gemacht." if s.theo_found else "Du kannst hier kostenlos übernachten."),[["Übernachten","a:sleep"],["Weiter","close"]])
 		"board":g.show_screen("jobs")
-		"maptable":g.hud.action("map")
+		"maptable":g.charts.desk()
 		"hearth","kitchen","stove":
 			if s.spent!=s.day:
 				s.spent=s.day
@@ -223,8 +220,9 @@ func vault(k):
 	var s=g.s
 	var r=g.room
 	if not g.dungeon():
-		if r!="haus" or not s.house:return
-		g.loot86.house()
+		if r!="haus" or not lease.home_access():return
+		if s.house:g.loot86.house()
+		else:g.closet.open(3,"chest_items")
 		return
 	var n=floor_no()
 	var left=enemies_left()
@@ -246,6 +244,9 @@ func vault(k):
 	elif n<10:say(FLOORS[n],"Die nächste Halle wartet. Hast du den Schatz dieser Etage schon geholt?",[["Tiefer gehen","a:d"+str(n+1)],["Zur Truhe","walk:chest"],["Hierbleiben","close"]])
 	else:say("Licht im Sternentief","Zehn Siegel leuchten über der Treppe. Der Weg zum Tageslicht ist frei.",[["Zur Oberfläche","a:leave"],["Zur Truhe","walk:chest"],["Bleiben","close"]])
 func act(id):
+	if id=="buy_house" or id.begins_with("lease_"):
+		lease.act(id)
+		return
 	var s=g.s
 	if id.begins_with("tea:"):
 		var k=id.get_slice(":",1)
@@ -258,24 +259,13 @@ func act(id):
 		say("Zwei Tassen Tee","Eine Stunde lang tauscht ihr Geschichten aus. Ruf bei "+g.Names[k]+" jetzt %+d."%rep(k),[["Hausbuch","people"],["Weiter","close"]])
 		return
 	match id:
-		"buy_house":
-			if s.house or not at_house():return
-			if s.done.is_empty() or s.coins<HOUSE_PRICE:
-				house_door()
-				return
-			s.coins-=HOUSE_PRICE
-			s.house=true
-			g.npcs.haus.title="Dein Stadthaus"
-			g.snd("loot")
-			g.enter("haus")
-			say("Der erste eigene Schlüssel","Der Schlüssel dreht sich ein wenig schwer. Die Dielen knarzen unter deinen Stiefeln. Dieser Ort gehört jetzt dir.",[["Zur Truhe","walk:chest"],["Umsehen","close"]])
 		"depot":
 			if g.inv.home_access():g.closet.open(3,"chest_items")
 		"sleep":
-			if g.room not in ["taverne","haus","wagen"] or g.room=="haus" and not s.house:return
-			var cost=6 if g.room=="taverne" else 0
+			if g.room not in ["taverne","haus","wagen"] or g.room=="haus" and not lease.home_access():return
+			var cost=6 if g.room=="taverne" and not lease.bed() else 0
 			if s.coins<cost:
-				if s.house:say("Zu wenig Kupfer","In deinem Stadthaus kannst du kostenlos übernachten.",[["Nach Hause","walk:haus"],["Zurück","close"]])
+				if lease.home_access():say("Zu wenig Kupfer","In deinem Stadthaus kannst du kostenlos übernachten.",[["Nach Hause","walk:haus"],["Zurück","close"]])
 				else:say("Zu wenig Kupfer","„Sechs Kupfer kostet das Zimmer. Wenn du noch einen Auftrag suchst, frag Mira in der Gilde.“",[["Zu Mira","walk:mira"],["Zurück","close"]])
 				return
 			s.coins-=cost

@@ -1,0 +1,11 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+cold_us=12563
+open n=15 mean_us=5314.4 p50_us=5246 p95_us=6676 max_us=6676
+idle n=3600 mean_us=14.492 p50_us=14 p95_us=15 max_us=245
+lap=0 blocked=0 add=13 sub=13 peak=12 jobs=5
+tick n=9001 mean_us=20.491 p50_us=19 p95_us=30 max_us=452
+change n=26 mean_us=127.346 p50_us=116 p95_us=281 max_us=319
+lap=1 blocked=0 add=13 sub=13 peak=12 jobs=5
+tick n=9001 mean_us=21.388 p50_us=19 p95_us=34 max_us=2106
+change n=26 mean_us=126.5 p50_us=88 p95_us=336 max_us=373

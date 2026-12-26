@@ -92,6 +92,11 @@ void fragment(){
  body=mix(body,scene(uv),reveal*.52);
  vec3 surface=mix(body,reflected,.26+.61*fres);
  float boundary=running>.5?abs(x.y-22.)/4.18:length((x-lake)/shore);
+ if(running>.5 && x.x>=-146. && x.x<=-100.) {
+  float side = abs(x.y-22.)<4. ? 46. : min(x.x+146., -100.-x.x);
+  float rim = min(side,min(x.y-4.,44.-x.y));
+  boundary = 1.-max(0.,rim)*.133;
+ }
  float edge=1.-smoothstep(.0,.24,height);
  float bubbles=smoothstep(.38,.66,c*.76+b*.39);
  float foam=max(edge,smoothstep(.947,.99,boundary+b*.027)*.57);

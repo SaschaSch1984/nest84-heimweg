@@ -1,0 +1,424 @@
+{
+  "schema": "arvenna.entwurf/1",
+  "id": "a10",
+  "plan_id": "HW-ARV-01",
+  "origin_m": [
+    19456,
+    10240
+  ],
+  "places": [
+    {
+      "id": "a10_serevia",
+      "name": "Serevia",
+      "kind": "city",
+      "xz": [
+        2304,
+        -3584
+      ],
+      "role": "Große Binnenstadt",
+      "source": "Buchort"
+    },
+    {
+      "id": "a10_waage",
+      "name": "Waage",
+      "kind": "guild",
+      "xz": [
+        -128,
+        768
+      ],
+      "role": "Warenbörse und Kartenstand",
+      "source": "Arbeitsname",
+      "stage": "E2",
+      "sign": "Goldene Balkenwaage auf Petrol",
+      "handover_xz": [
+        -128,
+        770
+      ],
+      "service": "Handelsvermittlung"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "a10_pfosten00",
+      "rect": [
+        2332.9,
+        -3561.1,
+        0.2,
+        0.2
+      ],
+      "height": 3.35
+    },
+    {
+      "id": "a10_pfosten04",
+      "rect": [
+        2332.9,
+        -3557.1,
+        0.2,
+        0.2
+      ],
+      "height": 3.35
+    },
+    {
+      "id": "a10_pfosten60",
+      "rect": [
+        2338.9,
+        -3561.1,
+        0.2,
+        0.2
+      ],
+      "height": 3.35
+    },
+    {
+      "id": "a10_pfosten64",
+      "rect": [
+        2338.9,
+        -3557.1,
+        0.2,
+        0.2
+      ],
+      "height": 3.35
+    },
+    {
+      "id": "a10_wand",
+      "rect": [
+        2332.9,
+        -3561.22,
+        6.2,
+        0.14
+      ],
+      "height": 3
+    },
+    {
+      "id": "a10_druck",
+      "rect": [
+        2334.95,
+        -3558.55,
+        2.1,
+        1.1
+      ],
+      "height": 1
+    },
+    {
+      "id": "a10_lager",
+      "rect": [
+        2333.065,
+        -3560.79,
+        0.97,
+        1.7
+      ],
+      "height": 2.32
+    },
+    {
+      "id": "a10_bogen0",
+      "rect": [
+        2352.56,
+        -3556.44,
+        0.88,
+        0.88
+      ],
+      "height": 4.6
+    },
+    {
+      "id": "a10_bogen1",
+      "rect": [
+        2352.56,
+        -3548.44,
+        0.88,
+        0.88
+      ],
+      "height": 4.6
+    },
+    {
+      "id": "a10_wagen",
+      "rect": [
+        2358.7,
+        -3554.0,
+        2.6,
+        4
+      ],
+      "height": 1.8
+    },
+    {
+      "id": "a10_haus0",
+      "rect": [
+        2323.0,
+        -3566.5,
+        8,
+        7
+      ],
+      "height": 5
+    },
+    {
+      "id": "a10_haus1",
+      "rect": [
+        2332.0,
+        -3571.5,
+        8,
+        7
+      ],
+      "height": 6
+    },
+    {
+      "id": "a10_haus2",
+      "rect": [
+        2342.0,
+        -3567.5,
+        8,
+        7
+      ],
+      "height": 7
+    },
+    {
+      "id": "a10_haus3",
+      "rect": [
+        2352.0,
+        -3567.5,
+        8,
+        7
+      ],
+      "height": 5
+    },
+    {
+      "id": "a10_haus4",
+      "rect": [
+        2362.0,
+        -3567.5,
+        8,
+        7
+      ],
+      "height": 6
+    },
+    {
+      "id": "a10_haus5",
+      "rect": [
+        2363.0,
+        -3546.5,
+        8,
+        7
+      ],
+      "height": 7
+    },
+    {
+      "id": "a10_haus6",
+      "rect": [
+        2353.0,
+        -3546.5,
+        8,
+        7
+      ],
+      "height": 5
+    },
+    {
+      "id": "a10_haus7",
+      "rect": [
+        2310.0,
+        -3545.5,
+        8,
+        7
+      ],
+      "height": 6
+    },
+    {
+      "id": "a10_haus8",
+      "rect": [
+        2337.0,
+        -3545.5,
+        8,
+        7
+      ],
+      "height": 7
+    }
+  ],
+  "paths": [
+    {
+      "id": "a10_markt",
+      "width": 6,
+      "points": [
+        [
+          2304,
+          -3584
+        ],
+        [
+          2320,
+          -3552
+        ],
+        [
+          2355,
+          -3509
+        ],
+        [
+          2480.6363,
+          -3328
+        ]
+      ]
+    },
+    {
+      "id": "a10_hof",
+      "width": 6,
+      "points": [
+        [
+          2320,
+          -3552
+        ],
+        [
+          2336,
+          -3552
+        ],
+        [
+          2353,
+          -3552
+        ],
+        [
+          2357,
+          -3552
+        ]
+      ]
+    },
+    {
+      "id": "a10_stand",
+      "width": 1.6,
+      "points": [
+        [
+          2336,
+          -3552
+        ],
+        [
+          2336,
+          -3556.65
+        ],
+        [
+          2338,
+          -3556.65
+        ],
+        [
+          2338,
+          -3559
+        ],
+        [
+          2336,
+          -3559
+        ],
+        [
+          2334.4,
+          -3559
+        ]
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "a10_druck_text",
+      "de": "Der Abzug zeigt die Marktgasse. Die rote Randnotiz bleibt auf der Vorlage."
+    },
+    {
+      "id": "a10_papier_text",
+      "de": "Trockenes Hadernpapier. Die Bögen liegen zwischen zwei Brettern."
+    },
+    {
+      "id": "a10_lina_text",
+      "de": "Lina: Soll ich auch deine Vermerke übernehmen? Ich lasse sie sonst fort."
+    },
+    {
+      "id": "a10_tor_text",
+      "de": "Wagenhof · Die Durchfahrt bleibt frei."
+    }
+  ],
+  "hooks": [
+    {
+      "id": "a10_druck",
+      "xz": [
+        2336,
+        -3556.65
+      ],
+      "text": "Der Abzug zeigt die Marktgasse. Die rote Randnotiz bleibt auf der Vorlage."
+    },
+    {
+      "id": "a10_papier",
+      "xz": [
+        2334.4,
+        -3559
+      ],
+      "text": "Trockenes Hadernpapier. Die Bögen liegen zwischen zwei Brettern."
+    },
+    {
+      "id": "a10_lina",
+      "xz": [
+        2338,
+        -3559
+      ],
+      "text": "Lina: Soll ich auch deine Vermerke übernehmen? Ich lasse sie sonst fort."
+    },
+    {
+      "id": "a10_tor",
+      "xz": [
+        2353,
+        -3552
+      ],
+      "text": "Wagenhof · Die Durchfahrt bleibt frei."
+    }
+  ],
+  "cells": [
+    {
+      "id": "a10_85_26",
+      "index": [
+        85,
+        26
+      ],
+      "scene": "cells/a10_85_26.tscn",
+      "xz": [
+        2304,
+        -3584
+      ],
+      "y": 26
+    }
+  ],
+  "npc": {
+    "id": "a10_lina",
+    "name": "Lina",
+    "schedule": [
+      {
+        "hour": 6,
+        "xz": [
+          2335.4,
+          -3559.6
+        ],
+        "task": "Papier prüfen"
+      },
+      {
+        "hour": 8,
+        "xz": [
+          2337.25,
+          -3559
+        ],
+        "task": "Drucken"
+      },
+      {
+        "hour": 18,
+        "xz": [
+          2357,
+          -3554
+        ],
+        "task": "Ladung prüfen"
+      },
+      {
+        "hour": 22,
+        "xz": [
+          2336,
+          -3560
+        ],
+        "task": "Feierabend"
+      }
+    ]
+  },
+  "next": {
+    "id": "a10_kopie",
+    "stage": "E3",
+    "materials": [
+      "Papier",
+      "Tinte"
+    ],
+    "personal_notes": false,
+    "proposal": "Mit roter Tinte hat der Händler nur seine eigenen Gasthöfe markiert.",
+    "commit": "01"
+  }
+}

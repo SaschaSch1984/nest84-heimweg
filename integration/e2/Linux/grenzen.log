@@ -1,0 +1,23 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+P14 a05 a09 sides=81/81 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P04 a05 a06 sides=81/72 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P20 a05 a09 sides=81/81 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P01 a01 a02 sides=72/81 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P10 a01 a05 sides=76/77 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P02 a02 a03 sides=79/81 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P11 a02 a06 sides=79/81 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P03 a03 a04 sides=72/81 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P12 a03 a07 sides=81/72 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P13 a04 a08 sides=81/81 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P18 a04 a07 sides=81/72 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P05 a06 a07 sides=81/72 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P15 a06 a10 sides=81/81 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P06 a07 a08 sides=72/81 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P16 a07 a11 sides=81/81 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P19 a07 a10 sides=81/81 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P17 a08 a12 sides=81/81 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P07 a09 a10 sides=81/81 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P08 a10 a11 sides=81/81 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P09 a11 a12 sides=81/81 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+E2 pairs 20 created 323 peak 11 errors 0

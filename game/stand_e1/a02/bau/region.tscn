@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="cells/a02_kessel.tscn" id="2"]
+
+[node name="a02_region" type="Node3D"]
+
+[node name="a02_child" parent="." instance=ExtResource("2")]

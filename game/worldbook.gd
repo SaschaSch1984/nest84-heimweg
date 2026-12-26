@@ -91,6 +91,9 @@ func tick(dt):
 		last_weather=g.s.day
 		tree.refresh()
 func open(which="home"):
+	if which=="atlas" and g.started and not g.charts.world_access():
+		g.charts.browse("world")
+		return
 	tree.open=false
 	page=which if which in TAB else "home"
 	if page=="post":g.life86.person=false

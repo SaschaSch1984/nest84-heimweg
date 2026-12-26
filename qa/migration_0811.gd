@@ -1,7 +1,7 @@
 extends SceneTree
 # External two-engine test. Run with qa/migrate811.sh, never from suite.sh.
 # Both versions create their own saves via production paths. Only the broken
-# 0.8.14 primary in the recovery test below is written by this test itself.
+# 0.8.16 primary in the recovery test below is written by this test itself.
 const JOB=[3,2]
 const HERO=["Nelia","Silas"]
 const WEAPON=["user/mondhain.winterzahn","hw1_longbow_6_3"]
@@ -118,7 +118,7 @@ func migrate(i):
 	var old=g.read_slot()
 	if not ck(old.get("name")==HERO[i] and old.build[0]==JOB[i],"selected source"):return
 	await start(-1)
-	ck(g.started and g.passable(g.a) and g.FILE.ends_with("0813_%d.sav"%(i+1)) and FileAccess.file_exists(g.FILE),"playable and new file")
+	ck(g.started and g.passable(g.a) and g.FILE.ends_with("0816_%d.sav"%(i+1)) and FileAccess.file_exists(g.FILE),"playable and new file")
 	for key in SAME:ck(old.has(key) and g.s.get(key)==old[key],"preserve "+key)
 	var city=g.s.city_life.duplicate(true)
 	ck(city.get("council812",{}).get("v")==1,"initialize council")
@@ -151,9 +151,9 @@ func migrate(i):
 func run():
 	var temp=OS.get_environment("XDG_DATA_HOME").simplify_path()
 	version=ProjectSettings.get_setting("application/config/version","")
-	var code="811" if version=="0.8.11" else "814"
+	var code="811" if version=="0.8.11" else "816"
 	var project=ProjectSettings.globalize_path("res://").simplify_path().trim_suffix("/")
-	if not temp.begins_with("/tmp/heim-test.") or version not in ["0.8.11","0.8.14"] or project!=temp+"/h"+code+"/game" or OS.get_user_data_dir().simplify_path()!=temp+"/NEST84/Heimweg":
+	if not temp.begins_with("/tmp/heim-test.") or version not in ["0.8.11","0.8.16"] or project!=temp+"/h"+code+"/game" or OS.get_user_data_dir().simplify_path()!=temp+"/NEST84/Heimweg":
 		printerr("Run only via qa/migrate811.sh.")
 		quit(3)
 		return

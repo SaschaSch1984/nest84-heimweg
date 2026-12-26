@@ -180,23 +180,26 @@ func tick(dt):
 	if lightning>0:
 		lightning=maxf(0.,lightning-dt*1.25)
 		apply()
-	bloom.position=g.v3(g.a,2.)
+	bloom.position=g.hero.position+Vector3.UP*2. if ("ost" in g and g.ost.active) else g.v3(g.a,2.)
 	stars.position=g.cam.position
 	if rain.visible:
 		rain.position=g.hero.position
-		var frost=g.worldbook.winter() and g.s.weather==1
-		var form=Basis.IDENTITY.scaled(Vector3(4.1,.105,4.1)) if frost else rain_field
+		var frost:bool=g.worldbook.winter() and g.s.weather==1
+		var field:MultiMesh=rain.multimesh
+		var fall:float=15. if g.s.weather==3 else 11.
+		var step:float=dt
+		var form:Basis=Basis.IDENTITY.scaled(Vector3(4.1,.105,4.1)) if frost else rain_field
 		for i in drops.size():
-			var d=drops[i]
-			d.y-=dt*((1.17+.59*sin(i*3.48)) if frost else 15 if g.s.weather==3 else 11)
-			d.x+=dt*(.35+cos(i+d.y)*.65 if frost else 2.7)
-			if frost:d.z+=dt*.42*sin(i+d.y*.8)
+			var d:Vector3=drops[i]
+			d.y-=step*((1.17+.59*sin(i*3.48)) if frost else fall)
+			d.x+=step*(.35+cos(i+d.y)*.65 if frost else 2.7)
+			if frost:d.z+=step*.42*sin(i+d.y*.8)
 			if d.y<-.4 or d.x>10. or absf(d.z)>10.:
 				d.y=fposmod(d.y+.4,12.)-.4 if d.y<-.4 else 11.6
 				d.z=rng.randf_range(-10.,10.)
 				d.x=rng.randf_range(-10.,10.)
 			drops[i]=d
-			rain.multimesh.set_instance_transform(i,Transform3D(form,d))
+			field.set_instance_transform(i,Transform3D(form,d))
 
 const TEMPO=[30,60,120,240]
 const NAMES=["30 Minuten","1 Stunde","2 Stunden","4 Stunden"]
@@ -208,6 +211,7 @@ func advance(hours):
 	while s.hour>=24.-.0000001:
 		s.hour=maxf(0.,s.hour-24.)
 		s.day+=1
+		if "atlas" in g:g.atlas.lease.dawn()
 		g.inv.age_food()
 		g.company.dawn()
 		g.domain.dawn()

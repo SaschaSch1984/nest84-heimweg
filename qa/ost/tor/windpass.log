@@ -1,0 +1,10 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PROFILE n=591 expected_formula_err_m=0.00000498839769 terrain_err_m=0.00054195709228 shape_err_m=0.00001229553223 no_exact_ray=0
+CLEAR road_blockers=0 trees_in_12m=0
+SEAM contact_rays=189/189
+TRIP back=false wagon=false steps=2258 freefall=0 max_frame_dy=0.0499005317688 end=(1063.051, 7.998833, -146.9781)
+TRIP back=true wagon=false steps=2385 freefall=0 max_frame_dy=0.06323528289795 end=(831.9286, 20.99057, -146.9763)
+TRIP back=false wagon=true steps=2311 freefall=0 max_frame_dy=0.01037502288818 end=(1063.044, 8.0, -147.0)
+TRIP back=true wagon=true steps=2311 freefall=0 max_frame_dy=0.01196670532227 end=(831.9564, 20.99443, -147.0)
+WINDPASS failures=0

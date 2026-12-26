@@ -1,5 +1,27 @@
-HEIMWEG   /   WEGE DURCH AURECANTO   /   ALPHA
-NEST84   ·   Aurecanto   ·   0.8.14   ·   Einzelspieler
+HEIMWEG   /   SPIELANLEITUNG   /   ALPHA
+NEST84   ·   Aurecanto   ·   0.8.16   ·   Einzelspieler
+
+WESTKAI UND HEIMKEHR   /   ALPHA
+
+Draußen in Aurecanto führt Strg + H zur Hafenmeisterin. E beginnt das
+Gespräch. Mit 1 gehst du an Bord. Bei jedem Halt führt E weiter, R an
+Land. Halte die rechte Maustaste zum Umschauen. Frage im Fuhrhof
+nach dem Lehrling. Die Fähre bringt dich zur Werft und wieder zurück.
+Sichere vor dem Test deinen 0.8.16-Spielstand. Siehe HAFEN.md.
+
+OSTTOR-REISE   /   26. DEZEMBER 2026
+
+Draußen in Aurecanto Strg + K drücken. Die Figur geht zum Windpass
+und weiter bis Kleehagen. Ab dem Tor schaltet T das Tempo hoch.
+G hält an oder geht weiter. R kehrt um. E besichtigt oben am Fenster
+das Zimmer kostenlos. Esc pausiert. In der Pause speichert H und
+öffnet das Titelbild. Nach dem Laden mit G weitergehen.
+Ein bereits gefundener Theo kommt mit. Vor der Abreise vom Streifzug
+zurückrufen und vom Reittier oder Moped absteigen.
+
+Diese Fassung schreibt die bisherigen privaten E2-Plätze weiter.
+Vor dem Wechsel zu älteren Versionen in die Stadt zurückkehren.
+OSTTOR.md erklärt die Reise. ARVENNA-E2.md erklärt den separaten Atlas.
 
 SCHNELLSTART
 
@@ -15,11 +37,102 @@ Linux x86_64    Starte Heimweg.x86_64 im entpackten Ordner Heimweg.
                 chmod +x Heimweg.x86_64
                 ./Heimweg.x86_64
 
-WEGE DURCH AURECANTO   /   0.8.14
+DEIN ERSTER RUNDGANG   /   0.8.16
 
-Hast du schon mit 0.8.13 gespielt? Sichere vor dem ersten Start deinen
-Profilordner. Die beiden Versionen verwenden dieselben drei Spielstände.
-Die Pfade stehen am Ende unter SPEICHERN UND ÜBERTRAGEN.
+Sichere vor dem ersten Start deinen Profilordner. Die Pfade findest du
+am Ende unter SPEICHERN UND ÜBERTRAGEN. Deine alten Spielstände bleiben
+erhalten. 0.8.16 speichert den Fortschritt in eigenen Dateien.
+
+M               Wegführung oder passende Karte öffnen
+Strg + M        Kartenmappe und eigene Randnotizen
+Strg + G        Arvenna und Grenzwege mit dem Gildenatlas
+Strg + P        Werkaufträge und Haushaltsbuch
+P               Gruppe, Wohnen, Landgut, Markt und Reisen
+
+Die drei Strg-Kürzel funktionieren im Spiel und im Wegweiser unter Esc.
+Schließe dafür andere Menüs und Gespräche.
+
+SO FINDEST DU DEINE FÜNF KARTEN
+
+Drücke draußen M, wähle „Gildenhalle“ und dann „Zum Ziel laufen“. Mit E
+gehst du hinein. Ohne passendes Kartenblatt hilft dir eine Wegskizze.
+In Gebäuden findest du den Ausgang auch ohne gekaufte Karte.
+
+Welt       Geh rechts neben Mira zum Kartentisch und drücke E. Du kannst
+           den Atlas dort lesen oder die Weltkarte kostenlos abschreiben.
+           Mit der Abschrift hast du den Atlas unterwegs immer dabei.
+Umland     Nimm am Kartentisch unter „Umland“ die drei Peilungen an.
+           Untersuche Windmühle, Alten Baum und Sternwarte jeweils mit E.
+           Alternativ wähle vor Ort Strg + M → Umland → Hier peilen.
+           Gib die Peilungen am Kartentisch ab. Du erhältst die Karte.
+Tal        Untersuche die Windmühle mit E. Dort liegt eine Skizze.
+Stadt      Folge mit M dem Weg zu Nela am Westkai. Ein Stadtplan kostet
+           12 Kupfer. Wähle bei ihr „Zum Schreibstand“ oder Strg + M → Stadt.
+Rosenhof   Als Freund der Schwarzen Rosen kannst du bei Brannok am Tor
+           unter Strg + M → Rosenhof seine Skizze annehmen.
+
+Wähle ein Blatt in der Mappe und dann „Randnotiz bearbeiten“. Auf jedes
+Blatt passen 54 Zeichen. Enter speichert, Esc verwirft die Änderung.
+Blätter und Peilungen bringen deine Kartografie bis auf Stufe 5. Figuren
+aus älteren Versionen behalten alle fünf Karten und können noch peilen.
+
+GRENZWEGE AUF ARVENNA
+
+Drücke nach der Abschrift Strg + G. Wähle auf der Insel ein Gebiet und
+rechts mit den Pfeilen eine Verbindung. Klicke auf „Wegprobe starten“.
+Lauf mit W A S D bis zur Anzeige „Vermessen“. Halte Umschalt zum Sprinten.
+Ziehe mit der rechten Maustaste, um dich umzusehen. R dreht den Blick um,
+Esc bringt dich zur Inselkarte zurück.
+
+Die Insel hat zwölf geplante Gebiete und zwanzig Übergänge. In der Probe
+wird der nächste Wegabschnitt beim Laufen geladen. Dein Messfortschritt
+bleibt gespeichert. Standort und Zeit in Aurecanto bleiben unverändert.
+Die weiteren Städte sind noch im Bau. Begehbar sind hier nur die Testwege.
+
+DEIN ERSTER LOHN
+
+Sprich mit Mira und öffne bei ihr Strg + P. Nimm einen Werkauftrag an.
+Die Werkstatt stellt Material und Werkzeug. Folge dem Weg zum angegebenen
+Arbeitsplatz und öffne dort wieder Strg + P. Führe die angezeigte Arbeit
+aus. Mit dem gestempelten Zettel holst du bei Mira deinen Lohn ab.
+
+Ab Annahme müssen mindestens 25 Sekunden Spielzeit vergehen. Der Weg zählt
+mit. Menüs und Kalendersprünge zählen nicht. Du kannst immer nur einen
+Auftrag annehmen und pro Beruf einmal täglich abrechnen. Das gefragte Gewerbe
+bringt 25 % mehr Lohn. Im Haushaltsbuch vergleichst du Wohnkosten und
+die heutigen Preise am Wochenmarkt.
+
+EIN DACH ÜBER DEM KOPF
+
+Wähle P → Wohnen → Zum Stadthaus oder geh zur Haustür am Markt. Drücke E
+und wähle „Besichtigen“. Für den Vertrag brauchst du einen abgerechneten
+Gildenauftrag bei Mira. Rang F genügt. Schließe den Vertrag an der Tür
+von außen ab. Bett, Herd und Lager stehen dir nach dem Einzug zur Verfügung.
+
+Taverne       6 Kupfer für acht Stunden oder beim Wirt 1 Silber 20 Kupfer
+              für 30 Tage. Ungenutzte Tage erstattet der Wirt nicht.
+Stadthaus     7 Silber für 7 Tage oder 30 Silber für 30 Tage. Beim Einzug
+              kommen 7 Silber Kaution dazu. Die erste Woche kostet damit
+              insgesamt 14 Silber. Ein Kauf kostet 48 Gold.
+Landgut       Nach dem Hauskauf zusätzlich 75 Gold. Öffne im Stadthaus
+              oder direkt vor seiner Tür P → Wohnen → Landgut kaufen.
+
+Du kannst bis zu 90 Tage im Voraus zahlen. Die Miete endet automatisch.
+Dann erhältst du die Kaution zurück. Bei Kündigung oder Kauf rechnet der
+Hauswirt auch die vollen Miettage ab morgen an. Dein Lager bleibt in der
+Gildenhalle erreichbar. Bestehendes Eigentum behältst du beim Wechsel.
+
+IM ZEICHEN DER STADT   /   0.8.15
+
+Umschalt + M    Stadtzeichen, aktuelle Wege und Anzeigefilter
+Esc             Wegweiser mit Stadtzeichen neben der Sprachauswahl
+F8              Details von Brücke, Markt und Fachwerk einschalten
+
+Ein blauer Brief an der Gilde zeigt neue Post. Geh zu Mira hinein.
+Der grüne Haken signalisiert eine mögliche Auftragsabgabe.
+Die neue Anleitung NEU-0815.md enthält alle Symbole und einen Rundgang.
+
+WEGE DURCH AURECANTO   /   0.8.14
 
 SPRACHE
 
@@ -114,7 +227,7 @@ Esc             3D-Auflösung wählen, bei Ruckeln zunächst 85 % testen
 F3              Neue kompakte oder große Ansicht
 Rechtsklick     Auf der Zwölferleiste eine gelernte Kunst belegen
 I               Gepäckraster und Ausrüstung
-Umschalt + F1   Atlas der sechs Kontinente
+Umschalt + F1   Weltatlas öffnen oder nach der Abschrift sehen
 C               Gildenkarte öffnen. Neue Post holst du bei Mira ab.
 E               Mit Wachen, Abenteurern und Händlern sprechen
 
@@ -320,7 +433,7 @@ DEINE ERSTEN FÜNF MINUTEN
    dich entwickelt. Auf der Seite Stadtleben kannst du Zeit vergehen lassen.
    Die Uhr hält in Menüs an. Zeitsprünge werden gespeichert.
 
-3. Öffne mit M die Stadtkarte. Wähle Westkai, Seidenmarkt, Nordtor oder
+3. Öffne mit M → Stadt Nelas Stadtplan. Wähle Westkai, Seidenmarkt, Nordtor oder
    Gärtnerhof und klicke auf „Zum Ziel laufen“. Melde dich auf dem Platz
    mit E. Jeder Bezirk sucht zwei Sendungen von außerhalb. Nimm nach der
    Rückkehr 80 Kupfer oder sichere der Stadt regelmäßiges Baumaterial.
@@ -949,7 +1062,10 @@ Linksklick       Schlagen, für eine Serie halten. Leertaste geht ebenfalls.
 Q                Eigene Kunst wirken
 Strg oder Alt    Ausweichrolle
 R                Heiltrank
-M                Karte mit Zielen, Welt, Umland, Stadt, Rosenhof und Leben
+M                Wegführung oder passende Karte, im Inventar die Geldbörse
+Strg + M         Kartenmappe mit fünf Blättern und Randnotizen
+Strg + G         Arvenna und Wegproben mit dem Gildenatlas
+Strg + P         Werkaufträge und Haushaltsbuch
 L                Chronik und Briefe von Lina
 J                Acht Gildenaufträge mit Abgabe bei Mira
 G                Expeditionen mit drei Wegmarken
@@ -961,7 +1077,7 @@ O                Itembox, Gildendepot und Gefährtentasche
 N                Der Spur folgen oder Theo streicheln
 H                Lebensbuch und Generationen der Familie Wester
 T                Kalender, Tageslänge und Warten
-P                Gruppe, Landgut, Markt, Reisen und Legion
+P                Gruppe, Wohnen, Landgut, Markt, Reisen und Legion
 V                Auf- und absteigen, Pferd vorher bei Jorin kaufen
 C                Gildenkarte, Hausbuch und nächster Schritt bei den Rosen
 B                Persönlicher Ruf bei den 17 Bewohnern
@@ -1013,9 +1129,9 @@ REICH UND REISE   /   P
 • Ein Bett in der Taverne kostet sechs Kupfer. Für dein Gepäck gibt es
   das kostenlose Depot am Schreibtisch der Gilde oder über O in der Halle.
   Nach deinem ersten abgerechneten Gildenauftrag kannst du an der Haustür
-  das Stadthaus für 120 Kupfer kaufen. Du erhältst ein eigenes Bett und
-  Zugang zum selben Depot. Kaufe im Stadthaus oder an seiner Tür über P
-  für 125 Kupfer ein Landgut. Es bietet acht Plätze für deine Möbel.
+  das Stadthaus mieten oder für 48 Gold kaufen. Die Mietbedingungen stehen
+  oben unter EIN DACH ÜBER DEM KOPF. Nach dem Hauskauf kannst du über P
+  für 75 Gold ein Landgut kaufen. Es bietet acht Plätze für deine Möbel.
   Pro Möbel gibt es ein Exemplar gratis, weitere kosten 12 Kupfer. Ersetzte
   Möbel kehren in deinen Bestand zurück. Der Lagerraum der Itembox hat acht
   weitere Plätze. Beide Orte teilen sich den Bestand. Auf dem Hof kannst du
@@ -1084,26 +1200,27 @@ Für einen Wechsel über Esc zum Titelbild gehen und einen Platz wählen.
 
 Windows    %APPDATA%\NEST84\Heimweg\
 Linux      ~/.local/share/NEST84/Heimweg/
-Dateien    heimweg_0813_1.sav, heimweg_0813_2.sav, heimweg_0813_3.sav
+Dateien    heimweg_e2_0816_1.sav, heimweg_e2_0816_2.sav, heimweg_e2_0816_3.sav
 Sicherung  .bak enthält jeweils die vorherige Fassung des Platzes.
 
-0.8.14 schreibt direkt in die Plätze von 0.8.13. Sichere bei geschlossenem
-Spiel zuerst den gesamten Profilordner, falls du später zurückwechseln willst.
-Eine ältere Version kennt die neuen Brieffristen und das Postfach noch nicht.
-Dein bisheriges Archiv der Gildenpost bleibt lesbar. Neue Nachrichten holst
-du bei Mira ab. Abgeschlossene Kapitel bleiben erhalten. Für persönliche
-Briefe, die noch unterwegs sind, beginnt die Wartezeit beim ersten Laden.
+Für jeden Platz prüft das Spiel zuerst die 0816-Datei und ihre Sicherung.
+Sind beide nicht lesbar oder fehlen sie, sucht es dieselbe Platznummer
+mit 0813. Diese Dateien wurden von 0.8.13 bis 0.8.15 gemeinsam verwendet.
+Danach folgen 0.8.12 und ältere Formate bis 0.2 jeweils mit Sicherung.
+Platz 1 kann auch heimweg_01.sav lesen. Benenne deine Dateien nicht um.
 
-Fehlt ein lesbarer Platz samt Sicherung, sucht das Spiel nach der passenden
-Nummer aus 0.8.12 und danach nach älteren Formaten bis zurück zu 0.2.
-Platz 1 kann auch heimweg_01.sav lesen. Die neue Kopie liegt unter dem
-oben genannten Dateinamen mit 0813. Benenne deine Dateien nicht um.
-Bei Spielständen vor 0.5 bestimmt die Q-Technik die erste Hauptklasse.
-Figuren ohne Herkunft starten als Mensch. Mit F4 kannst du ihre
-Herkunft wechseln. Heldenstufe und neue Klassenstufen laufen getrennt.
-Ältere Dateien bis 0.8.12 bleiben erhalten. Bei einem Rechnerwechsel beide Spiele
-beenden und die Dateien in den passenden Benutzerordner kopieren. Vorhandene
-Dateien vorher sichern. Es gibt keine Cloud-Synchronisierung.
+Beim Speichern schreibt 0.8.16 nur in den neuen Platz. Ein späterer Start
+von 0.8.15 zeigt daher den alten Fortschritt. Die Fassungen gleichen sich
+nicht ab. Bei einem Rechnerwechsel beende beide Spiele, sichere vorhandene
+Dateien und kopiere den Profilordner auf den Zielrechner. Es gibt keine
+Cloud-Synchronisierung.
+
+Seit 0.8.14 bleibt das bisherige Archiv der Gildenpost lesbar. Neue Post
+holst du bei Mira ab. Bei der Übernahme älterer Spielstände bleiben fertige
+Kapitel erhalten. Erwartest du noch persönliche Briefe, beginnt die Wartezeit
+beim ersten Laden. Vor 0.5 bestimmt die Q-Technik die Hauptklasse.
+Figuren ohne Herkunft starten als Mensch. Mit F4 kannst du ihre Herkunft
+wechseln. Heldenstufe und neue Klassenstufen laufen getrennt.
 
 STAND DIESER ALPHA
 
@@ -1127,6 +1244,6 @@ TECHNIK UND MITWIRKENDE
 Entwurf, Buchwelt und Spielidee von Sascha. Umsetzung mit ChatGPT für NEST84.
 Godot 4.8, Desktop x64, Compatibility-Renderer. Eigene stilisierte 3D-Modelle,
 erzeugte Landschaft und Klangeffekte, KI-generiertes Titelbild.
-Godot Engine © Godot Engine contributors, MIT. Schriften Inter und Lora
-unter SIL Open Font License. Siehe LICENSES und „Mitwirkende“ im Spiel.
+Godot Engine © Godot Engine contributors, MIT. Schriften Inter, Lora und
+Caveat unter SIL Open Font License. Siehe LICENSES und „Mitwirkende“ im Spiel.
 

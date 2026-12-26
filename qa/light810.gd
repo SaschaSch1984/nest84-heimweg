@@ -30,7 +30,14 @@ func run():
 		ck(p.active==(v>1),"profile "+str(v))
 		ck(p.lens.visible==(v>1),"camera quad")
 		ck(g.light.shadow_enabled==(v>0),"shadow")
-		ck(p.waters.size()==5,"one river and four lakes")
+		ck(p.waters.size()==6,"river, harbor and four lakes")
+		var streams=0
+		var basins=0
+		for surface in p.waters:
+			if surface.get_shader_parameter("running")>.5:
+				streams+=1
+				if surface.get_shader_parameter("lake")==Vector2(-123,24):basins+=1
+		ck(streams==2 and basins==1,"one harbor shares the river current")
 		for pair in p.surfaces:
 			ck(pair[0].material_override==pair[2 if v>1 else 1],"restore "+str(pair[0].name))
 		if v>1:sizes.append(g.world.get_child_count())

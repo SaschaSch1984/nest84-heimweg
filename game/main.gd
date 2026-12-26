@@ -1,10 +1,14 @@
 extends Node3D
 ## Heimweg – Aurecanto. X/Z ground positions are represented as Vector2.
+var ost=preload("res://ost/reise.gd").new()
+var harbor=preload("res://hafen/hafen.gd").new()
+const EastGate=preload("res://ost/osttor.gd")
 const Figure813=preload("res://figures813/motion.gd")
 const Beasts=preload("res://bestiary/catalog.gd")
 const HUD=preload("res://hud.gd")
 const Story=preload("res://story.gd")
 const Fight=preload("res://fight.gd")
+var signs=preload("res://stadtzeichen815.gd").new()
 var lang814=preload("res://language814.gd").new()
 var press813=preload("res://press813.gd").new()
 var frontier813=preload("res://frontier813.gd").new()
@@ -38,8 +42,11 @@ var trail=preload("res://trail.gd").new()
 var company=preload("res://company.gd").new()
 var closet=preload("res://wardrobe.gd").new()
 var contracts=preload("res://contracts.gd").new()
+var charts=preload("res://charts816.gd").new()
+var economy=preload("res://economy816.gd").new()
+var arvenna=preload("res://arvenna816.gd").new()
 var slot=1
-var FILE="user://heimweg_0813_1.sav"
+var FILE="user://heimweg_e2_0816_1.sav"
 var academy=preload("res://academy.gd").new()
 var arts=preload("res://arts.gd").new()
 var pacts=preload("res://pacts.gd").new()
@@ -136,6 +143,7 @@ var fx=[]
 var latest_save=""
 
 func _ready():
+	DisplayServer.window_set_title("Heimweg 0.8.16 · Westkai und Osttor · Alpha")
 	get_tree().auto_accept_quit=false
 	get_tree().quit_on_go_back=false
 	if OS.get_name()=="Android":
@@ -143,6 +151,7 @@ func _ready():
 		get_viewport().msaa_3d=Viewport.MSAA_DISABLED
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	lang814.setup()
+	signs.setup()
 	hud=HUD.new()
 	add_child(hud)
 	hud.g=self
@@ -156,11 +165,12 @@ func _ready():
 	packs87.scan(Names.keys()+battle.FOES.keys())
 	Beasts.load_extras(packs87)
 	inv.arsenal.read_packs(packs87)
-	print("Heimweg 0.8.14 · Alpha | Pakete ",packs87.included.size()," | Gegner +",Beasts.extras.size()," | Ausrüstung +",inv.arsenal.custom.definitions.size()," | Hinweise ",packs87.notes.size())
+	print("Heimweg 0.8.16 · Westkai Alpha | Pakete ",packs87.included.size()," | Gegner +",Beasts.extras.size()," | Ausrüstung +",inv.arsenal.custom.definitions.size()," | Hinweise ",packs87.notes.size())
 	battle.register_book()
 	for j in Beasts.count():Names[Beasts.id(j)]=Beasts.row(Beasts.id(j))[0]
 	saved=not slots_empty()
 	build_audio()
+	preload("res://figures813/e1_model.gd").prepare()
 	set_process(true)
 
 func _notification(what):
@@ -175,7 +185,7 @@ func _notification(what):
 
 func choose_slot(index):
 	slot=index
-	FILE="user://heimweg_0813_%d.sav"%slot
+	FILE="user://heimweg_e2_0816_%d.sav"%slot
 func slots_empty():
 	for j in range(1,4):
 		if not inspect_slot(j).is_empty():return false
@@ -195,7 +205,7 @@ func valid_slot(data):
 		if typeof(data.skin)!=TYPE_ARRAY or data.skin.size()!=4:return false
 	return true
 func inspect_slot(index):
-	var path="user://heimweg_0813_%d.sav"%index
+	var path="user://heimweg_e2_0816_%d.sav"%index
 	var old_path="user://heimweg_02_%d.sav"%index
 	var prior="user://heimweg_03_%d.sav"%index
 	var last="user://heimweg_031_%d.sav"%index
@@ -211,7 +221,10 @@ func inspect_slot(index):
 	var prior812="user://heimweg_0812_%d.sav"%index
 	var prior811="user://heimweg_0811_%d.sav"%index
 	var prior810="user://heimweg_0810_%d.sav"%index
-	var names=[path,path+".bak",prior812,prior812+".bak",prior811,prior811+".bak",prior810,prior810+".bak",prior89,prior89+".bak",prior88,prior88+".bak",prior87,prior87+".bak",prior86,prior86+".bak",previous,previous+".bak",seventh,seventh+".bak",sixth,sixth+".bak",fifth,fifth+".bak",fourth,fourth+".bak",last,last+".bak",prior,prior+".bak",old_path,old_path+".bak"]
+	var prior816="user://heimweg_0816_%d.sav"%index
+	var prior815="user://heimweg_0813_%d.sav"%index
+	var e1="user://heimweg_e1_0816_%d.sav"%index
+	var names=[path,path+".bak",e1,e1+".bak",prior816,prior816+".bak",prior815,prior815+".bak",prior812,prior812+".bak",prior811,prior811+".bak",prior810,prior810+".bak",prior89,prior89+".bak",prior88,prior88+".bak",prior87,prior87+".bak",prior86,prior86+".bak",previous,previous+".bak",seventh,seventh+".bak",sixth,sixth+".bak",fifth,fifth+".bak",fourth,fourth+".bak",last,last+".bak",prior,prior+".bak",old_path,old_path+".bak"]
 	if index==1:names.append_array(["user://heimweg_01.sav","user://heimweg_01.sav.bak"])
 	for file in names:
 		if not FileAccess.file_exists(file):continue
@@ -228,6 +241,8 @@ func save_game()->bool:
 	if not started or loading or saving or is_switching or reward_depth>0:return false
 	saving=true
 	s.pos=a
+	ost.write(self)
+	harbor.write(self)
 	s.goal=track
 	s.room=room
 	s.origin=origin
@@ -323,6 +338,8 @@ func begin(which:int):
 	s.skin=Identity.clean_base(s.skin)
 	s.portrait=Identity.clean_profile(s.get("portrait",{}) if which<0 else designing,s.skin[3])
 	s.merge({"compact":true,"outdoor_detail":true,"theo_found":false,"paw_step":0,"paw_way":-1,"tempo":120,"hatchling":false,"weather_epoch":0.0})
+	charts.setup(self,which<0)
+	arvenna.setup(self)
 	if not world:
 		build_world()
 	saga.reset()
@@ -337,6 +354,7 @@ func begin(which:int):
 	packs87.link_rewards(inv.arsenal)
 	lives.init_save()
 	company.init_save()
+	atlas.lease.setup(self)
 	closet.init_save()
 	for mod in [saga,legion,moped,domain,city,worldbook,change,hound,world86,life86,wild86,routes86,loot86,realms]:mod.init_save()
 	fauna.init_save()
@@ -346,6 +364,7 @@ func begin(which:int):
 	story=Story.new()
 	story.g=self
 	playtime=s.clock
+	economy.setup(self)
 	clockwork.load_chapters()
 	optsound=s.fx
 	age=0.
@@ -354,14 +373,20 @@ func begin(which:int):
 	origin=s.origin
 	outside_goal=s.outside_goal
 	transition(s.room,s.pos,s.get("goal",story.next_goal()),s.yaw)
+	if which<0 and ost.restore(self):
+		if not await ost.warm_resume(self):
+			ost.clear(self)
+			transition("",Vector2(826,-147),track,s.yaw)
 	started=true
 	loading=false
 	show_screen("")
 	if which>=0:story.talk("intro")
-	else:toast("Willkommen zurück in Aurecanto")
+	elif not ost.active:toast("Strg + H   Westkai    ·    Strg + K   Kleehagen")
 	save_game()
 
 func clear_scene():
+	harbor.clear()
+	ost.clear(self)
 	frontier813.clear()
 	arts813.clear()
 	smith.close()
@@ -410,10 +435,11 @@ func transition(id,at=null,goal="",facing=0.):
 	yaw=facing
 	face=Vector2.UP.rotated(-yaw)
 	a=at if at!=null else (START if room=="" else indoor.entry)
+	if room=="":a=harbor.rescue(a)
 	a=freepoint(a)
 	if room=="" and s.rose<0 and POP.has_point(a):a=START
 	dog=freepoint(a+Vector2(1,.7))
-	hero=make_actor("hero",a)
+	hero=make_actor("hero",a,1.,"hero")
 	theo=make_actor("theo",dog)
 	theo.visible=s.theo_found
 	quest.knots()
@@ -421,6 +447,7 @@ func transition(id,at=null,goal="",facing=0.):
 	inv.dress()
 	if room=="":
 		spawn_all()
+		harbor.spawn(self)
 		landscape.stream(a)
 	else:atlas.populate_room()
 	company.spawn()
@@ -448,7 +475,7 @@ func update_crop(day):
 		update_cam(.1,true)
 func dungeon():return room.begins_with("d")
 func enter(id):
-	if (id=="haus" and not s.house) or (id=="hof" and not s.estate):
+	if (id=="haus" and not atlas.lease.may_enter()) or (id=="hof" and not s.estate):
 		toast("Hierfür brauchst du den Schlüssel.")
 		return
 	if room=="":
@@ -490,6 +517,9 @@ func portrait():
 	theo.visible=false
 
 func show_screen(id):
+	var visiting=menu=="site_e1" or id=="site_e1"
+	if menu=="site_e1" and id!="site_e1":arvenna.close_site()
+	if menu=="survey816" and id!="survey816":arvenna.restore()
 	if menu=="fauna" and id!="fauna":hud.fauna.close(hud)
 	if id!="" and started:moped.silence()
 	if menu=="dialog" and id!="dialog":
@@ -506,13 +536,15 @@ func show_screen(id):
 	if is_instance_valid(hud):
 		hud.reset_input()
 		hud.queue_redraw()
-	if id!="" and id!="load":
+	if not visiting and id!="" and id!="load":
 		if started:save_game()
 	route.clear()
 
 func to_title():
 	smith.close()
 	save_game()
+	harbor.clear()
+	ost.clear(self)
 	fauna.clear()
 	forge_style.clear()
 	msgtime=0.
@@ -592,6 +624,8 @@ func build_world():
 	world.add_child(light)
 	var land=load("res://land.gd").new()
 	world.add_child(land)
+	EastGate.install(land)
+	harbor.install(land)
 	landscape=land
 
 	cam=Camera3D.new()
@@ -700,10 +734,11 @@ func available(id):
 	if id in ["box","north","east","bag"] or id.begins_with("plant"):return not id in s.flags
 	return true
 
-func make_actor(id,p,scale_factor=1.):
+func make_actor(id,p,scale_factor=1.,sample="person"):
 	var u=Beasts.actor(id) if Beasts.matches(id) else actor_script.new()
 	world.add_child(u)
-	u.setup(id)
+	if u.get_script()==actor_script:u.setup(id,sample)
+	else:u.setup(id)
 	u.position=v3(p)
 	u.scale=Vector3.ONE*scale_factor
 	u.figures813=Figure813.new()
@@ -721,36 +756,13 @@ func make_marker(id,p):
 	world.add_child(root)
 	var m=MeshInstance3D.new()
 	root.add_child(m)
-	var orb=PrismMesh.new()
-	orb.size=Vector3(.34,.55,.34)
-	orb.material=solid(GOLD if not id.begins_with("plant") else GREEN)
-	m.mesh=orb
-	m.rotation.z=PI
-	if id in ["gilde","taverne","schmiede","haus","rosen","wagon","trailer"]:
-		# A hollow gilded waystone is legible from either side of the door.
-		var jewel=SphereMesh.new()
-		jewel.radius=.044
-		jewel.height=.133
-		jewel.radial_segments=6
-		jewel.rings=2
-		var metal=solid(GOLD)
-		metal.metallic=.55
-		metal.roughness=.38
-		metal.emission_enabled=true
-		metal.emission=Color("805421")
-		jewel.material=metal
-		m.mesh=jewel
-		for i in 4:
-			var item=MeshInstance3D.new()
-			var edge=BoxMesh.new()
-			edge.size=Vector3(.026,.255,.029)
-			edge.material=metal
-			item.mesh=edge
-			root.add_child(item)
-			var dx=1 if i%2 else -1
-			var dy=1 if i<2 else -1
-			item.position=Vector3(.075*dx,.104*dy,0.)
-			item.rotation.z=.623*dx*dy
+	if id.begins_with("plant"):
+		var sprout=PrismMesh.new()
+		sprout.size=Vector3(.34,.55,.34)
+		sprout.material=solid(GREEN)
+		m.mesh=sprout
+		m.rotation.z=PI
+	else:signs.construct(m,id)
 	if id in ["north","east","portal","dungeon","rift","stairs","seal"]:
 		var ring=MeshInstance3D.new()
 		var tor=TorusMesh.new()
@@ -788,7 +800,8 @@ func new_npc(id,p,model="",label=""):
 		old.visible=false
 		old.queue_free()
 	p=freepoint(p)
-	var m=make_actor(model,p) if model!="" else make_marker(id,p)
+	var sample={"tailor814":"elske","bridge811":"falk","patrol811":"borik"}.get(id,"person")
+	var m=make_actor(model,p,1.,sample) if model!="" else make_marker(id,p)
 	m.rotation.y=PI
 	m.visible=available(id)
 	if model!="":m.figures813.tag(id,label)
@@ -852,6 +865,7 @@ func update_cam(dt,snap=false):
 		if room!="" and not bound.has_point(q):blocked=true
 		if room=="" and pt.y<height(q)+.4:blocked=true
 		for ob in blocks.get(key_at(q),[]):
+			if room=="" and ob.is_equal_approx(harbor.WATER.grow(.35)):continue
 			if ob.size.x>50 or (ob.size.x<.88 and ob.size.y<.88):continue
 			if ob.has_point(q):
 				blocked=true
@@ -866,19 +880,45 @@ func update_cam(dt,snap=false):
 	cam.look_at(goal)
 	hero.visible=smooth_cam>1.08
 
+func _physics_process(dt):
+	if menu=="site_e1" and arvenna.site!=null:
+		arvenna.site.move(dt,hud.motion_vector(),8. if Input.is_key_pressed(KEY_SHIFT) else 4.6)
+
 func _process(d):
+	if menu=="site_e1":
+		hud.queue_redraw()
+		return
 	if not is_instance_valid(hud):return
 	var dt=minf(d,.07)
+	if menu=="survey816":
+		arvenna.tick(dt)
+		hud.queue_redraw()
+		return
 	if menu=="fauna":hud.fauna.tick(hud,dt)
 	if started and menu=="" and not hud.photo:hud.rose.sample_frame()
 	else:hud.rose.reset()
 	if msgtime>0:msgtime-=dt
 	hud.queue_redraw()
+	if not ost.active and harbor.mode=="":signs.refresh(self)
 	if menu!="" or not started:
 		if menu=="dialog" and near in npcs and not npcs[near].item:npcs[near].ob.pose(dt,false,0.)
 		return
 	age+=dt
 	place_cooldown-=dt
+	if harbor.mode!="":
+		clockwork.tick(minf(d,1.))
+		playtime+=minf(d,1.)
+		harbor.tick(self,dt)
+		return
+	if ost.active:
+		clockwork.tick(minf(d,1.))
+		playtime+=minf(d,1.)
+		ost.tick(self,dt)
+		save_time+=dt
+		if save_time>12.:
+			save_time=0.
+			save_game()
+		return
 	clockwork.tick(minf(d,1.))
 	last_stream-=dt
 	if last_stream<=0.:
@@ -922,6 +962,8 @@ func _process(d):
 				toast("Weg blockiert · kurz selbst steuern")
 		else:path_interval=0.
 		if battle.swing<.08:face=moving.normalized()
+	ost.city(self,old)
+	if ost.active:return
 	running=old.distance_to(a)>.002
 	if running and not moped.riding():
 		saga.travel(old.distance_to(a))
@@ -938,6 +980,7 @@ func _process(d):
 	if dogmove:
 		theo.rotation.y=lerp_angle(theo.rotation.y,angle(dog.direction_to(a)),1-exp(-9*dt))
 		dog=dog.move_toward(a,dt*minf(17.,4.7*dog.distance_to(a)))
+	if room=="" and dog.x< -98. and dog.x> -147.:dog=harbor.dry_dog(dog)
 	if dog.distance_to(a)>8.:dog=freepoint(a+Vector2(1,.5))
 	theo.position=v3(dog)
 	if s.theo_found:theo.pose(dt,dogmove,0.)
@@ -952,6 +995,7 @@ func _process(d):
 	for mod in [domain,legion,moped,saga,city,hound,worldbook,change,world86,life86,wild86,routes86,loot86,realms,roadfolk,frontier813,guild813,arts813]:mod.tick(dt)
 	fauna.tick(dt)
 	forge_style.tick(dt)
+	harbor.work(self,dt)
 	update_cam(dt)
 	near=""
 	var closest=2.92 if room=="" else 2.45
@@ -1001,6 +1045,8 @@ func interact():
 func dispatch(k):
 	if not k in npcs:return
 	near=k
+	if harbor.interact(self,k):return
+	charts.visit(k)
 	if guild813.interact(k) or frontier813.interact(k):return
 	if roadfolk.interact(k) or loot86.interact(k) or life86.interact(k) or world86.interact(k) or routes86.interact(k):return
 	if hound.interact(k) or city.interact(k) or change.interact(k) or worldbook.interact(k):return
@@ -1079,5 +1125,6 @@ func snd(key):
 
 
 func _exit_tree():
+	if ost.loader!=null:ost.clear_window()
 	codex.ui.c=null
 	codex.forge.c=null

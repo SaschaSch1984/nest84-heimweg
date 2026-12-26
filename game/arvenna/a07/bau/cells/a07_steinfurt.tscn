@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="a07_steinfurt.gd" id="1"]
+
+[node name="a07_steinfurt" type="Node3D"]
+position = Vector3(2176, 30, -2176)
+script = ExtResource("1")

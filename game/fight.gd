@@ -1045,7 +1045,10 @@ func _deliver(u):
 		g.inv.wear(pieces[(blows_taken/3-1)%pieces.size()],1)
 	g.snd("hurt")
 	_label(g.a,"−%d"%roundi(hurt),g.RED)
-	g.route.clear()
+	# Keep walking past glancing hits on the guided approach. Damage, aggro,
+	# durability, rescue and manual cancellation stay in the normal combat system.
+	if not "ost" in g or not (g.ost.requested or g.ost.heading_home) or g.s.hp<=g.maxhp()*.35:
+		g.route.clear()
 	if g.s.hp<=0:
 		fatal_serial+=1
 		var rescued=g.smith.rescue("hero/%d/%d/%d"%[g.s.day,blows_taken,fatal_serial])

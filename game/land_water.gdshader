@@ -40,6 +40,11 @@ void fragment() {
 	float foam=0.;
 	if(running>.5) {
 		foam=smoothstep(3.21,4.27,abs(point.z-22.) + .3*wave + .19*wide);
+		if (point.x >= -146. && point.x <= -100.) {
+			float side = abs(point.z - 22.) < 4. ? 46. : min(point.x + 146., -100. - point.x);
+			float rim = min(side,min(point.z - 4.,44. - point.z));
+			foam = 1. - smoothstep(-.1, .77, rim - .2 * wave - .13 * wide);
+		}
 	} else {
 		foam=smoothstep(.916,.99,length((x-lake)/shore)+.015*wave);
 	}

@@ -1,0 +1,31 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Nacht false Regen false Details true Fehler 0
+Nacht true Regen false Details true Fehler 0
+Nacht false Regen true Details true Fehler 0
+Nacht true Regen true Details false Fehler 0
+Zusatzwege und Meldestelle Fehler 0
+Gesamtfehler 0
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Zellen 1554 Soll 1554
+Profile 486 Ersatz 27 Abweichung 0
+Rand 87948 Ersatz 5272 Abweichung 0
+a07_road_01 beide Richtungen 23110 Fehler kumuliert 0
+a07_road_02 beide Richtungen 30046 Fehler kumuliert 0
+a07_road_03 beide Richtungen 41808 Fehler kumuliert 0
+a07_road_04 beide Richtungen 53430 Fehler kumuliert 0
+a07_road_05 beide Richtungen 62048 Fehler kumuliert 0
+a07_hofweg beide Richtungen 62068 Fehler kumuliert 0
+a07_ruine beide Richtungen 62140 Fehler kumuliert 0
+a07_markt beide Richtungen 62190 Fehler kumuliert 0
+Punkt [2176, -2176] 30.0000038146973
+Punkt [2166, -2176] 29.9999961853027
+Punkt [2176, -2181.1] 30.0
+Punkt [2176, -2170.9] 30.0
+Punkt [1800, -1277] 28.0
+Punkt [-648, 1245] 26.0
+Punkt [-2048, 2022] 22.9999923706055
+Freiraum Boden 2496
+Wasserkante 29.6600006110966 Z -2181.0 bis -2171.0
+MAX 0.04780226006871 FEHLER 0 fehlende Strahlen 0

@@ -1,0 +1,313 @@
+{
+  "schema": "arvenna.entwurf/1",
+  "id": "a08",
+  "plan_id": "HW-ARV-01",
+  "origin_m": [
+    35840,
+    256
+  ],
+  "places": [
+    {
+      "id": "a08_graustein",
+      "xz": [
+        -4608,
+        3328
+      ],
+      "y": 20
+    },
+    {
+      "id": "a08_reiterhof",
+      "xz": [
+        -1408,
+        -640
+      ],
+      "stage": "E2",
+      "name": "Reiterhof · Grauwölfe und Ährensiegel",
+      "sign": "Silberner Wolfskopf über zwei goldenen Ähren",
+      "handoff": [
+        -1402,
+        -638
+      ],
+      "desk": "Ostseite der Remise, geschlossene Botentasche"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "a08_wturm",
+      "rect": [
+        -4616.5,
+        3307.5,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "a08_wmauer",
+      "rect": [
+        -4621.5,
+        3309.35,
+        5,
+        1.3
+      ]
+    },
+    {
+      "id": "a08_wwand",
+      "rect": [
+        -4599.0,
+        3330.0,
+        0.4,
+        10
+      ]
+    },
+    {
+      "id": "a08_wfront",
+      "rect": [
+        -4599.0,
+        3339.6,
+        3.5,
+        0.4
+      ]
+    },
+    {
+      "id": "a08_oturm",
+      "rect": [
+        -4604.5,
+        3307.5,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "a08_omauer",
+      "rect": [
+        -4599.5,
+        3309.35,
+        5,
+        1.3
+      ]
+    },
+    {
+      "id": "a08_owand",
+      "rect": [
+        -4589.4,
+        3330.0,
+        0.4,
+        10
+      ]
+    },
+    {
+      "id": "a08_ofront",
+      "rect": [
+        -4592.5,
+        3339.6,
+        3.5,
+        0.4
+      ]
+    },
+    {
+      "id": "a08_rueckwand",
+      "rect": [
+        -4598.6,
+        3330.0,
+        9.2,
+        0.4
+      ]
+    },
+    {
+      "id": "a08_tisch",
+      "rect": [
+        -4596.0,
+        3335.5,
+        4,
+        1
+      ]
+    },
+    {
+      "id": "a08_pferd",
+      "rect": [
+        -4617.6,
+        3323.2,
+        1.2,
+        3.6
+      ]
+    },
+    {
+      "id": "a08_schild",
+      "rect": [
+        -4604.12,
+        3318.88,
+        0.24,
+        0.24
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "id": "a08_dornwacht",
+      "points": [
+        [
+          -4608,
+          3343
+        ],
+        [
+          -4608,
+          3328
+        ],
+        [
+          -4608,
+          3300
+        ],
+        [
+          -4530,
+          3206
+        ],
+        [
+          -4530,
+          3200
+        ]
+      ],
+      "width": 6
+    },
+    {
+      "id": "a08_west",
+      "points": [
+        [
+          -4608,
+          3328
+        ],
+        [
+          -4624,
+          3318
+        ],
+        [
+          -4634,
+          3300
+        ],
+        [
+          -4664,
+          3206
+        ],
+        [
+          -4664,
+          3200
+        ]
+      ],
+      "width": 6
+    },
+    {
+      "id": "a08_kanzlei",
+      "points": [
+        [
+          -4608,
+          3343
+        ],
+        [
+          -4594,
+          3343
+        ],
+        [
+          -4594,
+          3337.5
+        ]
+      ],
+      "width": 4
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "a08_brief",
+      "text": "Lege den Brief unter den Messingclip. Der nächste Reiter nimmt ihn mit."
+    },
+    {
+      "id": "a08_quittung",
+      "text": "Der Clip schnappt zu. Dein Brief liegt zur Abholung bereit."
+    },
+    {
+      "id": "a08_wechsel",
+      "text": "Am Tor hängt schon ein anderes Siegel. Die alte Straße bleibt."
+    }
+  ],
+  "hooks": [
+    {
+      "id": "a08_schalter",
+      "xz": [
+        -4594,
+        3337.5
+      ],
+      "radius": 2,
+      "event": "a08_brief",
+      "once_local": true
+    },
+    {
+      "id": "a08_ilda",
+      "name": "Ilda",
+      "schedule": [
+        {
+          "hour": 6,
+          "xz": [
+            -4615,
+            3325
+          ]
+        },
+        {
+          "hour": 18,
+          "xz": [
+            -4615,
+            3318
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a08_wappen",
+      "initial": "König Edric",
+      "source": "Weltchronik",
+      "variants": [
+        "a08_krone",
+        "a08_folgesiegel"
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "id": "a08_121_13",
+      "path": "cells/a08_121_13.tscn",
+      "bounds": [
+        -4736,
+        3200,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "a08_122_13",
+      "path": "cells/a08_122_13.tscn",
+      "bounds": [
+        -4608,
+        3200,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "a08_121_14",
+      "path": "cells/a08_121_14.tscn",
+      "bounds": [
+        -4736,
+        3328,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "a08_122_14",
+      "path": "cells/a08_122_14.tscn",
+      "bounds": [
+        -4608,
+        3328,
+        128,
+        128
+      ]
+    }
+  ]
+}

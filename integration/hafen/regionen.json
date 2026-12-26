@@ -1,0 +1,1080 @@
+{
+  "base": "Heimweg-0.8.16-Osttor-Godot.zip",
+  "base_sha256": "19c95243a0745bf39a7d7cba445e500a39240a8737d123993376f7c007d69010",
+  "bundle_sha256": "e1bbecfb5e3597c0796876b277b2d3d785c3cbfa53f432997253cabcca361d38",
+  "contracts": {
+    "game/arvenna/a01/region.json": "5668e91217c4c75e573b3ce1749e8c29e54b826cb5b1e1a16a2be89373a82b64",
+    "game/arvenna/a02/region.json": "ebcd5139eee2fe1cea6d88304e4635e2801b7c02f460e2c83e7abad98669ff7c",
+    "game/arvenna/a03/region.json": "317338df1d9c6b5ad9ad4360a7f1c842ebd8347c1cf4af5cfcba128e7a31e0d6",
+    "game/arvenna/a04/region.json": "5757688fa037abd3716e021cd78f8af318382ba37f5f86eb5d42bd79482f8b69",
+    "game/arvenna/a05/region.json": "77cbd9643d973eff0e4d20aa5fa8c1b621e82352ed2b12f90e1c3eb9f10c0d71",
+    "game/arvenna/a06/region.json": "c8ae1200b0ca203dd5838ff445160a0e44e7893b856a6e6bd39d11e62f5a2dc8",
+    "game/arvenna/a07/region.json": "b01c99f03056ffb6dc288e1bef0ec04b58751012ea0be144b333d4bf3e62b76a",
+    "game/arvenna/a08/region.json": "4e05a2420082dbc351c145578f82e1855dcbfa7f8d113890527bdb1cdc25593a",
+    "game/arvenna/a09/region.json": "8c70946481cd99682cb5bb303fb3ef28a125a96d29d48f97159a2e4a3195e6be",
+    "game/arvenna/a10/region.json": "797a605f1b3206d18c4bc760d27d23737c4c2e535effc96dc8649ca246189e22",
+    "game/arvenna/a11/region.json": "d1af59acff2c1626df1521891576ed45faacefc0f8a685250178e04af169264e",
+    "game/arvenna/a12/region.json": "30babed64e9ac0e53fc4c88b7edaa4f8f9e6858db861d0263add3706322a8cb9"
+  },
+  "e2_sha256": "ddcf76540f7af305bac6ad8dfb45c2224a16d9e0e8093f93bcc8cb843f194540",
+  "files": {
+    "game/arvenna/a01/bau/A01-E3.md": {
+      "area": "A01",
+      "base": null,
+      "delta": "b13a96014f78c40db46c1149f97ea8dd1e05e1b5f1c20d614534846a4751f5f7"
+    },
+    "game/arvenna/a01/bau/a01_e2.gd": {
+      "area": "A01",
+      "base": "9145c3064de4856b6257a8d593596fd73e6da524662137c9b7d333ee10ddc8cb",
+      "delta": "09ae6e866b7ce98745a642158a980673f1e52cafb521be8319b7ea98ffb7f6ff"
+    },
+    "game/arvenna/a01/bau/a01_e3_probe.gd": {
+      "area": "A01",
+      "base": null,
+      "delta": "1704cd5d78bfa603cab16d17c20f57e5857ce93323965b038fd948990169806d"
+    },
+    "game/arvenna/a01/bau/cells/a01_bucht.tscn": {
+      "area": "A01",
+      "base": "650c80b34081b8084c7588a59aa5468c4ba8520eaf68811ceb42649f9185a623",
+      "delta": "452ffe0f7383acdc464154fb57048242b80d4ab6e63d978e160c6bbd1431178c"
+    },
+    "game/arvenna/a01/bau/cells/a01_e2_0_0.tscn": {
+      "area": "A01",
+      "base": "67b2d350bd3241b867418964c2bed4dc4d4d89423bc1d289786c42bc6db0b2c1",
+      "delta": "24f1ecb471bf758fd056b26b7e264a05837bb619a2526aad9a68e4752dbc9b01"
+    },
+    "game/arvenna/a01/bau/cells/a01_e2_1_1.tscn": {
+      "area": "A01",
+      "base": "cdb873574c2d08eb1febfd0ac2b820250af2226525b4a7049c28c6d52267666d",
+      "delta": "143199a848612d194d3e7d86f70622fc13ef3f69b16a974d1c2053986d58b03c"
+    },
+    "game/arvenna/a01/bau/cells/a01_e2_2_3.tscn": {
+      "area": "A01",
+      "base": "6f6788bbf046c242d5fa2c147b07f90563e0e569b38d7d1026ab7c2e85f12c46",
+      "delta": "bb14374f18b55fd7f9b3dd4292abce6a563b8dfd41a5c5614c5f3bf923a269d3"
+    },
+    "game/arvenna/a01/bau/cells/a01_e2_3_3.tscn": {
+      "area": "A01",
+      "base": "e806bae5ab063016414dea138ce5a302a567046e1c40db35fdab2ac39b7802a6",
+      "delta": "4416e1ff2b68531d0e52060ae978174c0900ee2baba9ec1e2bbee7fa792a3efb"
+    },
+    "game/arvenna/a01/bau/cells/a01_e2_m10_m8.tscn": {
+      "area": "A01",
+      "base": "dfdb7ebfa59f1a418fec2e8572fe1fe7d676a9687a129aef5fa901fbd09ab65c",
+      "delta": "1e3caf5824b3a662d0cce01212f905b7a32d6afb78c8b7fcf2a3523469d5f97a"
+    },
+    "game/arvenna/a01/bau/cells/a01_e2_m12_m7.tscn": {
+      "area": "A01",
+      "base": "cb0db0bd44a368f592fbff95fd639ed69f7bfe0a5afb18567e3b484ac500b52c",
+      "delta": "617de2154de5da41f888df28c95214a1a112c84a186f883d0bb17b417285d2fe"
+    },
+    "game/arvenna/a01/bau/cells/a01_e2_m14_m6.tscn": {
+      "area": "A01",
+      "base": "f70a67b19204150964b6804f40dcbe0d2accef76782a009c9de5728f065187b8",
+      "delta": "50ec1a4ae1ac1852713e37bfae14d52cb72755d2474dc5fd06b79569bdf87777"
+    },
+    "game/arvenna/a01/bau/cells/a01_e2_m15_m4.tscn": {
+      "area": "A01",
+      "base": "3ce10404b88de0fdb52dc86315a1590ccff5e7c4affb3eea35bbf2b8e7285d0b",
+      "delta": "4d1fe0b8f5883092f1562dfdcc0cbde6e05e128aa789391bc9d2e339334cdcba"
+    },
+    "game/arvenna/a01/bau/cells/a01_e2_m15_m5.tscn": {
+      "area": "A01",
+      "base": "32a12f871b676c4b003564e97bbd14157b741a736c994537169c16c8e2333379",
+      "delta": "650df34322c6d7f52dbc3f3a70f4a0d827f4ed488c1808297717c39774462d4f"
+    },
+    "game/arvenna/a01/bau/cells/a01_e2_m1_m2.tscn": {
+      "area": "A01",
+      "base": "d35b0f39e78f391da3ad764e2af8cbf8ed244165182ab4442e0cf012a10a02c2",
+      "delta": "48500e53099af9c3fa275d8bf79cdf310af790940b7dce79608713c2bd5b5b0a"
+    },
+    "game/arvenna/a01/bau/cells/a01_e2_m21_12.tscn": {
+      "area": "A01",
+      "base": "64353c60794112bf19d7d622ea8723d8f9199b9059a27b43fc644c105763e13b",
+      "delta": "0eabcc7fb42f2823bcf7910cdfde909fe0c652ec43e93d67aaeb1a9a41447129"
+    },
+    "game/arvenna/a01/bau/cells/a01_e2_m2_m3.tscn": {
+      "area": "A01",
+      "base": "79cd2211f5ca4fd8c04d95664722c193724f63370ee9ddb399a4bc7d52ea354e",
+      "delta": "39dd7aef833afe5ad8aad72da3535e35f0e13558ca2eaf32cdf038247fe8700f"
+    },
+    "game/arvenna/a01/bau/cells/a01_e2_m3_m5.tscn": {
+      "area": "A01",
+      "base": "41b4a99070a42f180847f7c4d6a6d738a81806f1da75252dfad6fcdc74aadf0e",
+      "delta": "8cbe532873e41b1ffbf1d23a7a46a41977da03a3d5a4257c3018ba2ffb5a0435"
+    },
+    "game/arvenna/a01/bau/cells/a01_e2_m5_m6.tscn": {
+      "area": "A01",
+      "base": "5c4f5266d3738f778679c4c370fe5fe85e6474ed7fc9de2209127d1f315e48da",
+      "delta": "94362d0caa279ce54badaf9e4c5c5a95cbcf02ace3fdc57bbecdd891a1d22b72"
+    },
+    "game/arvenna/a01/bau/cells/a01_e2_m6_m8.tscn": {
+      "area": "A01",
+      "base": "41de0afadd680be0d0f4451e6683bbbfeff2370a517777ad32cbff654308ece7",
+      "delta": "d61bdc70fa9d560b2b6e12dd2c29aa98288cd24ba1092394089edf4d723b9551"
+    },
+    "game/arvenna/a01/bau/cells/a01_e2_m7_m10.tscn": {
+      "area": "A01",
+      "base": "c99a34aceb64f4a763378c1d1b0271f5f9eb2fa5bfb73d15596cdc5c6b60fd04",
+      "delta": "f130a2a33cacb1533c9ec8adce8779d5df8ac9e94a2d74cd199335359e7f67b8"
+    },
+    "game/arvenna/a01/bau/cells/a01_e2_m7_m9.tscn": {
+      "area": "A01",
+      "base": "efdd373a5d6b1cdc9399f7d417f773c8638d2fdbd9d6129eb772847a91dc12e4",
+      "delta": "629ed424ef8f7b8a4a7c5b34c1e1c2d1f0bed43985b9664a47e40b95f133581d"
+    },
+    "game/arvenna/a01/bau/cells/a01_e2_m9_m9.tscn": {
+      "area": "A01",
+      "base": "65e7b7734ddb7a47628483be679a7353d46213a02242dda17a1c375901d46111",
+      "delta": "f5c2d20a1b8bf5d29193b24cb1b7316bd50ef90833a1a26c34c5db1e15021194"
+    },
+    "game/arvenna/a01/bau/inhalt.json": {
+      "area": "A01",
+      "base": "706f381fe0068fce96989ece14195a84a7ac9e2a18aa1006bdc8af0826e4ad2a",
+      "delta": "701c67db8bbb6fd45435c6948a4075d8b383796517fb900453669c66be33c68b"
+    },
+    "game/arvenna/a01/bau/messung/a01_e3.sha256": {
+      "area": "A01",
+      "base": null,
+      "delta": "e66fff822c34f506da281aec4a21f6fde3da619e084ae9139a7e9117d7f776d0"
+    },
+    "game/arvenna/a01/bau/messung/a01_e3_lauf.txt": {
+      "area": "A01",
+      "base": null,
+      "delta": "32827c6b64e2042f7a9be45a8f5dfa60d97afcd3641afc72e6864f7b7e38355a"
+    },
+    "game/arvenna/a01/bau/messung/a01_e3_regression.txt": {
+      "area": "A01",
+      "base": null,
+      "delta": "44c32146a78fc61587d34bc139a6425ad118812b0980681ebd5cf3d312c39d74"
+    },
+    "game/arvenna/a01/bau/messung/a01_strahlen.csv": {
+      "area": "A01",
+      "base": null,
+      "delta": "791364dc77f88a4fe3b9bbcb017b7f580c3e4b3baa614df73be9d5684f39fdce"
+    },
+    "game/arvenna/a01/bau/messung/a01_strahlen.csv.import": {
+      "area": "A01",
+      "base": null,
+      "delta": "c7d129df259feb5addb132a77ded322a6d94840a35e6112510cf7ff731f474bb"
+    },
+    "game/arvenna/a02/bau/A02-P0.md": {
+      "area": "A02",
+      "base": null,
+      "delta": "3bbe71ad395b5efb1f1ee75b9adf0bb1a4e5c7d54d7a6764690e9ed3b5f82286"
+    },
+    "game/arvenna/a02/bau/a02_bau.gd": {
+      "area": "A02",
+      "base": "112573089c71e23ea4745f26579e89a518015a5009ef7b7d07014341a2c79812",
+      "delta": "4bee8cd75c0bdca4bc0b88fae761780ac6d497ad9864b4fddf68a97cafec1018"
+    },
+    "game/arvenna/a02/bau/a02_randtest.gd": {
+      "area": "A02",
+      "base": null,
+      "delta": "d1ec900ca1ca963909764f549dccc62c5718eadd37ec3e7f6965cb579e966bc3"
+    },
+    "game/arvenna/a02/bau/cells/a02_41_m35.tscn": {
+      "area": "A02",
+      "base": "d62da40fe233caf987e95837b4db4de20788de6654b9c7683c3a824007553f8b",
+      "delta": "20f32b246d214cccbfcc0483a6d432097bf51576fdd809ad1ff8fb374f90eba0"
+    },
+    "game/arvenna/a02/bau/cells/a02_41_m37.tscn": {
+      "area": "A02",
+      "base": "c9b38924b249b0e27a7d944ee0e249ed5a51525b837b76615cee2d215798dfb8",
+      "delta": "4efad2226639389d1cda085ebd19fc16cfc2a7e38c0a41276c3b9837b576792b"
+    },
+    "game/arvenna/a02/bau/inhalt.json": {
+      "area": "A02",
+      "base": "3f1771b1efced2a9f8b3ae6615b8dc270038842d4273390253e53b08ea290133",
+      "delta": "3d303b29d36aa4c590ac98fad5711232ce9082a62bd21b181801942fd8f2bbe2"
+    },
+    "game/arvenna/a02/bau/messung/a02_orte.json": {
+      "area": "A02",
+      "base": null,
+      "delta": "4df55611460ece1afc0164018fc9b99fd454912b072c1673edf86307541a42e9"
+    },
+    "game/arvenna/a02/bau/messung/a02_p0.sha256": {
+      "area": "A02",
+      "base": null,
+      "delta": "1b59c9204d510143d9b35e44911155dbb335afa64a603bdc6d9433c51fccf6cb"
+    },
+    "game/arvenna/a02/bau/messung/a02_randtest.csv": {
+      "area": "A02",
+      "base": null,
+      "delta": "ed4ac6d8fea4c6c413b6ff400787b0d60ee43e9926fe3c717b451313030fda65"
+    },
+    "game/arvenna/a02/bau/messung/a02_randtest.csv.import": {
+      "area": "A02",
+      "base": null,
+      "delta": "c7d129df259feb5addb132a77ded322a6d94840a35e6112510cf7ff731f474bb"
+    },
+    "game/arvenna/a03/bau/A03-E3-UEBERGABE.md": {
+      "area": "A03",
+      "base": null,
+      "delta": "eb74407e7d611e50c20686dba40fcc1b166453935d881112787e07aefd2a41d8"
+    },
+    "game/arvenna/a03/bau/a03_anker.csv": {
+      "area": "A03",
+      "base": null,
+      "delta": "03193bd62cbfb4f9f1b1c3876d79f3500cd4ebf607441d48afe5c42d6d8f55bf"
+    },
+    "game/arvenna/a03/bau/a03_anker.csv.import": {
+      "area": "A03",
+      "base": null,
+      "delta": "c7d129df259feb5addb132a77ded322a6d94840a35e6112510cf7ff731f474bb"
+    },
+    "game/arvenna/a03/bau/a03_e3.gd": {
+      "area": "A03",
+      "base": null,
+      "delta": "16030dd42b2186c2761e251a8797a3933a19b8b74c8ed323d5ea453d08db1156"
+    },
+    "game/arvenna/a03/bau/a03_e3_SHA256SUMS.txt": {
+      "area": "A03",
+      "base": null,
+      "delta": "a108004000263711c8ad725bc75f8991514a371fbc0d4199a29ef41ea33894b1"
+    },
+    "game/arvenna/a03/bau/a03_e3_loeschwuensche.txt": {
+      "area": "A03",
+      "base": null,
+      "delta": "5bdd19fc9349e4d0286f3282631c1d969d3fd0d3e1b08deb7c22557bc6919950"
+    },
+    "game/arvenna/a03/bau/a03_e3_tests.txt": {
+      "area": "A03",
+      "base": null,
+      "delta": "e1e0b650fec7fa3c9bd807e8922c5f7a719385b73a3d68b0b687d6f704927c2c"
+    },
+    "game/arvenna/a03/bau/a03_handwerk.gd": {
+      "area": "A03",
+      "base": null,
+      "delta": "a82b08183608b533f06271d553397f51abd6e60f5bfa8d156f86640ad817dea7"
+    },
+    "game/arvenna/a03/bau/a03_ort.gd": {
+      "area": "A03",
+      "base": "54b7cab51461b7bbb3356273666842e333fa04f032ef34c0e715760a245caacd",
+      "delta": "cd1dc47a15a2fc542f7cc5186ebbe07cdcd284802f63fa32188b5c8d0ddc1ecc"
+    },
+    "game/arvenna/a03/bau/a03_test.gd": {
+      "area": "A03",
+      "base": "9fc8ba45e2acd25dbf78fc4b8b17bc7b7dab6aa2a889cead27d5082685fe88aa",
+      "delta": "e2b5443f9da2ef2bdd7bc979adf5e35073b22ca6154c67a672cc5fc980289735"
+    },
+    "game/arvenna/a03/bau/a03_texte.json": {
+      "area": "A03",
+      "base": null,
+      "delta": "1dbaa78002cad644437cf3a534d4bb1c33e966dc410b2391039531fc90ae08bd"
+    },
+    "game/arvenna/a03/bau/cells/a03_73_m28.tscn": {
+      "area": "A03",
+      "base": "e26d7cd5d0e1d5d431eb5e95d3636bd1e3b8717af227c38bcb0a4248d63acca9",
+      "delta": "84e13ac9f20ccb0103d0734de23d71790f2cb0c500e0ebabbcb327aeaa632ec6"
+    },
+    "game/arvenna/a03/bau/cells/a03_84_m36.tscn": {
+      "area": "A03",
+      "base": "9f72d645afbee207c6772a8e454c45cd9c09089adb69f1e995295bdb60a348a4",
+      "delta": "da30a7c29faa234754037347aec1a1bc294ec989c69f8bfc7dd2c61faa3405b8"
+    },
+    "game/arvenna/a03/bau/cells/a03_84_m37.tscn": {
+      "area": "A03",
+      "base": "715a7880049963336505808808e96fb14eff9ba8521be3d857b84544bec2d7ad",
+      "delta": "64e4718f71b3109e0b15770a0f85b8335847e127725944e8d978a79939ad3c13"
+    },
+    "game/arvenna/a03/bau/cells/a03_85_m36.tscn": {
+      "area": "A03",
+      "base": "689ec8c95be381e8fba04588238f94fd93524ba5c9304dfa153a15a43bfa6ca6",
+      "delta": "ae29cb0be897261cb246bd22482cb78d1a0675f760acb480982cec69e39fc15a"
+    },
+    "game/arvenna/a03/bau/cells/a03_85_m37.tscn": {
+      "area": "A03",
+      "base": "caff8f8b5f2c4fe1887298932de4445f365f8ceaf929f09f3923d2b4e5a6993e",
+      "delta": "9e400b1966c4cabb1a2964fb8ade946b19cd5466162025c7550bc14d4d788f48"
+    },
+    "game/arvenna/a03/bau/cells/a03_95_m46.tscn": {
+      "area": "A03",
+      "base": "7abea09e05f0607466f66b4e24c215f6beefc4083647f5b04efdd15c24642ba0",
+      "delta": "4a409a61b6d06ac0bf469f5af8ad705b4e7354e8b4cb0484042ec356cb836893"
+    },
+    "game/arvenna/a03/bau/inhalt.json": {
+      "area": "A03",
+      "base": "f1e91972a727f233bb2375d2ec008188c387aed94804518ac8a8e6e4000bbea7",
+      "delta": "4beca27db4181bacfd4c7c6d637effc31148117ef0c0929b7f6ab8dabe6db459"
+    },
+    "game/arvenna/a04/bau/a04_E3.md": {
+      "area": "A04",
+      "base": null,
+      "delta": "58fa8dd1ef5adc1c0f5746c03d09dce9b4c01b3dba526fa090f1d12b11598204"
+    },
+    "game/arvenna/a04/bau/a04_abend.gd": {
+      "area": "A04",
+      "base": null,
+      "delta": "273f0818fbe9f8a5a065a05f05ef052deb5e1a70319e4b1204c3a9990375c912"
+    },
+    "game/arvenna/a04/bau/a04_bild.gd": {
+      "area": "A04",
+      "base": "1507d6860df578051649cd773a1fa22dd7d9192af8fafa0a1e530e03acb01179",
+      "delta": "66d6b8d2d58f911a17283f977f762156fb8d8f7279f4c41d8d610163eff79992"
+    },
+    "game/arvenna/a04/bau/a04_e3.sha256": {
+      "area": "A04",
+      "base": null,
+      "delta": "d016d552b4662eb8e64e4bfe33138c2b03c73db990c8e05517fe8870bc6e4bdd"
+    },
+    "game/arvenna/a04/bau/a04_test.gd": {
+      "area": "A04",
+      "base": "c43a68c46d658fd59d05f7cc46a3df28e36b6049f12eff81c438644e8350cdaf",
+      "delta": "a2c8b3c2fb3ed10aa8d6c63d5515b659f813fe402626dc7cc5396daabd29a04e"
+    },
+    "game/arvenna/a04/bau/a04_texte.json": {
+      "area": "A04",
+      "base": null,
+      "delta": "fc89207246ce28ceb15a0306d1add304157f550864ff9b2b8e12da78e3604607"
+    },
+    "game/arvenna/a04/bau/a04_zelle.gd": {
+      "area": "A04",
+      "base": "a2ac5e44db23edfc2cf51688103249c907747b663b227c21e7b13c0e235da7ed",
+      "delta": "f0c1ce659bd9e29c00c060eed35e9b08ea86a22516a92fa67664e813292c0197"
+    },
+    "game/arvenna/a04/bau/cells/a04_117_m36.json": {
+      "area": "A04",
+      "base": "b018a0e0c359277da00d827efac9b80bffd452e69a6d09b988ba2d7b65c95c84",
+      "delta": "f6dbc3025940c7f4ab24ae08b37c25f02269362eb905b9e3333fcb07e8e55c7f"
+    },
+    "game/arvenna/a04/bau/cells/a04_125_m29.json": {
+      "area": "A04",
+      "base": "ca48f50a09c3842b688842f4aa9ee69de947768acb9606d8dfe2e5ae7a29ca51",
+      "delta": "5f35451330c5a10f28e4685f0cd53e84405a34347b6f3f948752e39a268b4610"
+    },
+    "game/arvenna/a04/bau/cells/a04_126_m29.json": {
+      "area": "A04",
+      "base": "239cd66d6af0398a70469c773037daa0abcd37473903df4c012556a9780d1a71",
+      "delta": "1e0a5f63b23d07ef8323e904db0ecc6fe75c8c8948bac85defb0220f3156052b"
+    },
+    "game/arvenna/a04/bau/cells/a04_126_m30.json": {
+      "area": "A04",
+      "base": "2d1208ef7e836caca6e0742380ea9e0ac91fef7d571ecef34e7d296d8586aebe",
+      "delta": "12388d305c8820e9ad52b4e399e0415d256772a53705b06ac822abf55030edf1"
+    },
+    "game/arvenna/a04/bau/cells/a04_131_m26.json": {
+      "area": "A04",
+      "base": "2c0557e50ab64032c9da2c04554b0190db53a728e1644242502bb90aa3ecfb3b",
+      "delta": "619151c03f1d3be38fb45831eabf02a2d5c65b6b6c96bbcb56e4755cfd0061a9"
+    },
+    "game/arvenna/a04/bau/cells/a04_132_m26.json": {
+      "area": "A04",
+      "base": "2c44990eacf7ecd1b0ba098572495bbe5bb41c3a0f20b81e4686f0347fb4ee90",
+      "delta": "8106ec31480cd11aee1088ae98ca519b3de4da94a066fa1e82261e37e04e5d25"
+    },
+    "game/arvenna/a04/bau/cells/a04_141_m39.json": {
+      "area": "A04",
+      "base": "4394cf87c517057caa7d4016f71d25194e1fd257ba9159e2580cc865ff2266dc",
+      "delta": "acf4ee473e31b4f7c6bfb34aa46f2e5d792cf065e085d12a3ca53c236b04cd94"
+    },
+    "game/arvenna/a04/bau/cells/a04_142_m39.json": {
+      "area": "A04",
+      "base": "ffaf6e4256b98a7925e039e8ed70fe55f5279487fd097ae1bc2f05cb3b4b5a66",
+      "delta": "5bd84c457de208d27666808fd2b441062561d6a3fbdf21efa260085e1bdc35ff"
+    },
+    "game/arvenna/a04/bau/cells/a04_142_m40.json": {
+      "area": "A04",
+      "base": "c4c57a960ca3fe3bf578b607fa7bd7714d8fd93cdad4ad014d8c7a17cc92f8c0",
+      "delta": "5354a47c100259be43a74ea273007bfe0b852b39f442084bf997058e0cf204f7"
+    },
+    "game/arvenna/a04/bau/pruefung/a04_aussenpunkte.csv": {
+      "area": "A04",
+      "base": null,
+      "delta": "89983d1c8e7798a03262fc65be3cd18359c46485c28317e8da612c48af615455"
+    },
+    "game/arvenna/a04/bau/pruefung/a04_aussenpunkte.csv.import": {
+      "area": "A04",
+      "base": null,
+      "delta": "c7d129df259feb5addb132a77ded322a6d94840a35e6112510cf7ff731f474bb"
+    },
+    "game/arvenna/a04/bau/pruefung/a04_e3_tests.txt": {
+      "area": "A04",
+      "base": null,
+      "delta": "e456a8faf83d6c0939e8959ba5490340c46e0b5563f509c30e23c820af217737"
+    },
+    "game/arvenna/a04/bau/pruefung/a04_loeschwuensche.txt": {
+      "area": "A04",
+      "base": null,
+      "delta": "b26b64aac1890cab9aaca452b9c01bef991efe0820693d37de9f04d46ec48cad"
+    },
+    "game/arvenna/a04/bau/pruefung/a04_posten.png": {
+      "area": "A04",
+      "base": null,
+      "delta": "e3bbdc10e0b19635c3c5b89fcef360ebb6577041e525d54df484254e3d133174"
+    },
+    "game/arvenna/a05/bau/a05_e3_befunde.txt": {
+      "area": "A05",
+      "base": null,
+      "delta": "cb9ad7e4c03a79a7cf989ef0b50d65cb2ebcda0584f5d49b0b3d9a4a98295298"
+    },
+    "game/arvenna/a05/bau/a05_e3_sha256.txt": {
+      "area": "A05",
+      "base": null,
+      "delta": "38397924fdcd5b4a1304ae0810edae3f8a10c8ce2ee02393aacccf80480a9f3c"
+    },
+    "game/arvenna/a05/bau/a05_e3_test.gd": {
+      "area": "A05",
+      "base": null,
+      "delta": "0208df28c43b28b2124c32f1773dbd4ece9e1a8723e66f551004d82c54c18e0a"
+    },
+    "game/arvenna/a05/bau/a05_e3_uebergabe.md": {
+      "area": "A05",
+      "base": null,
+      "delta": "32eb60069669c87edc0f927bc74efb85b19c3d1117daff61262420fc7ce3f233"
+    },
+    "game/arvenna/a05/bau/a05_orte.gd": {
+      "area": "A05",
+      "base": null,
+      "delta": "25f2095c197414977b6800b066e9508b49c4819e090548e4673ca14e84b28bc5"
+    },
+    "game/arvenna/a05/bau/a05_test.gd": {
+      "area": "A05",
+      "base": "fd1ba41c2444fa48bacafff7e42e5fa3c8f5039983ce344ba52533704250dba4",
+      "delta": "9bb687223edeada30c406eb084c98bdc3eebd0b3ca5cd21e1723c894e67a43ce"
+    },
+    "game/arvenna/a05/bau/cells/a05_8_6.tscn": {
+      "area": "A05",
+      "base": "4ce3e385275f614b5e68aa1f475b958c1cdc9c17fb001a9959b4de58a18f0a50",
+      "delta": "ac826e53fa7b2a3e002ef36dcd0a9985ad0ca29e6cf77f1ddc0fd22a350593f9"
+    },
+    "game/arvenna/a05/bau/cells/a05_e2_1_8.tscn": {
+      "area": "A05",
+      "base": "f4a8e8dd40c96f064da69a31f1a18257508708c56d1032563ab806fb4dc611d2",
+      "delta": "c64d8eef178d6a41eecbd8df9bd3239e7f87dbe90e69d6f6f5844690f8f960f2"
+    },
+    "game/arvenna/a05/bau/cells/a05_e2_22_0.tscn": {
+      "area": "A05",
+      "base": "80bb3ea5b717f05f7e9ee4c70bc197f9c3a073faf381801e98593bde76a1bccf",
+      "delta": "92cf5b3ed9a1935cca8998e530c61eefa1d77a7cf58830ef82e17efacde1a7c4"
+    },
+    "game/arvenna/a05/bau/cells/a05_e2_2_14.tscn": {
+      "area": "A05",
+      "base": "3e5a01fd6b06c8b21d12ab5d372adf2e409ddffd933c4d6b80da6c0daffa9fe6",
+      "delta": "c51d591e9e5cda2c41aaa42f157e732252d7f5d4ceb97f93517c91515ce779c4"
+    },
+    "game/arvenna/a05/bau/inhalt.json": {
+      "area": "A05",
+      "base": "e381a1baa839bf18cea0c82362310666edcfcf37552670fe789399edaf617f8b",
+      "delta": "bc1a6272d2d70719090930d226ef37b5aab95116b6e77677e5147d3f701c85c1"
+    },
+    "game/arvenna/a06/bau/a06_E3.md": {
+      "area": "A06",
+      "base": null,
+      "delta": "04186201cf3d80fc623475c522770d8d39159a500b930d07648b9c19f2ced4c8"
+    },
+    "game/arvenna/a06/bau/a06_E3.sha256": {
+      "area": "A06",
+      "base": null,
+      "delta": "5d07577077f9996c99f274c0a5ca2b2f4edfffb354d579521b75b6ec2ac3f390"
+    },
+    "game/arvenna/a06/bau/a06_E3_Test.txt": {
+      "area": "A06",
+      "base": null,
+      "delta": "9d30704c85d4ddb9f233d4c6c5eaa59ad770dd5d93f951fab2dd0cdf5633c1e8"
+    },
+    "game/arvenna/a06/bau/a06_e3_probe.gd": {
+      "area": "A06",
+      "base": null,
+      "delta": "b4d9dc581f299a6cde1eaf3097ab3a3e64d70807c3bab78e96fe264d99314faa"
+    },
+    "game/arvenna/a06/bau/a06_handwerk.gd": {
+      "area": "A06",
+      "base": null,
+      "delta": "b8e3d48933f1e72213e5e5d239a5312c6761baa580b70d95993a2771ffa23599"
+    },
+    "game/arvenna/a06/bau/cells/a06_47_1.tscn": {
+      "area": "A06",
+      "base": "d3024e7cf81b94664277a4d8d9cf2eb65681ed45ef0123e6c0262c29c80c59d6",
+      "delta": "61e0aab3f0763e55a9c59925c1f2119f17d2f98f3058a69036435eff7b7f6681"
+    },
+    "game/arvenna/a06/bau/cells/a06_47_2.tscn": {
+      "area": "A06",
+      "base": "8a6fd4828c23c53149352a6b846211f98d8d8e32eccb3664fc3caf085a12d955",
+      "delta": "5465ef8130e41ec8807117b6ea38d28b8859c84c0c846d5773e05bdab64a2ea1"
+    },
+    "game/arvenna/a06/bau/cells/a06_55_m6.tscn": {
+      "area": "A06",
+      "base": "1ca6c262a89fe168ef4988d996b4b72774e07fbbf587ef077312ef77920f0311",
+      "delta": "37f2a915bbafa86ee2da573707182916ae75451866a1eb5d5148ca8b059685e3"
+    },
+    "game/arvenna/a06/bau/cells/a06_64_5.tscn": {
+      "area": "A06",
+      "base": "103c4beb3040d6b3036624c36caf3b0f4f8714399914a03740a546a0e25f3822",
+      "delta": "773ecc52fe9ccd47dc68a7386fa8a0d33ec4efc6f36d4c352fd1d804eb244237"
+    },
+    "game/arvenna/a06/bau/inhalt.json": {
+      "area": "A06",
+      "base": "d649a0bfc75014e3178df6de5176daaa6581f5166aa70704de56717a82dc956c",
+      "delta": "a7a8605ac72763c3cc17f1dc82bcf8cb177dc60fbaa76c3acaafa0e78a1f22c5"
+    },
+    "game/arvenna/a07/bau/A07-E3-UEBERGABE.md": {
+      "area": "A07",
+      "base": null,
+      "delta": "a0688566007aa289e83aa483f4b8a2a69a14d0046bd52049c85a2086bade2093"
+    },
+    "game/arvenna/a07/bau/a07_ersatz27.csv": {
+      "area": "A07",
+      "base": null,
+      "delta": "3dfc3d5849c5a20e369ad7b887f489eed0984b079a10df15b851585b5521b3f8"
+    },
+    "game/arvenna/a07/bau/a07_ersatz27.csv.import": {
+      "area": "A07",
+      "base": null,
+      "delta": "c7d129df259feb5addb132a77ded322a6d94840a35e6112510cf7ff731f474bb"
+    },
+    "game/arvenna/a07/bau/a07_nachtest.gd": {
+      "area": "A07",
+      "base": null,
+      "delta": "5b6fbe39185cacd1c96ad6d3db9bdeecb7569c8f73b67b8b5bd2f18b384d3d7c"
+    },
+    "game/arvenna/a07/bau/a07_nachtest.gd.uid": {
+      "area": "A07",
+      "base": null,
+      "delta": "f2aa03ec985bc7b0e9f1d9d88719ee6c224d451acde6e82e2ce871cc59fa2fc7"
+    },
+    "game/arvenna/a07/bau/a07_pfade_e3.txt": {
+      "area": "A07",
+      "base": null,
+      "delta": "de7c536783c0cbf082d37d358963e9a3117455af35cba1bb13e2c375ad2eab6a"
+    },
+    "game/arvenna/a07/bau/a07_pruefung_e3.txt": {
+      "area": "A07",
+      "base": null,
+      "delta": "a93e482d2095b4ce9eac3054e3468f60a885325aa78f13f84124569f0a8ef5f7"
+    },
+    "game/arvenna/a07/bau/a07_rand_e3.csv": {
+      "area": "A07",
+      "base": null,
+      "delta": "400f074edfdb2cc4de376eb3b70c535c83bff5f2158b2d2faa35b0885801a9b8"
+    },
+    "game/arvenna/a07/bau/a07_rand_e3.csv.import": {
+      "area": "A07",
+      "base": null,
+      "delta": "c7d129df259feb5addb132a77ded322a6d94840a35e6112510cf7ff731f474bb"
+    },
+    "game/arvenna/a07/bau/a07_test.gd": {
+      "area": "A07",
+      "base": "ab87bbb0bc3442a79399dbb42e03788b9931dcad25cfbf33fa8cba96312199ae",
+      "delta": "cd56bcabc3150f254e41f0b3b61c3101a6ee085b9afa6262e3fdb716cd9122b0"
+    },
+    "game/arvenna/a07/bau/a07_texte.json": {
+      "area": "A07",
+      "base": null,
+      "delta": "567409d3e907ab99658f3662fd8183d8fa2f090c245f110fe52a8bdc76d3c6a3"
+    },
+    "game/arvenna/a07/bau/cells/a07_handwerk.gd": {
+      "area": "A07",
+      "base": null,
+      "delta": "54777fa9ec8a0f3b1fff47daf0a708c9a5b142870835592fd249abbff0204395"
+    },
+    "game/arvenna/a07/bau/cells/a07_handwerk.gd.uid": {
+      "area": "A07",
+      "base": null,
+      "delta": "59e767ef8c7a477ac54345adb9821c4d6c1d5071bab077acbef3854da8b99552"
+    },
+    "game/arvenna/a07/bau/cells/a07_land.gd": {
+      "area": "A07",
+      "base": "d8b1a6bbe9189d1dad7d01608da7ec0d9c1fc0a6c2cfdb1c5f56243057bbf56b",
+      "delta": "a9054890762630c76f0298beb52747e542430c3bfa5c2a8902811d695274e193"
+    },
+    "game/arvenna/a07/bau/cells/a07_steinfurt.gd": {
+      "area": "A07",
+      "base": "fe2da07958ccece21226b8b810ead8993b12cd9b334a03545a0a9fc888305f3a",
+      "delta": "652e5016b5baf979ef0f1feed6043a648f4c4603692edc2b74577b95d24c2d77"
+    },
+    "game/arvenna/a07/bau/inhalt.json": {
+      "area": "A07",
+      "base": "8d468d056a4e3be63a9dc32f8b2694be3b80eee8c4ca4f3330a8f0fd5b02e165",
+      "delta": "7f3e8b8b8034e52bf34479c7932299292898297ab7048be47e114f744a7b48c0"
+    },
+    "game/arvenna/a08/bau/a08_E3.md": {
+      "area": "A08",
+      "base": null,
+      "delta": "4306f26c51482c24e5061032fdb6287974a3c9456fd0e87d4afeb11c907deac3"
+    },
+    "game/arvenna/a08/bau/a08_E3.sha256": {
+      "area": "A08",
+      "base": null,
+      "delta": "d92a9a8e42bfdda9abaa2db4de4d151a097a66731aa7ad5fc272746602221c30"
+    },
+    "game/arvenna/a08/bau/a08_cell.gd": {
+      "area": "A08",
+      "base": "ce6bf37d24c2261b01fddef322354f3892248ee61d61b614a134589df3885293",
+      "delta": "618913a7742ed1d4b2361e1e452883fe0cc1069589ac3d5e6dff383f0cd05ab0"
+    },
+    "game/arvenna/a08/bau/a08_kueste.csv": {
+      "area": "A08",
+      "base": null,
+      "delta": "87ce64e428bdfc534fae78bc33d0685767c5340e4766b6053f977b739535e244"
+    },
+    "game/arvenna/a08/bau/a08_kueste.csv.import": {
+      "area": "A08",
+      "base": null,
+      "delta": "c7d129df259feb5addb132a77ded322a6d94840a35e6112510cf7ff731f474bb"
+    },
+    "game/arvenna/a08/bau/a08_mittellinien.csv": {
+      "area": "A08",
+      "base": null,
+      "delta": "a60e0520af5077009a56dc452d07f69a3d933b0c930b4603caec7a8de3624f06"
+    },
+    "game/arvenna/a08/bau/a08_mittellinien.csv.import": {
+      "area": "A08",
+      "base": null,
+      "delta": "c7d129df259feb5addb132a77ded322a6d94840a35e6112510cf7ff731f474bb"
+    },
+    "game/arvenna/a08/bau/a08_region.gd": {
+      "area": "A08",
+      "base": "b33f6f8692693edd2c4b5eac3133ab8c46379feed0147d761d7e9e0c8a68823b",
+      "delta": "8f3255bf2ba9848a0002cd51628950d11af0275366bf967a628f560a072b1fa6"
+    },
+    "game/arvenna/a08/bau/a08_surface.gd": {
+      "area": "A08",
+      "base": "918e2b354a6654bf64957c740ea10a8ae44c9038c8fd61a407a70c74755f6b43",
+      "delta": "d6afd2e68f5860106f3c34cfdff87c7efb8e0208c1e9cf0a13c0e99f56e0d4bd"
+    },
+    "game/arvenna/a08/bau/a08_test.gd": {
+      "area": "A08",
+      "base": "42dfc2defe816d9c253d930a455b80a1d79b3543dae43f0091f1b7fa77fb7472",
+      "delta": "57ef19bc75b9d69cfb010b8362c5675d15511e362541d600d8986f7a78b401a5"
+    },
+    "game/arvenna/a08/bau/a08_testbericht.txt": {
+      "area": "A08",
+      "base": null,
+      "delta": "44c8f006615384ba0f647c506eefbb008d4d4d72ff776dadafced43569636c05"
+    },
+    "game/arvenna/a08/bau/a08_texte.json": {
+      "area": "A08",
+      "base": null,
+      "delta": "3f36294703e42e272e593593d81f50e48ac2f91caff30fb00a3b269fb74b0deb"
+    },
+    "game/arvenna/a09/bau/a09_e3_probe.gd": {
+      "area": "A09",
+      "base": null,
+      "delta": "d205c9aff21420b1dc223cd6b4d85ffaf9b98b1a719ce4266b8b5171366a3cf6"
+    },
+    "game/arvenna/a09/bau/a09_pruefung/a09_e3.csv": {
+      "area": "A09",
+      "base": null,
+      "delta": "b771f7284ea83024f176ce072d2cdd6a2803b1de3fd217993f77e390bfcff2ca"
+    },
+    "game/arvenna/a09/bau/a09_pruefung/a09_e3.csv.import": {
+      "area": "A09",
+      "base": null,
+      "delta": "c7d129df259feb5addb132a77ded322a6d94840a35e6112510cf7ff731f474bb"
+    },
+    "game/arvenna/a09/bau/a09_pruefung/a09_e3.md": {
+      "area": "A09",
+      "base": null,
+      "delta": "605d69215d676d31b386d44e3b84a15b80e90cf92c7fa06264592a8fde6f49fc"
+    },
+    "game/arvenna/a09/bau/a09_pruefung/a09_e3.sha256": {
+      "area": "A09",
+      "base": null,
+      "delta": "c88c6aa87889006f9c1da6cd6587d0759a2477bc1ea2b310dad6dc26d18edeec"
+    },
+    "game/arvenna/a09/bau/a09_pruefung/a09_e3_loeschwuensche.txt": {
+      "area": "A09",
+      "base": null,
+      "delta": "4c1f9d86d1772dc6edc44ac88b305dc7ff28a869b0536b2f257a671fdcd78b36"
+    },
+    "game/arvenna/a09/bau/a09_pruefung/a09_e3_tests.txt": {
+      "area": "A09",
+      "base": null,
+      "delta": "f1489f5a521001d6ddb2b5ef8990ed8a9767ace0204336cdd15becee3b89b7aa"
+    },
+    "game/arvenna/a09/bau/a09_pruefung/a09_markt.png": {
+      "area": "A09",
+      "base": null,
+      "delta": "292c950092ac8314bda54fe4673104c532e875c1f8f7612be6747363d77bb29e"
+    },
+    "game/arvenna/a09/bau/a09_test.gd": {
+      "area": "A09",
+      "base": "e0f417439545ebcaa039cdd49caae930fe4a759ca402a10a4eec25588b6f7262",
+      "delta": "d69bdaf38bc53fcf46c0c487d83d7e65dc0ad0d21651a41fa1adbe54eaa4fc7b"
+    },
+    "game/arvenna/a09/bau/cells/a09_innen.gd": {
+      "area": "A09",
+      "base": null,
+      "delta": "679efb0fd67a5f7e49006346b94a446ab9bb162d9ed12b1f32d6c307cdc17cbf"
+    },
+    "game/arvenna/a09/bau/cells/a09_weg.gd": {
+      "area": "A09",
+      "base": "47dc8971c3c704a14caf442fe481e92c0720722aed76657b90f5d8b03d15c8fb",
+      "delta": "584ac95fcf5806097ec6e33e6632a7f0f7034ddacb7aaa27a0cafbde2e54ba94"
+    },
+    "game/arvenna/a09/bau/inhalt.json": {
+      "area": "A09",
+      "base": "3ae5f597b15e6bf73d94d68b75894f2da7e9ecf89b081d24bca98e212a58f4ee",
+      "delta": "5b5762c388d44e4db92e86a33aa2200c13351b402822f5758ca0c254dcc2ad4b"
+    },
+    "game/arvenna/a10/bau/a10_E3.md": {
+      "area": "A10",
+      "base": null,
+      "delta": "eeac5e199e5ee959ec7f22596a206c1f7f34b9015a384a62a6523bf78c3ddec7"
+    },
+    "game/arvenna/a10/bau/a10_E3.sha256": {
+      "area": "A10",
+      "base": null,
+      "delta": "edda46aee557705765111832df25ce2dd4f536893d102a84fe1aa53156278538"
+    },
+    "game/arvenna/a10/bau/a10_E3_test.txt": {
+      "area": "A10",
+      "base": null,
+      "delta": "49f8023560433f27e819ac8b5d5ced57c4d97a6f56ada8f56ad718d2b480136b"
+    },
+    "game/arvenna/a10/bau/a10_e3_probe.gd": {
+      "area": "A10",
+      "base": null,
+      "delta": "7afd50806ddcab2247e2f758a9fd224ea7105b86e62d530a0e978a158385ec59"
+    },
+    "game/arvenna/a10/bau/a10_handel.gd": {
+      "area": "A10",
+      "base": null,
+      "delta": "c6ae76df3bca90ee83bdecc7bfc09976562fa88cc74ea5ed29d640c7d7faac30"
+    },
+    "game/arvenna/a10/bau/a10_land.gd": {
+      "area": "A10",
+      "base": "c21ab21c901cca9ca1e6a54bcaf0c56ef52456baa75312410f5c2c61e452fa58",
+      "delta": "768a189b32145d2da7b166899e01383a857d91508d8b35272d173bd8d6abba5b"
+    },
+    "game/arvenna/a10/bau/a10_markt.gd": {
+      "area": "A10",
+      "base": "1a0f35ba3abc307af46d72aff6462b9c8c9afbf85e80ed6af054ca62a5fbfecd",
+      "delta": "418d741d85e8b6274448245a99bad011acc9b3a96d0cf7710571b529dc185e45"
+    },
+    "game/arvenna/a10/bau/a10_test.gd": {
+      "area": "A10",
+      "base": "27f6308cfda156d29e35ea72d71bbb191d5020ec1b44260f7a6e0aaad1f4d4df",
+      "delta": "2a0fd9b02fe8bd0bcbb06208cbb5fca58b3f1fec7096318bb78f4dc4140a1a2b"
+    },
+    "game/arvenna/a10/bau/a10_ufer.gd": {
+      "area": "A10",
+      "base": null,
+      "delta": "6d8570528d3d1ac8020d19f77787672b042c68a93bd62fc6448e205885104977"
+    },
+    "game/arvenna/a10/bau/cells/a10_65_39.tscn": {
+      "area": "A10",
+      "base": "494f575e228a61d32b4c4c670038cbda22db369310f1a7084dfb1eec66336329",
+      "delta": "9cdbd628ff6cc539779a4874ecf7e94fad6d0703094110455d20d5763ba4b761"
+    },
+    "game/arvenna/a10/bau/cells/a10_74_33.tscn": {
+      "area": "A10",
+      "base": "6ee98530ef1c01dea272521f5ce6c438a323ee7d7d4ce2d93989d9e366ceab51",
+      "delta": "80631fc86884e3c3c4465f8b565e2348af35aa79813639479350293e24f1e44a"
+    },
+    "game/arvenna/a10/bau/cells/a10_75_43.tscn": {
+      "area": "A10",
+      "base": "1e1d763935251e77bd6a7e4864660993ea70de99f5db89f16c402d11eb423974",
+      "delta": "c0bfbeede88bd3f57d460287c7da645dc0512e432812080afc6c5b24ed7a4b98"
+    },
+    "game/arvenna/a10/bau/cells/a10_78_49.tscn": {
+      "area": "A10",
+      "base": "36a41f98329a3c7036f55770bf956e693c87c60376a5969e9548d54f3cb944ea",
+      "delta": "e8e355851b4b202684bb44ce6dc253d4b4769918fe36d1d35f277e58dbbd6025"
+    },
+    "game/arvenna/a10/bau/cells/a10_78_50.tscn": {
+      "area": "A10",
+      "base": "e9d3fc447f3240f7820dc4529ade3c7ef5f74cddcef65617a1704457f62736dc",
+      "delta": "deeb80be3d4ed454fdbeb48d9bfee1bebe32efcc9e21abde750d7fae68ab5e0f"
+    },
+    "game/arvenna/a10/bau/cells/a10_78_51.tscn": {
+      "area": "A10",
+      "base": "9a62fcfb416d7f9ea3303b3efb1dc125a3dced778719af526012f3946ecb2992",
+      "delta": "1e1b72b3b686772dea45702fad98fe38c5aecc9410c73431fa407df508e9c9de"
+    },
+    "game/arvenna/a10/bau/cells/a10_78_52.tscn": {
+      "area": "A10",
+      "base": "9d63f576c0baa05ff75e69ceca79d505858869c5807ee93010c05718a759fd40",
+      "delta": "4e3e30a04e8109cab3302acc4d8846d7da30c68e77756c8c0d147cfe523666f7"
+    },
+    "game/arvenna/a10/bau/cells/a10_79_49.tscn": {
+      "area": "A10",
+      "base": "617f72cc328de908f10ad636f30c4ada21863624e7c4e4735ec48cd5683baccf",
+      "delta": "0e7a9bac19b4dbfcad71e46729c9622c3f78ec2b95f1bb662b6beb0cc53ca1d0"
+    },
+    "game/arvenna/a10/bau/cells/a10_79_51.tscn": {
+      "area": "A10",
+      "base": "a1284c75455e9bfe523e43f39789cae3f9078dacf437e15ad15000d53209e8e7",
+      "delta": "d01f74411c31bc323cc793add12d38317bdc5f623976ec7a16727dc14908f8f8"
+    },
+    "game/arvenna/a10/bau/cells/a10_79_52.tscn": {
+      "area": "A10",
+      "base": "c951d8c2e24125833b511a0d610e1013f1b6620adc7dd193ceb266afd3144979",
+      "delta": "168b7ddb548fd5645b38b67f1797a154fc263eb30ba8f8d9d2e1baffe18ba3c5"
+    },
+    "game/arvenna/a10/bau/cells/a10_80_49.tscn": {
+      "area": "A10",
+      "base": "27edb87b9125a99b976a4e366f50a8ebab0b05a7d51527be7e2688b31f269129",
+      "delta": "f1d0fd902ae25225cfb1a07aa124bc26daf091120ced4aed82c8d06f76ed9b4a"
+    },
+    "game/arvenna/a10/bau/cells/a10_80_50.tscn": {
+      "area": "A10",
+      "base": "d74c9acb8bb4e46d57a1a2d7e9b49472774037c89cf0161507184a44dbb43288",
+      "delta": "5ce08931aa7ee8622966825d90c3d19955a26a606a129aaf58228ca14613ae0a"
+    },
+    "game/arvenna/a10/bau/cells/a10_80_51.tscn": {
+      "area": "A10",
+      "base": "0a9956026265e7450ad196c785b686f97d7341b69622f56d64a496f36c116479",
+      "delta": "7ef0149cbee4f29308dab9e4de150923eec3f888420fcd3b44eb911d64707a85"
+    },
+    "game/arvenna/a10/bau/cells/a10_84_25.tscn": {
+      "area": "A10",
+      "base": "6133ad0d044d4e1856bdf4d6d58f506862fddeb6634a85c70fdf6c8d72fbcb83",
+      "delta": "9860594c5ba52ba4f5038bc02ed720084d436fd8ce1f8c091fa2a15d91312c68"
+    },
+    "game/arvenna/a10/bau/cells/a10_85_25.tscn": {
+      "area": "A10",
+      "base": "802f82752deff6683645204d269b73030cd5dece888fe816e56da198dc1f07e2",
+      "delta": "1980abcd619c5c18aa8375aa4d03f346e8fbe740e0be460246c3ffd51293e5b4"
+    },
+    "game/arvenna/a10/bau/cells/a10_85_26.tscn": {
+      "area": "A10",
+      "base": "dbd858661d13193cdc9769a568698e1ec5d0d9985bd11cc2f36a7f0c344df777",
+      "delta": "1ff54f200279c2568d1c3507fcf0e150ad63e38340ffabdb970d1c3ca695ef54"
+    },
+    "game/arvenna/a10/bau/inhalt.json": {
+      "area": "A10",
+      "base": "542cde45bc1c2c00e84c5e7dd460ac7dce6caefb9e166f0c314f5a055a09ea7f",
+      "delta": "6867f5210c5c2462ec0a50485c81a639ae29d1cdb9ffa9b60a254cad99137ee4"
+    },
+    "game/arvenna/a11/bau/a11_E3_UEBERGABE.md": {
+      "area": "A11",
+      "base": null,
+      "delta": "46f773695f489c10257b5560fab35c5916bde3cf60ee1b43034f6630fc04a5bb"
+    },
+    "game/arvenna/a11/bau/a11_audit.gd": {
+      "area": "A11",
+      "base": "199ccfa7d446fcbed55a87d30e9ebd9f6046efba4351b034a75f1b3e964cdadf",
+      "delta": "a66d6feee8b15974e80f7d700c8d249ec084a5299000b6f2b65e3622b3e05557"
+    },
+    "game/arvenna/a11/bau/a11_e3_test.gd": {
+      "area": "A11",
+      "base": null,
+      "delta": "4e3d7dd66587f4bfcf055cdf8efea292c5dcf92b5e91c1d02e787ca8b44ffbed"
+    },
+    "game/arvenna/a11/bau/a11_local.gd": {
+      "area": "A11",
+      "base": "8a47b84a3e79e22a38d21d1fd24b5b161e245deeab744192db4acbffe7721a73",
+      "delta": "87fc3139af45ff1710760915d824b02c0afbd6f9d2c76151a7f2fdb69d7c286b"
+    },
+    "game/arvenna/a11/bau/a11_test.gd": {
+      "area": "A11",
+      "base": "59208557228e2e579b82c26d763018a67ba1b9066e06889139f71c5deb3e014f",
+      "delta": "cb13a30920b953a73768846095e6e228004eb34bdcf994fe4760768551f6fd6d"
+    },
+    "game/arvenna/a11/bau/cells/a11_102_39.tscn": {
+      "area": "A11",
+      "base": "c70ed91490949a0568a9fd55191e9737cf7b16f60512bba88f4644a74d4ef41c",
+      "delta": "cd4159e865ea73fb0d932efbd92900a7e8eb4b61b2ad8550f93140e52571fc86"
+    },
+    "game/arvenna/a11/bau/cells/a11_102_73.tscn": {
+      "area": "A11",
+      "base": "f196fb642760c72f790d82a006aab90c5bb2859ea3fc1e4ef9844d7cdb90e2f6",
+      "delta": "babf63b2507bccfc113e6bc8f3b1e334ddd1abb4511248bfe89316be0eeefd3a"
+    },
+    "game/arvenna/a11/bau/cells/a11_102_74.tscn": {
+      "area": "A11",
+      "base": "01221d004242f1b8c82af9eeed85369dc81a0b25b383876a11c4ad610795aa85",
+      "delta": "e164e4015cf4cb395962f405c2e3e54bf9160592ecb8df994335877955ef3542"
+    },
+    "game/arvenna/a11/bau/cells/a11_103_73.tscn": {
+      "area": "A11",
+      "base": "8c4e75fe814eb38b0e2d3ddd41336de030659937fadf794f80255673c927bf98",
+      "delta": "f58a8bfcd55464a495d1e7f46230bb4e2bf974518f02ee87ab8378a0948b4f38"
+    },
+    "game/arvenna/a11/bau/cells/a11_103_74.tscn": {
+      "area": "A11",
+      "base": "dab2bc906074b2ead1794a890a996c4eb9a1320017ce6aa59199da7df5f9f198",
+      "delta": "cada486ad56775aff7119c7ad414e15b944846d8f4783bc54b8bb0eda45c1347"
+    },
+    "game/arvenna/a11/bau/cells/a11_112_66.tscn": {
+      "area": "A11",
+      "base": "85689238a073ea8342da932d0d75ff57e2499f1872e791746b12179e7aec3b38",
+      "delta": "7c2b2cf806096f5d4f6313a9e87daccab0ebf73b5394b1b3c8a2d9d00db08e19"
+    },
+    "game/arvenna/a11/bau/cells/a11_119_42.tscn": {
+      "area": "A11",
+      "base": "14319dbdae3fee5c67407fdb90207728143836433b9206765276c4245cbce041",
+      "delta": "955e6176e94bd6622049e8a56ee01bdb93c3fa8f084f976af11607472840219e"
+    },
+    "game/arvenna/a11/bau/cells/a11_119_43.tscn": {
+      "area": "A11",
+      "base": "024904510111128d5cadc1013d89820fa873091b658a95a29a42242cce89e463",
+      "delta": "57a96db98dae14561151f674d214fac22cf60e9b7fc8f03eacb5bf3a09761115"
+    },
+    "game/arvenna/a11/bau/cells/a11_94_66.tscn": {
+      "area": "A11",
+      "base": "73b80d2044fb5ea69a8a4f69684bf4b05abb7c066490a015b49a8e1b10cb7323",
+      "delta": "5c60a813a86d8118af281489841244df0e34f443ac26f87032b09684bcc0b8b3"
+    },
+    "game/arvenna/a11/bau/inhalt.json": {
+      "area": "A11",
+      "base": "0c906520ed7675da7608cf32473ebd39f6c1bdf1682d23e00b230be0981c93a1",
+      "delta": "75af12a34adf7ca3631e0d97c0078b1cf512b7cda14b67ddb6afdbb4135e842c"
+    },
+    "game/arvenna/a11/bau/nachweis/a11_e3_audit.log.txt": {
+      "area": "A11",
+      "base": null,
+      "delta": "48f18dac7989d78d57584515c60ddb1a6cc09e8082947ad84d0fbfbab72aac6d"
+    },
+    "game/arvenna/a11/bau/nachweis/a11_e3_e3.log.txt": {
+      "area": "A11",
+      "base": null,
+      "delta": "6fae1563735ba689fe1c93569751036ff31a4a1074c7310557818bf2411d7768"
+    },
+    "game/arvenna/a11/bau/nachweis/a11_e3_p09.csv": {
+      "area": "A11",
+      "base": null,
+      "delta": "c5f6fe870583c589287d5cf810fb9c95433234ab2721fe86781594ecb9278b78"
+    },
+    "game/arvenna/a11/bau/nachweis/a11_e3_p09.csv.import": {
+      "area": "A11",
+      "base": null,
+      "delta": "c7d129df259feb5addb132a77ded322a6d94840a35e6112510cf7ff731f474bb"
+    },
+    "game/arvenna/a11/bau/nachweis/a11_e3_test.csv": {
+      "area": "A11",
+      "base": null,
+      "delta": "b1b951882a7caaa2efbe2a9724bf672a7b3e9055fcdca028c89b643ac4de3a23"
+    },
+    "game/arvenna/a11/bau/nachweis/a11_e3_test.csv.import": {
+      "area": "A11",
+      "base": null,
+      "delta": "c7d129df259feb5addb132a77ded322a6d94840a35e6112510cf7ff731f474bb"
+    },
+    "game/arvenna/a12/bau/a12_E3.md": {
+      "area": "A12",
+      "base": null,
+      "delta": "cc4dfa15aa6461a4191d477fbc42ffd4cca143a80a6612b18065372054d4dce0"
+    },
+    "game/arvenna/a12/bau/a12_aussen.csv": {
+      "area": "A12",
+      "base": null,
+      "delta": "e7cfa167728028bf13aa04c5775355bd2cf6e05539f50dbdbc73cfcaa67e840d"
+    },
+    "game/arvenna/a12/bau/a12_aussen.csv.import": {
+      "area": "A12",
+      "base": null,
+      "delta": "c7d129df259feb5addb132a77ded322a6d94840a35e6112510cf7ff731f474bb"
+    },
+    "game/arvenna/a12/bau/a12_blatt.gd": {
+      "area": "A12",
+      "base": null,
+      "delta": "eaa7972268155b6a236dcdab61f9ffd9c463532bd1e3d6b9575cfa979363aa9e"
+    },
+    "game/arvenna/a12/bau/a12_cell.gd": {
+      "area": "A12",
+      "base": "54f0e37018722abd19ddfe7ba5b6cde8a965272fd5309d345b34f260c69be78c",
+      "delta": "3c4367bec7d9a66282215ff4fd8b359dc036cbe311f8a0da08797f1e26f5893e"
+    },
+    "game/arvenna/a12/bau/a12_e3.sha256": {
+      "area": "A12",
+      "base": null,
+      "delta": "2369c5c99b4fa0882534ea3acedecf808448bf3c59a5ceeca219887497031449"
+    },
+    "game/arvenna/a12/bau/a12_e3_lauf.txt": {
+      "area": "A12",
+      "base": null,
+      "delta": "66f78231816e006876794fcc893aae9b422d16ac9a27c5e3d02fb7c4ea330c5f"
+    },
+    "game/arvenna/a12/bau/a12_e3_messung.csv": {
+      "area": "A12",
+      "base": null,
+      "delta": "0a0ddbfa51d453e5e5506c1fe2200337ed7fff237f0d800db04f908700586b7d"
+    },
+    "game/arvenna/a12/bau/a12_e3_messung.csv.import": {
+      "area": "A12",
+      "base": null,
+      "delta": "c7d129df259feb5addb132a77ded322a6d94840a35e6112510cf7ff731f474bb"
+    },
+    "game/arvenna/a12/bau/a12_e3_probe.gd": {
+      "area": "A12",
+      "base": null,
+      "delta": "228cf3d08d321c7623718f2b8aa3e17a83ba5caed6b0797919ea1ee356815b4c"
+    },
+    "game/arvenna/a12/bau/a12_innen.gd": {
+      "area": "A12",
+      "base": null,
+      "delta": "b1bbbec64b3e06a7e07f3895249348b462f96eeeebbda4ff9e8c7fb9d91551c8"
+    },
+    "game/arvenna/a12/bau/a12_region.gd": {
+      "area": "A12",
+      "base": "c00c878e1a4cc93b9661518191eadeb5a1fd3b1de01841392cf213aea64c2f28",
+      "delta": "b0a42d8e5cc7801e2e7fcf7e64a0a592390d03e9130db26327872ff7129208cf"
+    },
+    "game/arvenna/a12/bau/a12_test.gd": {
+      "area": "A12",
+      "base": "54f990901176b0d94f33ae62740a8743703f62a093e13a2d824dfe4a917e9b99",
+      "delta": "0049a1ba9feff8dd0b5f95716fedeb67de8dbba55283903e5a8a90c5e98855c3"
+    },
+    "game/arvenna/a12/bau/a12_texte.json": {
+      "area": "A12",
+      "base": null,
+      "delta": "19988ef406faa69f7edea7541218925c25267cc185a5c283d5627dcf25b0a8cf"
+    }
+  },
+  "modules": {
+    "A01": {
+      "count": 28,
+      "name": "HW-ARV-A01-E3-Delta.zip",
+      "sha256": "5fb190ecbe0305f14e6b05a218f372230c006fcc17868cc650777e85045a921a"
+    },
+    "A02": {
+      "count": 10,
+      "name": "HW-ARV-A02-E2-P0.zip",
+      "sha256": "138bba6684e1210fdb5e61bbc2fccf3d702426ccec9acb1a0fbc89f3cca29426"
+    },
+    "A03": {
+      "count": 18,
+      "name": "HW-ARV-A03-E3.zip",
+      "sha256": "4a9812c79e6efabd70cd92f6e7a27a0d324c1cb1c5597b6a69d7edcb2cf52617"
+    },
+    "A04": {
+      "count": 21,
+      "name": "HW-ARV-A04-E3-Delta.zip",
+      "sha256": "1b5286d1863e07331648bdc6efaa1be52d5a5e9ab9790af36d43f39aa45312e8"
+    },
+    "A05": {
+      "count": 11,
+      "name": "HW-ARV-A05-E3.zip",
+      "sha256": "aff21f92730c32fac1f671136a11eedb041c994c9bacae981b1845cfc5f5d430"
+    },
+    "A06": {
+      "count": 10,
+      "name": "HW-ARV-A06-E3-Delta.zip",
+      "sha256": "0a49f8b8425ae1abd4e92609c9a32fef1cf6342bc15319b7d96b7fb5676e6c4a"
+    },
+    "A07": {
+      "count": 16,
+      "name": "HW-ARV-A07-E3.zip",
+      "sha256": "32b51b532cdcb3ae4b75e168786a606a1732495db401b84cf153b1e0aee853aa"
+    },
+    "A08": {
+      "count": 12,
+      "name": "HW-ARV-A08-E3-Delta.zip",
+      "sha256": "a19e56ab97dc761dcef15e9703663630b05ab30546a8b205aa1dad7dc16fea5b"
+    },
+    "A09": {
+      "count": 12,
+      "name": "HW-ARV-A09-E3-Delta.zip",
+      "sha256": "932221ecc419968c9ab43e6532a947fb4c3cd1f2cddda7fd2c60050e0be6c5d1"
+    },
+    "A10": {
+      "count": 26,
+      "name": "HW-ARV-A10-E3-Delta.zip",
+      "sha256": "f79886e6ba48864e8aa70e03d14af0172b919f6133b45e3bc231969c9bbc5316"
+    },
+    "A11": {
+      "count": 21,
+      "name": "HW-ARV-A11-E3.zip",
+      "sha256": "c6ad540b900dd94aad212fc72717255fd7f5354cc321de4b12f4acf214cbb0b9"
+    },
+    "A12": {
+      "count": 14,
+      "name": "HW-ARV-A12-E3-Delta.zip",
+      "sha256": "4d05d569b9e025bcad1de047b47ad5779dcba634d85573a9ab2e327bcdeaa91f"
+    }
+  },
+  "schema": 1
+}

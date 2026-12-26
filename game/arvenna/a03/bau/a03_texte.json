@@ -1,0 +1,22 @@
+{
+ "a03_pult_hinweis": "Grauwehr · Meldung abholen",
+ "a03_signal_hinweis": "Nordwacht · Wachstafel ansehen",
+ "a03_zinnen_hinweis": "Wehrgang · Nach dem Feuer sehen",
+ "a03_signal_text": "Zwei Kerben im Messing. Die Nachtwache hat den Feuerkorb aufgefüllt.",
+ "a03_zinnen_text": "Über den Zinnen brennt das Feuer der Nordwacht.",
+ "a03_pult_leer": "Heute liegt keine Meldung vor.",
+ "a03_vorschlaege": [
+  {"id":"a03_pult","handlung":"a03_abholen","lokal":[-6,56,-260],"texte":["a03_pult_hinweis","a03_pult_leer","a03_sperre","a03_frei"],"quelle":"a03_meldung.json","vorschlag":"01 prüft Datum und Abholung. Nur hier die Passmeldung und ihren Nachtrag offenlegen."},
+  {"id":"a03_signal","ort":"a03_nordwacht","handlung":"a03_beobachten","lokal":[2688,182,-2697],"texte":["a03_signal_hinweis","a03_signal_text"],"vorschlag":"Nur den Zustand des Feuerkorbs beschreiben."},
+  {"id":"a03_zinnen","ort":"a03_grauwehr","handlung":"a03_beobachten","lokal":[9,60,-268],"texte":["a03_zinnen_hinweis","a03_zinnen_text"],"vorschlag":"Blick zum Signal ohne Postabruf."}
+ ],
+ "a03_schilder": {
+  "a03_schild_pult":"Grauwehr · Meldepult",
+  "a03_schild_signal":"Nordwacht · Signalposten",
+  "a03_schild_hof":"Meldepult ↑  ·  Rampe ←",
+  "a03_schild_hilfe":"← Heilstube",
+  "a03_schild_post":"Signalposten ↗",
+  "a03_schild_weide":"Grauwehr →",
+  "a03_schild_rampe":"← Wehrgang"
+ }
+}

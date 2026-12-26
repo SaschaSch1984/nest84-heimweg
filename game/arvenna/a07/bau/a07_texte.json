@@ -1,0 +1,681 @@
+{
+ "schilder": [
+  {
+   "id": "a07_weg_a07_100_5",
+   "xyz": [
+    404.34,
+    26.372,
+    1429.92
+   ],
+   "text": "W · Versunkene Krone\nO · Graustein"
+  },
+  {
+   "id": "a07_weg_a07_101_0",
+   "xyz": [
+    520.89,
+    35.355,
+    43.49
+   ],
+   "text": "NO · Speicher\nSW · Versunkene Krone"
+  },
+  {
+   "id": "a07_weg_a07_101_m14",
+   "xyz": [
+    539.67,
+    26.757,
+    -3338.11
+   ],
+   "text": "SO · Steinfurt\nNW · Grauwehr"
+  },
+  {
+   "id": "a07_weg_a07_102_14",
+   "xyz": [
+    1005.63,
+    22.865,
+    3612.21
+   ],
+   "text": "N · Speicher\nS · Südklippen"
+  },
+  {
+   "id": "a07_weg_a07_102_15",
+   "xyz": [
+    944.52,
+    25.505,
+    3997.4
+   ],
+   "text": "N · Speicher\nS · Südklippen"
+  },
+  {
+   "id": "a07_weg_a07_102_5",
+   "xyz": [
+    790.89,
+    21.461,
+    1481.67
+   ],
+   "text": "W · Versunkene Krone\nO · Graustein"
+  },
+  {
+   "id": "a07_weg_a07_102_m1",
+   "xyz": [
+    789.51,
+    34.356,
+    -239.26
+   ],
+   "text": "NO · Speicher\nSW · Versunkene Krone"
+  },
+  {
+   "id": "a07_weg_a07_102_m13",
+   "xyz": [
+    861.44,
+    27.721,
+    -3117.74
+   ],
+   "text": "SO · Steinfurt\nNW · Grauwehr"
+  },
+  {
+   "id": "a07_weg_a07_103_11",
+   "xyz": [
+    1127.87,
+    21.048,
+    2841.85
+   ],
+   "text": "N · Speicher\nS · Südklippen"
+  },
+  {
+   "id": "a07_weg_a07_103_12",
+   "xyz": [
+    1066.75,
+    20.035,
+    3227.03
+   ],
+   "text": "N · Speicher\nS · Südklippen"
+  },
+  {
+   "id": "a07_weg_a07_103_5",
+   "xyz": [
+    1177.44,
+    22.26,
+    1533.43
+   ],
+   "text": "W · Versunkene Krone\nO · Graustein"
+  },
+  {
+   "id": "a07_weg_a07_103_8",
+   "xyz": [
+    1250.1,
+    28.818,
+    2071.49
+   ],
+   "text": "N · Speicher\nS · Südklippen"
+  },
+  {
+   "id": "a07_weg_a07_103_9",
+   "xyz": [
+    1188.98,
+    25.924,
+    2456.67
+   ],
+   "text": "N · Speicher\nS · Südklippen"
+  },
+  {
+   "id": "a07_weg_a07_103_m12",
+   "xyz": [
+    1183.21,
+    26.62,
+    -2897.38
+   ],
+   "text": "SO · Steinfurt\nNW · Grauwehr"
+  },
+  {
+   "id": "a07_weg_a07_103_m3",
+   "xyz": [
+    1058.12,
+    30.264,
+    -522.01
+   ],
+   "text": "NO · Speicher\nSW · Versunkene Krone"
+  },
+  {
+   "id": "a07_weg_a07_104_2",
+   "xyz": [
+    1494.56,
+    27.479,
+    530.76
+   ],
+   "text": "N · Speicher\nS · Südklippen"
+  },
+  {
+   "id": "a07_weg_a07_104_3",
+   "xyz": [
+    1433.45,
+    24.45,
+    915.94
+   ],
+   "text": "N · Speicher\nS · Südklippen"
+  },
+  {
+   "id": "a07_weg_a07_104_5",
+   "xyz": [
+    1372.33,
+    23.179,
+    1301.12
+   ],
+   "text": "N · Speicher\nS · Südklippen"
+  },
+  {
+   "id": "a07_weg_a07_104_6",
+   "xyz": [
+    1311.22,
+    26.38,
+    1686.31
+   ],
+   "text": "N · Speicher\nS · Südklippen"
+  },
+  {
+   "id": "a07_weg_a07_104_m11",
+   "xyz": [
+    1504.99,
+    31.048,
+    -2677.01
+   ],
+   "text": "SO · Steinfurt\nNW · Grauwehr"
+  },
+  {
+   "id": "a07_weg_a07_104_m4",
+   "xyz": [
+    1326.73,
+    29.604,
+    -804.76
+   ],
+   "text": "NO · Speicher\nSW · Versunkene Krone"
+  },
+  {
+   "id": "a07_weg_a07_105_0",
+   "xyz": [
+    1555.68,
+    26.384,
+    145.58
+   ],
+   "text": "N · Speicher\nS · Südklippen"
+  },
+  {
+   "id": "a07_weg_a07_105_6",
+   "xyz": [
+    1563.99,
+    28.345,
+    1585.18
+   ],
+   "text": "W · Versunkene Krone\nO · Graustein"
+  },
+  {
+   "id": "a07_weg_a07_105_m1",
+   "xyz": [
+    1616.8,
+    22.905,
+    -239.6
+   ],
+   "text": "N · Speicher\nS · Südklippen"
+  },
+  {
+   "id": "a07_weg_a07_105_m3",
+   "xyz": [
+    1677.91,
+    24.513,
+    -624.78
+   ],
+   "text": "N · Speicher\nS · Südklippen"
+  },
+  {
+   "id": "a07_weg_a07_105_m4",
+   "xyz": [
+    1739.03,
+    30.923,
+    -1009.96
+   ],
+   "text": "N · Speicher\nS · Südklippen"
+  },
+  {
+   "id": "a07_weg_a07_105_m5",
+   "xyz": [
+    1595.34,
+    31.376,
+    -1087.51
+   ],
+   "text": "NO · Speicher\nSW · Versunkene Krone"
+  },
+  {
+   "id": "a07_weg_a07_106_6",
+   "xyz": [
+    1950.54,
+    25.439,
+    1636.94
+   ],
+   "text": "W · Versunkene Krone\nO · Graustein"
+  },
+  {
+   "id": "a07_weg_a07_106_m10",
+   "xyz": [
+    1826.76,
+    29.905,
+    -2456.64
+   ],
+   "text": "SO · Steinfurt\nNW · Grauwehr"
+  },
+  {
+   "id": "a07_weg_a07_106_m8",
+   "xyz": [
+    2044.07,
+    32.147,
+    -1806.5
+   ],
+   "text": "NO · Steinfurt\nSW · Speicher"
+  },
+  {
+   "id": "a07_weg_a07_108_6",
+   "xyz": [
+    2337.1,
+    20.678,
+    1688.69
+   ],
+   "text": "W · Versunkene Krone\nO · Graustein"
+  },
+  {
+   "id": "a07_weg_a07_108_m11",
+   "xyz": [
+    2345.26,
+    30.227,
+    -2575.97
+   ],
+   "text": "NO · Dornwacht\nSW · Steinfurt"
+  },
+  {
+   "id": "a07_weg_a07_108_m12",
+   "xyz": [
+    2515.94,
+    25.605,
+    -2926.64
+   ],
+   "text": "NO · Dornwacht\nSW · Steinfurt"
+  },
+  {
+   "id": "a07_weg_a07_109_6",
+   "xyz": [
+    2723.65,
+    24.504,
+    1740.45
+   ],
+   "text": "W · Versunkene Krone\nO · Graustein"
+  },
+  {
+   "id": "a07_weg_a07_109_m13",
+   "xyz": [
+    2686.62,
+    26.52,
+    -3277.31
+   ],
+   "text": "NO · Dornwacht\nSW · Steinfurt"
+  },
+  {
+   "id": "a07_weg_a07_110_m15",
+   "xyz": [
+    2857.3,
+    26.979,
+    -3627.98
+   ],
+   "text": "NO · Dornwacht\nSW · Steinfurt"
+  },
+  {
+   "id": "a07_weg_a07_110_m16",
+   "xyz": [
+    3027.98,
+    30.88,
+    -3978.65
+   ],
+   "text": "NO · Dornwacht\nSW · Steinfurt"
+  },
+  {
+   "id": "a07_weg_a07_111_7",
+   "xyz": [
+    3110.2,
+    25.403,
+    1792.2
+   ],
+   "text": "W · Versunkene Krone\nO · Graustein"
+  },
+  {
+   "id": "a07_weg_a07_111_m17",
+   "xyz": [
+    3198.66,
+    35.415,
+    -4329.32
+   ],
+   "text": "NO · Dornwacht\nSW · Steinfurt"
+  },
+  {
+   "id": "a07_weg_a07_112_7",
+   "xyz": [
+    3496.75,
+    21.082,
+    1843.96
+   ],
+   "text": "W · Versunkene Krone\nO · Graustein"
+  },
+  {
+   "id": "a07_weg_a07_114_7",
+   "xyz": [
+    3883.3,
+    22.17,
+    1895.71
+   ],
+   "text": "W · Versunkene Krone\nO · Graustein"
+  },
+  {
+   "id": "a07_weg_a07_115_7",
+   "xyz": [
+    4269.85,
+    21.323,
+    1947.47
+   ],
+   "text": "W · Versunkene Krone\nO · Graustein"
+  },
+  {
+   "id": "a07_weg_a07_117_7",
+   "xyz": [
+    4656.4,
+    13.459,
+    1999.22
+   ],
+   "text": "W · Versunkene Krone\nO · Graustein"
+  },
+  {
+   "id": "a07_weg_a07_80_3",
+   "xyz": [
+    -4774.73,
+    33.543,
+    785.04
+   ],
+   "text": "SO · Rabenfurt\nNW · Kleehagen"
+  },
+  {
+   "id": "a07_weg_a07_81_3",
+   "xyz": [
+    -4420.3,
+    28.71,
+    947.77
+   ],
+   "text": "SO · Rabenfurt\nNW · Kleehagen"
+  },
+  {
+   "id": "a07_weg_a07_83_4",
+   "xyz": [
+    -4065.88,
+    32.666,
+    1110.5
+   ],
+   "text": "SO · Rabenfurt\nNW · Kleehagen"
+  },
+  {
+   "id": "a07_weg_a07_84_4",
+   "xyz": [
+    -3711.45,
+    39.711,
+    1273.23
+   ],
+   "text": "SO · Rabenfurt\nNW · Kleehagen"
+  },
+  {
+   "id": "a07_weg_a07_85_5",
+   "xyz": [
+    -3357.02,
+    33.633,
+    1435.97
+   ],
+   "text": "SO · Rabenfurt\nNW · Kleehagen"
+  },
+  {
+   "id": "a07_weg_a07_87_14",
+   "xyz": [
+    -2873.34,
+    29.762,
+    3686.94
+   ],
+   "text": "NO · Rabenfurt\nSW · Serevia"
+  },
+  {
+   "id": "a07_weg_a07_87_15",
+   "xyz": [
+    -3046.85,
+    25.719,
+    4036.22
+   ],
+   "text": "NO · Rabenfurt\nSW · Serevia"
+  },
+  {
+   "id": "a07_weg_a07_87_6",
+   "xyz": [
+    -3002.6,
+    33.176,
+    1598.7
+   ],
+   "text": "SO · Rabenfurt\nNW · Kleehagen"
+  },
+  {
+   "id": "a07_weg_a07_88_13",
+   "xyz": [
+    -2699.83,
+    30.466,
+    3337.67
+   ],
+   "text": "NO · Rabenfurt\nSW · Serevia"
+  },
+  {
+   "id": "a07_weg_a07_88_6",
+   "xyz": [
+    -2648.17,
+    33.009,
+    1761.43
+   ],
+   "text": "SO · Rabenfurt\nNW · Kleehagen"
+  },
+  {
+   "id": "a07_weg_a07_89_10",
+   "xyz": [
+    -2352.81,
+    34.606,
+    2639.11
+   ],
+   "text": "NO · Rabenfurt\nSW · Serevia"
+  },
+  {
+   "id": "a07_weg_a07_89_11",
+   "xyz": [
+    -2526.32,
+    31.188,
+    2988.39
+   ],
+   "text": "NO · Rabenfurt\nSW · Serevia"
+  },
+  {
+   "id": "a07_weg_a07_90_7",
+   "xyz": [
+    -2293.74,
+    26.13,
+    1924.16
+   ],
+   "text": "SO · Rabenfurt\nNW · Kleehagen"
+  },
+  {
+   "id": "a07_weg_a07_90_8",
+   "xyz": [
+    -2179.3,
+    26.773,
+    2289.84
+   ],
+   "text": "NO · Rabenfurt\nSW · Serevia"
+  },
+  {
+   "id": "a07_weg_a07_92_6",
+   "xyz": [
+    -1570.97,
+    31.333,
+    1776.41
+   ],
+   "text": "NO · Versunkene Krone\nSW · Rabenfurt"
+  },
+  {
+   "id": "a07_weg_a07_94_6",
+   "xyz": [
+    -1228.59,
+    32.445,
+    1589.66
+   ],
+   "text": "NO · Versunkene Krone\nSW · Rabenfurt"
+  },
+  {
+   "id": "a07_weg_a07_94_m18",
+   "xyz": [
+    -1069.2,
+    40.264,
+    -4439.96
+   ],
+   "text": "SO · Steinfurt\nNW · Grauwehr"
+  },
+  {
+   "id": "a07_weg_a07_95_5",
+   "xyz": [
+    -886.21,
+    30.488,
+    1402.91
+   ],
+   "text": "NO · Versunkene Krone\nSW · Rabenfurt"
+  },
+  {
+   "id": "a07_weg_a07_96_m17",
+   "xyz": [
+    -747.42,
+    28.96,
+    -4219.59
+   ],
+   "text": "SO · Steinfurt\nNW · Grauwehr"
+  },
+  {
+   "id": "a07_weg_a07_97_3",
+   "xyz": [
+    -284.94,
+    32.547,
+    891.74
+   ],
+   "text": "NO · Speicher\nSW · Versunkene Krone"
+  },
+  {
+   "id": "a07_weg_a07_97_5",
+   "xyz": [
+    -368.76,
+    28.861,
+    1326.41
+   ],
+   "text": "W · Versunkene Krone\nO · Graustein"
+  },
+  {
+   "id": "a07_weg_a07_97_m16",
+   "xyz": [
+    -425.65,
+    31.633,
+    -3999.22
+   ],
+   "text": "SO · Steinfurt\nNW · Grauwehr"
+  },
+  {
+   "id": "a07_weg_a07_98_2",
+   "xyz": [
+    -16.33,
+    29.749,
+    608.99
+   ],
+   "text": "NO · Speicher\nSW · Versunkene Krone"
+  },
+  {
+   "id": "a07_weg_a07_98_m15",
+   "xyz": [
+    -103.88,
+    36.088,
+    -3778.85
+   ],
+   "text": "SO · Steinfurt\nNW · Grauwehr"
+  },
+  {
+   "id": "a07_weg_a07_99_1",
+   "xyz": [
+    252.28,
+    31.802,
+    326.24
+   ],
+   "text": "NO · Speicher\nSW · Versunkene Krone"
+  },
+  {
+   "id": "a07_weg_a07_99_5",
+   "xyz": [
+    17.79,
+    26.467,
+    1378.16
+   ],
+   "text": "W · Versunkene Krone\nO · Graustein"
+  },
+  {
+   "id": "a07_weg_a07_99_m14",
+   "xyz": [
+    217.9,
+    26.544,
+    -3558.48
+   ],
+   "text": "SO · Steinfurt\nNW · Grauwehr"
+  }
+ ],
+ "ortstexte": {
+  "a07_schild_steg": "Fußsteg",
+  "a07_schild_furt": "Steinfurt · Wagenfurt",
+  "a07_schild_lager": "Umschlag · Post nach Süden",
+  "a07_schild_post": "Speicher · Post und Karten",
+  "a07_schild_holt": "Maren Holt",
+  "a07_schild_krone": "Versunkene Krone",
+  "a07_schild_markt": "Rabenfurt · Markt"
+ },
+ "vorschlaege": [
+  {
+   "id": "a07_steg_hinweis",
+   "anker": "a07_schild_steg",
+   "xz": [
+    2166,
+    -2170
+   ],
+   "text": "Zu Fuß über die Bohlen. Gespanne nehmen die hellen Steine östlich vom Steg."
+  },
+  {
+   "id": "a07_post_hinweis",
+   "anker": "a07_meldung",
+   "xz": [
+    1802,
+    -1277
+   ],
+   "text": "Lass den Brief versiegelt. Ich lege ihn ins Fach, bis der Empfänger selbst kommt."
+  },
+  {
+   "id": "a07_wall_spur",
+   "anker": "a07_wallfund",
+   "xz": [
+    -647,
+    1250
+   ],
+   "text": "Drei Spitzen, die mittlere länger als die anderen. So ist die Krone auch auf dem Blatt gezeichnet. Gezählt wird vom Brunnen."
+  },
+  {
+   "id": "a07_markt_hinweis",
+   "anker": "a07_schild_markt",
+   "xz": [
+    -2048,
+    2022
+   ],
+   "text": "Zum Ringwall geht es durch das Nordosttor. Die drei goldenen Spitzen markieren den südlichen Durchlass."
+  }
+ ]
+}

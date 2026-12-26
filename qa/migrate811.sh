@@ -7,7 +7,7 @@ export XDG_DATA_HOME="$(mktemp -d /tmp/heim-test.XXXXXXXX)"
 trap 'rm -rf -- "$XDG_DATA_HOME"' EXIT
 export XDG_CACHE_HOME="$XDG_DATA_HOME/cache"
 export XDG_CONFIG_HOME="$XDG_DATA_HOME/config"
-for version in 811 814; do
+for version in 811 816; do
     src="$here"
     if [[ "$version" == 811 ]]; then src="${1:?Pass the directory containing the old game and Pakete directories}"; fi
     work="$XDG_DATA_HOME/h$version"

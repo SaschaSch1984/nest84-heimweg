@@ -1,0 +1,42 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="../a11_land.gd" id="land"]
+[sub_resource type="StandardMaterial3D" id="m0"]
+albedo_color = Color(0.7725490196078432,0.6313725490196078,0.4823529411764706,1)
+[sub_resource type="BoxMesh" id="b0"]
+material = SubResource("m0")
+size = Vector3(6.0,0.8,3.0)
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(6.0,0.8,3.0)
+[sub_resource type="StandardMaterial3D" id="m1"]
+albedo_color = Color(0.7725490196078432,0.6313725490196078,0.4823529411764706,1)
+[sub_resource type="BoxMesh" id="b1"]
+material = SubResource("m1")
+size = Vector3(125.0,0.2,3.0)
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(125.0,0.2,3.0)
+[sub_resource type="ConcavePolygonShape3D" id="ground"]
+data = PackedVector3Array(-1024,7.5,3584.0,-960,7.5,3584.0,-960,7.5,3648.0,-1024,7.5,3584.0,-960,7.5,3648.0,-1024,7.5,3648.0,-960,7.5,3584.0,-896,7.5,3584.0,-896,7.5,3648.0,-960,7.5,3584.0,-896,7.5,3648.0,-960,7.5,3648.0,-896,7.5,3584.0,-832,7.5,3584.0,-832,7.5,3648.0,-896,7.5,3584.0,-832,7.5,3648.0,-896,7.5,3648.0,-832,7.5,3584.0,-768,8.2282,3584.0,-768,9.0568,3648.0,-832,7.5,3584.0,-768,9.0568,3648.0,-832,7.5,3648.0,-1024,7.5,3648.0,-960,7.5,3648.0,-960,7.9623,3712.0,-1024,7.5,3648.0,-960,7.9623,3712.0,-1024,7.6104,3712.0,-960,7.5,3648.0,-896,7.5,3648.0,-896,8.2108,3712.0,-960,7.5,3648.0,-896,8.2108,3712.0,-960,7.9623,3712.0,-896,7.5,3648.0,-832,7.5,3648.0,-832,9.1436,3712.0,-896,7.5,3648.0,-832,9.1436,3712.0,-896,8.2108,3712.0,-832,7.5,3648.0,-768,9.0568,3648.0,-768,11.0464,3712.0,-832,7.5,3648.0,-768,11.0464,3712.0,-832,9.1436,3712.0,-1024,7.6104,3712.0,-960,7.9623,3712.0,-960,11.3465,3776.0,-1024,7.6104,3712.0,-960,11.3465,3776.0,-1024,10.3383,3776.0,-960,7.9623,3712.0,-896,8.2108,3712.0,-896,11.9192,3776.0,-960,7.9623,3712.0,-896,11.9192,3776.0,-960,11.3465,3776.0,-896,8.2108,3712.0,-832,9.1436,3712.0,-832,12.5401,3776.0,-896,8.2108,3712.0,-832,12.5401,3776.0,-896,11.9192,3776.0,-832,9.1436,3712.0,-768,11.0464,3712.0,-768,13.4866,3776.0,-832,9.1436,3712.0,-768,13.4866,3776.0,-832,12.5401,3776.0,-1024,10.3383,3776.0,-960,11.3465,3776.0,-960,15.4086,3840.0,-1024,10.3383,3776.0,-960,15.4086,3840.0,-1024,14.0411,3840.0,-960,11.3465,3776.0,-896,11.9192,3776.0,-896,15.9252,3840.0,-960,11.3465,3776.0,-896,15.9252,3840.0,-960,15.4086,3840.0,-896,11.9192,3776.0,-832,12.5401,3776.0,-832,15.9792,3840.0,-896,11.9192,3776.0,-832,15.9792,3840.0,-896,15.9252,3840.0,-832,12.5401,3776.0,-768,13.4866,3776.0,-768,15.9177,3840.0,-832,12.5401,3776.0,-768,15.9177,3840.0,-832,15.9792,3840.0)
+
+[node name="a11_102_58" type="Node3D"]
+[node name="a11_terrain" parent="." type="Node3D"]
+[node name="a11_objects" parent="." type="Node3D"]
+[node name="a11_structures" parent="." type="Node3D"]
+[node name="a11_paths" parent="." type="Node3D"]
+[node name="a11_0" type="MeshInstance3D" parent="a11_terrain"]
+position = Vector3(-896.0,7.6,3585.5)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b0")
+[node name="a11_body" type="StaticBody3D" parent="a11_terrain/a11_0"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_terrain/a11_0/a11_body"]
+shape = SubResource("s0")
+[node name="a11_1" type="MeshInstance3D" parent="a11_terrain"]
+position = Vector3(-961.5,7.9,3585.5)
+rotation = Vector3(0,0,0.0)
+mesh = SubResource("b1")
+[node name="a11_body" type="StaticBody3D" parent="a11_terrain/a11_1"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_terrain/a11_1/a11_body"]
+shape = SubResource("s1")
+[node name="a11_land" parent="a11_terrain" type="StaticBody3D"]
+script = ExtResource("land")
+[node name="a11_boden" parent="a11_terrain/a11_land" type="CollisionShape3D"]
+shape = SubResource("ground")

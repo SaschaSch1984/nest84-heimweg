@@ -1,0 +1,2 @@
+Heimweg-0.8.16-Westkai-Windows-x64.zip 111463246 c8f1344721b035f03b5bf10cdc04b6a15d703ba24676de9b49a8d05aae4fed4a
+Heimweg-0.8.16-Westkai-Linux-x64.zip 104296707 f1d12c6a70fb09343c89bdab1ce2e5a8abf5d0f78cb6e9c03876d1dffc692f13

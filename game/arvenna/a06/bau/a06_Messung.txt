@@ -1,0 +1,4 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ort_e1.start OK, cells 1517
+88272 profile samples, misses 0

@@ -1,0 +1,424 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Heimweg 0.8.16 · E2 privat | Pakete 1 | Gegner +2 | Ausrüstung +2 | Hinweise 0
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:448)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:448)
+              [2] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:458)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:458)
+              [2] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:458)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:458)
+              [2] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:458)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:458)
+              [2] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:448)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:448)
+              [2] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:458)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:458)
+              [2] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:458)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:458)
+              [2] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:458)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:458)
+              [2] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:448)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:448)
+              [2] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:458)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:458)
+              [2] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:458)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:458)
+              [2] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:458)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:458)
+              [2] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:448)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:448)
+              [2] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:458)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:458)
+              [2] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:458)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:458)
+              [2] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:458)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:458)
+              [2] _draw (res://hud.gd:641)
+FAIL resume
+GATE unlocked=false checkpoint=9.62857421875001 max active dog step=0.0 city=(826.0, -147.0) failures=1
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:448)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:448)
+              [2] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:458)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:458)
+              [2] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:458)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:458)
+              [2] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:458)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:458)
+              [2] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:448)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:448)
+              [2] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:458)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:458)
+              [2] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:458)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:458)
+              [2] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:458)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:458)
+              [2] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:448)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:448)
+              [2] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:458)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:458)
+              [2] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:458)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:458)
+              [2] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:458)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:458)
+              [2] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:448)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:448)
+              [2] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:458)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:458)
+              [2] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:458)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:458)
+              [2] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: keyrect (res://hud.gd:592)
+          GDScript backtrace (most recent call first):
+              [0] keyrect (res://hud.gd:592)
+              [1] btn (res://hud.gd:595)
+              [2] overlay (res://ost/reise.gd:458)
+              [3] _draw (res://hud.gd:641)
+SCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.
+          at: btn (res://hud.gd:603)
+          GDScript backtrace (most recent call first):
+              [0] btn (res://hud.gd:603)
+              [1] overlay (res://ost/reise.gd:458)
+              [2] _draw (res://hud.gd:641)
+FAIL resume
+GATE unlocked=true checkpoint=9.62857421875001 max active dog step=0.50001621246338 city=(826.0, -147.0) failures=2
+SCHUTZ 26 failures 2

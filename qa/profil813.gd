@@ -95,6 +95,9 @@ func scar(id):
 
 func confirm(original,id):
 	ck(g.started and g.s.name=="Sonnenfarn","restored character")
+	if original.has("chapter814"):
+		ck(g.s.chapter814==original.chapter814,"chapter clocks")
+		ck(g.s.realms811==original.realms811,"letter archive and council")
 	for k in SAME:
 		ck(original.has(k) and original[k]==g.s.get(k),"unchanged "+k)
 	ck(g.fauna.animals.export_state().animals.get(id)==original.wildlife810.animals[id],"injury and identity")
@@ -111,9 +114,10 @@ func import_copy():
 	if not ck(primary.get("coins")==10007 and backup.get("coins")==10000,"source priority including old backup"):return
 	var id=primary.rivals813.records.keys().front()
 	ck(backup.rivals813.records.has(id),"backup has the same rival")
-	var original=FileAccess.get_file_as_bytes(g.FILE)
+	var old="user://heimweg_0813_1.sav"
+	var original=FileAccess.get_file_as_bytes(old)
 	await start(-1)
-	ck(FileAccess.get_file_as_bytes(g.FILE+".bak")==original,"former primary rotated to backup")
+	ck(original.size()>16 and FileAccess.get_file_as_bytes(old)==original and g.FILE!=old and FileAccess.file_exists(g.FILE),"old primary intact and separate new save")
 	g.wild86.scout()
 	confirm(primary,id)
 	var first=scar(id)
@@ -126,23 +130,24 @@ func import_copy():
 	g.to_title()
 	await process_frame
 	g.choose_slot(2)
-	var previous=FileAccess.get_file_as_bytes(g.FILE+".bak")
+	old="user://heimweg_0813_2.sav"
+	var previous=FileAccess.get_file_as_bytes(old+".bak")
 	await start(-1)
 	g.wild86.scout()
 	confirm(backup,id)
-	ck(FileAccess.get_file_as_bytes(g.FILE+".bak")==previous and FileAccess.get_file_as_string(g.FILE+".bad")=="oops","old backup retained and bad copy isolated")
+	ck(previous.size()>16 and FileAccess.get_file_as_bytes(old+".bak")==previous and FileAccess.get_file_as_string(old)=="oops" and g.FILE!=old and g.read_slot().coins==10000,"damaged legacy slot and original fallback unchanged, recovery written to new slot")
 	ck(first==scar(id),"same notch after recovery")
 
 func run():
 	var temp=OS.get_environment("XDG_DATA_HOME").simplify_path()
 	var args=OS.get_cmdline_user_args()
 	var project=ProjectSettings.globalize_path("res://").simplify_path().trim_suffix("/")
-	if args.size()!=1 or args[0] not in ["vorab","integriert"] or not temp.begins_with("/tmp/heim-test.") or temp.get_file()!=args[0] or project!=temp+"/game" or OS.get_user_data_dir().simplify_path()!=temp+"/NEST84/Heimweg" or ProjectSettings.get_setting("application/config/version","")!=("0.8.13" if args[0]=="vorab" else "0.8.14"):
+	if args.size()!=1 or args[0] not in ["vorab","integriert"] or not temp.begins_with("/tmp/heim-test.") or temp.get_file()!=args[0] or project!=temp+"/game" or OS.get_user_data_dir().simplify_path()!=temp+"/NEST84/Heimweg" or ProjectSettings.get_setting("application/config/version","") not in (["0.8.13","0.8.14"] if args[0]=="vorab" else ["0.8.16"]):
 		printerr("Run only via qa/profil813.sh.")
 		quit(3)
 		return
 	var before=args[0]=="vorab"
-	if before==FileAccess.file_exists("res://guide814.gd") or (before and not DirAccess.get_files_at("user://").is_empty()):
+	if before==FileAccess.file_exists("res://stadtzeichen815.gd") or (before and not DirAccess.get_files_at("user://").is_empty()):
 		quit(3)
 		return
 	seed(10471)

@@ -1,0 +1,10 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+RENDER llvmpipe (LLVM 19.1.7, 256 bits) driver opengl3 viewport (800, 450) CPU AMD EPYC 9V45 96-Core Processor rss 274.41015625
+SETUP P14 cells 12 ms 10.306 RSS 277.18359375
+RESULT ["P14", 0, 1, 120, 728.403, 22.2073333333333, 42.679, 728.403, 331.2578125, 331.2578125, 10.306, 0.003]
+RESULT ["P14", 0, 2, 120, 19.861, 22.0791833333333, 44.992, 63.996, 332.265625, 332.265625, 0.0, 0.0]
+FLOOR 241 /241, weather switches 4

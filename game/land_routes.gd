@@ -1,5 +1,7 @@
 extends RefCounted
 
+const Windpass=preload("res://ost/osttor.gd")
+
 ## Each spoke leaves an existing stop. The outer loop crosses the river on
 ## four new bridges. Its vertices also drive the street mask and tree clearance.
 const TRAILS=[
@@ -27,7 +29,16 @@ const TRAILS=[
 	[Vector2(80,7),Vector2(80,44),Vector2(76,75),Vector2(73,77),Vector2(66,77),Vector2(63,71)],
 	[Vector2(-34,-43),Vector2(-8,-43),Vector2(0,-45),Vector2(11,-43),Vector2(29,-40)],
 	[Vector2(-80,7),Vector2(-80,-29),Vector2(-70,-58)],
-	[Vector2(80,7),Vector2(80,-22),Vector2(62,-55)]
+	[Vector2(80,7),Vector2(80,-22),Vector2(62,-55)],
+	# A 6 m way with clear shoulders. Keep the 2 m raster brush inside the heightfield.
+	[Vector2(828,-147),Vector2(1020,-147)]
+]
+
+# Keep trees away from the roadside bollards. These lines lie OUTSIDE
+# the six-metre carriageway and must not appear as paths on the map.
+const WINDPASS_VERGES=[
+	[Vector2(857,-152),Vector2(1020,-152)],
+	[Vector2(857,-142),Vector2(1020,-142)]
 ]
 
 ## Mountain chain, copper plateau, high steppe, salt flats and orchards.
@@ -74,6 +85,12 @@ static func height(x:float,z:float,edge:float)->float:
 	var ds:=pad.distance_squared_to(Vector2(x,z))
 	if ds<98.*98.:h=lerpf(level,h,smoothstep(35.,98.,sqrt(ds)))
 	h+=smoothstep(905.,1046.,edge)*(62.+13.*sin(x*.05+z*.063))
+	if x>=828. and absf(z+147.)<78.:
+		# A daylight cutting rather than a tunnel through the synthetic perimeter.
+		var gap:=absf(z+147.)
+		var ramp:=Windpass.height(x,clampf(z,-157.,-137.))
+		var bevel:=lerpf(19.,76.,smoothstep(854.,970.,x))+sin(.089*x+z*.08)*1.6
+		h=lerpf(ramp,h,smoothstep(10.,bevel,gap))
 	return maxf(.4,h)*smoothstep(11.,74.,absf(z-22.))
 
 static func color(x:float,z:float,h:float,road:float)->Color:
@@ -89,4 +106,7 @@ static func color(x:float,z:float,h:float,road:float)->Color:
 	if h>29.:
 		hue=hue.lerp(Color("757688"),smoothstep(29.,41.,h))
 		hue=hue.lerp(Color("dfedf4"),smoothstep(39.,53.,h+sin(x*.34+z*.24)*2.))
+	if x>=828. and absf(z+147.)<14.:
+		# Taper the approach to a warm gravel track, not three separate tree masks.
+		road=1.-smoothstep(2.95,4.25,absf(z+147.))
 	return hue.lerp(Color("bf9461"),road)

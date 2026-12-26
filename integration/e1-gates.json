@@ -1,0 +1,1122 @@
+{
+  "areas": {
+    "a01": {
+      "body": 285,
+      "control": true,
+      "mesh": 2979,
+      "origin_m": [
+        256.0,
+        -8704.0
+      ]
+    },
+    "a02": {
+      "body": 94,
+      "control": true,
+      "mesh": 1558,
+      "origin_m": [
+        10752.0,
+        -9216.0
+      ]
+    },
+    "a03": {
+      "body": 215,
+      "control": true,
+      "mesh": 847,
+      "origin_m": [
+        21760.0,
+        -8960.0
+      ]
+    },
+    "a04": {
+      "body": 899,
+      "control": true,
+      "mesh": 5074,
+      "origin_m": [
+        33536.0,
+        -8192.0
+      ]
+    },
+    "a05": {
+      "body": 250,
+      "control": true,
+      "feuertiegel": {
+        "body_min_m": 0,
+        "mesh_min_m": 0,
+        "samples": [
+          {
+            "offset_west": 0.0,
+            "path": "a05_5_1/Boden/a05_5_1_0",
+            "top_y": 0.14
+          },
+          {
+            "offset_west": 0.6,
+            "path": "a05_5_1/Rand/a05_5_1_11",
+            "top_y": 2.0
+          },
+          {
+            "offset_west": 2.0,
+            "path": "a05_5_1/Bau/a05_5_1_12",
+            "top_y": 2.9
+          },
+          {
+            "offset_west": 4.0,
+            "path": "a05_5_1/Boden/a05_5_1_0",
+            "top_y": 0.14
+          },
+          {
+            "offset_west": 8.0,
+            "path": "a05_5_1/Boden/a05_5_1_0",
+            "top_y": 0.14
+          },
+          {
+            "offset_west": 12.0,
+            "path": "a05_5_1/Boden/a05_5_1_0",
+            "top_y": 0.14
+          },
+          {
+            "offset_west": 16.0,
+            "path": "a05_5_1/Boden/a05_5_1_0",
+            "top_y": 0.14
+          },
+          {
+            "offset_west": 20.0,
+            "path": "a05_5_1/Boden/a05_5_1_0",
+            "top_y": 0.14
+          },
+          {
+            "offset_west": 24.0,
+            "path": "a05_5_1/Boden/a05_5_1_4",
+            "top_y": 0.14
+          },
+          {
+            "offset_west": 28.0,
+            "path": "a05_5_1/Boden/a05_5_1_4",
+            "top_y": 0.14
+          },
+          {
+            "offset_west": 32.0,
+            "path": "a05_5_1/Boden/a05_5_1_4",
+            "top_y": 0.14
+          }
+        ],
+        "stopper": "a05_5_1/Rand/a05_5_1_11",
+        "stops_x": -1025.1,
+        "xyz": [
+          -1024.0,
+          0.0,
+          -220.0
+        ]
+      },
+      "mesh": 1217,
+      "origin_m": [
+        0.0,
+        0.0
+      ]
+    },
+    "a06": {
+      "body": 364,
+      "control": true,
+      "mesh": 1714,
+      "origin_m": [
+        14848.0,
+        0.0
+      ]
+    },
+    "a07": {
+      "body": 34,
+      "control": true,
+      "mesh": 701,
+      "origin_m": [
+        25344.0,
+        0.0
+      ]
+    },
+    "a08": {
+      "body": 16,
+      "control": true,
+      "mesh": 974,
+      "origin_m": [
+        35840.0,
+        256.0
+      ]
+    },
+    "a09": {
+      "body": 93,
+      "control": true,
+      "mesh": 917,
+      "origin_m": [
+        10496.0,
+        9216.0
+      ]
+    },
+    "a10": {
+      "body": 20,
+      "control": true,
+      "mesh": 538,
+      "origin_m": [
+        19456.0,
+        10240.0
+      ]
+    },
+    "a11": {
+      "body": 1493,
+      "control": true,
+      "mesh": 2872,
+      "origin_m": [
+        27136.0,
+        11264.0
+      ]
+    },
+    "a12": {
+      "body": 173,
+      "control": true,
+      "mesh": 843,
+      "origin_m": [
+        34816.0,
+        9984.0
+      ]
+    }
+  },
+  "links": {
+    "P01": {
+      "sides": [
+        {
+          "area": "a01",
+          "body_min_m": 9151,
+          "local_xz": [
+            5221.2386,
+            512.0
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 9151,
+          "outward": [
+            1.0,
+            0.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a02"
+        },
+        {
+          "area": "a02",
+          "body_min_m": 5077,
+          "local_xz": [
+            -5274.7614,
+            1024.0
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 5077,
+          "outward": [
+            -1.0,
+            0.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a01"
+        }
+      ],
+      "world_xz": [
+        5477.2386,
+        -8192.0
+      ],
+      "y": 32.0
+    },
+    "P02": {
+      "sides": [
+        {
+          "area": "a02",
+          "body_min_m": 5048,
+          "local_xz": [
+            5033.6016,
+            640.0
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 5048,
+          "outward": [
+            1.0,
+            0.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a03"
+        },
+        {
+          "area": "a03",
+          "body_min_m": 5868,
+          "local_xz": [
+            -5974.3984,
+            384.0
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 5868,
+          "outward": [
+            -1.0,
+            0.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a02"
+        }
+      ],
+      "world_xz": [
+        15785.6016,
+        -8576.0
+      ],
+      "y": 52.0
+    },
+    "P03": {
+      "sides": [
+        {
+          "area": "a03",
+          "body_min_m": 5416,
+          "local_xz": [
+            5358.3565,
+            1280.0
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 5416,
+          "outward": [
+            1.0,
+            0.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a04"
+        },
+        {
+          "area": "a04",
+          "body_min_m": 5011,
+          "local_xz": [
+            -6417.6435,
+            512.0
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 5011,
+          "outward": [
+            -1.0,
+            0.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a03"
+        }
+      ],
+      "world_xz": [
+        27118.3565,
+        -7680.0
+      ],
+      "y": 45.0
+    },
+    "P04": {
+      "sides": [
+        {
+          "area": "a05",
+          "body_min_m": 10760,
+          "local_xz": [
+            9730.7778,
+            128.0
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 10760,
+          "outward": [
+            1.0,
+            0.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a06"
+        },
+        {
+          "area": "a06",
+          "body_min_m": 4612,
+          "local_xz": [
+            -5117.2222,
+            128.0
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 4612,
+          "outward": [
+            -1.0,
+            0.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a05"
+        }
+      ],
+      "world_xz": [
+        9730.7778,
+        128.0
+      ],
+      "y": 16.0
+    },
+    "P05": {
+      "sides": [
+        {
+          "area": "a06",
+          "body_min_m": 6148,
+          "local_xz": [
+            5285.42,
+            640.0
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 6148,
+          "outward": [
+            1.0,
+            0.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a07"
+        },
+        {
+          "area": "a07",
+          "body_min_m": 7740,
+          "local_xz": [
+            -5210.58,
+            640.0
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 7740,
+          "outward": [
+            -1.0,
+            0.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a06"
+        }
+      ],
+      "world_xz": [
+        20133.42,
+        640.0
+      ],
+      "y": 23.0
+    },
+    "P06": {
+      "sides": [
+        {
+          "area": "a07",
+          "body_min_m": 5011,
+          "local_xz": [
+            5192.0622,
+            2048.0
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 5011,
+          "outward": [
+            1.0,
+            0.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a08"
+        },
+        {
+          "area": "a08",
+          "body_min_m": 1518,
+          "local_xz": [
+            -5303.9378,
+            1792.0
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 1518,
+          "outward": [
+            -1.0,
+            0.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a07"
+        }
+      ],
+      "world_xz": [
+        30536.0622,
+        2048.0
+      ],
+      "y": 14.0
+    },
+    "P07": {
+      "sides": [
+        {
+          "area": "a09",
+          "body_min_m": 5768,
+          "local_xz": [
+            4671.7356,
+            128.0
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 5768,
+          "outward": [
+            1.0,
+            0.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a10"
+        },
+        {
+          "area": "a10",
+          "body_min_m": 7026,
+          "local_xz": [
+            -4288.2644,
+            -896.0
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 7026,
+          "outward": [
+            -1.0,
+            0.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a09"
+        }
+      ],
+      "world_xz": [
+        15167.7356,
+        9344.0
+      ],
+      "y": 24.0
+    },
+    "P08": {
+      "sides": [
+        {
+          "area": "a10",
+          "body_min_m": 2768,
+          "local_xz": [
+            4094.3626,
+            -1024.0
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 2768,
+          "outward": [
+            1.0,
+            0.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a11"
+        },
+        {
+          "area": "a11",
+          "body_min_m": 7673,
+          "local_xz": [
+            -3585.6374,
+            -2048.0
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 7673,
+          "outward": [
+            -1.0,
+            0.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a10"
+        }
+      ],
+      "world_xz": [
+        23550.3626,
+        9216.0
+      ],
+      "y": 31.0
+    },
+    "P09": {
+      "sides": [
+        {
+          "area": "a11",
+          "body_min_m": 6258,
+          "local_xz": [
+            3512.2969,
+            -256.0
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 6258,
+          "outward": [
+            1.0,
+            0.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a12"
+        },
+        {
+          "area": "a12",
+          "body_min_m": 5854,
+          "local_xz": [
+            -4167.7031,
+            1024.0
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 5854,
+          "outward": [
+            -1.0,
+            0.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a11"
+        }
+      ],
+      "world_xz": [
+        30648.2969,
+        11008.0
+      ],
+      "y": 26.0
+    },
+    "P10": {
+      "sides": [
+        {
+          "area": "a01",
+          "body_min_m": 7647,
+          "local_xz": [
+            1792.0,
+            4405.9383
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 7647,
+          "outward": [
+            0.0,
+            1.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a05"
+        },
+        {
+          "area": "a05",
+          "body_min_m": 4750,
+          "local_xz": [
+            2048.0,
+            -4298.0617
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 4750,
+          "outward": [
+            0.0,
+            -1.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a01"
+        }
+      ],
+      "world_xz": [
+        2048.0,
+        -4298.0617
+      ],
+      "y": 13.0
+    },
+    "P11": {
+      "sides": [
+        {
+          "area": "a02",
+          "body_min_m": 4871,
+          "local_xz": [
+            2304.0,
+            4547.7941
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 4871,
+          "outward": [
+            0.0,
+            1.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a06"
+        },
+        {
+          "area": "a06",
+          "body_min_m": 3173,
+          "local_xz": [
+            -1792.0,
+            -4668.2059
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 3173,
+          "outward": [
+            0.0,
+            -1.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a02"
+        }
+      ],
+      "world_xz": [
+        13056.0,
+        -4668.2059
+      ],
+      "y": 38.0
+    },
+    "P12": {
+      "sides": [
+        {
+          "area": "a03",
+          "body_min_m": 4926,
+          "local_xz": [
+            2304.0,
+            4291.7941
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 4926,
+          "outward": [
+            0.0,
+            1.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a07"
+        },
+        {
+          "area": "a07",
+          "body_min_m": 4082,
+          "local_xz": [
+            -1280.0,
+            -4668.2059
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 4082,
+          "outward": [
+            0.0,
+            -1.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a03"
+        }
+      ],
+      "world_xz": [
+        24064.0,
+        -4668.2059
+      ],
+      "y": 43.0
+    },
+    "P13": {
+      "sides": [
+        {
+          "area": "a04",
+          "body_min_m": 2737,
+          "local_xz": [
+            -384.0,
+            3523.7941
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 2737,
+          "outward": [
+            0.0,
+            1.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a08"
+        },
+        {
+          "area": "a08",
+          "body_min_m": 8319,
+          "local_xz": [
+            -2688.0,
+            -4924.2059
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 8319,
+          "outward": [
+            0.0,
+            -1.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a04"
+        }
+      ],
+      "world_xz": [
+        33152.0,
+        -4668.2059
+      ],
+      "y": 29.0
+    },
+    "P14": {
+      "sides": [
+        {
+          "area": "a05",
+          "body_min_m": 5389,
+          "local_xz": [
+            1664.0,
+            4462.9917
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 5389,
+          "outward": [
+            0.0,
+            1.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a09"
+        },
+        {
+          "area": "a09",
+          "body_min_m": 10354,
+          "local_xz": [
+            -8832.0,
+            -4753.0083
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 10354,
+          "outward": [
+            0.0,
+            -1.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a05"
+        }
+      ],
+      "world_xz": [
+        1664.0,
+        4462.9917
+      ],
+      "y": 8.0
+    },
+    "P15": {
+      "sides": [
+        {
+          "area": "a06",
+          "body_min_m": 6878,
+          "local_xz": [
+            3072.0,
+            4462.9917
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 6878,
+          "outward": [
+            0.0,
+            1.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a10"
+        },
+        {
+          "area": "a10",
+          "body_min_m": 4422,
+          "local_xz": [
+            -1536.0,
+            -5777.0083
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 4419,
+          "outward": [
+            0.0,
+            -1.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a06"
+        }
+      ],
+      "world_xz": [
+        17920.0,
+        4462.9917
+      ],
+      "y": 19.0
+    },
+    "P16": {
+      "sides": [
+        {
+          "area": "a07",
+          "body_min_m": 6612,
+          "local_xz": [
+            896.0,
+            4462.9917
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 6612,
+          "outward": [
+            0.0,
+            1.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a11"
+        },
+        {
+          "area": "a11",
+          "body_min_m": 12411,
+          "local_xz": [
+            -896.0,
+            -6801.0083
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 12411,
+          "outward": [
+            0.0,
+            -1.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a07"
+        }
+      ],
+      "world_xz": [
+        26240.0,
+        4462.9917
+      ],
+      "y": 25.0
+    },
+    "P17": {
+      "sides": [
+        {
+          "area": "a08",
+          "body_min_m": 4038,
+          "local_xz": [
+            -512.0,
+            4206.9917
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 4038,
+          "outward": [
+            0.0,
+            1.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a12"
+        },
+        {
+          "area": "a12",
+          "body_min_m": 7150,
+          "local_xz": [
+            512.0,
+            -5521.0083
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 7150,
+          "outward": [
+            0.0,
+            -1.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a08"
+        }
+      ],
+      "world_xz": [
+        35328.0,
+        4462.9917
+      ],
+      "y": 15.0
+    },
+    "P18": {
+      "sides": [
+        {
+          "area": "a04",
+          "body_min_m": 4341,
+          "local_xz": [
+            -4864.0,
+            3523.7941
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 4341,
+          "outward": [
+            0.0,
+            1.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a07"
+        },
+        {
+          "area": "a07",
+          "body_min_m": 2576,
+          "local_xz": [
+            3328.0,
+            -4668.2059
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 2576,
+          "outward": [
+            0.0,
+            -1.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a04"
+        }
+      ],
+      "world_xz": [
+        28672.0,
+        -4668.2059
+      ],
+      "y": 32.0
+    },
+    "P19": {
+      "sides": [
+        {
+          "area": "a07",
+          "body_min_m": 8362,
+          "local_xz": [
+            -3200.0,
+            4462.9917
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 8362,
+          "outward": [
+            0.0,
+            1.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a10"
+        },
+        {
+          "area": "a10",
+          "body_min_m": 2196,
+          "local_xz": [
+            2688.0,
+            -5777.0083
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 2196,
+          "outward": [
+            0.0,
+            -1.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a07"
+        }
+      ],
+      "world_xz": [
+        22144.0,
+        4462.9917
+      ],
+      "y": 24.0
+    },
+    "P20": {
+      "sides": [
+        {
+          "area": "a05",
+          "body_min_m": 9765,
+          "local_xz": [
+            7552.0,
+            4462.9917
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 9765,
+          "outward": [
+            0.0,
+            1.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a09"
+        },
+        {
+          "area": "a09",
+          "body_min_m": 7066,
+          "local_xz": [
+            -2944.0,
+            -4753.0083
+          ],
+          "margin_hits": 0,
+          "mesh_min_m": 7066,
+          "outward": [
+            0.0,
+            -1.0
+          ],
+          "profile_hits": 0,
+          "road_at_y": 0,
+          "road_hits": 0,
+          "state": "absent",
+          "to": "a05"
+        }
+      ],
+      "world_xz": [
+        7552.0,
+        4462.9917
+      ],
+      "y": 14.0
+    }
+  }
+}

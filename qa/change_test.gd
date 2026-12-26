@@ -67,6 +67,12 @@ func run():
 	c=g.change
 	g.show_screen("")
 	ck(c.cycle()==0 and c.d.found==0,"fresh save")
+	# The detailed valley sheet is hidden until the player searches the mill.
+	var departure=g.a
+	g.a=g.npcs.mill.p
+	g.charts.find_mill()
+	g.a=departure
+	ck(g.charts.has_sheet(0),"valley sheet found")
 	g.hud.action("map")
 	g.hud.action("cart:sheet:0")
 	for k in c.CAVES:

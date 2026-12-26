@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p6lxl"]
+cull_mode = 2
+albedo_color = Color(0.15686275, 0.5411765, 0.6117647, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v4txm"]
+cull_mode = 2
+albedo_color = Color(0.8980392, 0.7529412, 0.54901963, 1)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_y7wfi"]
+_surfaces = [{
+"aabb": AABB(244.70589, 0, 0, 11.294113, 1e-05, 4.266667),
+"format": 34359738375,
+"material": SubResource("StandardMaterial3D_p6lxl"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 3,
+"vertex_data": PackedByteArray(0, 0, 128, 67, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 67, 0, 0, 0, 0, 137, 136, 136, 64, 181, 180, 116, 67, 0, 0, 0, 0, 0, 0, 0, 0, 255, 127, 255, 255, 0, 0, 255, 191, 255, 127, 255, 255, 0, 0, 255, 191, 255, 127, 255, 255, 0, 0, 255, 191)
+}, {
+"aabb": AABB(244.70589, 8.97689e-08, 0, 11.294113, 0.43003324, 4.266667),
+"format": 34359738375,
+"material": SubResource("StandardMaterial3D_v4txm"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 3,
+"vertex_data": PackedByteArray(0, 0, 128, 67, 84, 45, 220, 62, 0, 0, 0, 0, 0, 0, 128, 67, 131, 247, 180, 52, 137, 136, 136, 64, 181, 180, 116, 67, 250, 198, 192, 51, 0, 0, 0, 0, 183, 123, 99, 240, 204, 16, 78, 189, 183, 123, 99, 240, 204, 16, 78, 189, 183, 123, 99, 240, 204, 16, 78, 189)
+}]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_j0si3"]
+data = PackedVector3Array(256, 0.43003333, 0, 256, 3.37077e-07, 4.266667, 244.70589, 8.97689e-08, 0)
+
+[node name="a01_e2_m25_12" type="Node3D" unique_id=2091403874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6400, 0, 3072)
+
+[node name="a01_obj0" type="MeshInstance3D" parent="." unique_id=12848230]
+mesh = SubResource("ArrayMesh_y7wfi")
+
+[node name="a01_obj1" type="StaticBody3D" parent="." unique_id=1273590048]
+
+[node name="a01_obj0" type="CollisionShape3D" parent="a01_obj1" unique_id=2096276007]
+shape = SubResource("ConcavePolygonShape3D_j0si3")

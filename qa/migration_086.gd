@@ -78,7 +78,7 @@ func make_profile(idx):
 
 func migrate(idx):
 	var path="user://heimweg_086_%d.sav"%(idx+1)
-	var next="user://heimweg_0813_%d.sav"%(idx+1)
+	var next="user://heimweg_e2_0816_%d.sav"%(idx+1)
 	if not ck(FileAccess.file_exists(path) and not FileAccess.file_exists(next),"expected clean source"):return
 	var original=FileAccess.get_file_as_bytes(path)
 	var backup=FileAccess.get_file_as_bytes(path+".bak")
@@ -119,7 +119,7 @@ func migrate(idx):
 func run():
 	var temp=OS.get_environment("XDG_DATA_HOME").simplify_path()
 	current=ProjectSettings.get_setting("application/config/version","")
-	if not temp.begins_with("/tmp/heim-migration.") or not OS.get_user_data_dir().begins_with(temp+"/") or not (current=="0.8.6" or current=="0.8.14"):
+	if not temp.begins_with("/tmp/heim-migration.") or not OS.get_user_data_dir().begins_with(temp+"/") or not (current=="0.8.6" or current=="0.8.16"):
 		printerr("Use a dedicated /tmp/heim-migration.* profile and a 0.8.6 or 0.8.x pack.")
 		quit(3)
 		return

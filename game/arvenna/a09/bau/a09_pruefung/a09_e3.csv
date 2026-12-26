@@ -1,0 +1,52 @@
+Probe;Messwert;Ergebnis
+Tag_Boden_(0.0, 0.0);8.00000;ok
+Tag_Boden_(-1.0, 0.0);8.00000;ok
+Tag_Boden_(1.0, 0.0);8.00000;ok
+Tag_Boden_(0.0, -1.0);7.99997;ok
+Tag_Boden_(0.0, 1.0);8.00000;ok
+Tag_Naht_-1;(-3583.75, 8.000531, -1531.497);ok
+Tag_Naht_1;(-3583.75, 8.000805, -1540.503);ok
+Tag_ein_-1.5;(-3555.5, 8.000833, -1565.993);ok
+Tag_aus_-1.5;(-3555.5, 8.000842, -1535.003);ok
+Tag_ein_0.0;(-3554.0, 8.000833, -1565.992);ok
+Tag_Text;Erst das leere Fass, dann das volle. Die Kerbe am Balken zeigt dir, was die Ware wiegt.;ok
+Tag_aus_0.0;(-3554.0, 8.000842, -1535.006);ok
+Tag_ein_1.5;(-3552.5, 8.000436, -1565.993);ok
+Tag_aus_1.5;(-3552.5, 8.000842, -1535.006);ok
+Tag_Tresen;(-3554.0, 8.000101, -1567.039);ok
+Tag_Wand_-3557;14.0;ok
+Tag_Wand_-3551;14.0;ok
+Tag_Durchgang;8 / 14;ok
+ab_a09_27_29;1573;ok
+an_a09_27_29;1574;ok
+ab_a09_27_30;1573;ok
+an_a09_27_30;1574;ok
+Dämmerung;0.47999998927116;ok
+Abend_Boden_(0.0, 0.0);8.00000;ok
+Abend_Boden_(-1.0, 0.0);8.00000;ok
+Abend_Boden_(1.0, 0.0);8.00000;ok
+Abend_Boden_(0.0, -1.0);7.99997;ok
+Abend_Boden_(0.0, 1.0);8.00000;ok
+Abend_Naht_-1;(-3583.75, 8.000531, -1531.497);ok
+Abend_Naht_1;(-3583.75, 8.000805, -1540.503);ok
+Abend_ein_-1.5;(-3555.5, 8.000833, -1565.993);ok
+Abend_aus_-1.5;(-3555.5, 8.000842, -1535.003);ok
+Abend_ein_0.0;(-3554.0, 8.000833, -1565.992);ok
+Abend_Text;Erst das leere Fass, dann das volle. Die Kerbe am Balken zeigt dir, was die Ware wiegt.;ok
+Abend_aus_0.0;(-3554.0, 8.000842, -1535.006);ok
+Abend_ein_1.5;(-3552.5, 8.000436, -1565.993);ok
+Abend_aus_1.5;(-3552.5, 8.000842, -1535.006);ok
+Abend_Tresen;(-3554.0, 8.000101, -1567.039);ok
+Abend_Wand_-3557;14.0;ok
+Abend_Wand_-3551;14.0;ok
+Abend_Durchgang;8 / 14;ok
+a09_marktwaage;(-3554.0, 8.000834, -1566.0);ok
+a09_marktwaage_Kontakt;Erst das leere Fass, dann das volle. Die Kerbe am Balken zeigt dir, was die Ware wiegt.;ok
+a09_spanten;(-7052.0, 8.000837, -2930.007);ok
+a09_spanten_Kontakt;Der Kiel liegt schon. Jetzt passen wir die Spanten paarweise ein, vom Bug bis zum Heck.;ok
+a09_hofpforte;(2588.0, 8.000833, -1283.0);ok
+a09_hofpforte_Kontakt;Fürst Aureliano empfängt am Kranichhof. Die Hofreiter wechseln ihre Pferde unten am Relais.;ok
+P14_hin;(-8832.0, 8.000842, -4752.255);ok
+P14_rueck;(-8832.0, 8.000842, -4713.162);ok
+P20_hin;(-2944.0, 14.00084, -4752.255);ok
+P20_rueck;(-2944.0, 14.00084, -4713.162);ok

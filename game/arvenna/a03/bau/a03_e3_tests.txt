@@ -1,0 +1,61 @@
+boot3
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+
+
+routen
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Zellen 1525 Formen 1844 Überstand 0.0
+Fahrbahnproben 16110
+Torprofil 243 leer 0 max delta 0.00003051757812
+Rand 97983 leer innen inkl. Kante 1791 winding 1.0
+Vier Kernzellen einzeln entfernt und zurückgeladen
+Lauf (-5973.398, 384.0) -> (2688.0, -2688.0) Schritte 43183 Ende (2688.0, 182.0009, -2688.0)
+Lauf (2688.0, -2688.0) -> (-5973.398, 384.0) Schritte 43054 Ende (-5973.354, 52.00093, 384.0)
+Lauf (0.0, -256.0) -> (5357.356, 1280.0) Schritte 22343 Ende (5357.33, 45.00093, 1280.0)
+Lauf (5357.356, 1280.0) -> (0.0, -256.0) Schritte 22353 Ende (0.0, 56.00093, -256.0)
+Lauf (0.0, -256.0) -> (2304.0, 4290.794) Schritte 20462 Ende (2304.0, 43.00093, 4290.75)
+Lauf (2304.0, 4290.794) -> (0.0, -256.0) Schritte 20475 Ende (0.0, 56.00093, -256.0)
+Meter 42944.1200435162 Zellfenster 229 Neuladungen 668 Fehler 0
+
+ort
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Nacht false Regen false Voll true Fehler 0
+Nacht true Regen false Voll true Fehler 0
+Nacht true Regen true Voll true Fehler 0
+Nacht true Regen true Voll false Fehler 0
+
+
+besuch2
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Zellen 1525 Formen 1844 Überstand 0.0
+(73, -28) Bauteile 135 Emission true Wegweiser true
+(0.0, -256.0) Treffer 49/49
+(2688.0, -2688.0) Treffer 49/49
+(-2944.0, 1920.0) Treffer 49/49
+Lauf (0.0, -239.0) -> (-6.0, -260.0) Schritte 97 Ende (-6.0, 56.00085, -260.0)
+(84, -36) Bauteile 18 Emission true Wegweiser true
+(84, -37) Bauteile 36 Emission true Wegweiser false
+(85, -36) Bauteile 23 Emission true Wegweiser true
+(85, -37) Bauteile 40 Emission true Wegweiser false
+a03_pult Abend false Zugang und E true Kontakt (-6.0, 55.99662, -260.1091)
+Lauf (-6.0, -260.0) -> (0.0, -239.0) Schritte 97 Ende (0.0, 56.00093, -239.0)
+Lauf (2651.0, -2688.0) -> (2688.0, -2697.0) Schritte 184 Ende (2688.0, 182.0009, -2697.0)
+(95, -46) Bauteile 221 Emission true Wegweiser true
+a03_signal Abend false Zugang und E true Kontakt (2688.0, 182.0001, -2697.909)
+Lauf (2688.0, -2697.0) -> (2651.0, -2688.0) Schritte 184 Ende (2651.0, 182.0009, -2688.0)
+Lauf (0.0, -239.0) -> (-6.0, -260.0) Schritte 97 Ende (-6.0, 56.00073, -260.0)
+(84, -36) Bauteile 18 Emission true Wegweiser true
+(84, -37) Bauteile 36 Emission true Wegweiser false
+(85, -36) Bauteile 23 Emission true Wegweiser true
+(85, -37) Bauteile 40 Emission true Wegweiser false
+a03_pult Abend true Zugang und E true Kontakt (-6.0, 55.99784, -260.0991)
+Lauf (-6.0, -260.0) -> (0.0, -239.0) Schritte 97 Ende (0.0, 56.00093, -239.0)
+Lauf (2651.0, -2688.0) -> (2688.0, -2697.0) Schritte 184 Ende (2688.0, 182.0009, -2697.0)
+(95, -46) Bauteile 221 Emission true Wegweiser true
+a03_signal Abend true Zugang und E true Kontakt (2688.0, 182.0001, -2697.909)
+Lauf (2688.0, -2697.0) -> (2651.0, -2688.0) Schritte 184 Ende (2651.0, 182.0009, -2688.0)
+A03 getrennte Ziele Fehler 0

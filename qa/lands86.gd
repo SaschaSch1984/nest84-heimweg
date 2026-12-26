@@ -60,6 +60,10 @@ func run():
 					open=false
 					break
 			ck(open,"painted path "+str(start)+" -> "+str(end))
+	# Both edges of the actual six-metre carriageway must be clear.
+	for z in [-150,-144]:
+		for i in range(828*2,1024*2+1):
+			ck(g.passable(Vector2(i*.5,z)), "Windpass carriageway %s, %s" % [i*.5,z])
 	for k in w.PLACES:
 		var p=w.PLACES[k][0]
 		ck(k in g.npcs and g.npcs[k].p==p,"marker "+k)
@@ -67,7 +71,14 @@ func run():
 		ck(not g.grid.get_id_path(Vector2i(g.START),Vector2i(p)).is_empty(),"route "+k)
 		for s in [-1,1]:
 			for t in [-1,1]:
-				ck(absf(g.height(p)-g.height(p+Vector2(s,t)*4.5))<.001,"site slope "+k)
+				var corner:Vector2=p+Vector2(s,t)*4.5
+				if k=="wind" and s>0:
+					# At X828 the horizontal platform joins the Windpass cubic.
+					# Allow 1 mm for interpolation on the 2 m terrain grid.
+					var design:float=l.Routes.Windpass.height(corner.x,corner.y)
+					ck(g.height(p)==21. and design<21. and absf(g.height(corner)-design)<.001,"Windpass departure")
+				else:
+					ck(absf(g.height(p)-g.height(corner))<.001,"site slope "+k)
 	for p in [Vector2(-61,41),Vector2(-75,47),Vector2(-59,40),Vector2(-85,-18),Vector2(-50,59),Vector2(65,-25),Vector2(0,-115)]:
 		ck(g.passable(p),"legacy spot "+str(p))
 	ck(not w.interact("wind"),"remote")

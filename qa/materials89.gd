@@ -78,7 +78,7 @@ func run():
 	var original=PackedByteArray()
 	if g.slots_empty():
 		await prepare()
-	elif real and version!="0.8.8" and FileAccess.file_exists(old_path) and not FileAccess.file_exists("user://heimweg_0813_1.sav"):
+	elif real and version!="0.8.8" and FileAccess.file_exists(old_path) and not FileAccess.file_exists("user://heimweg_e2_0816_1.sav"):
 		original=FileAccess.get_file_as_bytes(old_path)
 	else:
 		quit(3)

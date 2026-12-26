@@ -1,0 +1,16 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="cells/a08_121_13.tscn" id="1"]
+[ext_resource type="PackedScene" path="cells/a08_122_13.tscn" id="2"]
+[ext_resource type="PackedScene" path="cells/a08_121_14.tscn" id="3"]
+[ext_resource type="PackedScene" path="cells/a08_122_14.tscn" id="4"]
+[ext_resource type="Script" path="a08_region.gd" id="5"]
+[node name="a08_region" type="Node3D"]
+script = ExtResource("5")
+[node name="a08_121_13" parent="." instance=ExtResource("1")]
+position = Vector3(-4608,20,3328)
+[node name="a08_122_13" parent="." instance=ExtResource("2")]
+position = Vector3(-4608,20,3328)
+[node name="a08_121_14" parent="." instance=ExtResource("3")]
+position = Vector3(-4608,20,3328)
+[node name="a08_122_14" parent="." instance=ExtResource("4")]
+position = Vector3(-4608,20,3328)

@@ -1,0 +1,6 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="../a04_zelle.gd" id="1"]
+[node name="a04_118_m46" type="Node3D"]
+script = ExtResource("1")
+a04_land = "[[[[-3328.0,1.91709,-3328.0],[-3317.45882,0.0,-3328.0],[-3328.0,0.0,-3342.336]]],[]]"
+a04_inventar = false

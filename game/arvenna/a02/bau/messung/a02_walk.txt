@@ -1,0 +1,23 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Ortsprobe 1515 Start (-162.0, 48.08, 56.0)
+Geometrien 13051 Überstände Mesh 0 Kollision 0
+Steinlager–Kessel–Fallsteg m=7553.5 Schritte=12604 Ziel=(896.0, 136.0009, -2816.0)
+Steinlager–Kessel–Fallsteg zurück m=7553.5 Schritte=12586 Ziel=(-2816.0, 36.00093, 1024.0)
+Wartung m=280.4 Schritte=1887 Ziel=(855.9521, 146.0009, -2816.0)
+Wartung zurück m=280.3 Schritte=1857 Ziel=(895.9835, 136.0009, -2688.0)
+P01–P02 m=11860.8 Schritte=19774 Ziel=(5033.602, 52.00093, 640.0)
+P01–P02 zurück m=11861.0 Schritte=19771 Ziel=(-5274.762, 32.00093, 1024.0)
+P11 m=6923.9 Schritte=11541 Ziel=(2304.0, 38.00093, 4547.794)
+P11 zurück m=6924.1 Schritte=11543 Ziel=(-128.0, 48.00082, 56.0)
+Steg m=198.0 Schritte=1334 Ziel=(-95.00086, 48.00084, 48.99999)
+Steg zurück m=198.2 Schritte=1336 Ziel=(-160.999, 48.00084, 63.00002)
+Hof m=6.3 Schritte=11 Ziel=(-2814.0, 36.00084, 1018.0)
+Hof zurück m=6.3 Schritte=11 Ziel=(-2816.0, 36.00079, 1024.0)
+Fahrraum 975 Proben
+Rückkehr (-162.0, 48.0, 56.0) Zellen 6 Y 47.9999923706055
+Rückkehr (-350.0, 49.0, 56.0) Zellen 6 Y 48.6532287597656
+Rückkehr (-2816.0, 36.0, 1024.0) Zellen 4 Y 36.0
+Rückkehr (896.0, 136.0, -2816.0) Zellen 6 Y 136.0
+Rückkehr (-162.0, 48.0, 56.0) Zellen 6 Y 47.9999923706055
+Ende Fehler 0

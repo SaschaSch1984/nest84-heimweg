@@ -1,6 +1,6 @@
 extends RefCounted
 ## The pause menu routes to existing systems. It does not execute any recipes.
-const TABS=["Unterwegs","Werkstätten","Figur & Können","Geschichten","Einstellungen"]
+const TABS=["Unterwegs","Werkstätten","Figur & Können","Geschichten","Einstellungen","Karten & Handel"]
 const LINE=Color("805e42")
 const ROSE=Color("612833")
 const BRASS=Color("e2be86")
@@ -66,6 +66,12 @@ func rows(h):
 	var g=h.g
 	var d=g.s
 	match page:
+		5:
+			var rows816=[["Kartenmappe","Blätter und Notizen","charts816:book","Strg M"],["Arvenna","Gebiete und Wege" if g.charts.world_access() else "Weltkarte bei der Gilde","arvenna816:open","Strg G"],["Erwerb","Arbeit und Verdienst","economy816:open","Strg P"],["Wohnen","Besitz und Schlüssel","p:tab:1","P"]]
+			if not g.dungeon() and not g.academy.trial():
+				rows816.append(["Stadthaus","Zur Tür am Markt","walkdirect:haus","›"])
+				rows816.append(["Gildenhalle","Zum Kartentisch" if g.room=="gilde" else "Zu Mira","walkdirect:maptable" if g.room=="gilde" else "walkdirect:gilde","›"])
+			return rows816
 		1:
 			var list=[]
 			if g.dungeon() or g.academy.trial():
@@ -89,7 +95,11 @@ func entry(h,row,x,y):
 	var hot=h.keyrect(x,y,373,96,row[2])
 	h.box(x,y,373,96,Color("3d3040") if hot else Color("211f29"),BRASS if hot else Color("604e43"),6)
 	h.line(x+10,y+3,353,Color("97734455"))
-	h.gem(x+22,y+29,6,h.gold if hot else LINE)
+	if page==1 and row[2].begins_with("guidework:"):
+		h.g.signs.put(h,[3,3,3,6,6,3,4][int(row[2].get_slice(":",1))],Vector2(x+21,y+28),30)
+	elif row[2]=="realms:news":h.g.signs.put(h,h.g.signs.MAIL,Vector2(x+21,y+28),30)
+	elif row[2]=="trail":h.g.signs.put(h,h.g.signs.PAW,Vector2(x+21,y+28),30)
+	else:h.gem(x+22,y+29,6,h.gold if hot else LINE)
 	h.text(x+40,y+14,row[0],23,h.white,h.serif,false,250)
 	h.text(x+40,y+54,row[1],16,h.gold if hot else h.sub,h.body,false,317)
 	if row[3]!="":h.text(x+330,y+21,row[3],15,h.gold,h.bold,true,66)
@@ -99,22 +109,27 @@ func draw(h):
 	var p=h.pane("Wegweiser",g.atlas.title()+"   /   "+g.clockwork.time_label()+"   /   Spiel pausiert")
 	var x=p.x
 	var y=p.y
+	h.btn(x+305,y-96,211,46,"Stadtzeichen   ⇧ M","signs",3,16)
 	h.btn(x+527,y-96,247,46,"Sprache  ·  "+g.lang814.label(),"languages",3,16)
 	if not OS.has_feature("mobile"):h.btn(x+785,y-96,195,46,"3D-Auflösung   %d %%"%roundi(100.*h.rose.scales[h.rose.scale_step]),"resolution",3,16)
 	for i in TABS.size():
-		var b=y+1+i*64
+		var b=y+1+i*54
 		var active=i==page
-		var over=h.keyrect(x,b,270,57,"guide:"+str(i))
-		h.box(x,b,270,57,ROSE if active else h.tint if over else h.panel,h.gold if active else LINE,5)
-		h.gem(x+21,b+28,7,h.gold if active else LINE)
-		h.text(x+43,b+15,TABS[i],19,h.gold if active else h.white,h.bold,false,215)
+		var over=h.keyrect(x,b,270,48,"guide:"+str(i))
+		h.box(x,b,270,48,ROSE if active else h.tint if over else h.panel,h.gold if active else LINE,5)
+		h.gem(x+21,b+24,7,h.gold if active else LINE)
+		h.text(x+43,b+11,TABS[i],19,h.gold if active else h.white,h.bold,false,215)
 	var items=rows(h)
 	for i in items.size():
 		var r=items[i]
 		entry(h,r,x+294+(i%2)*388,y+i/2*106)
 	var line=y+335
 	h.line(x,line,1057,LINE)
-	if page==4:
+	if page==5:
+		h.text(x,line+26,"Weltkarte mit E am Gildentisch.",17,h.gold,h.body,false,304)
+		if g.room=="":h.btn(x+305,line+14,351,47,"Westkai   ·   Heimkehr   Strg + H","westkai816",3,16)
+		if g.room=="" and g.ost.eligible(g)=="":h.btn(x+675,line+14,380,47,"Osttor   ·   Kleehagen   Strg + K","ost816",3,16)
+	elif page==4:
 		h.btn(x,line+14,332,47,"Spiegel   ·   Aussehen","mirror",3,17)
 		h.btn(x+348,line+14,331,47,"Pakete","packs87",3,17)
 		if not g.academy.trial():h.btn(x+695,line+14,360,47,"Zurück zum Südweg","warp",3,17)

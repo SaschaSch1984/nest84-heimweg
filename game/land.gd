@@ -1035,6 +1035,8 @@ const LEGACY_TRAILS=[
 	[Vector2(29,-40),Vector2(62,-55),Vector2(112,-62),Vector2(143,-83)],
 	[Vector2(-26,39),Vector2(-55,39),Vector2(-98,50),Vector2(-151,71)],
 ]
+# Route the current roads around the new basin and behind the shipyard.
+# Keep LEGACY_TRAILS unchanged for deterministic woodland placement.
 const TRAILS=[
 	[Vector2(0,58),Vector2(-25,69),Vector2(-70,73),Vector2(-88,87),Vector2(-110,85),Vector2(-125,84),Vector2(-151,71),Vector2(-155,40),Vector2(-155,0),Vector2(-153,-46),Vector2(-140,-75),Vector2(-108,-102)],
 	[Vector2(0,57),Vector2(17,64),Vector2(24,63),Vector2(26,62),Vector2(50,70),Vector2(55,74),Vector2(63,71),Vector2(69,85),Vector2(72,83),Vector2(69,90),Vector2(72,91),Vector2(85,88),Vector2(89,86),Vector2(155,57),Vector2(155,5),Vector2(122,-32),Vector2(143,-83),Vector2(152,-118)],
@@ -1042,12 +1044,12 @@ const TRAILS=[
 	[Vector2(66,157),Vector2(45,180),Vector2(16,190),Vector2(-30,172),Vector2(-104,162),Vector2(-166,170),Vector2(-164,121),Vector2(-110,85)],
 	[Vector2(-30,172),Vector2(-6,204),Vector2(15,220),Vector2(31,218),Vector2(50,219),Vector2(96,212),Vector2(163,188),Vector2(184,143),Vector2(191,75),Vector2(155,57)],
 	[Vector2(45,12),Vector2(80,7),Vector2(89,14),Vector2(106,12),Vector2(129,6),Vector2(155,5),Vector2(203,-6),Vector2(190,-49),Vector2(152,-118)],
-	[Vector2(-32,-4),Vector2(-37,3),Vector2(-40,10),Vector2(-52,14),Vector2(-60,14),Vector2(-61,13),Vector2(-80,7),Vector2(-88,13),Vector2(-94,13),Vector2(-99,11),Vector2(-105,0),Vector2(-155,0)],
+	[Vector2(-32,-4),Vector2(-37,3),Vector2(-40,10),Vector2(-52,14),Vector2(-60,14),Vector2(-61,13),Vector2(-80,7),Vector2(-88,13),Vector2(-94,13),Vector2(-98,11),Vector2(-98,1),Vector2(-105,0),Vector2(-155,0)],
 	[Vector2(-32,-30),Vector2(-34,-43),Vector2(-49,-54),Vector2(-70,-58),Vector2(-93,-90),Vector2(-108,-102),Vector2(-115,-101),Vector2(-131,-109),Vector2(-129,-127),Vector2(-126,-137),Vector2(-149,-153),Vector2(-194,-180)],
 	[Vector2(0,-54),Vector2(0,-76),Vector2(5,-87),Vector2(0,-115),Vector2(0,-135),Vector2(0,-156)],
 	[Vector2(-108,-102),Vector2(-101,-101),Vector2(-84,-110),Vector2(-79,-117),Vector2(-32,-136),Vector2(0,-135),Vector2(58,-119),Vector2(115,-106),Vector2(122,-109),Vector2(145,-110),Vector2(152,-118)],
 	[Vector2(29,-40),Vector2(47,-40),Vector2(54,-41),Vector2(62,-55),Vector2(112,-62),Vector2(143,-83)],
-	[Vector2(-26,39),Vector2(-57,39),Vector2(-80,39),Vector2(-98,50),Vector2(-151,71)],
+	[Vector2(-26,39),Vector2(-57,39),Vector2(-80,39),Vector2(-98,50),Vector2(-104,58),Vector2(-111,60),Vector2(-151,71)],
 	[Vector2(-151,71),Vector2(-247,111),Vector2(-281,108),Vector2(-302,128),Vector2(-320,140),Vector2(-330,140),Vector2(-334,137),Vector2(-343,137),Vector2(-339,228),Vector2(-362,257),Vector2(-378,274),Vector2(-381,333),Vector2(-369,341),Vector2(-363,341),Vector2(-358,348)],
 	[Vector2(-166,170),Vector2(-191,225),Vector2(-239,272),Vector2(-270,344),Vector2(-351,341),Vector2(-358,348)],
 	[Vector2(-108,-102),Vector2(-115,-101),Vector2(-201,-121),Vector2(-307,-108),Vector2(-365,-44),Vector2(-365,58),Vector2(-370,139),Vector2(-363,140),Vector2(-356,140),Vector2(-352,137),Vector2(-343,137)],
@@ -1126,7 +1128,7 @@ func _height_raw(x:float,z:float) -> float:
 func _bake_heightfield() -> void:
 	_heights.resize(SIDE*SIDE)
 	_roads.resize(SIDE*SIDE)
-	var network:=LEGACY_TRAILS+TRAILS+Routes.TRAILS
+	var network:=LEGACY_TRAILS+TRAILS+Routes.TRAILS+Routes.WINDPASS_VERGES
 	for ix in network.size():
 		if ix==LEGACY_TRAILS.size():
 			_old_roads=_roads.duplicate()
@@ -1146,6 +1148,14 @@ func _bake_heightfield() -> void:
 	for j in SIDE:
 		for i in SIDE:
 			_heights[j*SIDE+i]=_height_raw(i*2.-HALF,j*2.-HALF)
+	# North and south aprons share the same datum as the old crane quay.
+	for j in range(MID-12,MID+36):
+		for i in range(MID-82,MID-42):
+			var x:=i*2-HALF
+			var z:=j*2-HALF
+			var edge:=maxi(maxi(-150-x,x+98),maxi(-12-z,z-58))
+			_heights[j*SIDE+i]*=smoothstep(0.,11.,edge)
+
 
 func height_at(p:Vector2) -> float:
 	if absf(p.x)<=64 and absf(p.y)<=64:return 0.
@@ -1235,6 +1245,13 @@ func _terrain() -> void:
 			surface[Mesh.ARRAY_NORMAL]=ns
 			surface[Mesh.ARRAY_COLOR]=cs
 			surface[Mesh.ARRAY_INDEX]=indices
+			if tz==MID/32 and tx in [(MID-73)/32,(MID-50)/32]:
+				var cut:=PackedInt32Array()
+				for t in range(0,indices.size(),6):
+					var corner:=tile[indices[t]]
+					if corner.x>=-146 and corner.x< -100 and corner.z>=4 and corner.z<44:continue
+					for q in 6:cut.append(indices[t+q])
+				surface[Mesh.ARRAY_INDEX]=cut
 			var mesh:=ArrayMesh.new()
 			mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,surface)
 			mesh.surface_set_material(0,material)
@@ -1266,6 +1283,7 @@ func _water_plane(p:Vector3,w:int,d:int,river:bool,shore:Vector2=SHORE) -> void:
 	_space()
 	for j in range(-d,d,2):
 		for i in range(-w,w,2):
+			if river and w>100 and i>=-146 and i< -100:continue
 			_face(p+Vector3(i+1,0,j+1),Z,X,Color.WHITE)
 	_done("Fluss" if river else "See",false)
 	var water:=ShaderMaterial.new()
@@ -1278,6 +1296,7 @@ func _water_plane(p:Vector3,w:int,d:int,river:bool,shore:Vector2=SHORE) -> void:
 
 func _water_and_banks() -> void:
 	_water_plane(Vector3(0,-.8,22),HALF+2,5,true)
+	_water_plane(Vector3(-123,-.8,24),23,20,true)
 	_water_plane(Vector3(112,2.25,157),44,33,false)
 	for bay:Vector4 in BAYS:
 		_water_plane(Vector3(bay.x,4.52,bay.y),int(bay.z+2),int(bay.w+2),false,Vector2(bay.z,bay.w))
@@ -1286,12 +1305,18 @@ func _water_and_banks() -> void:
 			_block(bay.x,bay.y+row+.5,half_width*2.,1.01)
 	for bank:int in [18,26]:
 		for i in range(-HALF,HALF,2):
+			var keep:=verts.size()
 			_b(i,-.84,bank+(-.34 if bank==18 else .34),2.02,1.63,.66,_tone(Color("817361"),.16))
 			var clear:=absi(i)<6
 			for dx:int in BRIDGES:
 				if absi(i-dx)<6:clear=true;break
 			if clear:continue
 			_blob(Vector3(i,-.72,bank),Vector3(_r(.7,1.5),_r(.5,.91),.95),_tone(Color("838276")),5)
+			if i> -146 and i< -100:
+				# Consume the original bank RNG. No changes to the rest of the island.
+				verts.resize(keep)
+				normals.resize(keep)
+				colors.resize(keep)
 			if i%64==0:_done("Ufer",false)
 	_done("Ufer",false)
 	for xx in BRIDGES:
@@ -1396,6 +1421,7 @@ func _forest() -> void:
 					# over a legacy tree removes that tree only.
 					var remove:=_roads[idx]>.05
 					if (absf(z+3.)<33. and absf(x)<99.) or (absf(x)<32. and z> -82. and z<0.) or (x>=-89. and x< -40. and z>26. and z<63.):remove=true
+					if x> -152. and x< -97. and z> -13. and z<59.:remove=true
 					if not legacy and (absf(x)>500. or absf(z)>500.):
 						if x>545. and z>361. and rng.randf()<.92:remove=true
 						if x< -545. and z>350.:kind=2

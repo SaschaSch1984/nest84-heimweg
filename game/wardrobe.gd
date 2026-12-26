@@ -575,7 +575,7 @@ func storage(p):
 	elif vault=="chest_items":
 		ok=a.home_access()
 		h.text(x,y+5,"Gildendepot   ·   %d Stapel"%s.chest_items.size(),23,h.gold,h.serif)
-		h.para(x,y+55,"Die Gilde verwahrt überschüssige Funde kostenlos. In der Gildenhalle und im eigenen Haus hast du Zugriff. Fernzugriff ab Itembox 75 oder mit der Verlorenen Schatzkammer.",558,18,h.sub,25)
+		h.para(x,y+55,"Die Gilde verwahrt überschüssige Funde kostenlos. Zugang in der Gilde sowie im gemieteten oder eigenen Haus. Fernzugriff ab Itembox 75 oder mit der Verlorenen Schatzkammer.",558,18,h.sub,25)
 		if not ok:h.btn(x,y+170,566,48,"Zur Gildenhalle laufen","walkdirect:gilde",1,17)
 	else:
 		ok=g.company.buddy_access()

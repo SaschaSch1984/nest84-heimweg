@@ -1,0 +1,29 @@
+{
+  "format": "heimweg.lang/1",
+  "code": "en",
+  "name": "English",
+  "strings": {
+    "Ortsprobe fehlt. Das Planmodell ist verfügbar.": "Site unavailable. The route model is still available.",
+    "Arvenna  ·  Ortsproben E1": "Arvenna  ·  E1 site visits",
+    "Der Grenzweg ist ein Planmodell. Die Ortsprobe oben zeigt den gelieferten Ort.": "The border trail is a model. Select the site visit above to explore the submitted area.",
+    "Rand der Ortsprobe": "Edge of the site",
+    "Geh zum Gespräch näher heran.": "Move closer to talk.",
+    "WASD  Gehen     /     Rechts ziehen  Blick     /     E  Ansehen     /     V  Überblick     /     N  Tag oder Nacht     /     Pos1  Start": "WASD  Walk     /     Right drag  Look     /     E  Inspect     /     V  Overview     /     N  Day or night     /     Home  Start",
+    "Standort   ·   Tab": "Location   ·   Tab",
+    "Atlas   ·   Esc": "Atlas   ·   Esc",
+    "Ansehen   ·   E": "Inspect   ·   E",
+    "Vorschau   ·   Keine Reise oder Belohnung": "Preview   ·   No travel or rewards",
+    "E1  ·  Hellerbucht erkunden": "E1  ·  Explore Hellerbucht",
+    "E1  ·  Kesselbrück erkunden": "E1  ·  Explore Kesselbrück",
+    "E1  ·  Grauwehr erkunden": "E1  ·  Explore Grauwehr",
+    "E1  ·  Dornwacht erkunden": "E1  ·  Explore Dornwacht",
+    "E1  ·  Stadtstrand erkunden": "E1  ·  Explore Stadtstrand",
+    "E1  ·  Kleehagen erkunden": "E1  ·  Explore Kleehagen",
+    "E1  ·  Steinfurt erkunden": "E1  ·  Explore Steinfurt",
+    "E1  ·  Graustein erkunden": "E1  ·  Explore Graustein",
+    "E1  ·  Caldris erkunden": "E1  ·  Explore Caldris",
+    "E1  ·  Serevia erkunden": "E1  ·  Explore Serevia",
+    "E1  ·  Leuchtfeuer erkunden": "E1  ·  Explore Leuchtfeuer",
+    "E1  ·  Ostkap erkunden": "E1  ·  Explore Ostkap"
+  }
+}

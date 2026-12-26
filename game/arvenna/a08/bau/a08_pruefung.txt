@@ -1,0 +1,21 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+cells 1551 floor { "position": (-4608.0, 20.0, 3328.0), "normal": (0.0, 1.0, 0.0), "face_index": 481, "collider_id": 66605550244, "collider": a08_terrain:<StaticBody3D#66605550244>, "shape": 0, "rid": RID(4294967296113) }
+bounds 5460 bad 0
+Profile.csv rays 243 empty 0 off target 0
+Rand.csv rays 96948 empty 1589 off target 0
+P13 > Reiterhof > Schalter 12824
+Schalter > Reiterhof > Frachtkai (6543.965, 0.058921, 1803.481)
+passed all tracks 98051 steps 375 grid changes max slope deg 3.00087135948861
+reload a08_121_13 y 20.0
+reload a08_122_13 y 20.0
+reload a08_121_14 y 20.9528045654297
+reload a08_122_14 y 20.0
+reload a08_129_m19 y 29.0
+reload a08_119_8 y 14.0
+reload a08_138_17 y 14.9999923706055
+walk 5 m/s mode 0 once ["a08_brief"]
+walk 5 m/s mode 1 once ["a08_brief"]
+walk 5 m/s mode 2 once ["a08_brief"]
+walk 5 m/s mode 3 once ["a08_brief"]
+PASS reload + normal walk + 35 collision probes

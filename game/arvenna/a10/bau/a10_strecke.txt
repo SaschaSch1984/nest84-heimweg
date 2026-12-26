@@ -1,0 +1,23 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Zellen 1495 Meshes 2350 Formen 1548 Blockmitten 48 Überstand m 0.0
+Profile.csv Treffer 324 leer 0 davon 5 mm innen getroffen 0 maximale Torabweichung 0.00000381469727
+border.csv Treffer 93148 leer 1253 davon 5 mm innen getroffen 1188 maximale Torabweichung 0.0
+a10_road_01 zurück=false Schritte 87599 Steigung max. 0.00513037462612
+a10_road_01 zurück=true Schritte 87599 Steigung max. 0.00513037462612
+a10_road_02 zurück=false Schritte 58415 Steigung max. 0.01754122921684
+a10_road_02 zurück=true Schritte 58415 Steigung max. 0.01754504418623
+a10_road_03 zurück=false Schritte 27400 Steigung max. 0.00726968855727
+a10_road_03 zurück=true Schritte 27400 Steigung max. 0.00726968855727
+a10_hofgasse zurück=false Schritte 479 Steigung max. 0.0
+a10_hofgasse zurück=true Schritte 479 Steigung max. 0.0
+a10_gastweg zurück=false Schritte 418 Steigung max. 0.0
+a10_gastweg zurück=true Schritte 418 Steigung max. 0.0
+a10_waagweg zurück=false Schritte 471 Steigung max. 0.0
+a10_waagweg zurück=true Schritte 471 Steigung max. 0.0
+Kapselstrecke m 40199.1624627262 Schritte 349564 Zellwechsel 195 max. vertikaler Schrittquotient 0.3251819090406
+a10_85_26 entladen und neu geladen
+a10_85_27 entladen und neu geladen
+a10_74_33 entladen und neu geladen
+a10_75_43 entladen und neu geladen
+Fehler 0

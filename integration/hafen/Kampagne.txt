@@ -1,0 +1,43 @@
+PHASE out
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Heimweg 0.8.16 · Westkai privat | Pakete 1 | Gegner +2 | Ausrüstung +2 | Hinweise 0
+BEGIN out (0.0, 40.0) NPC 179
+WORK day rain night ["kai816_wood", "kai816_herbs"]
+WALK kai816_form 422 (-125.0482, 1.0) near kai816_form status Ziel erreicht
+TALK Hafenmeisterin [["An Bord", "kai:visit"], ["Zur Fähre", "kai:n"], ["Zum Fuhrhof", "kai:ring"]]
+DECK 0 (-125.0, 6.94) dog (-125.0, 5.603335)
+DECK 1 (-125.0, 9.5) dog (-125.0, 8.036667)
+DECK 2 (-131.8, 9.5) dog (-130.3267, 9.5)
+DECK 3 (-121.67, 11.02) dog (-121.67, 9.656667)
+DECK 4 (-114.14, 9.5) dog (-115.5599, 9.5)
+LANDED (-125.0, 2.0) 352 frames
+WALK kai816_ring 26 (-117.4762, -0.99998) near kai816_ring status Ziel erreicht
+TALK Fuhrmeisterin [["Zur Heimkehr", "kai:form"], ["Zum Lehrling", "kai:appr"]]
+WALK kai816_appr 23 (-110.89, 1.999609) near kai816_appr status Ziel erreicht
+TALK Werftlehrling [["Ich gehe rüber", "kai:job"], ["Später", "close"]]
+WALK kai816_n 21 (-103.8861, 2.0) near kai816_n status Ziel erreicht
+TALK Fährfrau am Westkai [["Zur Werft", "kai:ride"], ["Zum Lehrling", "kai:appr"], ["Später", "close"]]
+LANDED (-104.0, 45.45) 212 frames
+WALK kai816_master 60 (-124.5307, 46.0) near kai816_master status Ziel erreicht
+TALK Werftmeister [["Reuse mitnehmen", "kai:net"]]
+FINISH 0 errors 1116 frames max dog=1.64699864387512 max step=0.35020351409912
+PHASE back
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Heimweg 0.8.16 · Westkai privat | Pakete 1 | Gegner +2 | Ausrüstung +2 | Hinweise 0
+BEGIN back (-124.5307, 46.0) NPC 180
+WALK kai816_s 60 (-103.8691, 46.0) near kai816_s status Ziel erreicht
+TALK Fährmann der Werft [["Zum Westkai", "kai:ride"], ["Zum Meister", "kai:master"], ["Später", "close"]]
+LANDED (-104.0, 2.55) 212 frames
+WALK kai816_appr 13 (-108.0715, 2.000058) near kai816_appr status Ziel erreicht
+TALK Werftlehrling [["18 Kupfer annehmen", "kai:pay"]]
+WALK kai816_n 13 (-103.8691, 2.0) near kai816_n status Ziel erreicht
+TALK Fährfrau am Westkai [["Zur Werft", "kai:ride"], ["Zum Lehrling", "kai:appr"], ["Später", "close"]]
+LANDED (-104.0, 45.45) 212 frames
+WALK kai816_s 1 (-104.0, 45.45) near kai816_s status Ziel erreicht
+TALK Fährmann der Werft [["Zum Westkai", "kai:ride"], ["Zum Meister", "kai:master"], ["Später", "close"]]
+LANDED (-104.0, 2.55) 209 frames
+WALK westkai 90 (-81.40404, 7.004879) near westkai status Ziel erreicht
+TALK Westkai   ·   0 / 2 [["Salzhafen", "world86:hint:salt"], ["Feuertiegel", "world86:hint:kiln"], ["Reisen", "world86:travel:westkai"], ["Gehen", "close"]]
+FINISH 0 errors 810 frames max dog=1.64091491699219 max step=0.35020381212234

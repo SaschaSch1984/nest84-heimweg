@@ -1,0 +1,32 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="region.tscn" id="a06_region"]
+[ext_resource type="Script" path="a06_test.gd" id="a06_test"]
+[sub_resource type="CapsuleShape3D" id="a06_shape"]
+height = 1.76
+radius = 0.32
+[node name="a06_Test" type="Node3D"]
+script = ExtResource("a06_test")
+[node name="a06_Ort" parent="." instance=ExtResource("a06_region")]
+[node name="a06_Figur" type="CharacterBody3D" parent="."]
+position = Vector3(-640,24.1,-1498)
+floor_snap_length = 0.4
+[node name="a06_Form" type="CollisionShape3D" parent="a06_Figur"]
+position = Vector3(0,0.88,0)
+shape = SubResource("a06_shape")
+[node name="a06_Blick" type="Camera3D" parent="a06_Figur"]
+position = Vector3(0,1.59,0)
+fov = 77.0
+[node name="a06_Sonne" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.88,-0.5,0)
+shadow_enabled = true
+directional_shadow_max_distance = 55.0
+[node name="a06_Licht" type="OmniLight3D" parent="a06_Figur"]
+position = Vector3(0,1.9,0)
+light_color = Color(1,0.76,0.48,1)
+omni_range = 9.0
+[node name="a06_UI" type="Label" parent="."]
+offset_left = 22.0
+offset_top = 18.0
+theme_override_colors/font_outline_color = Color(0,0,0,1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 19

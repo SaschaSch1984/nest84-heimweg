@@ -189,7 +189,7 @@ func act(id):
 						note="Der Morgen bricht an. Leben und Mana sind wieder voll."
 						nose.sleepover()
 				3:
-					if not g.room in ["gilde","aula","haus"]:go("gilde")
+					if not (g.room in ["gilde","aula"] or (g.room=="haus" and g.atlas.lease.home_access())):go("gilde")
 					else:
 						var title=["Die Zinnstädte","Der Eid der Sieben","Im Schatten der Windmühle","Briefe aus der Eifel","Vom richtigen Löten","Die alte Furt","Am Nordtor","Sterne auf dem Mühlbach","Hundert geheime Kräuter","Ein schwarzer Dorn"][int(s.books/100)%10]
 						var n=mini(10,1000-s.books)
@@ -306,7 +306,7 @@ func talents(h,x,y):
 	h.text(xx+210,y+201,TRICKS[focus],25,h.white,h.serif,true,381)
 	h.para(xx+22,y+261,("%s   ·   " % ("Gemeistert" if got(focus) else "Ziel"))+str(TARGET[focus])+" "+UNIT[focus],376,17,h.gold,24)
 	h.para(xx+22,y+327,BONUS[focus],376,18,h.white,26)
-	h.btn(xx+22,y+403,376,43,["Zu den Schleimen","Zur Mühle","Im Freien rasten","Zehn Bände lesen" if g.room in ["gilde","aula","haus"] else "Zum Lesesaal der Gilde","Tier aufspüren","Zur Ausrüstung","Zur Gildenkarte","Zu den Klassen","Theo streicheln" if g.s.theo_found else "Theos Spur"][focus],"saga:task",1,16)
+	h.btn(xx+22,y+403,376,43,["Zu den Schleimen","Zur Mühle","Im Freien rasten","Zehn Bände lesen" if (g.room in ["gilde","aula"] or (g.room=="haus" and g.atlas.lease.home_access())) else "Zum Lesesaal der Gilde","Tier aufspüren","Zur Ausrüstung","Zur Gildenkarte","Zu den Klassen","Theo streicheln" if g.s.theo_found else "Theos Spur"][focus],"saga:task",1,16)
 	h.text(xx+24,y+466,"Nächte, Bücher und Unterricht kosten Weltzeit." if focus in [2,3] else "Jedes Talent bleibt dauerhaft erhalten.",14,h.sub,h.body,false,372)
 func reset():
 	s={}

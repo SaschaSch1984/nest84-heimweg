@@ -1,0 +1,544 @@
+{
+  "schema": "arvenna.entwurf/1",
+  "id": "a07",
+  "plan_id": "HW-ARV-01",
+  "origin_m": [
+    25344,
+    0
+  ],
+  "places": [
+    {
+      "id": "a07_steinfurt",
+      "name": "Steinfurt",
+      "kind": "town",
+      "xz": [
+        2176,
+        -2176
+      ],
+      "role": "Feste Wagenfurt und Fußsteg",
+      "source": "Buchort"
+    },
+    {
+      "id": "a07_speicher",
+      "name": "Speicher",
+      "kind": "guild",
+      "xz": [
+        1792,
+        -1280
+      ],
+      "role": "Botenstation bei Maren Holt",
+      "source": "Arbeitsname",
+      "stage": "E2"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "a07_fluss0",
+      "rect": [
+        2048.0,
+        -2181.0,
+        116.5,
+        10
+      ],
+      "height": 1,
+      "color": ""
+    },
+    {
+      "id": "a07_fluss1",
+      "rect": [
+        2166.5,
+        -2181.0,
+        6.5,
+        10
+      ],
+      "height": 1,
+      "color": ""
+    },
+    {
+      "id": "a07_fluss2",
+      "rect": [
+        2179.0,
+        -2181.0,
+        125,
+        10
+      ],
+      "height": 1,
+      "color": ""
+    },
+    {
+      "id": "a07_holm0",
+      "rect": [
+        2164.56,
+        -2181.0,
+        0.18,
+        10
+      ],
+      "height": 1,
+      "color": ""
+    },
+    {
+      "id": "a07_holm1",
+      "rect": [
+        2167.26,
+        -2181.0,
+        0.18,
+        10
+      ],
+      "height": 1,
+      "color": ""
+    },
+    {
+      "id": "a07_wand0",
+      "rect": [
+        2182.85,
+        -2194.0,
+        0.3,
+        8
+      ],
+      "height": 4,
+      "color": "edd29c"
+    },
+    {
+      "id": "a07_wand1",
+      "rect": [
+        2192.85,
+        -2194.0,
+        0.3,
+        8
+      ],
+      "height": 4,
+      "color": "edd29c"
+    },
+    {
+      "id": "a07_nord",
+      "rect": [
+        2183.0,
+        -2194.15,
+        10,
+        0.3
+      ],
+      "height": 4,
+      "color": "edd29c"
+    },
+    {
+      "id": "a07_front0",
+      "rect": [
+        2183.0,
+        -2186.15,
+        3.5,
+        0.3
+      ],
+      "height": 4,
+      "color": "edd29c"
+    },
+    {
+      "id": "a07_front1",
+      "rect": [
+        2189.5,
+        -2186.15,
+        3.5,
+        0.3
+      ],
+      "height": 4,
+      "color": "edd29c"
+    },
+    {
+      "id": "a07_tresen",
+      "rect": [
+        2186.0,
+        -2191.5,
+        4,
+        1
+      ],
+      "height": 1,
+      "color": "74422d"
+    },
+    {
+      "id": "a07_brunnen",
+      "rect": [
+        2167.0,
+        -2188.0,
+        2,
+        2
+      ],
+      "height": 0.8,
+      "color": ""
+    },
+    {
+      "id": "a07_kiste0",
+      "rect": [
+        2184.375,
+        -2192.625,
+        1.25,
+        1.25
+      ],
+      "height": 1.25,
+      "color": "b47842"
+    },
+    {
+      "id": "a07_kiste1",
+      "rect": [
+        2191.175,
+        -2188.025,
+        1.25,
+        1.25
+      ],
+      "height": 1.25,
+      "color": "b47842"
+    },
+    {
+      "id": "a07_kiste2",
+      "rect": [
+        2183.575,
+        -2188.125,
+        1.25,
+        1.25
+      ],
+      "height": 1.25,
+      "color": "b47842"
+    },
+    {
+      "id": "a07_kiste3",
+      "rect": [
+        2194.075,
+        -2186.625,
+        1.25,
+        1.25
+      ],
+      "height": 1.25,
+      "color": "b47842"
+    },
+    {
+      "id": "a07_kiste4",
+      "rect": [
+        2194.375,
+        -2188.125,
+        1.25,
+        1.25
+      ],
+      "height": 1.25,
+      "color": "b47842"
+    },
+    {
+      "id": "a07_baum0",
+      "rect": [
+        2159.62,
+        -2185.38,
+        0.76,
+        0.76
+      ],
+      "height": 4,
+      "color": "5e3b2b"
+    },
+    {
+      "id": "a07_baum1",
+      "rect": [
+        2154.62,
+        -2191.38,
+        0.76,
+        0.76
+      ],
+      "height": 4,
+      "color": "5e3b2b"
+    },
+    {
+      "id": "a07_baum2",
+      "rect": [
+        2161.62,
+        -2166.38,
+        0.76,
+        0.76
+      ],
+      "height": 4,
+      "color": "5e3b2b"
+    },
+    {
+      "id": "a07_baum3",
+      "rect": [
+        2185.62,
+        -2167.38,
+        0.76,
+        0.76
+      ],
+      "height": 4,
+      "color": "5e3b2b"
+    },
+    {
+      "id": "a07_baum4",
+      "rect": [
+        2197.62,
+        -2186.38,
+        0.76,
+        0.76
+      ],
+      "height": 4,
+      "color": "5e3b2b"
+    },
+    {
+      "id": "a07_baum5",
+      "rect": [
+        2196.62,
+        -2194.38,
+        0.76,
+        0.76
+      ],
+      "height": 4,
+      "color": "5e3b2b"
+    },
+    {
+      "id": "a07_baum6",
+      "rect": [
+        2201.62,
+        -2168.38,
+        0.76,
+        0.76
+      ],
+      "height": 4,
+      "color": "5e3b2b"
+    },
+    {
+      "id": "a07_baum7",
+      "rect": [
+        2150.62,
+        -2169.38,
+        0.76,
+        0.76
+      ],
+      "height": 4,
+      "color": "5e3b2b"
+    },
+    {
+      "id": "a07_baum8",
+      "rect": [
+        2184.62,
+        -2204.38,
+        0.76,
+        0.76
+      ],
+      "height": 4,
+      "color": "5e3b2b"
+    },
+    {
+      "id": "a07_baum9",
+      "rect": [
+        2145.62,
+        -2201.38,
+        0.76,
+        0.76
+      ],
+      "height": 4,
+      "color": "5e3b2b"
+    },
+    {
+      "id": "a07_baum10",
+      "rect": [
+        2207.62,
+        -2206.38,
+        0.76,
+        0.76
+      ],
+      "height": 4,
+      "color": "5e3b2b"
+    },
+    {
+      "id": "a07_baum11",
+      "rect": [
+        2159.62,
+        -2145.38,
+        0.76,
+        0.76
+      ],
+      "height": 4,
+      "color": "5e3b2b"
+    },
+    {
+      "id": "a07_baum12",
+      "rect": [
+        2198.62,
+        -2143.38,
+        0.76,
+        0.76
+      ],
+      "height": 4,
+      "color": "5e3b2b"
+    }
+  ],
+  "paths": [
+    {
+      "id": "a07_wagen",
+      "points": [
+        [
+          2176,
+          -2048
+        ],
+        [
+          2176,
+          -2176
+        ],
+        [
+          2176,
+          -2202
+        ],
+        [
+          2224,
+          -2304
+        ]
+      ],
+      "width": 6
+    },
+    {
+      "id": "a07_west",
+      "points": [
+        [
+          2176,
+          -2202
+        ],
+        [
+          2048,
+          -2293
+        ]
+      ],
+      "width": 6
+    },
+    {
+      "id": "a07_steg",
+      "points": [
+        [
+          2176,
+          -2167
+        ],
+        [
+          2166,
+          -2167
+        ],
+        [
+          2166,
+          -2184
+        ],
+        [
+          2175,
+          -2184
+        ]
+      ],
+      "width": 2.5
+    },
+    {
+      "id": "a07_hof",
+      "points": [
+        [
+          2176,
+          -2184
+        ],
+        [
+          2188,
+          -2184
+        ],
+        [
+          2188,
+          -2190
+        ]
+      ],
+      "width": 3
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "a07_gruss",
+      "text": "Ich bin Jette. Für die Meldung geh von hier südwärts zu Maren Holt. Am Speicher erkennst du die Ablage am goldenen Brief."
+    },
+    {
+      "id": "a07_wasser",
+      "text": "Der Eimer schlägt gegen den Stein. Unter dem Rand steckt ein gefaltetes Blatt."
+    },
+    {
+      "id": "a07_hinweis",
+      "text": "Gezählt wird vom Brunnen, nicht von der Furt."
+    }
+  ],
+  "hooks": [
+    {
+      "id": "a07_jette",
+      "schedule": [
+        {
+          "hour": 0,
+          "xz": [
+            2191,
+            -2192
+          ]
+        },
+        {
+          "hour": 7,
+          "xz": [
+            2188,
+            -2192
+          ]
+        },
+        {
+          "hour": 18,
+          "xz": [
+            2185,
+            -2189
+          ]
+        },
+        {
+          "hour": 21,
+          "xz": [
+            2191,
+            -2192
+          ]
+        }
+      ],
+      "dialogue": "a07_gruss"
+    },
+    {
+      "id": "a07_eimer",
+      "xz": [
+        2168,
+        -2187
+      ],
+      "dialogue": "a07_wasser",
+      "fragment": "a07_baum"
+    },
+    {
+      "id": "a07_meldung",
+      "stage": "E2",
+      "name": "Speicher · Post- und Kartenablage",
+      "contact": "Maren Holt",
+      "xz": [
+        1792,
+        -1280
+      ],
+      "sign": "Goldener Brief auf Petrol",
+      "handover": [
+        1800,
+        -1280
+      ]
+    },
+    {
+      "id": "a07_skizze",
+      "fragments": [
+        "a07_baum",
+        "a07_wall"
+      ],
+      "second_at": "a07_versunkene_krone",
+      "note": "a07_hinweis",
+      "stage": "Attrappe"
+    }
+  ],
+  "cells": [
+    {
+      "id": "a07_steinfurt_e1",
+      "scene": "cells/a07_steinfurt.tscn",
+      "grid": [
+        107,
+        -9
+      ],
+      "xz": [
+        2176,
+        -2176
+      ],
+      "y": 30,
+      "side": 256
+    }
+  ]
+}

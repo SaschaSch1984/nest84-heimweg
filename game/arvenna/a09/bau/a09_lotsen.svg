@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340">
+<rect width="720" height="340" fill="#eedeb5"/>
+<path d="M22 76H644V298H22" fill="#90c4ba" stroke="#304958" stroke-width="4"/>
+<path d="M644 115H550M644 233H550" stroke="#79502f" stroke-width="15"/>
+<ellipse cx="198" cy="145" rx="100" ry="40" fill="#debf83" stroke="#75412e" stroke-dasharray="6 6"/>
+<path d="M36 250 Q400 238 477 230 M387 235Q379 110 492 114" fill="none" stroke="#154457" stroke-dasharray="10 10" stroke-width="4"/>
+<g font-family="serif" fill="#183444" font-size="21">
+<text x="24" y="46" font-size="29">Caldris  ·  Skizze des Lotsen</text>
+<text x="155" y="151">Untiefe</text><text x="436" y="103">Fasskai</text><text x="468" y="210">Lotsensteg</text>
+<text x="547" y="173">Kran</text><text x="25" y="325">Tiefgang vor dem Einlaufen beim Lotsen melden.</text></g></svg>

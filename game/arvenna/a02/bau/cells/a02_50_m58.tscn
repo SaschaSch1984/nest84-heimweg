@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="../a02_land.gd" id="1"]
+
+[node name="a02_50_m58" type="Node3D"]
+script = ExtResource("1")
+a02_faces = PackedFloat32Array(2048.0,347.4236,-5409.28,2063.6,349.1215,-5376.0,2048.0,347.106,-5376.0,3)
+a02_props = []

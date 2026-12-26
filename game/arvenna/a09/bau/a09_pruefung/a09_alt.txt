@@ -1,0 +1,10 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+a09 Modus 0 Fehler 0
+a09 Modus 1 Fehler 0
+a09 Modus 2 Fehler 0
+a09 Modus 3 Fehler 0
+Blocker (-17.43909, 1.000106, 73.0)
+Blocker (13.0, 4.0001, 13.53613)
+Blocker (24.0, 4.000102, 21.36108)
+a09 Fehler gesamt 0

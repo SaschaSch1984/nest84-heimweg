@@ -1,0 +1,62 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CELLS 1498 bodies 2060
+PROFILE 320/324
+PROFILE 86309/87984
+WIDTH P04 312
+WIDTH P10 310
+WIDTH P14 312
+WIDTH P20 312
+BARRIERS failures=0
+WALK a05_road_08 reverse=false metres=167.0
+WALK a05_road_08 reverse=true metres=167.0
+WALK a05_road_03 reverse=false metres=3964.0
+WALK a05_road_03 reverse=true metres=3965.0
+WALK a05_road_05 reverse=false metres=4761.0
+WALK a05_road_05 reverse=true metres=4762.0
+WALK a05_road_02 reverse=false metres=8692.0
+WALK a05_road_02 reverse=true metres=8692.0
+WALK a05_road_01 reverse=false metres=4324.0
+WALK a05_road_01 reverse=true metres=4325.0
+WALK a05_road_06 reverse=false metres=4419.0
+WALK a05_road_06 reverse=true metres=4418.0
+WALK a05_road_07 reverse=false metres=2877.0
+WALK a05_road_07 reverse=true metres=2877.0
+WALK a05_road_09 reverse=false metres=242.0
+WALK a05_road_09 reverse=true metres=242.0
+WALK a05_road_10 reverse=false metres=403.0
+WALK a05_road_10 reverse=true metres=403.0
+WALK a05_p04_zellwechsel reverse=false metres=6.0
+RELOAD (9724.0, 128.0) failures=0
+WALK a05_p04_zellwechsel reverse=true metres=6.0
+RELOAD (1664.0, 4410.0) failures=0
+RELOAD (9729.0, 128.0) failures=0
+RELOAD (7552.0, 4450.0) failures=0
+RELOAD (2049.0, -4280.0) failures=0
+RELOAD (-1032.0, -220.0) failures=0
+A05 failures=0
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ready true
+1(-1032.0, 1.0, -220.0)
+2001(-1156.074, 0.990734, -369.9609)
+4001(-1274.613, 0.990814, -531.0381)
+6001(-1393.16, 0.990814, -692.121)
+8001(-1511.697, 0.990801, -853.2067)
+10001(-1630.234, 0.990767, -1014.292)
+12001(-1748.777, 0.990799, -1175.379)
+14001(-1867.252, 0.99084, -1336.305)
+Station 0 (-1993.792, 0.990839, -1424.955)
+16001(-1959.171, 0.990839, -1417.994)
+Station 1 (-1954.004, 0.990839, -1407.233)
+Station 2 (-1977.836, 0.990839, -1415.012)
+18001(-1870.869, 0.99084, -1341.083)
+20001(-1752.42, 0.990838, -1180.139)
+22001(-1633.922, 0.99084, -1019.028)
+24001(-1515.439, 0.990837, -857.9144)
+26001(-1396.909, 0.990689, -696.8291)
+28001(-1278.395, 0.990839, -535.721)
+30001(-1159.835, 0.990808, -374.6508)
+32001(-1037.991, 0.990839, -220.0509)
+Station 3 (-1032.192, 0.990839, -220.0016)
+PASS A05 32059

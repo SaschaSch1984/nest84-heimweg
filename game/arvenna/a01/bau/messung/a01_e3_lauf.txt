@@ -1,0 +1,19 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Cell a01_e2_2_3 restored, labels 1
+Cell a01_e2_m7_m10 restored, labels 6
+Cell a01_e2_m15_m4 restored, labels 6
+Cell a01_bucht restored, labels 2
+P01 depth 0.0 hits 0/9
+P01 depth 0.005 hits 9/9
+P01 depth 0.01 hits 9/9
+P01 depth 4.0 hits 9/9
+P10 depth 0.0 hits 4/9
+P10 depth 0.005 hits 5/9
+P10 depth 0.01 hits 5/9
+P10 depth 4.0 hits 9/9
+Place rays 196/196
+Post checks 16 board checks 5
+Walk (-3860.0, 1.400834, -899.9998) ticks 100043 changes 37
+Walk (749.0, 12.90084, 780.008) ticks 100063 changes 37
+Dusk physics steps 200106 grid changes 74 failures 0

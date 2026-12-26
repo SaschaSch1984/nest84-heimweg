@@ -47,7 +47,7 @@ func old(i):
 	ck(g.FILE.ends_with("0812_%d.sav"%(i+1)) and FileAccess.file_exists(g.FILE+".bak"),"source backup")
 func transfer(i):
 	var old_data=g.read_slot()
-	ck(g.FILE.ends_with("0813_%d.sav"%(i+1)) and not FileAccess.file_exists(g.FILE),"fresh target")
+	ck(g.FILE.ends_with("0816_%d.sav"%(i+1)) and not FileAccess.file_exists(g.FILE),"fresh target")
 	ck(old_data.name==["Nelia","Silas"][i] and old_data.coins==27021+i,"real source")
 	await start(-1)
 	ck(g.started and g.passable(g.a),"playable")
@@ -85,9 +85,9 @@ func transfer(i):
 func run():
 	var temp=OS.get_environment("XDG_DATA_HOME").simplify_path()
 	var version=ProjectSettings.get_setting("application/config/version","")
-	var code="812" if version=="0.8.12" else "814"
+	var code="812" if version=="0.8.12" else "816"
 	var project=ProjectSettings.globalize_path("res://").simplify_path().trim_suffix("/")
-	if not temp.begins_with("/tmp/heim-test.") or version not in ["0.8.12","0.8.14"] or project!=temp+"/h"+code+"/game" or OS.get_user_data_dir().simplify_path()!=temp+"/NEST84/Heimweg":
+	if not temp.begins_with("/tmp/heim-test.") or version not in ["0.8.12","0.8.16"] or project!=temp+"/h"+code+"/game" or OS.get_user_data_dir().simplify_path()!=temp+"/NEST84/Heimweg":
 		printerr("Run only via qa/migrate812.sh.")
 		quit(3)
 		return

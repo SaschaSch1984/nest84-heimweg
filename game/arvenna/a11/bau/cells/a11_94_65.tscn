@@ -1,0 +1,95 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="../a11_land.gd" id="land"]
+[sub_resource type="StandardMaterial3D" id="m0"]
+albedo_color = Color(0.47058823529411764,0.5803921568627451,0.3333333333333333,1)
+[sub_resource type="BoxMesh" id="b0"]
+material = SubResource("m0")
+size = Vector3(32.0,7.2,32.0)
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(32.0,7.2,32.0)
+[sub_resource type="StandardMaterial3D" id="m1"]
+albedo_color = Color(0.7725490196078432,0.6313725490196078,0.4823529411764706,1)
+[sub_resource type="BoxMesh" id="b1"]
+material = SubResource("m1")
+size = Vector3(112.0,7.2,6.0)
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(112.0,7.2,6.0)
+[sub_resource type="StandardMaterial3D" id="m2"]
+albedo_color = Color(0.7725490196078432,0.6313725490196078,0.4823529411764706,1)
+[sub_resource type="BoxMesh" id="b2"]
+material = SubResource("m2")
+size = Vector3(6.0,0.2,223.99991184965126)
+[sub_resource type="BoxShape3D" id="s2"]
+size = Vector3(6.0,0.2,223.99991184965126)
+[sub_resource type="StandardMaterial3D" id="m3"]
+albedo_color = Color(0.5058823529411764,0.3176470588235294,0.23529411764705882,1)
+[sub_resource type="BoxMesh" id="b3"]
+material = SubResource("m3")
+size = Vector3(0.3500000000003638,3,0.3500000000003638)
+[sub_resource type="BoxShape3D" id="s3"]
+size = Vector3(0.3500000000003638,3,0.3500000000003638)
+[sub_resource type="StandardMaterial3D" id="m4"]
+albedo_color = Color(0.9764705882352941,0.7176470588235294,0.2627450980392157,1)
+[sub_resource type="BoxMesh" id="b4"]
+material = SubResource("m4")
+size = Vector3(2.399999999999636,1,0.21999999999934516)
+[sub_resource type="StandardMaterial3D" id="m5"]
+albedo_color = Color(1.0,0.9019607843137255,0.7372549019607844,1)
+[sub_resource type="BoxMesh" id="b5"]
+material = SubResource("m5")
+size = Vector3(0.3500000000003638,1.35,0.2600000000002183)
+[sub_resource type="ConcavePolygonShape3D" id="ground"]
+data = PackedVector3Array(-3072,6.6431,5376.0,-3008,5.7222,5376.0,-3008,5.8087,5440.0,-3072,6.6431,5376.0,-3008,5.8087,5440.0,-3072,6.3864,5440.0,-3008,5.7222,5376.0,-2944,5.7222,5376.0,-2944,5.8087,5440.0,-3008,5.7222,5376.0,-2944,5.8087,5440.0,-3008,5.8087,5440.0,-2944,5.7222,5376.0,-2880,5.7222,5376.0,-2880,5.8087,5440.0,-2944,5.7222,5376.0,-2880,5.8087,5440.0,-2944,5.8087,5440.0,-2880,5.7222,5376.0,-2816,6.1297,5376.0,-2816,6.0105,5440.0,-2880,5.7222,5376.0,-2816,6.0105,5440.0,-2880,5.8087,5440.0,-3072,6.3864,5440.0,-3008,5.8087,5440.0,-3008,5.7452,5504.0,-3072,6.3864,5440.0,-3008,5.7452,5504.0,-3072,6.1307,5504.0,-3008,5.8087,5440.0,-2944,5.8087,5440.0,-2944,5.65,5504.0,-3008,5.8087,5440.0,-2944,5.65,5504.0,-3008,5.7452,5504.0,-2944,5.8087,5440.0,-2880,5.8087,5440.0,-2880,5.7452,5504.0,-2944,5.8087,5440.0,-2880,5.7452,5504.0,-2944,5.65,5504.0,-2880,5.8087,5440.0,-2816,6.0105,5440.0,-2816,5.1848,5504.0,-2880,5.8087,5440.0,-2816,5.1848,5504.0,-2880,5.7452,5504.0,-3072,6.1307,5504.0,-3008,5.7452,5504.0,-3008,5.65,5568.0,-3072,6.1307,5504.0,-3008,5.65,5568.0,-3072,5.8834,5568.0,-3008,5.7452,5504.0,-2944,5.65,5504.0,-2944,5.65,5568.0,-3008,5.7452,5504.0,-2944,5.65,5568.0,-3008,5.65,5568.0,-2944,5.65,5504.0,-2880,5.7452,5504.0,-2880,5.65,5568.0,-2944,5.65,5504.0,-2880,5.65,5568.0,-2944,5.65,5568.0,-2880,5.7452,5504.0,-2816,5.1848,5504.0,-2816,5.65,5568.0,-2880,5.7452,5504.0,-2816,5.65,5568.0,-2880,5.65,5568.0,-3072,5.8834,5568.0,-3008,5.65,5568.0,-3008,-0.2,5632.0,-3072,5.8834,5568.0,-3008,-0.2,5632.0,-3072,5.4588,5632.0,-3008,5.65,5568.0,-2944,5.65,5568.0,-2944,-0.31,5632.0,-3008,5.65,5568.0,-2944,-0.31,5632.0,-3008,-0.2,5632.0,-2944,5.65,5568.0,-2880,5.65,5568.0,-2880,-0.31,5632.0,-2944,5.65,5568.0,-2880,-0.31,5632.0,-2944,-0.31,5632.0,-2880,5.65,5568.0,-2816,5.65,5568.0,-2816,5.65,5632.0,-2880,5.65,5568.0,-2816,5.65,5632.0,-2880,-0.31,5632.0)
+
+[node name="a11_94_65" type="Node3D"]
+[node name="a11_terrain" parent="." type="Node3D"]
+[node name="a11_objects" parent="." type="Node3D"]
+[node name="a11_structures" parent="." type="Node3D"]
+[node name="a11_paths" parent="." type="Node3D"]
+[node name="a11_0" type="MeshInstance3D" parent="a11_terrain"]
+position = Vector3(-2944.0,2.4,5616.0)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b0")
+[node name="a11_body" type="StaticBody3D" parent="a11_terrain/a11_0"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_terrain/a11_0/a11_body"]
+shape = SubResource("s0")
+[node name="a11_1" type="MeshInstance3D" parent="a11_terrain"]
+position = Vector3(-2872.0,2.4,5616.0)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b1")
+[node name="a11_body" type="StaticBody3D" parent="a11_terrain/a11_1"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_terrain/a11_1/a11_body"]
+shape = SubResource("s1")
+[node name="a11_2" type="MeshInstance3D" parent="a11_terrain"]
+position = Vector3(-2944.0,6.011276652084365,5488.0)
+rotation = Vector3(0.0009935416502318015,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_terrain/a11_2"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_terrain/a11_2/a11_body"]
+shape = SubResource("s2")
+[node name="a11_3" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(-2951.0,7.5,5626.0)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_3"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_3/a11_body"]
+shape = SubResource("s3")
+[node name="a11_4" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(-2951.0,9,5626.0)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b4")
+[node name="a11_5" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(-2951.0,9,5626.0)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b5")
+[node name="a11_land" parent="a11_terrain" type="StaticBody3D"]
+script = ExtResource("land")
+[node name="a11_boden" parent="a11_terrain/a11_land" type="CollisionShape3D"]
+shape = SubResource("ground")
+[node name="a11_weg_2" type="Label3D" parent="a11_paths"]
+position = Vector3(-2951,10.3,5626)
+billboard = 1
+visibility_range_end = 55.0
+pixel_size = 0.006
+font_size = 44
+text = "↑ Kalkdorf   /   ↓ Strand   /   → Südkai"

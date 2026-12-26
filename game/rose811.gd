@@ -155,12 +155,13 @@ func ribbon(s):
 	var place=g.track
 	var dist=roundi(g.a.distance_to(g.target(place))) if place!="" else 0
 	if dist>3:
-		var dp=mp+g.a.direction_to(g.target(place)).rotated(g.yaw)*67
-		h.gem(dp.x,dp.y,10,h.gold)
+		var dp=mp+g.a.direction_to(g.target(place)).rotated(g.yaw)*58
+		if dp.distance_to(mp+Vector2.UP.rotated(g.yaw)*64)<24.:dp=mp+(dp-mp)*.66
+		g.signs.put(h,g.signs.kind(place),dp,29)
 	var gx=h.W-263
 	var hi=h.keyrect(gx,188,242,73,"follow")
 	h.box(gx,188,242,73,h.tint if hi else VEIL,BRASS,4)
-	h.gem(gx+17,205,6,PALE)
+	g.signs.put(h,g.signs.kind(place) if place!="" else g.signs.NAV,Vector2(gx+17,204),22)
 	h.text(gx+30,197,g.atlas.title(),14,PALE,h.bold,false,195)
 	h.line(gx+14,220,213)
 	h.text(gx+14,228,"Ziel wählen" if place=="" else ("Stopp   ·   " if not g.route.is_empty() else "")+g.title_for(place),17,h.white,h.serif,false,155)

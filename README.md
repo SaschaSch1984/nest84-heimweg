@@ -1,14 +1,39 @@
-![Heimweg · Wege durch Aurecanto](docs/0814/heimweg.jpg)
+# Heimweg · Westkai und Osttor
 
-# Heimweg
+**0.8.16 · Entwicklungsstand auf main**　/　3D-Rollenspiel　/　Einzelspieler · offline　/　Godot 4.8
 
-**0.8.14 · Wege durch Aurecanto**　/　3D-Rollenspiel　/　Einzelspieler · offline　/　Godot 4.8
+[Spielen](#spielen) · [Desktop-Releases](https://github.com/SaschaSch1984/nest84-heimweg/releases) · [Anleitung](ANLEITUNG.txt) · [English](docs/EN.md)
 
-[English](docs/EN.md)　·　[Erste Schritte](NEU-0814.md)　·　[Neue Sprache beisteuern](SPRACHEN.md)　·　[Veröffentlichte Downloads](https://github.com/SaschaSch1984/nest84-heimweg/releases)
+![Die Heimkehr im Hafen von Aurecanto](integration/hafen/Bilder/panorama.png)
 
-Du wachst am Südweg auf. Hinter der Brücke liegt Aurecanto. Du hast die Waffe deiner Klasse, ein paar Kupfer und weder Haus noch Gildenruf. Am Schalter wartet ein Brief auf dich. Und irgendwo draußen verliert sich die Spur eines kleinen Dackels.
+Du wachst am Südweg auf. Du hast die Waffe deiner Klasse, ein paar Kupfer und weder Haus noch Gildenruf. Am Schalter wartet ein Brief auf dich. Und irgendwo draußen verliert sich die Spur eines kleinen Dackels.
 
-![Blick vom Südweg durch das Tor von Aurecanto, mit Spielfigur und Aktionsleiste](docs/0814/suedweg.jpg)
+## Wohin führt dein erster Weg?
+
+| An den Westkai · Strg + H | Durchs Osttor · Strg + K |
+| --- | --- |
+| ![Theo auf der Werftfähre](integration/hafen/Bilder/ferry0.png) | ![Mit Theo auf der Oststraße](integration/ost/Oststrasse.png) |
+| Sprich mit der Hafenmeisterin. Geh an Bord der **Heimkehr** oder ruf die kleine Fähre zur Werft. Die Heimkehr selbst bleibt am Kai. [Landgang und Rückweg](HAFEN.md) | Folge der Oststraße über den Windpass und die Grenze P04 nach **Kleehagen**. Nach rund 15,8 km ab Osttor kannst du die Wohnung über der Werkstatt besichtigen und wieder umkehren. [Reise und Speicherpunkte](OSTTOR.md) |
+
+Beide Wegführungen starten draußen in Aurecanto. Theo begleitet dich, wenn du ihn schon gefunden und zurückgerufen hast.
+
+## Wie weit reicht Arvenna?
+
+**A05** enthält das begehbare Startgebiet mit Aurecanto. Von **A06** ist die Strecke bis nach Kleehagen mit Besichtigung spielbar. Die zehn anderen Gebiete sind als Rohbau für Orts- und Grenzproben eingebunden. Die Insel ist noch nicht frei durchquerbar.
+
+Hol dir die Weltkarte am Tisch der Gildenhalle. **Strg + M** öffnet die Kartenmappe. **Strg + G** führt zu den separaten Grenzproben. Ein eingezeichneter Übergang zeigt die Planung und sagt noch nichts über die freie Reise aus.
+
+[Atlas und Wirtschaft](NEU-0816.md) · [Gebietsstand](integration/hafen/REGIONEN.md) · [Testbericht Westkai](integration/hafen/ABNAHME.md) · [Testbericht Osttor](integration/ost/ABNAHME.md)
+
+## Die Stadtzeichen
+
+**Umschalt + M** zeigt dir die Ereignisse der Stadt und 16 farbige Zeichen. Ein Klick startet die Wegführung. Mit **F8** kannst du dir die neuen Details von der Südbrücke bis zum Gildenhaus ansehen.
+
+| Tagesziele und Symbole | Am Abend vor der Gilde |
+| --- | --- |
+| ![Zeichen](docs/0815/Legende.jpg) | ![Laternen](docs/0815/Laternen.jpg) |
+
+[Neu in 0.8.15](NEU-0815.md) · [Alle neuen Spielaufnahmen](docs/0815/README.md)
 
 ## Was machst du mit deinem ersten Tag?
 
@@ -54,7 +79,14 @@ In der Stadt entscheidet der Rat über Wiederaufbau, Schutz und Versorgung. Drau
 
 **Mit Godot** · Lade den [Quellstand von main](https://github.com/SaschaSch1984/nest84-heimweg/archive/refs/heads/main.zip) herunter. Entpacke das Projekt, öffne **game/project.godot** in **Godot 4.8 Standard** und drücke **F5**. Die Ordner **Pakete** und **Sprachen** gehören neben den Ordner **game**.
 
-> **Spielstände sichern.** 0.8.14 nutzt die drei Plätze von 0.8.13 weiter. Kopiere vor dem Wechsel den ganzen Profilordner bei geschlossenem Spiel. Pfade für beide Systeme stehen in der [Spielanleitung](ANLEITUNG.txt).
+Der optionale Figuren-Cache wird beim Testen und beim Desktop-Export aus den Modellen erzeugt. Ohne Cache baut das Spiel die Figuren beim Laden auf. Zum Vorbereiten im Projektstamm unter Linux mit Godot 4.8 im Suchpfad genügen folgende Befehle.
+
+```bash
+godot --headless --path game --import
+HEIM_BAKE_E2=1 godot --headless --path game --script "$PWD/qa/figures813/e2_bake.gd"
+```
+
+> **Spielstände sichern.** 0.8.16 übernimmt ältere Plätze in neue Dateien mit dem Präfix `heimweg_e2_0816_`. Die alten Dateien bleiben erhalten. Kopiere vor dem Wechsel den ganzen Profilordner bei geschlossenem Spiel. Pfade für beide Systeme stehen in der [Spielanleitung](ANLEITUNG.txt).
 
 | Taste | Aktion | Taste | Aktion |
 | --- | --- | --- | --- |
@@ -70,6 +102,6 @@ In der Stadt entscheidet der Rat über Wiederaufbau, Schutz und Versorgung. Drau
 
 Für eigene Inhalte kannst du den [Baukasten](Baukasten.html) lokal im Browser öffnen. Ein Beispiel findest du in [Mondhain](Pakete/mondhain.json). Bei einem [Fehlerbericht](https://github.com/SaschaSch1984/nest84-heimweg/issues) helfen Version, Betriebssystem und die Schritte bis zum Fehler. Bitte behalte persönliche Daten und Spielstände bei dir.
 
-Alle Bilder auf dieser Seite stammen aus dem Titelbild und den Spielszenen von 0.8.14. Die Aufnahmen zeigen die Alpha.
+Alle Bilder auf dieser Seite stammen aus dem Titelbild und den Spielszenen von 0.8.14, 0.8.15 und 0.8.16. Die Aufnahmen zeigen die Alpha.
 
 Ein [NEST84](https://nest84.de)-Projekt von Sascha mit Unterstützung von ChatGPT. [MIT-Lizenz](LICENSE) · [Mitwirkende und Lizenzen weiterer Komponenten](THIRD_PARTY_NOTICES.md)

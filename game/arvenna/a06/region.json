@@ -1,0 +1,220 @@
+{
+  "schema": "arvenna.plan/1",
+  "id": "a06",
+  "name": "Kleehagen",
+  "origin_m": [
+    14848,
+    0
+  ],
+  "boundary": [
+    [
+      -5117.2222,
+      -4668.2059
+    ],
+    [
+      -5117.2222,
+      4462.9917
+    ],
+    [
+      5285.42,
+      4462.9917
+    ],
+    [
+      5285.42,
+      -4668.2059
+    ]
+  ],
+  "area_m2": 94988581.606,
+  "places": [
+    {
+      "id": "a06_kleehagen",
+      "name": "Kleehagen",
+      "kind": "town",
+      "xz": [
+        -640,
+        -1536
+      ],
+      "role": "Grüne Dächer und breite Treppe",
+      "source": "Buchort"
+    },
+    {
+      "id": "a06_muehlenrain",
+      "name": "Mühlenrain",
+      "kind": "village",
+      "xz": [
+        1664,
+        1408
+      ],
+      "role": "Mühle und Pächterhöfe",
+      "source": "Arbeitsname"
+    },
+    {
+      "id": "a06_markthalle",
+      "name": "Markthalle",
+      "kind": "guild",
+      "xz": [
+        -2688,
+        512
+      ],
+      "role": "Werkstätten und Vermietung",
+      "source": "Arbeitsname"
+    }
+  ],
+  "roads": [
+    {
+      "id": "a06_road_01",
+      "points": [
+        [
+          -5117.2222,
+          128
+        ],
+        [
+          -5093.2222,
+          128
+        ],
+        [
+          -2688,
+          512
+        ],
+        [
+          -640,
+          -1536
+        ],
+        [
+          1664,
+          1408
+        ],
+        [
+          5261.42,
+          640
+        ],
+        [
+          5285.42,
+          640
+        ]
+      ],
+      "width": 6
+    },
+    {
+      "id": "a06_road_02",
+      "points": [
+        [
+          -640,
+          -1536
+        ],
+        [
+          -1792,
+          -4644.2059
+        ],
+        [
+          -1792,
+          -4668.2059
+        ]
+      ],
+      "width": 6
+    },
+    {
+      "id": "a06_road_03",
+      "points": [
+        [
+          1664,
+          1408
+        ],
+        [
+          3072,
+          4438.9917
+        ],
+        [
+          3072,
+          4462.9917
+        ]
+      ],
+      "width": 6
+    }
+  ],
+  "gates": [
+    {
+      "id": "P04",
+      "to": "a05",
+      "xz": [
+        -5117.2222,
+        128
+      ],
+      "world_m": [
+        9730.7778,
+        128
+      ],
+      "outward": [
+        -1,
+        0
+      ],
+      "y": 16,
+      "width": 6,
+      "straight_m": 24,
+      "clear_half_width_m": 6
+    },
+    {
+      "id": "P05",
+      "to": "a07",
+      "xz": [
+        5285.42,
+        640
+      ],
+      "world_m": [
+        20133.42,
+        640
+      ],
+      "outward": [
+        1,
+        0
+      ],
+      "y": 23,
+      "width": 6,
+      "straight_m": 24,
+      "clear_half_width_m": 6
+    },
+    {
+      "id": "P11",
+      "to": "a02",
+      "xz": [
+        -1792,
+        -4668.2059
+      ],
+      "world_m": [
+        13056,
+        -4668.2059
+      ],
+      "outward": [
+        0,
+        -1
+      ],
+      "y": 38,
+      "width": 6,
+      "straight_m": 24,
+      "clear_half_width_m": 6
+    },
+    {
+      "id": "P15",
+      "to": "a10",
+      "xz": [
+        3072,
+        4462.9917
+      ],
+      "world_m": [
+        17920,
+        4462.9917
+      ],
+      "outward": [
+        0,
+        1
+      ],
+      "y": 19,
+      "width": 6,
+      "straight_m": 24,
+      "clear_half_width_m": 6
+    }
+  ],
+  "protected": [],
+  "legacy_docks": [],
+  "topic": "Immobilien"
+}

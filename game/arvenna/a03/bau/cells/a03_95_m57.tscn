@@ -1,0 +1,12 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="../a03_land.gd" id="land"]
+[sub_resource type="ConcavePolygonShape3D" id="feld"]
+backface_collision = true
+data = PackedVector3Array(2696.96, 133.779026, -5376.0, 2752.0, 138.325941, -5418.338462, 2752.0, 133.861759, -5376.0, 2780.16, 140.397151, -5440.0, 2816.0, 142.570773, -5467.569231, 2816.0, 140.10374, -5440.0, 2752.0, 138.325941, -5418.338462, 2780.16, 140.397151, -5440.0, 2816.0, 140.10374, -5440.0, 2752.0, 138.325941, -5418.338462, 2816.0, 140.10374, -5440.0, 2816.0, 133.723756, -5376.0, 2752.0, 138.325941, -5418.338462, 2816.0, 133.723756, -5376.0, 2752.0, 133.861759, -5376.0)
+
+[node name="a03_95_m57" type="Node3D"]
+
+[node name="a03_Land" type="StaticBody3D" parent="."]
+script = ExtResource("land")
+[node name="a03_Feld" type="CollisionShape3D" parent="a03_Land"]
+shape = SubResource("feld")

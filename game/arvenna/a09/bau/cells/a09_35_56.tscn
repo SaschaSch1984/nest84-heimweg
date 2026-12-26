@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="a09_weg.gd" id="1"]
+
+[node name="a09_35_56" type="Node3D"]
+script = ExtResource("1")
+a09_parts = [[],[-1280.0,35.213624,5200.8,-1324.57931,31.512667,5120.0,-1280.0,32.495272,5120.0],[],[],[]]

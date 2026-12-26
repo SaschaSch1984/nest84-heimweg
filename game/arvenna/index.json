@@ -1,0 +1,567 @@
+{
+  "id": "HW-ARV-01",
+  "schema": "arvenna.plan/1",
+  "unit": "m",
+  "land_area_m2": 1139862978.5600016,
+  "route": [
+    "Dornwacht",
+    "Steinfurt",
+    "Rabenfurt",
+    "Serevia",
+    "Pelluca",
+    "Merisande",
+    "Kranichhof",
+    "Caldris",
+    "Nacreva",
+    "Iscalena",
+    "Cindaro",
+    "Porto Salice",
+    "Aurecanto"
+  ],
+  "districts": [
+    {
+      "id": "a01",
+      "name": "Hellerbucht",
+      "area_m2": 94988581.532,
+      "origin_m": [
+        256,
+        -8704
+      ],
+      "folder": "game/arvenna/a01/",
+      "sha256": "5668e91217c4c75e573b3ce1749e8c29e54b826cb5b1e1a16a2be89373a82b64",
+      "neighbours": [
+        "a02",
+        "a05"
+      ],
+      "marker": [
+        147,
+        59
+      ]
+    },
+    {
+      "id": "a02",
+      "name": "Kesselbrück",
+      "area_m2": 94988581.562,
+      "origin_m": [
+        10752,
+        -9216
+      ],
+      "folder": "game/arvenna/a02/",
+      "sha256": "ebcd5139eee2fe1cea6d88304e4635e2801b7c02f460e2c83e7abad98669ff7c",
+      "neighbours": [
+        "a01",
+        "a03",
+        "a06"
+      ],
+      "marker": [
+        279,
+        54
+      ]
+    },
+    {
+      "id": "a03",
+      "name": "Grauwehr",
+      "area_m2": 94988581.557,
+      "origin_m": [
+        21760,
+        -8960
+      ],
+      "folder": "game/arvenna/a03/",
+      "sha256": "317338df1d9c6b5ad9ad4360a7f1c842ebd8347c1cf4af5cfcba128e7a31e0d6",
+      "neighbours": [
+        "a02",
+        "a04",
+        "a07"
+      ],
+      "marker": [
+        393,
+        60
+      ]
+    },
+    {
+      "id": "a04",
+      "name": "Dornwacht",
+      "area_m2": 94988581.536,
+      "origin_m": [
+        33536,
+        -8192
+      ],
+      "folder": "game/arvenna/a04/",
+      "sha256": "5757688fa037abd3716e021cd78f8af318382ba37f5f86eb5d42bd79482f8b69",
+      "neighbours": [
+        "a03",
+        "a07",
+        "a08"
+      ],
+      "marker": [
+        523,
+        73
+      ]
+    },
+    {
+      "id": "a05",
+      "name": "Aurecanto",
+      "area_m2": 94988581.634,
+      "origin_m": [
+        0,
+        0
+      ],
+      "folder": "game/arvenna/a05/",
+      "sha256": "77cbd9643d973eff0e4d20aa5fa8c1b621e82352ed2b12f90e1c3eb9f10c0d71",
+      "neighbours": [
+        "a01",
+        "a06",
+        "a09"
+      ],
+      "marker": [
+        184,
+        188
+      ]
+    },
+    {
+      "id": "a06",
+      "name": "Kleehagen",
+      "area_m2": 94988581.606,
+      "origin_m": [
+        14848,
+        0
+      ],
+      "folder": "game/arvenna/a06/",
+      "sha256": "c8ae1200b0ca203dd5838ff445160a0e44e7893b856a6e6bd39d11e62f5a2dc8",
+      "neighbours": [
+        "a02",
+        "a05",
+        "a07",
+        "a10"
+      ],
+      "marker": [
+        297,
+        167
+      ]
+    },
+    {
+      "id": "a07",
+      "name": "Rabenfurt",
+      "area_m2": 94988581.606,
+      "origin_m": [
+        25344,
+        0
+      ],
+      "folder": "game/arvenna/a07/",
+      "sha256": "b01c99f03056ffb6dc288e1bef0ec04b58751012ea0be144b333d4bf3e62b76a",
+      "neighbours": [
+        "a03",
+        "a04",
+        "a06",
+        "a08",
+        "a10",
+        "a11"
+      ],
+      "marker": [
+        420,
+        167
+      ]
+    },
+    {
+      "id": "a08",
+      "name": "Graustein",
+      "area_m2": 94988581.602,
+      "origin_m": [
+        35840,
+        256
+      ],
+      "folder": "game/arvenna/a08/",
+      "sha256": "4e05a2420082dbc351c145578f82e1855dcbfa7f8d113890527bdb1cdc25593a",
+      "neighbours": [
+        "a04",
+        "a07",
+        "a12"
+      ],
+      "marker": [
+        553,
+        192
+      ]
+    },
+    {
+      "id": "a09",
+      "name": "Kranichmark",
+      "area_m2": 94988581.427,
+      "origin_m": [
+        10496,
+        9216
+      ],
+      "folder": "game/arvenna/a09/",
+      "sha256": "8c70946481cd99682cb5bb303fb3ef28a125a96d29d48f97159a2e4a3195e6be",
+      "neighbours": [
+        "a05",
+        "a10"
+      ],
+      "marker": [
+        236,
+        293
+      ]
+    },
+    {
+      "id": "a10",
+      "name": "Serevia",
+      "area_m2": 94988581.486,
+      "origin_m": [
+        19456,
+        10240
+      ],
+      "folder": "game/arvenna/a10/",
+      "sha256": "797a605f1b3206d18c4bc760d27d23737c4c2e535effc96dc8649ca246189e22",
+      "neighbours": [
+        "a06",
+        "a07",
+        "a09",
+        "a11"
+      ],
+      "marker": [
+        353,
+        331
+      ]
+    },
+    {
+      "id": "a11",
+      "name": "Südklippen",
+      "area_m2": 94988581.485,
+      "origin_m": [
+        27136,
+        11264
+      ],
+      "folder": "game/arvenna/a11/",
+      "sha256": "d1af59acff2c1626df1521891576ed45faacefc0f8a685250178e04af169264e",
+      "neighbours": [
+        "a07",
+        "a10",
+        "a12"
+      ],
+      "marker": [
+        445,
+        378
+      ]
+    },
+    {
+      "id": "a12",
+      "name": "Ostkap",
+      "area_m2": 94988581.528,
+      "origin_m": [
+        34816,
+        9984
+      ],
+      "folder": "game/arvenna/a12/",
+      "sha256": "30babed64e9ac0e53fc4c88b7edaa4f8f9e6858db861d0263add3706322a8cb9",
+      "neighbours": [
+        "a08",
+        "a11"
+      ],
+      "marker": [
+        546,
+        327
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "P01",
+      "from": "a01",
+      "to": "a02",
+      "xz": [
+        5477.2386,
+        -8192
+      ],
+      "y": 32,
+      "width": 6,
+      "marker": [
+        189.061,
+        91.362
+      ]
+    },
+    {
+      "id": "P02",
+      "from": "a02",
+      "to": "a03",
+      "xz": [
+        15785.6016,
+        -8576
+      ],
+      "y": 52,
+      "width": 6,
+      "marker": [
+        307.15,
+        86.963
+      ]
+    },
+    {
+      "id": "P03",
+      "from": "a03",
+      "to": "a04",
+      "xz": [
+        27118.3565,
+        -7680
+      ],
+      "y": 45,
+      "width": 6,
+      "marker": [
+        436.974,
+        97.228
+      ]
+    },
+    {
+      "id": "P04",
+      "from": "a05",
+      "to": "a06",
+      "xz": [
+        9730.7778,
+        128
+      ],
+      "y": 16,
+      "width": 6,
+      "marker": [
+        237.788,
+        186.673
+      ]
+    },
+    {
+      "id": "P05",
+      "from": "a06",
+      "to": "a07",
+      "xz": [
+        20133.42,
+        640
+      ],
+      "y": 23,
+      "width": 6,
+      "marker": [
+        356.957,
+        192.539
+      ]
+    },
+    {
+      "id": "P06",
+      "from": "a07",
+      "to": "a08",
+      "xz": [
+        30536.0622,
+        2048
+      ],
+      "y": 14,
+      "width": 6,
+      "marker": [
+        476.126,
+        208.668
+      ]
+    },
+    {
+      "id": "P07",
+      "from": "a09",
+      "to": "a10",
+      "xz": [
+        15167.7356,
+        9344
+      ],
+      "y": 24,
+      "width": 6,
+      "marker": [
+        300.072,
+        292.249
+      ]
+    },
+    {
+      "id": "P08",
+      "from": "a10",
+      "to": "a11",
+      "xz": [
+        23550.3626,
+        9216
+      ],
+      "y": 31,
+      "width": 6,
+      "marker": [
+        396.101,
+        290.783
+      ]
+    },
+    {
+      "id": "P09",
+      "from": "a11",
+      "to": "a12",
+      "xz": [
+        30648.2969,
+        11008
+      ],
+      "y": 26,
+      "width": 6,
+      "marker": [
+        477.412,
+        311.311
+      ]
+    },
+    {
+      "id": "P10",
+      "from": "a01",
+      "to": "a05",
+      "xz": [
+        2048,
+        -4298.0617
+      ],
+      "y": 13,
+      "width": 6,
+      "marker": [
+        149.777,
+        135.97
+      ]
+    },
+    {
+      "id": "P11",
+      "from": "a02",
+      "to": "a06",
+      "xz": [
+        13056,
+        -4668.2059
+      ],
+      "y": 38,
+      "width": 6,
+      "marker": [
+        275.881,
+        131.73
+      ]
+    },
+    {
+      "id": "P12",
+      "from": "a03",
+      "to": "a07",
+      "xz": [
+        24064,
+        -4668.2059
+      ],
+      "y": 43,
+      "width": 6,
+      "marker": [
+        401.985,
+        131.73
+      ]
+    },
+    {
+      "id": "P13",
+      "from": "a04",
+      "to": "a08",
+      "xz": [
+        33152,
+        -4668.2059
+      ],
+      "y": 29,
+      "width": 6,
+      "marker": [
+        506.094,
+        131.73
+      ]
+    },
+    {
+      "id": "P14",
+      "from": "a05",
+      "to": "a09",
+      "xz": [
+        1664,
+        4462.9917
+      ],
+      "y": 8,
+      "width": 6,
+      "marker": [
+        145.378,
+        236.334
+      ]
+    },
+    {
+      "id": "P15",
+      "from": "a06",
+      "to": "a10",
+      "xz": [
+        17920,
+        4462.9917
+      ],
+      "y": 19,
+      "width": 6,
+      "marker": [
+        331.601,
+        236.334
+      ]
+    },
+    {
+      "id": "P16",
+      "from": "a07",
+      "to": "a11",
+      "xz": [
+        26240,
+        4462.9917
+      ],
+      "y": 25,
+      "width": 6,
+      "marker": [
+        426.912,
+        236.334
+      ]
+    },
+    {
+      "id": "P17",
+      "from": "a08",
+      "to": "a12",
+      "xz": [
+        35328,
+        4462.9917
+      ],
+      "y": 15,
+      "width": 6,
+      "marker": [
+        531.021,
+        236.334
+      ]
+    },
+    {
+      "id": "P18",
+      "from": "a04",
+      "to": "a07",
+      "xz": [
+        28672,
+        -4668.2059
+      ],
+      "y": 32,
+      "width": 6,
+      "marker": [
+        454.772,
+        131.73
+      ]
+    },
+    {
+      "id": "P19",
+      "from": "a07",
+      "to": "a10",
+      "xz": [
+        22144,
+        4462.9917
+      ],
+      "y": 24,
+      "width": 6,
+      "marker": [
+        379.99,
+        236.334
+      ]
+    },
+    {
+      "id": "P20",
+      "from": "a05",
+      "to": "a09",
+      "xz": [
+        7552,
+        4462.9917
+      ],
+      "y": 14,
+      "width": 6,
+      "marker": [
+        212.829,
+        236.334
+      ]
+    }
+  ]
+}

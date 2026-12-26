@@ -1,0 +1,1258 @@
+{
+  "a01": {
+    "places": {
+      "a01_hellerbucht": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            0.5,
+            1.0
+          ]
+        ],
+        "cells": 2,
+        "colliders": 288,
+        "neighbour_median": 0.5,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": -3840.0,
+        "z": -896.0
+      },
+      "a01_klippenpfad": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            38.0,
+            1.0
+          ]
+        ],
+        "cells": 2,
+        "colliders": 6,
+        "neighbour_median": 38.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": -1664.0,
+        "z": -2304.0
+      },
+      "a01_netzhaus": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            12.0,
+            1.0
+          ]
+        ],
+        "cells": 4,
+        "colliders": 8,
+        "neighbour_median": 12.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": 768.0,
+        "z": 768.0
+      },
+      "a01_salzsteg": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "cells": 1,
+        "colliders": 11,
+        "neighbour_median": 1.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": -5248.0,
+        "z": 3200.0
+      }
+    },
+    "registered": 1543
+  },
+  "a02": {
+    "approach": [
+      [
+        -10,
+        [
+          [
+            49.106,
+            0.994
+          ]
+        ]
+      ],
+      [
+        -9,
+        [
+          [
+            48.995,
+            0.994
+          ]
+        ]
+      ],
+      [
+        -8,
+        [
+          [
+            48.885,
+            0.994
+          ]
+        ]
+      ],
+      [
+        -7,
+        [
+          [
+            48.774,
+            0.994
+          ]
+        ]
+      ],
+      [
+        -6,
+        [
+          [
+            48.664,
+            0.994
+          ]
+        ]
+      ],
+      [
+        -5,
+        [
+          [
+            48.553,
+            0.994
+          ]
+        ]
+      ],
+      [
+        -4,
+        [
+          [
+            48.442,
+            0.994
+          ]
+        ]
+      ],
+      [
+        -3,
+        [
+          [
+            48.332,
+            0.994
+          ]
+        ]
+      ],
+      [
+        -2,
+        [
+          [
+            48.221,
+            0.994
+          ]
+        ]
+      ],
+      [
+        -1,
+        [
+          [
+            48.111,
+            0.994
+          ]
+        ]
+      ],
+      [
+        0,
+        [
+          [
+            48.0,
+            0.994
+          ]
+        ]
+      ],
+      [
+        1,
+        []
+      ],
+      [
+        2,
+        []
+      ],
+      [
+        3,
+        []
+      ],
+      [
+        4,
+        []
+      ],
+      [
+        5,
+        []
+      ],
+      [
+        6,
+        []
+      ],
+      [
+        7,
+        []
+      ],
+      [
+        8,
+        []
+      ],
+      [
+        9,
+        []
+      ],
+      [
+        10,
+        []
+      ]
+    ],
+    "bridge_lower": 40.0,
+    "bridge_upper": [
+      [
+        48.0,
+        1.0
+      ]
+    ],
+    "gravity": {
+      "end": "(-128.0, 34.83715, 4.56543)",
+      "gravity": 22,
+      "grounded": true,
+      "lost_ground": "(-128.0, 47.94554, 0.249023)",
+      "speed": 4,
+      "x": -128,
+      "y": 48.65,
+      "z": -5
+    },
+    "places": {
+      "a02_fallsteg": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            136.0,
+            1.0
+          ]
+        ],
+        "cells": 2,
+        "colliders": 7,
+        "neighbour_median": 136.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": 896.0,
+        "z": -2816.0
+      },
+      "a02_kesselbrueck": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            48.0,
+            0.994
+          ]
+        ],
+        "cells": 2,
+        "colliders": 98,
+        "neighbour_median": 48.406,
+        "no_hit_x_z_adjacent_1cm": [
+          [
+            -136.0,
+            0.25,
+            0
+          ],
+          [
+            -136.0,
+            4.0,
+            0
+          ],
+          [
+            -136.0,
+            8.0,
+            0
+          ],
+          [
+            -132.0,
+            0.25,
+            0
+          ],
+          [
+            -132.0,
+            4.0,
+            0
+          ],
+          [
+            -132.0,
+            8.0,
+            0
+          ],
+          [
+            -128.25,
+            0.25,
+            0
+          ],
+          [
+            -128.25,
+            4.0,
+            0
+          ],
+          [
+            -128.25,
+            8.0,
+            0
+          ],
+          [
+            -128.0,
+            0.25,
+            0
+          ],
+          [
+            -128.0,
+            4.0,
+            0
+          ],
+          [
+            -128.0,
+            8.0,
+            0
+          ],
+          [
+            -127.75,
+            0.25,
+            0
+          ],
+          [
+            -127.75,
+            4.0,
+            0
+          ],
+          [
+            -127.75,
+            8.0,
+            0
+          ],
+          [
+            -124.0,
+            0.25,
+            0
+          ],
+          [
+            -124.0,
+            4.0,
+            0
+          ],
+          [
+            -124.0,
+            8.0,
+            0
+          ],
+          [
+            -120.0,
+            0.25,
+            0
+          ],
+          [
+            -120.0,
+            4.0,
+            0
+          ],
+          [
+            -120.0,
+            8.0,
+            0
+          ]
+        ],
+        "rays_hit": 28,
+        "repeat": true,
+        "upward": 28,
+        "x": -128.0,
+        "z": 0.0
+      },
+      "a02_steinlager": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            36.0,
+            1.0
+          ]
+        ],
+        "cells": 4,
+        "colliders": 19,
+        "neighbour_median": 36.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": -2816.0,
+        "z": 1024.0
+      }
+    },
+    "registered": 1515,
+    "walks": [
+      {
+        "dir": "(1.0, 0.0, 0.0)",
+        "drop": -0.0450248718261719,
+        "end": "(-123.5352, 48.0, 56.0)",
+        "rise": 0.0,
+        "start_y": 48,
+        "steps": 90,
+        "wall": "",
+        "x": -132.5,
+        "z": 56
+      },
+      {
+        "dir": "(0.0, 0.0, 1.0)",
+        "drop": -0.0478973388671875,
+        "end": "(-128.0, 40.00009, 60.46484)",
+        "rise": 0.0,
+        "start_y": 40,
+        "steps": 90,
+        "wall": "",
+        "x": -128,
+        "z": 51.5
+      }
+    ]
+  },
+  "a03": {
+    "places": {
+      "a03_bergweide": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            77.0,
+            1.0
+          ]
+        ],
+        "cells": 1,
+        "colliders": 21,
+        "neighbour_median": 77.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": -2944.0,
+        "z": 1920.0
+      },
+      "a03_grauwehr": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            56.0,
+            1.0
+          ]
+        ],
+        "cells": 4,
+        "colliders": 232,
+        "neighbour_median": 56.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": 0.0,
+        "z": -256.0
+      },
+      "a03_nordwacht": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            182.0,
+            1.0
+          ]
+        ],
+        "cells": 1,
+        "colliders": 38,
+        "neighbour_median": 182.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": 2688.0,
+        "z": -2688.0
+      }
+    },
+    "registered": 1525
+  },
+  "a04": {
+    "a04_weg_2": [
+      {
+        "box_hits": 0,
+        "rays_blocked": 0
+      },
+      {
+        "box_hits": 0,
+        "rays_blocked": 0
+      }
+    ],
+    "places": {
+      "a04_dornwacht": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            36.0,
+            1.0
+          ]
+        ],
+        "cells": 4,
+        "colliders": 874,
+        "neighbour_median": 36.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": -1280.0,
+        "z": 768.0
+      },
+      "a04_grauforst": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            36.0,
+            1.0
+          ]
+        ],
+        "cells": 2,
+        "colliders": 39,
+        "neighbour_median": 36.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": -3456.0,
+        "z": -1024.0
+      },
+      "a04_schlund": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            36.0,
+            1.0
+          ]
+        ],
+        "cells": 4,
+        "colliders": 11,
+        "neighbour_median": 36.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": 256.0,
+        "z": 1536.0
+      },
+      "a04_weidensteg": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            36.0,
+            1.0
+          ]
+        ],
+        "cells": 4,
+        "colliders": 17,
+        "neighbour_median": 36.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": 2816.0,
+        "z": -1792.0
+      }
+    },
+    "registered": 1548
+  },
+  "a05": {
+    "Nela": [
+      [
+        9,
+        "(-1954.0, 0.0, -1406.0)",
+        true,
+        false
+      ],
+      [
+        20,
+        "(-1978.0, 0.0, -1414.0)",
+        true,
+        false
+      ],
+      [
+        9,
+        "(-1954.0, 0.0, -1406.0)",
+        true,
+        false
+      ]
+    ],
+    "blockers": {
+      "E": {
+        "local_hit": "(1056.5, 8.86, -147.0)",
+        "node": "a05_e2_4_m1/Bau/a05_e2_4_-1_0"
+      },
+      "N": {
+        "local_hit": "(18.0, 8.86, -1056.5)",
+        "node": "a05_e2_0_m5/Bau/a05_e2_0_-5_0"
+      },
+      "S": {
+        "local_hit": "(240.0, 8.86, 1056.5)",
+        "node": "a05_e2_0_4/Bau/a05_e2_0_4_0"
+      },
+      "W": {
+        "local_hit": "(-1025.1, 1.0, -220.0)",
+        "node": "a05_5_1/Rand/a05_5_1_11"
+      }
+    },
+    "places": {
+      "a05_aurecanto": "01 reserved",
+      "a05_cindaro": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            8.0,
+            1.0
+          ]
+        ],
+        "cells": 4,
+        "colliders": 14,
+        "neighbour_median": 8.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": 768.0,
+        "z": 3840.0
+      },
+      "a05_porto_salice": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            8.0,
+            1.0
+          ]
+        ],
+        "cells": 1,
+        "colliders": 10,
+        "neighbour_median": 8.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": 384.0,
+        "z": 2176.0
+      },
+      "a05_stadtstrand": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            0.14,
+            1.0
+          ]
+        ],
+        "cells": 9,
+        "colliders": 310,
+        "neighbour_median": 0.14,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": -1920.0,
+        "z": -1408.0
+      },
+      "a05_wegehaus": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            8.0,
+            1.0
+          ]
+        ],
+        "cells": 2,
+        "colliders": 13,
+        "neighbour_median": 8.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": 5632.0,
+        "z": 128.0
+      }
+    },
+    "registered": 1498
+  },
+  "a06": {
+    "places": {
+      "a06_kleehagen": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            23.99,
+            1.0
+          ]
+        ],
+        "cells": 2,
+        "colliders": 366,
+        "neighbour_median": 23.99,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": -640.0,
+        "z": -1536.0
+      },
+      "a06_markthalle": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            23.99,
+            1.0
+          ]
+        ],
+        "cells": 2,
+        "colliders": 30,
+        "neighbour_median": 23.99,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": -2688.0,
+        "z": 512.0
+      },
+      "a06_muehlenrain": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            23.99,
+            1.0
+          ]
+        ],
+        "cells": 1,
+        "colliders": 28,
+        "neighbour_median": 23.99,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": 1664.0,
+        "z": 1408.0
+      }
+    },
+    "registered": 1517
+  },
+  "a07": {
+    "places": {
+      "a07_rabenfurt": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            23.0,
+            1.0
+          ]
+        ],
+        "cells": 4,
+        "colliders": 94,
+        "neighbour_median": 23.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": -2048.0,
+        "z": 2048.0
+      },
+      "a07_speicher": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            28.0,
+            1.0
+          ]
+        ],
+        "cells": 4,
+        "colliders": 18,
+        "neighbour_median": 28.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": 1792.0,
+        "z": -1280.0
+      },
+      "a07_steinfurt": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            30.0,
+            1.0
+          ]
+        ],
+        "cells": 1,
+        "colliders": 34,
+        "neighbour_median": 30.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": 2176.0,
+        "z": -2176.0
+      },
+      "a07_versunkene_krone": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            26.0,
+            1.0
+          ]
+        ],
+        "cells": 2,
+        "colliders": 30,
+        "neighbour_median": 26.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": -640.0,
+        "z": 1280.0
+      }
+    },
+    "registered": 1554
+  },
+  "a08": {
+    "places": {
+      "a08_graustein": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            20.0,
+            1.0
+          ]
+        ],
+        "cells": 4,
+        "colliders": 24,
+        "neighbour_median": 20.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": -4608.0,
+        "z": 3328.0
+      },
+      "a08_ostwerft": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            20.0,
+            1.0
+          ]
+        ],
+        "cells": 2,
+        "colliders": 7,
+        "neighbour_median": 20.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": 6144.0,
+        "z": 2432.0
+      },
+      "a08_reiterhof": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            20.0,
+            1.0
+          ]
+        ],
+        "cells": 1,
+        "colliders": 9,
+        "neighbour_median": 20.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": -1408.0,
+        "z": -640.0
+      }
+    },
+    "registered": 1551
+  },
+  "a09": {
+    "cross_sample": [
+      {
+        "dir": "(0.0, 0.0, 1.0)",
+        "drop": -0.0457930564880371,
+        "end": "(-3583.75, 8.000074, -1531.491)",
+        "rise": 0.0,
+        "start_y": 8,
+        "steps": 90,
+        "wall": "",
+        "x": -3583.75,
+        "z": -1540.5
+      },
+      {
+        "dir": "(0.0, 0.0, -1.0)",
+        "drop": -0.0454659461975098,
+        "end": "(-3583.75, 8.000172, -1540.509)",
+        "rise": 0.0,
+        "start_y": 8,
+        "steps": 90,
+        "wall": "",
+        "x": -3583.75,
+        "z": -1531.5
+      }
+    ],
+    "places": {
+      "a09_caldris": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            4.0,
+            1.0
+          ]
+        ],
+        "cells": 2,
+        "colliders": 101,
+        "neighbour_median": 4.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": -896.0,
+        "z": 2048.0
+      },
+      "a09_iscalena": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            8.0,
+            1.0
+          ]
+        ],
+        "cells": 1,
+        "colliders": 8,
+        "neighbour_median": 8.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": -7040.0,
+        "z": -2944.0
+      },
+      "a09_kranichhof": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            8.0,
+            1.0
+          ]
+        ],
+        "cells": 4,
+        "colliders": 11,
+        "neighbour_median": 8.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": 2560.0,
+        "z": -1280.0
+      },
+      "a09_nacreva": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            8.0,
+            1.0
+          ]
+        ],
+        "cells": 4,
+        "colliders": 10,
+        "neighbour_median": 8.0,
+        "no_hit_x_z_adjacent_1cm": [
+          [
+            -3583.75,
+            -1536.0,
+            4
+          ]
+        ],
+        "rays_hit": 48,
+        "repeat": true,
+        "upward": 48,
+        "x": -3584.0,
+        "z": -1536.0
+      },
+      "a09_relais": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            8.0,
+            1.0
+          ]
+        ],
+        "cells": 1,
+        "colliders": 6,
+        "neighbour_median": 8.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": 384.0,
+        "z": 128.0
+      }
+    },
+    "registered": 1574
+  },
+  "a10": {
+    "places": {
+      "a10_merisande": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            26.0,
+            1.0
+          ]
+        ],
+        "cells": 2,
+        "colliders": 8,
+        "neighbour_median": 26.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": -2816.0,
+        "z": -128.0
+      },
+      "a10_pelluca": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            26.0,
+            1.0
+          ]
+        ],
+        "cells": 1,
+        "colliders": 8,
+        "neighbour_median": 26.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": -384.0,
+        "z": -1664.0
+      },
+      "a10_serevia": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            26.0,
+            1.0
+          ]
+        ],
+        "cells": 4,
+        "colliders": 34,
+        "neighbour_median": 26.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": 2304.0,
+        "z": -3584.0
+      },
+      "a10_waage": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            26.0,
+            1.0
+          ]
+        ],
+        "cells": 2,
+        "colliders": 10,
+        "neighbour_median": 26.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": -128.0,
+        "z": 768.0
+      }
+    },
+    "registered": 1495
+  },
+  "a11": {
+    "places": {
+      "a11_kalkdorf": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            25.0,
+            1.0
+          ],
+          [
+            24.5,
+            1.0
+          ]
+        ],
+        "cells": 1,
+        "colliders": 12,
+        "neighbour_median": 25.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": -896.0,
+        "z": -1152.0
+      },
+      "a11_leuchtfeuer": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            9.0,
+            1.0
+          ],
+          [
+            0.65,
+            1.0
+          ]
+        ],
+        "cells": 1,
+        "colliders": 285,
+        "neighbour_median": 9.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": 1664.0,
+        "z": 5760.0
+      },
+      "a11_muschelstrand": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            6.0,
+            1.0
+          ]
+        ],
+        "cells": 2,
+        "colliders": 42,
+        "neighbour_median": 6.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": -2944.0,
+        "z": 5632.0
+      },
+      "a11_suedkai": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "cells": 4,
+        "colliders": 103,
+        "neighbour_median": 1.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": -768.0,
+        "z": 7680.0
+      }
+    },
+    "registered": 1556
+  },
+  "a12": {
+    "glasruine": {
+      "dir": "(0.0, 0.0, 1.0)",
+      "drop": -0.0449142456054688,
+      "end": "(-1280.0, 9.000088, 5778.17)",
+      "rise": 0.0,
+      "start_y": 9,
+      "steps": 21,
+      "wall": "(0.0, 0.0, -1.0)",
+      "x": -1280,
+      "z": 5776
+    },
+    "places": {
+      "a12_glasruine": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            9.0,
+            1.0
+          ]
+        ],
+        "cells": 2,
+        "colliders": 14,
+        "neighbour_median": 9.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": -1280.0,
+        "z": 5760.0
+      },
+      "a12_ostkap": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "cells": 2,
+        "colliders": 176,
+        "neighbour_median": 1.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": 1792.0,
+        "z": 1664.0
+      },
+      "a12_wellenfels": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            11.0,
+            1.0
+          ]
+        ],
+        "cells": 4,
+        "colliders": 19,
+        "neighbour_median": 11.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": -512.0,
+        "z": -2048.0
+      },
+      "a12_zollhaus": {
+        "anchor": true,
+        "axis_y_ny": [
+          [
+            6.0,
+            1.0
+          ]
+        ],
+        "cells": 1,
+        "colliders": 9,
+        "neighbour_median": 6.0,
+        "no_hit_x_z_adjacent_1cm": [],
+        "rays_hit": 49,
+        "repeat": true,
+        "upward": 49,
+        "x": -128.0,
+        "z": 3456.0
+      }
+    },
+    "registered": 1557
+  }
+}

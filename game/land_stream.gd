@@ -32,6 +32,7 @@ func bake() -> void:
 	for i in 443:
 		var x := cell.x*32.+r.randf()*32.
 		var z := cell.y*32.+r.randf()*32.
+		if x> -152. and x< -97. and z> -13. and z<59.:continue
 		if absf(x)<58 and absf(z)<60:continue
 		if z>17.9 and z<26.2: continue
 		if absf(z+3.)<33. and absf(x)<99.:continue

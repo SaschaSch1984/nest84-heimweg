@@ -16,7 +16,7 @@ run_case() {
         tail -n 40 "$log"
         return 1
     fi
-    grep -vE '^Godot Engine|^Heimweg 0.8.14|^$' "$log"
+    grep -vE '^Godot Engine|^Heimweg 0.8.16|^$' "$log"
 }
 export XDG_DATA_HOME="$temp/import"
 godot --version

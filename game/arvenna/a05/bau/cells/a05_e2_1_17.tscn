@@ -1,0 +1,7 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="../a05_e2_cell.gd" id="1"]
+[node name="a05_e2_1_17" type="Node3D"]
+script = ExtResource("1")
+parts = []
+faces = [["ddc388", true, [[385.706656, 0.0, 4352.0], [512.0, 8.262166, 4352.0], [393.1061, 0.0, 4462.9917]]], ["859860", true, [[512.0, 10.105981, 4462.9917], [393.1061, 0.0, 4462.9917], [512.0, 8.262166, 4352.0]]]]
+prisms = []

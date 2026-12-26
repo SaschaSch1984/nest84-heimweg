@@ -1,0 +1,33 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+P14 [1463.77124, 8.0, 4274.07422] — [1664.0, 8.0, 4462.9917] — [1737.33691, 8.0, 4749.35352] y min 8.0 max 8.0 max step 0.0 at 0 created 12 missing 0
+P04 [9430.77734, 15.53207, 128.0] — [9730.77734, 16.0, 128.0] — [10030.77734, 20.20901, 128.0] y min 15.5320672988892 max 20.2090072631836 max step 0.01783561706543 at 66 created 15 missing 0
+P20 [7455.23535, 13.69761, 4183.7417] — [7552.0, 14.0, 4462.9917] — [7575.33447, 12.34102, 4749.56641] y min 12.3410186767578 max 14.0 max step 0.01171875 at 147 created 15 missing 0
+40314e65e18154aeebc786c4719dc7a76a00314e4d2892ff3cf5edfb2a5bd996  achsen.json
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+{"cart":true,"dir":1,"end":300.0,"failure":"","fallback":0,"hits":18004,"holes":0,"id":"P04","max_dy":0.0135307312011719,"max_y":0.0,"max_yaw":0.0,"meters":600.037985682487,"peak":12,"peak_io":5,"side":0.0,"steps":4501}
+{"cart":false,"dir":1,"end":300.0,"failure":"","fallback":0,"hits":8001,"holes":0,"id":"P04","max_dy":0.0000152587890625,"max_y":0.0,"max_yaw":0.0,"meters":600.037992864847,"peak":12,"peak_io":5,"side":0.0,"steps":8001}
+{"cart":false,"dir":1,"end":300.0,"failure":"","fallback":0,"hits":8001,"holes":0,"id":"P04","max_dy":0.0000152587890625,"max_y":0.0,"max_yaw":0.0,"meters":600.037992864847,"peak":12,"peak_io":5,"side":1.6,"steps":8001}
+{"cart":false,"dir":1,"end":300.0,"failure":"","fallback":0,"hits":8001,"holes":0,"id":"P04","max_dy":0.0000152587890625,"max_y":0.0,"max_yaw":0.0,"meters":600.037992864847,"peak":12,"peak_io":5,"side":-1.6,"steps":8001}
+{"cart":true,"dir":-1,"end":-300.0,"failure":"","fallback":0,"hits":18004,"holes":0,"id":"P04","max_dy":0.0135307312011719,"max_y":0.0,"max_yaw":0.0,"meters":600.037985682487,"peak":12,"peak_io":5,"side":0.0,"steps":4501}
+{"cart":false,"dir":-1,"end":-300.0,"failure":"","fallback":0,"hits":8001,"holes":0,"id":"P04","max_dy":0.0000152587890625,"max_y":0.0,"max_yaw":0.0,"meters":600.037992864847,"peak":12,"peak_io":5,"side":0.0,"steps":8001}
+{"cart":false,"dir":-1,"end":-300.0,"failure":"","fallback":0,"hits":8001,"holes":0,"id":"P04","max_dy":0.0000152587890625,"max_y":0.0,"max_yaw":0.0,"meters":600.037992864847,"peak":12,"peak_io":5,"side":1.6,"steps":8001}
+{"cart":false,"dir":-1,"end":-300.0,"failure":"","fallback":0,"hits":8001,"holes":0,"id":"P04","max_dy":0.0000152587890625,"max_y":0.0,"max_yaw":0.0,"meters":600.037992864847,"peak":12,"peak_io":5,"side":-1.6,"steps":8001}
+{"cart":true,"dir":1,"end":300.0,"failure":"","fallback":0,"hits":18004,"holes":0,"id":"P14","max_dy":0.0100002288818359,"max_y":0.0,"max_yaw":1.41148697995687,"meters":599.999982327223,"peak":12,"peak_io":5,"side":0.0,"steps":4501}
+{"cart":false,"dir":1,"end":300.0,"failure":"","fallback":0,"hits":8001,"holes":0,"id":"P14","max_dy":0.0,"max_y":0.0,"max_yaw":0.797161676676796,"meters":599.992293342948,"peak":12,"peak_io":5,"side":0.0,"steps":8001}
+{"cart":false,"dir":1,"end":300.0,"failure":"","fallback":0,"hits":8001,"holes":0,"id":"P14","max_dy":0.0100002288818359,"max_y":0.0,"max_yaw":0.797161676676796,"meters":600.976754643023,"peak":12,"peak_io":5,"side":1.6,"steps":8001}
+{"cart":false,"dir":1,"end":300.0,"failure":"","fallback":0,"hits":8001,"holes":0,"id":"P14","max_dy":0.0,"max_y":0.0,"max_yaw":0.797161676676796,"meters":599.047866780311,"peak":12,"peak_io":5,"side":-1.6,"steps":8001}
+{"cart":true,"dir":-1,"end":-300.0,"failure":"","fallback":0,"hits":18004,"holes":0,"id":"P14","max_dy":0.0100002288818359,"max_y":0.0,"max_yaw":1.41148697995687,"meters":599.999982327223,"peak":11,"peak_io":4,"side":0.0,"steps":4501}
+{"cart":false,"dir":-1,"end":-300.0,"failure":"","fallback":0,"hits":8001,"holes":0,"id":"P14","max_dy":0.0,"max_y":0.0,"max_yaw":0.797161676676796,"meters":599.992293342948,"peak":11,"peak_io":4,"side":0.0,"steps":8001}
+{"cart":false,"dir":-1,"end":-300.0,"failure":"","fallback":0,"hits":8001,"holes":0,"id":"P14","max_dy":0.0100002288818359,"max_y":0.0,"max_yaw":0.797161676676796,"meters":600.976754643023,"peak":11,"peak_io":4,"side":1.6,"steps":8001}
+{"cart":false,"dir":-1,"end":-300.0,"failure":"","fallback":0,"hits":8001,"holes":0,"id":"P14","max_dy":0.0,"max_y":0.0,"max_yaw":0.797161676676796,"meters":599.047866780311,"peak":12,"peak_io":4,"side":-1.6,"steps":8001}
+{"cart":true,"dir":1,"end":300.0,"failure":"","fallback":0,"hits":18004,"holes":0,"id":"P20","max_dy":0.0131206512451172,"max_y":0.0,"max_yaw":1.46509681458719,"meters":599.987692721188,"peak":12,"peak_io":4,"side":0.0,"steps":4501}
+{"cart":false,"dir":1,"end":300.0,"failure":"","fallback":0,"hits":8001,"holes":0,"id":"P20","max_dy":0.0000944137573242188,"max_y":0.0,"max_yaw":0.826657421720673,"meters":600.003923512995,"peak":12,"peak_io":4,"side":0.0,"steps":8001}
+{"cart":false,"dir":1,"end":300.0,"failure":"","fallback":0,"hits":8001,"holes":0,"id":"P20","max_dy":0.0162172317504883,"max_y":0.0,"max_yaw":0.826657421720673,"meters":599.107956182212,"peak":12,"peak_io":4,"side":1.6,"steps":8001}
+{"cart":false,"dir":1,"end":300.0,"failure":"","fallback":0,"hits":8001,"holes":0,"id":"P20","max_dy":0.0162172317504883,"max_y":0.0,"max_yaw":0.826657421720673,"meters":600.946892991662,"peak":11,"peak_io":4,"side":-1.6,"steps":8001}
+{"cart":true,"dir":-1,"end":-300.0,"failure":"","fallback":0,"hits":18004,"holes":0,"id":"P20","max_dy":0.0131206512451172,"max_y":0.0,"max_yaw":1.46509681458719,"meters":599.987692721188,"peak":12,"peak_io":4,"side":0.0,"steps":4501}
+{"cart":false,"dir":-1,"end":-300.0,"failure":"","fallback":0,"hits":8001,"holes":0,"id":"P20","max_dy":0.0000944137573242188,"max_y":0.0,"max_yaw":0.826657421720673,"meters":600.003923512995,"peak":12,"peak_io":4,"side":0.0,"steps":8001}
+{"cart":false,"dir":-1,"end":-300.0,"failure":"","fallback":0,"hits":8001,"holes":0,"id":"P20","max_dy":0.0162172317504883,"max_y":0.0,"max_yaw":0.826657421720673,"meters":599.107956182212,"peak":12,"peak_io":3,"side":1.6,"steps":8001}
+{"cart":false,"dir":-1,"end":-300.0,"failure":"","fallback":0,"hits":8001,"holes":0,"id":"P20","max_dy":0.0162172317504883,"max_y":0.0,"max_yaw":0.826657421720673,"meters":600.946892991662,"peak":12,"peak_io":3,"side":-1.6,"steps":8001}
+E2 600m tests=24 failures=0

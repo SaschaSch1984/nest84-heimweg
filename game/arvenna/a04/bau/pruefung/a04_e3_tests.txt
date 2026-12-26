@@ -1,0 +1,98 @@
+=== abend ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[-1280, 768] 49/49
+[2816, -1792] 49/49
+[-3456, -1024] 49/49
+[256, 1536] 49/49
+a04_schlund_hinweis Durchlauf 1 Fehler kumuliert 0
+a04_schlund_hinweis Durchlauf 2 Fehler kumuliert 0
+a04_krug_hinweis Durchlauf 1 Fehler kumuliert 0
+a04_krug_hinweis Durchlauf 2 Fehler kumuliert 0
+a04_lager_hinweis Durchlauf 1 Fehler kumuliert 0
+a04_lager_hinweis Durchlauf 2 Fehler kumuliert 0
+a04_muehle_hinweis Durchlauf 1 Fehler kumuliert 0
+a04_muehle_hinweis Durchlauf 2 Fehler kumuliert 0
+Meshüberstand 0.0
+Abend Fehler 0
+
+=== weg ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Mitte 1 frei
+Richtung 1 Treffer 0/61, Box 0
+Mitte -1 frei
+Richtung -1 Treffer 0/61, Box 0
+
+=== wechsel ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+P03 Z 509.4 zurück (-6386.0, 45.00084, 509.4) Körper 2
+P03 Z 512 zurück (-6386.0, 45.00093, 512.0001) Körper 2
+P03 Z 514.6 zurück (-6386.002, 45.00084, 514.6001) Körper 2
+Zellwechsel Fehler 0
+
+=== test ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+0 (-3.0, -16.0) Die Kerbe am Stamm zeigt zum Tor. Die zweite stammt von mir.
+0 (10.0, -7.0) Siehst du das Rad? Die Nabe saß einmal am letzten Wagen aus dem Grauforst.
+1 (-3.0, -16.0) Die Kerbe am Stamm zeigt zum Tor. Die zweite stammt von mir.
+1 (7.5, -6.4) Siehst du das Rad? Die Nabe saß einmal am letzten Wagen aus dem Grauforst.
+2 (-3.0, -16.0) Die Kerbe am Stamm zeigt zum Tor. Die zweite stammt von mir.
+2 (10.0, -7.0) Siehst du das Rad? Die Nabe saß einmal am letzten Wagen aus dem Grauforst.
+3 (-3.0, -16.0) Die Kerbe am Stamm zeigt zum Tor. Die zweite stammt von mir.
+3 (7.5, -6.4) Siehst du das Rad? Die Nabe saß einmal am letzten Wagen aus dem Grauforst.
+Sperren 971
+A04 Fehler 0
+
+=== probe ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Zellen 1548
+Überstand Mesh 0.0 Box 0.0
+Tormessungen 243 leer 0
+Rand 100386 leer 152
+P03 Hindernisse 12×24 m 0
+P03 hin -2.6 32.0 m, Zellen 2
+P03 zurück -2.6 32.0 m, Zellen 2
+P03 hin 0 32.0 m, Zellen 4
+P03 zurück 0 32.0 m, Zellen 4
+P03 hin 2.6 32.0 m, Zellen 2
+P03 zurück 2.6 32.0 m, Zellen 2
+P13 Hindernisse 12×24 m 0
+P13 hin -2.6 32.0 m, Zellen 1
+P13 zurück -2.6 32.0 m, Zellen 1
+P13 hin 0 32.0 m, Zellen 1
+P13 zurück 0 32.0 m, Zellen 1
+P13 hin 2.6 32.0 m, Zellen 1
+P13 zurück 2.6 32.0 m, Zellen 1
+P18 Hindernisse 12×24 m 0
+P18 hin -2.6 32.0 m, Zellen 1
+P18 zurück -2.6 32.0 m, Zellen 1
+P18 hin 0 32.0 m, Zellen 1
+P18 zurück 0 32.0 m, Zellen 1
+P18 hin 2.6 32.0 m, Zellen 1
+P18 zurück 2.6 32.0 m, Zellen 1
+a04_weg_2 hin 4917.7 m, Zellen 28
+a04_weg_2 zurück 4917.7 m, Zellen 28
+a04_weg_1 hin 1786.1 m, Zellen 9
+a04_weg_1 zurück 1786.1 m, Zellen 12
+a04_weg_3 hin 4610.0 m, Zellen 26
+a04_weg_3 zurück 4610.0 m, Zellen 26
+a04_weg_4 hin 2940.2 m, Zellen 15
+a04_weg_4 zurück 2940.2 m, Zellen 15
+a04_weg_0 hin 6188.4 m, Zellen 33
+a04_weg_0 zurück 6188.4 m, Zellen 37
+a04_krug 47.7 m, Zellen 1
+a04_krug zurück 47.7 m, Zellen 1
+a04_muehle 44.3 m, Zellen 1
+a04_muehle zurück 44.3 m, Zellen 2
+E3 lokale Signale aus zwei Aufrufen 2
+Körper vor/nach 2519/2519
+E2 Fehler 0
+
+=== bild ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PNG 0

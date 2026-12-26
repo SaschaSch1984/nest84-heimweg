@@ -1,0 +1,29 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Cells 1557 overhangs 0 collision overhangs 0
+Gate rays 162 misses 0 reverse ray hits 0
+All profile rays 49167 misses 19 reverse ray hits 0
+Cross checks 56520 failures 0
+reload a12_142_45 bodies 64
+reload a12_143_45 bodies 112
+Day
+p17 reverse=false at (-512.0, 11.00085, -2048.0)
+weg_0 reverse=true at (1792.0, 1.00085, 1664.0)
+Night
+hafen reverse=false at (2325.079, 1.000833, 1812.355)
+hafen reverse=true at (1792.0, 1.000937, 1664.0)
+Rain
+weg_1 reverse=false at (-128.0, 6.00085, 3456.0)
+schalter reverse=false at (-128.0, 6.00085, 3441.0)
+Reduced detail
+schalter reverse=true at (-128.0, 6.00085, 3456.0)
+glasruine reverse=false at (-1280.0, 9.000851, 5760.0)
+buchtenpfad reverse=false at (-1040.0, 1.00085, 5830.0)
+buchtenpfad reverse=true at (-1280.0, 9.000851, 5760.0)
+glasruine reverse=true at (-128.0, 6.000796, 3456.0)
+weg_1 reverse=true at (1792.0, 1.00085, 1664.0)
+weg_0 reverse=false at (-512.0, 11.00085, -2048.0)
+p09 reverse=true at (-4166.953, 26.00094, 1024.0)
+p09 reverse=false at (-512.0, 11.00085, -2048.0)
+p17 reverse=true at (512.0, 15.00094, -5520.258)
+steps 78740 crossings 198 max error 0.13136577606201 errors 0

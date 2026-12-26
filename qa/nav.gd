@@ -137,6 +137,10 @@ func journey():
 	hop("mira")
 
 func atlas():
+	# Regression test for all waypoints on a previously unlocked save.
+	g.s.erase("charts816")
+	g.charts.setup(g,true)
+	check(g.charts.has_sheet(4),"legacy map preserved")
 	var cart=g.hud.cart
 	var before_rank=g.s.rank
 	check(g.bound==Rect2(-1024,-1024,2048,2048),"world size")
@@ -148,6 +152,9 @@ func atlas():
 	for id in g.landscape.SITES:
 		var at=g.landscape.SITES[id]
 		check(id in g.npcs and id in cart.places and g.target(id)==at,id+" registered")
+		if g.menu!="map":
+			g.hud.action("map")
+			cart.act("cart:sheet:4")
 		cart.act("cart:pick:"+id)
 		check(cart.selected==id and not cart.trail.is_empty() and cart.trail[-1]==at,id+" map path")
 		if hop(id):
@@ -161,6 +168,9 @@ func atlas():
 	for j in 11:
 		var id=g.lives.target(j)
 		var pos=g.target(id)
+		if g.menu!="map":
+			g.hud.action("map")
+			cart.act("cart:sheet:5")
 		cart.act("cart:pick:"+id)
 		check(id in cart.places and id in g.npcs and g.passable(pos),id+" life point")
 		check(cart.trail.size()>1 and cart.trail[-1]==pos,id+" life path")

@@ -363,7 +363,7 @@ func transfer(id,where,to_store,all=false):
 		deposit(id,n)
 	if id>=arsenal.start and "smith" in g and g.smith!=null:g.smith.refresh()
 	return "Umgelagert   ·   "+label(id)
-func home_access():return g.room in ["gilde","pocket","hof"] or g.room=="haus" and g.s.get("house",false) or g.s.box_lv>=75 or variant("pouch")==6
+func home_access():return g.room in ["gilde","pocket","hof"] or g.room=="haus" and g.atlas.lease.home_access() or g.s.box_lv>=75 or variant("pouch")==6
 # Weapon size follows the original design, never a dye, nickname, skin,
 # durability or material. Armour weight classes are unrelated to grip.
 const TWO_HANDS=["greatsword","twin","greataxe","hammer","spear","halberd","scythe","bow","longbow","crossbow","repeater","staff"]

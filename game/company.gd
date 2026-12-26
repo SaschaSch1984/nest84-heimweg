@@ -12,7 +12,7 @@ var recruit=0
 var active_name=false
 var clan=""
 var cooldown=0.
-const TABS=["Gruppe","Landgut","Markt","Reisen","Legion"]
+const TABS=["Gruppe","Wohnen","Markt","Reisen","Legion"]
 const PEOPLE=["Mika","Fen","Tilda"]
 const JOBS=["Schwertwache","Feldheiler","Waldläuferin"]
 const FURN=["Leer","Tisch","Bücherregal","Truhe","Waffenständer","Blumentopf","Sitzbank"]
@@ -156,7 +156,10 @@ func reload_room():
 	message=last
 func rates():
 	var d=g.s.day
-	return [7+(d*3)%5,4+(d*3)%3,5+(d*2)%4,2+(d*3)%4,3+(d*5)%4,7+(d*7)%6]
+	# Council road closures and fairs affect retail. Keep the ore bid below even
+	# the lowest allied caravan rate (ceil(5 * 0.70) = 4) and the local ask.
+	var freight=g.city.council.freight(g.city)
+	return [ceili((7+(d*3)%5)*(100+freight)/100.),2+d%2,7+(d*2)%5,3+(d*3)%4,3+(d*5)%4,Coins.POTION]
 func tradable():
 	var items=[]
 	for i in g.s.bag_items:
@@ -208,7 +211,7 @@ func act(id):
 		"vault":g.closet.open(3,"vault")
 		"estate":
 			if not s.house:message="Kaufe zuerst das Stadthaus am Marktplatz."
-			elif not s.estate and spend(125):
+			elif not s.estate and spend(Coins.ESTATE):
 				s.estate=true
 				message="Dein Landgut gehört dir. Besuche den Hof zum Einrichten."
 		"hof","pocket":
@@ -250,10 +253,10 @@ func act(id):
 					if spend(cost):s.metal+=1
 				1,2,3:
 					var item=["","metal","harvest","eggs"][n]
-					if s[item]>0:
+					if s[item]>0 and s.coins<=Coins.LIMIT-cost:
 						s[item]-=1
 						s.coins+=cost
-					else:message="Davon hast du gerade nichts."
+					else:message="Kein Vorrat oder Geldbörse voll."
 				4:
 					if spend(cost):g.inv.award(g.inv.provisions+(s.day-1)%2,1)
 				5:
@@ -264,7 +267,7 @@ func act(id):
 				if n not in tradable() or not g.smith.sell(n):message="Dieses Stück kann nicht verkauft werden."
 				else:message="Verkauft   ·   "+g.inv.label(n)
 				return
-			if n in tradable() and g.inv.subtract(n,1):s.coins+=int(g.inv.price(n)*.5)
+			if n in tradable() and s.coins<=Coins.LIMIT-int(g.inv.price(n)*.5) and g.inv.subtract(n,1):s.coins+=int(g.inv.price(n)*.5)
 		"horse":
 			if not s.mount and spend(60):s.mount=true
 			if s.mount:
@@ -303,7 +306,7 @@ func draw():
 	var s=g.s
 	var h=g.hud
 	var a=g.inv
-	var p=h.pane("Reich und Reise","Tag %d     /     %s     /     %d Erz     /     %d Wegsteine"%[s.day,Coins.full(s.coins),s.metal,s.ways.size()])
+	var p=h.pane("Reich und Reise","Tag %d     /     %s     /     %d Erz     /     %d %s"%[s.day,Coins.full(s.coins),s.metal,s.ways.size(),"Wegstein" if s.ways.size()==1 else "Wegsteine"])
 	var x=p.x
 	var y=p.y
 	var decor=g.room in ["hof","pocket"]
@@ -335,13 +338,15 @@ func draw():
 		1:
 			h.text(x,y,"Das eigene Landgut" if s.estate else "Ein Stück Heimat",26,h.gold,h.serif)
 			if not s.house:
-				h.para(x,y+47,"Nach deinem ersten abgerechneten Gildenauftrag kannst du das Stadthaus für %s kaufen. Das Angebot hängt direkt an der Haustür."%Coins.full(g.atlas.HOUSE_PRICE),670,19,h.sub,27)
+				var terms="Nach einer Abgabe bei Mira kannst du das Stadthaus für 7 Silber pro Woche oder 30 Silber für 30 Tage mieten. Kaution 7 Silber. Kaufpreis %s."%Coins.full(g.atlas.HOUSE_PRICE)
+				if g.atlas.lease.renting():terms="Du mietest das Stadthaus noch %d Tage. Deine Kaution von 7 Silber liegt beim Vermieter. Verlängern und kaufen kannst du an der Haustür."%(s.lease816.home_end-s.day)
+				h.para(x,y+47,terms,670,18,h.sub,25)
 				h.btn(x+714,y+40,340,56,"Zum Stadthaus","walkdirect:haus",1,18)
 				h.line(x,y+148,1055)
-				h.text(x,y+170,"Bis dahin in Aurecanto",21,h.white,h.bold)
-				h.para(x,y+210,"Eine Nacht in der Taverne kostet sechs Kupfer. Dein Gildendepot ist in der Gildenhalle kostenlos zugänglich. Nach dem Hauskauf kannst du hier für weitere %s ein Landgut erwerben."%Coins.full(Coins.ESTATE),1015,18,h.sub,26)
+				h.text(x,y+170,"Schlafplatz   ·   noch %d Tage"%(s.lease816.bed_end-s.day) if g.atlas.lease.bed() else "In der Taverne",21,h.white,h.bold)
+				h.para(x,y+210,"Eine Nacht kostet sechs Kupfer. Ein Schlafplatz für 30 Tage kostet 1 Silber 20 Kupfer. Das Gildendepot bleibt kostenlos. Nach dem Hauskauf kostet das Landgut weitere %s."%Coins.full(Coins.ESTATE),1015,18,h.sub,26)
 				h.btn(x,y+321,335,48,"Zu Mira","walkdirect:mira",3,16)
-				h.btn(x+354,y+321,335,48,"Zur Gildenhalle","walkdirect:gilde",3,16)
+				h.btn(x+354,y+321,335,48,"Werkaufträge","economy816:open",3,16)
 				h.btn(x+708,y+321,345,48,"Zur Taverne","walkdirect:taverne",3,16)
 				return
 			h.para(x,y+47,"Das Stadthaus gehört dir. Auf deinem eigenen Hof kannst du Möbel aufstellen, Getreide anbauen und Hühner halten.",670,19,h.sub,27)
@@ -376,8 +381,10 @@ func draw():
 			if not a.work.allowed(6):
 				h.text(x,y+250,"Tagespreise   ·   Kaufe und verkaufe direkt bei Jorin am Markt.",18,h.gold,h.bold)
 				a.work.button(h,x,y+294,511,51,6)
+				h.btn(x+537,y+294,515,51,"Werkaufträge","economy816:open",3,17)
 				return
 			h.text(x,y+249,"Schmuck und Proviant",21,h.gold,h.serif)
+			h.btn(x+737,y+239,317,42,"Werkaufträge","economy816:open",3,16)
 			var list=tradable()
 			if list.size()>0:
 				selected=posmod(selected,list.size())

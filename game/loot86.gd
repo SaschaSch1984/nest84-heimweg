@@ -117,6 +117,7 @@ func interact(k):
 	return true
 
 func house():
+	if g.room!="haus" or not g.s.house:return
 	open("haus","Haustruhe",[] if "haus" in g.s.chests else [["metal",2],["pots",2]],"chest_items")
 
 func dungeon(n):

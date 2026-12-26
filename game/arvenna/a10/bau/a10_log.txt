@@ -1,0 +1,18 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+A10 Straße erreicht
+10 Der Abzug zeigt die Marktgasse. Die rote Randnotiz bleibt auf der Vorlage.
+10 Lina: Soll ich auch deine Vermerke übernehmen? Ich lasse sie sonst fort.
+10 Trockenes Hadernpapier. Die Bögen liegen zwischen zwei Brettern.
+10 Lina: Soll ich auch deine Vermerke übernehmen? Ich lasse sie sonst fort.
+10 Wagenhof · Die Durchfahrt bleibt frei.
+22 Der Abzug zeigt die Marktgasse. Die rote Randnotiz bleibt auf der Vorlage.
+22 Trockenes Hadernpapier. Die Bögen liegen zwischen zwei Brettern.
+22 Wagenhof · Die Durchfahrt bleibt frei.
+18 Der Abzug zeigt die Marktgasse. Die rote Randnotiz bleibt auf der Vorlage.
+18 Trockenes Hadernpapier. Die Bögen liegen zwischen zwei Brettern.
+18 Wagenhof · Die Durchfahrt bleibt frei.
+6 Der Abzug zeigt die Marktgasse. Die rote Randnotiz bleibt auf der Vorlage.
+6 Trockenes Hadernpapier. Die Bögen liegen zwischen zwei Brettern.
+6 Wagenhof · Die Durchfahrt bleibt frei.
+A10 Prüfende

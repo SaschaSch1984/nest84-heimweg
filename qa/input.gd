@@ -40,7 +40,7 @@ func click(id,touch=false):
 	clicks+=1
 	await frames()
 func run():
-	if OS.get_environment("XDG_DATA_HOME")=="" or FileAccess.file_exists("user://heimweg_0813_1.sav"):
+	if OS.get_environment("XDG_DATA_HOME")=="" or FileAccess.file_exists("user://heimweg_e2_0816_1.sav"):
 		quit(2)
 		return
 	g=load("res://main.tscn").instantiate()

@@ -6,7 +6,7 @@ const LIMIT := 9223372036854775807
 # Example prices from Jorin and the estate office. Keep the market's daily rates separate.
 const POTION := 12
 const HORSE := 60
-const ESTATE := 125
+const ESTATE := 75 * GOLD
 const METALS := ["Gold", "Silber", "Kupfer"]
 const LETTERS := ["G", "S", "K"]
 

@@ -86,6 +86,7 @@ func _build():
 	g.landscape.add_child(grove)
 	detail.append(grove)
 	var market=town.create(mats[0],mats[1])
+	mats[2].set_shader_parameter("city_lamps",mats[0].get_shader_parameter("city_lamps"))
 	market.visible=false
 	g.landscape.add_child(market)
 	detail.append(market)
@@ -152,6 +153,7 @@ func actors():
 	for actor in g.actor_pool:
 		if not is_instance_valid(actor) or actor.is_queued_for_deletion():continue
 		for mesh in actor.find_children("*","MeshInstance3D",true,false):
+			if mesh.has_meta(&"seal815"):continue
 			if enhanced:
 				if mesh.has_meta(&"outdoor_profile"):continue
 				mesh.set_meta(&"outdoor_profile",[mesh.scale,mesh.cast_shadow])

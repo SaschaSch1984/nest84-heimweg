@@ -1,0 +1,57 @@
+cycle;test;pass;result
+0;dusk;true;(0.7765, 0.4824, 0.4078, 1.0)
+0;a11_suedkai;true;[49, (-768.0, 0.999998, 7680.0)]
+0;a11_kalkdorf;true;[49, (-896.0, 25.0, -1152.0)]
+0;a11_leuchtfeuer;true;[49, (1664.0, 8.999998, 5760.0)]
+0;a11_muschelstrand;true;[49, (-2944.0, 5.999999, 5632.0)]
+0;treppe_0;true;[(1614.029, 1.000839, 5760.0), 0]
+0;treppe_1;true;[(1645.979, 9.000839, 5760.0), 0]
+0;rampe_0;true;[(1541.025, 1.000935, 5780.0), 0]
+0;rampe_1;true;[(1646.01, 9.000839, 5780.0), 0]
+0;strand_0;true;[(-2904.0, 0.040934, 5721.983), 0]
+0;strand_1;true;[(-2944.0, 6.000839, 5626.042), 0]
+0;kai_0;true;[(-932.0051, 0.350936, 7729.0), 0]
+0;kai_1;true;[(-768.0042, 1.000936, 7680.0), 0]
+0;stube_0;true;[(1681.598, 9.000839, 5768.0), 0]
+0;stube_1;true;[(1672.002, 9.000844, 5768.0), 0]
+0;p09_0;true;[(3511.654, 26.00093, -256.0), 0]
+0;p09_1;true;[(3468.042, 26.00093, -256.0), 0]
+0;support-1;true;(1596.0, 2.0, 5778.3)
+0;P09_gravel-1;true;(0.8392, 0.7176, 0.502, 1.0)
+0;support1;true;(1596.0, 2.0, 5781.7)
+0;P09_gravel1;true;(0.8392, 0.7176, 0.502, 1.0)
+0;block;true;(-755.27, 1.4, 7676.0)
+0;block;true;(1682.25, 9.4, 5768.0)
+0;a11_pegel_lesen;true;Zwei Kerben über dem Ring. Bei diesem Wasserstand legen die Lotsen am äußeren Steg an.
+0;a11_journal_lesen;true;Bei Nebel war nur das Feuer zu sehen. Für den Rest musste ich wiederkommen.
+0;a11_brand_lesen;true;Der Kalk muss erst auskühlen. Frische Ladungen erkennst du am Kreidestrich.
+0;a11_strand_lesen;true;Die gelben Marken führen über den eigenen Aufstieg zurück zum Dorf.
+0;removed;true;
+1;dusk;true;(0.7765, 0.4824, 0.4078, 1.0)
+1;a11_suedkai;true;[49, (-768.0, 0.999998, 7680.0)]
+1;a11_kalkdorf;true;[49, (-896.0, 25.0, -1152.0)]
+1;a11_leuchtfeuer;true;[49, (1664.0, 8.999998, 5760.0)]
+1;a11_muschelstrand;true;[49, (-2944.0, 5.999999, 5632.0)]
+1;treppe_0;true;[(1614.029, 1.000839, 5760.0), 0]
+1;treppe_1;true;[(1645.979, 9.000839, 5760.0), 0]
+1;rampe_0;true;[(1541.025, 1.000935, 5780.0), 0]
+1;rampe_1;true;[(1646.01, 9.000839, 5780.0), 0]
+1;strand_0;true;[(-2904.0, 0.040934, 5721.983), 0]
+1;strand_1;true;[(-2944.0, 6.000839, 5626.042), 0]
+1;kai_0;true;[(-932.0051, 0.350936, 7729.0), 0]
+1;kai_1;true;[(-768.0042, 1.000936, 7680.0), 0]
+1;stube_0;true;[(1681.598, 9.000839, 5768.0), 0]
+1;stube_1;true;[(1672.002, 9.000844, 5768.0), 0]
+1;p09_0;true;[(3511.654, 26.00093, -256.0), 0]
+1;p09_1;true;[(3468.042, 26.00093, -256.0), 0]
+1;support-1;true;(1596.0, 2.0, 5778.3)
+1;P09_gravel-1;true;(0.8392, 0.7176, 0.502, 1.0)
+1;support1;true;(1596.0, 2.0, 5781.7)
+1;P09_gravel1;true;(0.8392, 0.7176, 0.502, 1.0)
+1;block;true;(-755.27, 1.4, 7676.0)
+1;block;true;(1682.25, 9.4, 5768.0)
+1;a11_pegel_lesen;true;Zwei Kerben über dem Ring. Bei diesem Wasserstand legen die Lotsen am äußeren Steg an.
+1;a11_journal_lesen;true;Bei Nebel war nur das Feuer zu sehen. Für den Rest musste ich wiederkommen.
+1;a11_brand_lesen;true;Der Kalk muss erst auskühlen. Frische Ladungen erkennst du am Kreidestrich.
+1;a11_strand_lesen;true;Die gelben Marken führen über den eigenen Aufstieg zurück zum Dorf.
+1;removed;true;

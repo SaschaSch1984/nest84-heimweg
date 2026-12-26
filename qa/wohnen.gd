@@ -1,4 +1,5 @@
 extends SceneTree
+const Coins=preload("res://coins810.gd")
 # Run with a fresh XDG_DATA_HOME under /tmp. Visits use the regular E action.
 var g
 var failed=0
@@ -78,24 +79,29 @@ func run():
 	visit("mira")
 	g.story.turn_in(0)
 	ck(0 in s.done and s.rank==0,"guild job")
-	s.coins=119
+	var price=g.atlas.HOUSE_PRICE
+	var funds=price+Coins.ESTATE
+	s.coins=price-1
 	visit("haus")
+	g.story.act("a:lease_offer")
 	ck(not has_choice("a:buy_house") and "1 Kupfer" in g.story.words,"exact amount missing")
 	g.story.act("a:buy_house")
-	ck(s.coins==119 and not s.house,"insufficient funds")
-	s.coins=245
+	ck(s.coins==price-1 and not s.house,"insufficient funds")
+	s.coins=funds
 	visit("haus")
+	g.story.act("a:lease_offer")
 	ck(has_choice("a:buy_house"),"offer after first job")
 	g.story.act("close")
-	ck(s.coins==245 and not s.house,"can decline")
+	ck(s.coins==funds and not s.house,"can decline")
 	g.a=g.START
 	g.story.act("a:buy_house")
-	ck(s.coins==245 and not s.house,"cannot buy remotely")
+	ck(s.coins==funds and not s.house,"cannot buy remotely")
 	visit("haus")
+	g.story.act("a:lease_offer")
 	g.story.act("a:buy_house")
-	ck(s.house and not s.estate and s.coins==125 and g.room=="haus","purchase and enter")
+	ck(s.house and not s.estate and s.coins==Coins.ESTATE and g.room=="haus","purchase and enter")
 	g.story.act("a:buy_house")
-	ck(s.coins==125,"single charge")
+	ck(s.coins==Coins.ESTATE,"single charge")
 	var metal=s.metal
 	visit("chest")
 	ck(s.metal==metal and g.menu=="loot86","preview before transfer")
@@ -110,14 +116,14 @@ func run():
 	ck(s.metal==metal+2 and g.menu=="loot86","no repeat gifts")
 	visit("bed")
 	g.story.act("a:sleep")
-	ck(s.coins==125,"own bed")
+	ck(s.coins==Coins.ESTATE,"own bed")
 	g.to_title()
 	await g.begin(-1)
 	ck(g.room=="haus" and g.s.house and g.inv.home_access(),"house persisted")
 	visit("leave")
 	ck(g.npcs.haus.title=="Dein Stadthaus","renamed")
 	visit("haus")
-	ck(g.room=="haus" and g.s.coins==125,"owner returns freely")
+	ck(g.room=="haus" and g.s.coins==Coins.ESTATE,"owner returns freely")
 	g.company.act("p:estate")
 	g.company.act("p:estate")
 	ck(g.s.estate and g.s.house and g.s.coins==0,"buy farm once")

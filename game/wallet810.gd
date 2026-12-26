@@ -143,5 +143,6 @@ func draw(h):
 	h.text(a+20,y+220,"Übrig" if rest>=0 else "Dir fehlen",20,col,h.bold)
 	h.text(a+356,y+219,Coins.full(rest if rest>=0 else cost-balance),22,col,h.bold,true,461)
 	h.line(x,y+293,1062)
-	h.text(x,y+311,"Wähle einen Preis oder ändere ihn mit − und +. Die Vorschau kostet nichts.",17,h.sub,h.body)
+	h.text(x,y+311,"Prüfe Preise kostenlos mit − und +.",17,h.sub,h.body,false,502)
+	h.btn(x+508,y+303,321,44,"Werkaufträge und Mietpreise","economy816:open",3,16)
 	h.btn(x+845,y+303,217,44,"Zurück zum Inventar","back",3,16)

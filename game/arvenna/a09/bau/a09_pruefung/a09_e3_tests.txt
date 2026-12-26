@@ -1,0 +1,59 @@
+--- vorher ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+a09_kranichhof [[8.0, 1.0]] 49/49 49 median 8.0 declared=true repeat=true
+a09_caldris [[4.0, 1.0]] 49/49 49 median 4.0 declared=true repeat=true
+a09_nacreva [[8.0, 1.0]] 48/49 48 median 8.0 declared=true repeat=true
+a09_iscalena [[8.0, 1.0]] 49/49 49 median 8.0 declared=true repeat=true
+a09_relais [[8.0, 1.0]] 49/49 49 median 8.0 declared=true repeat=true
+cells mounted 28 report {"a09":{"cross_sample":[{"dir":"(0.0, 0.0, 1.0)","drop":-0.0457930564880371,"end":"(-3583.75, 8.000074, -1531.491)","rise":0.0,"start_y":8,"steps":90,"wall":"","x":-3583.75,"z":-1540.5},{"dir":"(0.0, 0.0, -1.0)","drop":-0.0454659461975098,"end":"(-3583.75, 8.000172, -1540.509)","rise":0.0,"start_y":8,"steps":90,"wall":"","x":-3583.75,"z":-1531.5}],"places":{"a09_caldris":{"anchor":true,"axis_y_ny":[[4.0,1.0]],"cells":2,"colliders":101,"neighbour_median":4.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-896.0,"z":2048.0},"a09_iscalena":{"anchor":true,"axis_y_ny":[[8.0,1.0]],"cells":1,"colliders":8,"neighbour_median":8.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-7040.0,"z":-2944.0},"a09_kranichhof":{"anchor":true,"axis_y_ny":[[8.0,1.0]],"cells":4,"colliders":11,"neighbour_median":8.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":2560.0,"z":-1280.0},"a09_nacreva":{"anchor":true,"axis_y_ny":[[8.0,1.0]],"cells":4,"colliders":10,"neighbour_median":8.0,"no_hit_x_z_adjacent_1cm":[[-3583.75,-1536.0,4]],"rays_hit":48,"repeat":true,"upward":48,"x":-3584.0,"z":-1536.0},"a09_relais":{"anchor":true,"axis_y_ny":[[8.0,1.0]],"cells":1,"colliders":6,"neighbour_median":8.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":384.0,"z":128.0}},"registered":1574}}
+
+--- detail ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+a09_kranichhof [[8.0, 1.0]] 49/49 49 median 8.0 declared=true repeat=true
+a09_caldris [[4.0, 1.0]] 49/49 49 median 4.0 declared=true repeat=true
+a09_nacreva [[8.0, 1.0]] 49/49 49 median 8.0 declared=true repeat=true
+a09_iscalena [[8.0, 1.0]] 49/49 49 median 8.0 declared=true repeat=true
+a09_relais [[8.0, 1.0]] 49/49 49 median 8.0 declared=true repeat=true
+Nacreva (0.0, 0.0) [[8.0, 1.0]]
+Nacreva (-1.0, 0.0) [[8.0, 1.0]]
+Nacreva (1.0, 0.0) [[8.0, 1.0]]
+Nacreva (0.0, -1.0) [[8.0, 1.0]]
+Nacreva (0.0, 1.0) [[8.0, 1.0]]
+cells mounted 28 report {"a09":{"cross_sample":[{"dir":"(0.0, 0.0, 1.0)","drop":-0.0489368438720703,"end":"(-3583.75, 7.998366, -1531.491)","rise":0.0,"start_y":8,"steps":90,"wall":"","x":-3583.75,"z":-1540.5},{"dir":"(0.0, 0.0, -1.0)","drop":-0.0489368438720703,"end":"(-3583.75, 8.000172, -1540.509)","rise":0.0,"start_y":8,"steps":90,"wall":"","x":-3583.75,"z":-1531.5}],"places":{"a09_caldris":{"anchor":true,"axis_y_ny":[[4.0,1.0]],"cells":2,"colliders":101,"neighbour_median":4.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-896.0,"z":2048.0},"a09_iscalena":{"anchor":true,"axis_y_ny":[[8.0,1.0]],"cells":1,"colliders":8,"neighbour_median":8.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-7040.0,"z":-2944.0},"a09_kranichhof":{"anchor":true,"axis_y_ny":[[8.0,1.0]],"cells":4,"colliders":11,"neighbour_median":8.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":2560.0,"z":-1280.0},"a09_nacreva":{"anchor":true,"axis_y_ny":[[8.0,1.0]],"cells":4,"colliders":16,"neighbour_median":8.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-3584.0,"z":-1536.0},"a09_relais":{"anchor":true,"axis_y_ny":[[8.0,1.0]],"cells":1,"colliders":6,"neighbour_median":8.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":384.0,"z":128.0}},"registered":1574}}
+
+--- wege ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Caldris Boden / Dach 4.0 / 11.5700025558472
+Profile 243 leer 0
+Rand 120078 leer 5625
+a09_road_01 reverse=false Schritte 64134 Wechsel 109 Ende (4671.021, 24.00094, 127.9999)
+a09_road_01 reverse=true Schritte 64132 Wechsel 108 Ende (-8832.0, 8.000842, -4752.427)
+a09_road_02 reverse=false Schritte 19912 Wechsel 34 Ende (2559.389, 8.000835, -1280.355)
+a09_road_02 reverse=true Schritte 19913 Wechsel 34 Ende (-2944.0, 14.00084, -4752.437)
+a09_road_03 reverse=false Schritte 3138 Wechsel 4 Ende (-1522.648, 1.000826, 2354.968)
+a09_road_03 reverse=true Schritte 3139 Wechsel 4 Ende (-896.0, 4.007253, 2047.395)
+a09_road_04 reverse=false Schritte 1723 Wechsel 2 Ende (-3830.546, 1.036097, -1016.493)
+a09_road_04 reverse=true Schritte 1725 Wechsel 2 Ende (-3584.232, 8.00084, -1535.511)
+a09_road_05 reverse=false Schritte 783 Wechsel 2 Ende (-6854.934, 1.044692, -2758.934)
+a09_road_05 reverse=true Schritte 785 Wechsel 1 Ende (-7039.485, 8.000803, -2943.485)
+a09 E2 179414 Schritte, 300 Wechsel, 0 Fehler
+
+--- caldris ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+a09 Modus 0 Fehler 0
+a09 Modus 1 Fehler 0
+a09 Modus 2 Fehler 0
+a09 Modus 3 Fehler 0
+Blocker (-17.43909, 1.000106, 73.0)
+Blocker (13.0, 4.0001, 13.53613)
+Blocker (24.0, 4.000102, 21.36108)
+a09 Fehler gesamt 0
+
+--- e3 ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+a09 E3 Fehler 0

@@ -1,0 +1,16 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Caldris Boden / Dach 4.0 / 11.5700025558472
+Profile 243 leer 0
+Rand 120078 leer 5625
+a09_road_01 reverse=false Schritte 64134 Wechsel 109 Ende (4670.999, 24.00094, 127.9996)
+a09_road_01 reverse=true Schritte 64132 Wechsel 108 Ende (-8832.0, 8.000842, -4752.427)
+a09_road_02 reverse=false Schritte 19912 Wechsel 34 Ende (2559.389, 8.000835, -1280.355)
+a09_road_02 reverse=true Schritte 19913 Wechsel 34 Ende (-2944.0, 14.00084, -4752.437)
+a09_road_03 reverse=false Schritte 3138 Wechsel 4 Ende (-1522.648, 1.000826, 2354.968)
+a09_road_03 reverse=true Schritte 3139 Wechsel 4 Ende (-896.0, 4.007253, 2047.395)
+a09_road_04 reverse=false Schritte 1723 Wechsel 2 Ende (-3830.546, 1.036097, -1016.493)
+a09_road_04 reverse=true Schritte 1725 Wechsel 2 Ende (-3584.232, 8.00084, -1535.511)
+a09_road_05 reverse=false Schritte 783 Wechsel 2 Ende (-6854.934, 1.044692, -2758.934)
+a09_road_05 reverse=true Schritte 785 Wechsel 1 Ende (-7039.485, 8.000803, -2943.485)
+a09 E2 179414 Schritte, 300 Wechsel, 0 Fehler

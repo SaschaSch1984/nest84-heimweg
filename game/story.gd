@@ -7,14 +7,14 @@ var words=""
 var options=[]
 var tag=""
 const JOBS=[
-	["Post für den Markt","Bring Miras Nachricht zu Jorin am Markt.","jorin",22,35],
-	["Die nasse Tasche","Berge die verlorene Ledertasche am Südufer im Westen.","bag",30,45],
-	["Quellkraut","Pflücke drei leuchtende Kräuter an den Flussufern.","plant",32,50],
-	["Schleim am Weg","Vertreibe drei Quellschleime im Südwald.","slime",40,55],
-	["Die Jagd im Norden","Besiege drei Waldwölfe nordwestlich der Stadt.","wolf",55,70],
-	["Die Zwillingsrunen","Berühre die beiden alten Runen im Norden.","north",45,65],
-	["Verlassener Posten","Berge die Fundkiste aus dem Lager im Nordosten.","box",42,60],
-	["Der Risswächter","Folge dem Weg hinter dem Nordtor zur Ruine und besiege den Wächter.","boss",95,145]
+	["Post für den Markt","Bring Miras Nachricht zu Jorin am Markt.","jorin",96,35],
+	["Die nasse Tasche","Berge die verlorene Ledertasche am Südufer im Westen.","bag",100,45],
+	["Quellkraut","Pflücke drei leuchtende Kräuter an den Flussufern.","plant",200,50],
+	["Schleim am Weg","Vertreibe drei Quellschleime im Südwald.","slime",300,55],
+	["Die Jagd im Norden","Besiege drei Waldwölfe nordwestlich der Stadt.","wolf",400,70],
+	["Die Zwillingsrunen","Berühre die beiden alten Runen im Norden.","north",300,65],
+	["Verlassener Posten","Berge die Fundkiste aus dem Lager im Nordosten.","box",300,60],
+	["Der Risswächter","Folge dem Weg hinter dem Nordtor zur Ruine und besiege den Wächter.","boss",800,145]
 ]
 func count(i):
 	var s=g.s
@@ -50,6 +50,8 @@ func dialog(person,line,acts=[],small="Aurecanto"):
 	options=acts.duplicate()
 	if person=="Mira West" and g.realms.at_desk() and g.realms.d.unread>0 and small.begins_with("Abenteurergilde"):
 		options.insert(maxi(0,options.size()-1),[g.realms.post_label(),"realms:collect"])
+	if small.begins_with("Handwerk   /") and g.economy.job()>=0 and not g.economy.book.slip.sealed and g.economy.bench(g.economy.job()):
+		options.push_front(["Werkauftrag","economy816:open"])
 	if options.size()==0:options.append(["Weiter","close"])
 	tag=small
 	g.show_screen("dialog")
@@ -114,6 +116,7 @@ func talk(k):
 				act.append(["Rangprüfung","exam"])
 				if not s.theo_found and not s.done.is_empty():act.append(["Spur am Fluss","trail:hint"])
 				elif s.done.size()==8:act.append(["Jagdprämie","bounty"])
+				act.append(["Werkaufträge","economy816:open"])
 				act.append(["Auf Wiedersehen","close"])
 				dialog("Mira West","„Du hast %d Aufträge abgeschlossen. Dein Rang bleibt %s, bis du selbst um eine Prüfung bittest. Es gibt hier Leute, die seit Jahren auf F bleiben.“"%[s.done.size(),g.RANKS[s.rank]],act,"Abenteurergilde   /   Aurecanto")
 		"jorin":
@@ -194,7 +197,7 @@ func exam():
 	dialog("Mira West","„Du kannst jetzt die Prüfung für Rang %s ablegen. Das ist freiwillig. Dein Rang ändert sich erst, wenn du nach der Prüfung ausdrücklich zustimmst.“"%g.RANKS[s.rank+1],[["Prüfung beginnen","test"],["Auf meinem Rang bleiben","close"]],"Gilde   /   Prüfung")
 func turn_in(i):
 	var s=g.s
-	if "mira" not in g.npcs or not s.talked or i in s.done or not ready(i) or g.a.distance_to(g.npcs.mira.p)>3.2:return
+	if i not in range(JOBS.size()) or s.coins>Coins.LIMIT-JOBS[i][3] or "mira" not in g.npcs or not s.talked or i in s.done or not ready(i) or g.a.distance_to(g.npcs.mira.p)>3.2:return
 	s.done.append(i)
 	g.gain(JOBS[i][4],JOBS[i][3],1)
 	if not s.theo_found and s.done.size()==1:
@@ -210,7 +213,10 @@ func turn_in(i):
 	dialog("Auftrag abgeschlossen","„%s“ bringt dir %s, %d Erfahrung und einen Lernpunkt.%s Aktueller Rang %s."%[JOBS[i][0],Coins.full(JOBS[i][3]),JOBS[i][4],bonus,g.RANKS[s.rank]],[["Weitere Aufträge","jobs"],["Mit Mira sprechen","mira"],["Weiter","close"]],"Gilde   /   %d von 8 Aufträgen"%s.done.size())
 
 func act(id):
-	if id.get_slice(":",0) in ["press813","realms","life86","world86","routes86","loot86","saga","moped","legion","domain","worldbook","city","hound","change"]:
+	if id.begins_with("kai:"):
+		g.harbor.act(g,id)
+		return
+	if id.get_slice(":",0) in ["economy816","charts816","press813","realms","life86","world86","routes86","loot86","saga","moped","legion","domain","worldbook","city","hound","change"]:
 		g.hud.action(id)
 		return
 	if id.begins_with("acad:"):
@@ -250,7 +256,7 @@ func act(id):
 		"shop":shop()
 		"buy","blade":
 			if g.room!="" or not g.inv.work.allowed(6) or id=="blade" and s.power>=5:return
-			var price=12 if id=="buy" else 45+35*s.power
+			var price=Coins.POTION if id=="buy" else 45+35*s.power
 			if price>s.coins:shop("Dir fehlen %s. "%Coins.full(price-s.coins))
 			else:
 				s.coins-=price

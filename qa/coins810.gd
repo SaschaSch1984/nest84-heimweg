@@ -93,15 +93,15 @@ func run():
 	ck(s.coins==85,"improve breaks silver")
 	g.a=g.npcs.haus.p
 	s.house=true
-	s.coins=124
+	s.coins=Coins.ESTATE-1
 	g.company.act("p:estate")
-	ck(not s.estate and s.coins==124 and "1 Kupfer" in g.company.message,"estate short by one")
-	s.coins=10000
+	ck(not s.estate and s.coins==Coins.ESTATE-1 and "1 Kupfer" in g.company.message,"estate short by one")
+	s.coins=Coins.ESTATE+10000
 	g.company.act("p:estate")
-	ck(s.estate and s.coins==10000-Coins.ESTATE,"estate price")
+	ck(s.estate and s.coins==10000,"estate price")
 	g.a=g.npcs[g.inv.work.OUTSIDE[6]].p
 	g.company.act("p:horse")
-	ck(s.mount and s.coins==10000-Coins.ESTATE-Coins.HORSE,"horse price")
+	ck(s.mount and s.coins==10000-Coins.HORSE,"horse price")
 	s.coins=9999
 	g.loot86.open("test810","Münzen",[["coins",126]])
 	g.loot86.act("take:0")
@@ -118,7 +118,7 @@ func run():
 	g.closet.editing=false
 	press(KEY_M)
 	var w=g.hud.purse
-	ck(g.menu=="purse" and w.cost==120,"open calculator")
+	ck(g.menu=="purse" and w.cost==48*Coins.GOLD,"open calculator")
 	var held=InputEventKey.new()
 	held.pressed=true
 	held.echo=true
@@ -132,7 +132,7 @@ func run():
 	g.hud.action("purse:minus:2")
 	ck(w.cost==9999 and Coins.remaining(s.coins,w.cost)==126,"calculator exchange")
 	g.hud.action("purse:example:3")
-	ck(w.cost==125 and s.coins==10125,"example is read only")
+	ck(w.cost==75*Coins.GOLD and s.coins==10125,"example is read only")
 	press(KEY_ESCAPE)
 	ck(g.menu=="pack" and g.closet.tab==2,"return to previous tab")
 	g.show_screen("")

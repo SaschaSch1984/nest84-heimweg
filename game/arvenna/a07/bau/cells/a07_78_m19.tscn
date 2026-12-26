@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="a07_land.gd" id="1"]
+
+[node name="a07_78_m19" type="Node3D"]
+position = Vector3(-5248, 0, -4736)
+script = ExtResource("1")
+boden = PackedFloat32Array(37.42,43.4542,67.7941,64,43.8779,67.7941,64,44.1968,128,37.42,43.4542,67.7941,64,44.1968,128,37.42,43.841,128,64,43.8779,67.7941,128,44.7007,67.7941,128,44.8439,128,64,43.8779,67.7941,128,44.8439,128,64,44.1968,128)
+weg = PackedFloat32Array()
+teile = []

@@ -1,0 +1,6 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="region.tscn" id="1"]
+[ext_resource type="Script" path="a05_test.gd" id="2"]
+[node name="a05_test" type="Node3D"]
+script = ExtResource("2")
+[node name="a05_region" parent="." instance=ExtResource("1")]

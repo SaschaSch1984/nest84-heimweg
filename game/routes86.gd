@@ -189,6 +189,7 @@ func meet():
 			actions=[["12 Kupfer vorab zahlen","routes86:case:5"],["Glück wünschen","routes86:case:6"],["Später","close"]]
 		5:line="„Die zweite Liste ist fast fertig. Morgen liefere ich sie selbst ab.“"
 		_:line="„Ich schreibe heute für eine Kapitänin. Wenn du noch einen Brief hast, leg ihn da drüben auf den Stapel.“"
+	if actions.size()<3 and not g.charts.has_sheet(1):actions.insert(actions.size()-1,["Zum Schreibstand  ·  Stadtplan","charts816:book:city"])
 	g.story.dialog("Nela am Westkai",line,actions,"Die Hand aus Tinte    /    Siegelrecht")
 func archive():
 	if d.case!=1 or g.room!="gilde":return false

@@ -1,0 +1,6 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="../a10_land.gd" id="1"]
+[node name="a10_79_59" type="Node3D"]
+position = Vector3(768,26,4864)
+script = ExtResource("1")
+land = PackedVector3Array(0,0,0,256,0,0,256,0,256,0,0,0,256,0,256,54.857143,0,256,0,0,0,54.857143,0,256,0,0,234.666667)

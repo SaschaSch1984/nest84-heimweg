@@ -1,0 +1,7 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+cells=1556 shapes=3318 max_overhang_m=0.0
+profiles=96643 gates=243 empty=0 inset=1870
+Ramp top / beneath (1596.0, 5.333326, 5780.0) (1596.0, 0.65, 5780.0) support (1596.0, 2.0, 5778.3) sight obstacle <null>
+stream unique=130 loads=275 unloads=274
+failures=0

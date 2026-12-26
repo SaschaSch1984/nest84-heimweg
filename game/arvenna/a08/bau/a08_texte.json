@@ -1,0 +1,64 @@
+{
+  "a08_tafeln": {
+    "a08_nordweg": "Reiterhof · Nordost",
+    "a08_westweg": "Rabenfurt · Westweg",
+    "a08_rueckweg": "Königshof · südlich",
+    "a08_hof": "Königshof · Veyrath",
+    "a08_kanzleiweg": "Kanzlei · Nordost",
+    "a08_fracht": "Ostwerft · Frachthalle",
+    "a08_garnison": "Garnison · Pferdewechsel",
+    "a08_lagerweg": "Küstenlager · Annahme",
+    "a08_hofweg": "Grauwölfe und Ährensiegel"
+  },
+  "a08_texte": {
+    "a08_aktenstand": "König Edric · Veyrath",
+    "a08_probe_siegel": "Veyrath · Folgesiegel",
+    "a08_sitz_label": "Regierungssitz · Veyrath",
+    "a08_lager_pult": "Frachtliste · Lesepult (Probe)",
+    "a08_remisen_pult": "Botentasche · Übergabepunkt der Außenstelle (Probe)",
+    "a08_ablage_probe": "Briefablage (Probe)"
+  },
+  "a08_vorschlaege": [
+    {
+      "id": "a08_akten_lesen",
+      "local_xz": [
+        -4597.1,
+        3332
+      ],
+      "text": "Der Schreiber hat die alten Linien stehen lassen. Nur das Wachs ist frisch.",
+      "owner": "01",
+      "condition": "Siegelwechsel in der Chronik bestätigt",
+      "effect": "Nur Ansicht, kein Kartenerwerb"
+    },
+    {
+      "id": "a08_botentasche",
+      "local_xz": [
+        -1392,
+        -631
+      ],
+      "text": "Häng die Tasche an den Messinghaken. Der nächste Reiter wechselt hier das Pferd.",
+      "owner": "01",
+      "effect": "Vorschlag für a08_uebergabe, keine Postausgabe"
+    },
+    {
+      "id": "a08_fracht_lesen",
+      "local_xz": [
+        6160,
+        2444
+      ],
+      "text": "Die Lotsen nehmen die Listen am Lager an. Zum Kai geht es nordöstlich am Ufer entlang.",
+      "owner": "01",
+      "effect": "Nur Lesetext, kein Handel"
+    },
+    {
+      "id": "a08_brief",
+      "local_xz": [
+        -4594,
+        3337.5
+      ],
+      "text": "Lege den Brief unter den Messingclip. Der nächste Reiter nimmt ihn mit.",
+      "owner": "01",
+      "effect": "Bestehender a08_schalter, nur Attrappe bis zur zentralen Bindung"
+    }
+  ]
+}

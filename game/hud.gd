@@ -47,6 +47,7 @@ var sk=0
 var qi=0
 var mi=0
 var joy=-2
+var pending_ctrl=false
 var joy_base=Vector2.ZERO
 var joy_vec=Vector2.ZERO
 var look=-2
@@ -61,6 +62,7 @@ func _ready():
 	mouse_filter=Control.MOUSE_FILTER_IGNORE
 	rose.restore(self)
 func reset_input():
+	pending_ctrl=false
 	joy=-2
 	look=-2
 	joy_vec=Vector2.ZERO
@@ -79,6 +81,10 @@ func back():
 		return
 	match g.menu:
 		"load":return
+		"site_e1":g.show_screen("arvenna816")
+		"survey816":g.arvenna.leave()
+		"arvenna816":g.charts.browse("world")
+		"signs":g.signs.act(self,"signs:back")
 		"purse":g.show_screen("pack")
 		"":g.show_screen("pause")
 		"title":g.show_screen("quit")
@@ -106,7 +112,27 @@ func window_mode():
 	else:DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 func _input(e):
 	if g==null or g.loading or g.smith.active():return
+	if g.started and g.harbor.input(g,e):return
+	if g.started and g.ost.input(g,e):return
+	# Wait for release so a shortcut never sends the hero rolling away from a counter.
+	if g.started and g.menu=="" and e is InputEventKey and e.keycode==KEY_CTRL and g.codex.key_for(KEY_CTRL)==KEY_CTRL:
+		if e.pressed and not e.echo:pending_ctrl=true
+		elif not e.pressed and pending_ctrl:
+			pending_ctrl=false
+			g.battle.dodge()
+		return
+	if g.started and g.menu=="charts816" and g.charts.key(e):return
+	if g.started and g.menu=="site_e1" and g.arvenna.site_input(e):return
+	if g.started and g.menu=="survey816" and g.arvenna.input(self,e):return
+	if g.started and g.menu in ["","pause"] and e is InputEventKey and e.pressed and not e.echo and e.ctrl_pressed:
+		match e.keycode:
+			KEY_M:action("charts816:book");return
+			KEY_P:action("economy816:open");return
+			KEY_G:action("arvenna816:open");return
 	if g.started and e is InputEventKey and e.pressed and not e.echo:
+		if e.shift_pressed and e.keycode==KEY_M and g.menu in ["","pause","signs"]:
+			action("signs")
+			return
 		if g.menu=="pause" and e.keycode in [KEY_LEFT,KEY_RIGHT,KEY_UP,KEY_DOWN]:
 			action("guide:"+str(posmod(guide.page+(-1 if e.keycode in [KEY_UP,KEY_LEFT] else 1),guide.TABS.size())))
 			return
@@ -308,6 +334,14 @@ func drag(id,p,delta):
 		g.yaw-=delta.x*.006
 		g.elev=clampf(g.elev+delta.y*.004,-1.23 if g.worldbook.d.get("eye",false) else .065,1.22)
 func action(id):
+	if id=="westkai816" and g.started and g.menu=="pause":
+		g.show_screen("")
+		g.harbor.guide(g)
+		return
+	if id=="ost816" and g.started and g.menu=="pause":
+		g.show_screen("")
+		g.ost.guide(g)
+		return
 	if g.menu=="worldbook" and g.worldbook.typing!="" and not id in ["worldbook:rename","worldbook:cancel"]:return
 	if id=="":return
 	if id not in ["hit","roll","cast","drink"]:g.snd("tap")
@@ -317,6 +351,7 @@ func action(id):
 	var key=id.get_slice(":",0)
 	var i=int(id.get_slice(":",1))
 	match key:
+		"signs":g.signs.act(self,id)
 		"guide","guidework","languages","langpage","language","read814":guide.act(self,id)
 		"press813":
 			if id=="press813":g.press813.open()
@@ -342,6 +377,9 @@ func action(id):
 			cart.open()
 			g.show_screen("map")
 		"cart":cart.act(id)
+		"arvenna816":g.arvenna.act(self,id)
+		"charts816":g.charts.act(self,id)
+		"economy816":g.economy.act(self,id)
 		"academy":g.academy.open()
 		"world86":g.world86.act(id.substr(8))
 		"life86":g.life86.act(id.substr(7))
@@ -556,7 +594,7 @@ func para(x,y,t,width,sz=22,col=sub,lh=31):
 	return y+lh
 func keyrect(x,y,w,h,id):
 	var r=Rect2(x,y,w,h)
-	if id!="":hot.append([r,id])
+	if str(id)!="":hot.append([r,id])
 	return r.has_point(mouse) and not touch
 func btn(x,y,w,h,t,id,style=0,fs=21):
 	var hi=keyrect(x,y,w,h,id)
@@ -567,7 +605,7 @@ func btn(x,y,w,h,t,id,style=0,fs=21):
 	if w>=50 and h>=26:
 		line(x+4,y+2,w-8,Color(white,.18 if hi or style==1 else .08))
 		line(x+4,y+h-3,w-8,Color(ink,.3))
-	text(x+w*.5,y+(h-fs*1.25)*.5,t,fs,[white,ink,Color("ffd4c7"),gold][style] if id!="" else muted,bold,true,w-18)
+	text(x+w*.5,y+(h-fs*1.25)*.5,t,fs,[white,ink,Color("ffd4c7"),gold][style] if str(id)!="" else muted,bold,true,w-18)
 func line(x,y,w,col=edge):
 	draw_line(Vector2(x,y),Vector2(x+w,y),col,1,true)
 func gem(x,y,r,c):
@@ -604,6 +642,12 @@ func _draw():
 	pad=clampf((W-1280.)*.17+27.,27.,82.)
 	hot.clear()
 	if g.smith.active():return
+	if g.started and g.harbor.mode!="":
+		g.harbor.overlay(self)
+		return
+	if g.started and g.ost.active:
+		g.ost.overlay(self)
+		return
 	if not g.started or g.menu=="load":
 		var k=maxf(W/title_pic.get_width(),H/title_pic.get_height())
 		var span=title_pic.get_size()*k
@@ -625,6 +669,8 @@ func _draw():
 			g.change.hud(self)
 			tree88.tracker(self)
 			rose.monitor(self)
+	elif g.menu=="site_e1":g.arvenna.site.overlay(self)
+	elif g.menu=="survey816":g.arvenna.overlay(self)
 	elif g.menu not in ["title","load"]:
 		draw_rect(Rect2(Vector2.ZERO,size),Color(.01,.045,.085,.09 if g.menu=="dialog" else .48))
 		match g.menu:
@@ -646,6 +692,9 @@ func _draw():
 			"tree88":tree88.draw(self)
 			"skills":skills()
 			"map":cart.draw()
+			"arvenna816":g.arvenna.draw(self)
+			"charts816":g.charts.draw(self)
+			"economy816":g.economy.draw(self)
 			"realms":g.realms.draw(self)
 			"quick811":rose.picker()
 			"press813":g.press813.draw(self)
@@ -665,12 +714,13 @@ func _draw():
 			"classes":school.draw(self)
 			"pause":pause()
 			"languages":guide.languages(self)
+			"signs":g.signs.draw(self)
 			"packs87":g.packs87.draw(self)
 			"reset","quit":confirm()
 			"licenses":
 				licenses.position=pane("Lizenzen","Godot   /   Schriften und Bibliotheken")
 				licenses.size=Vector2(1062,490)
-	if g.msgtime>0 and (g.menu!="" or not photo) and g.menu in ["","pause","skills","title","time","lives","company","map","press813"]:
+	if g.msgtime>0 and (g.menu!="" or not photo) and g.menu in ["","pause","skills","title","time","lives","company","map","press813","charts816","economy816","arvenna816"]:
 		var w=clampf(bold.get_string_size(local814(g.msg),HORIZONTAL_ALIGNMENT_LEFT,-1,19).x+46,180,630)
 		var y=(H-294 if touch or not g.s.compact else (H-236 if g.near!="" else H-180)) if g.menu=="" else (H-55 if g.menu=="press813" else H-62)
 		box(cx-w/2.,y,w,46,dark,edge,22)
@@ -683,13 +733,13 @@ func home():
 	text(x,y+30,"HEIMWEG",83,white,serif,false,W*.38)
 	line(x+3,y+145,382,gold)
 	gem(x+194,y+145,8,gold)
-	text(x+3,y+163,"Wege durch Aurecanto",28,gold,serif)
+	text(x+3,y+163,"Arvenna  ·  E2 Wege",28,gold,serif)
 	btn(W-pad-290,26,290,50,"Sprache  ·  "+g.lang814.label(),"languages",3,18)
 	btn(x+3,y+245,355,66,"Weiterspielen" if g.saved else "Reise beginnen","continue" if g.saved else "choose",1,25)
 	if g.saved:btn(x+3,y+325,355,57,"Neue Reise","again",3)
 	btn(x+3,y+397 if g.saved else y+325,172,54,"Steuerung","help",0,19)
 	btn(x+186,y+397 if g.saved else y+325,172,54,"Beenden","quit",0,19)
-	text(x+4,H-45,"0.8.14 · Alpha    /    ESC   WEGWEISER    /    F   GILDENZEITUNG    /    TAB   SKILLBAUM",15,sub,bold)
+	text(x+4,H-45,"0.8.16 · ALPHA    /    STRG + H   WESTKAI    /    STRG + K   KLEEHAGEN    /    ESC   WEGWEISER",15,sub,bold)
 	btn(W-pad-148,H-68,148,48,"Mitwirkende","credits",3,16)
 func confirm():
 	var reset=g.menu=="reset"
@@ -728,12 +778,13 @@ func orb(id,pos,r,col,kind,label,cd=0.):
 	else:icon(kind,pos-Vector2(0,7),col,r/50.)
 	text(pos.x,pos.y+r*.42-2,label,15,white,bold,true,r*1.52)
 
-func tag_at(p,height,title,col,health=-1.):
+func tag_at(p,height,title,col,health=-1.,seal=-1):
 	var v=g.v3(p,height)
 	if g.cam.is_position_behind(v):return
 	var pt=g.cam.unproject_position(v)
 	if pt.x<20 or pt.x>W-20 or pt.y<88 or pt.y>H-25:return
-	var w=bold.get_string_size(local814(title),HORIZONTAL_ALIGNMENT_LEFT,-1,17).x+23
+	var extra=28 if seal>=0 else 0
+	var w=bold.get_string_size(local814(title),HORIZONTAL_ALIGNMENT_LEFT,-1,17).x+23+extra
 	pt.x=clampf(pt.x,w*.5+4,W-w*.5-4)
 	var r=Rect2(pt.x-w/2.,pt.y-30,w,38)
 	for i in 4:
@@ -747,8 +798,9 @@ func tag_at(p,height,title,col,health=-1.):
 		pt.y-=40
 		r.position.y-=40
 	nameboxes.append(r)
-	box(pt.x-w/2.,pt.y-30,w,31,dark,Color.TRANSPARENT,8)
-	text(pt.x,pt.y-26,title,17,col,bold,true)
+	box(pt.x-w/2.,pt.y-30,w,31,dark,Color(g.signs.color(seal),.68) if seal>=0 else Color.TRANSPARENT,8)
+	if seal>=0:g.signs.put(self,seal,Vector2(pt.x-w*.5+17,pt.y-16),26)
+	text(pt.x+extra*.5,pt.y-26,title,17,col,bold,true)
 	if health>=0:bar(pt.x-w/2.,pt.y,w,6,health,Color("d24145"))
 func _opponent_panel(compact):
 	# A visible enemy near the crosshair. Neither map detection nor lock-on.
@@ -803,7 +855,11 @@ func play():
 		if k=="leave" and d<1.6:continue
 		if g.room=="" and g.POP.has_point(n.p) and (not g.gate_open or g.a.y>11.5 or g.a.x<14):continue
 		if n.item and d>6. and k!=g.track:continue
-		tag_at(n.p,1.54 if n.item else (1.20 if k=="lostfriend" else 2.45),n.title,gold if k==g.near or k==g.track else white)
+		var shown=g.signs.permitted(g,k,d)
+		if not shown and k!=g.near:continue
+		var seal=g.signs.badge(g,k,n) if shown else -1
+		var ytag=(2.65 if k in ["gilde","taverne","schmiede","haus","rosen","wagon","trailer"] else 1.94) if n.item else (1.20 if k=="lostfriend" else 2.45)
+		tag_at(n.p,ytag,n.title,gold if k==g.near or k==g.track else white,-1.,seal)
 	var focus=_opponent_panel(condensed)
 	for u in g.units:
 		if u.hp<=0 or u.p.distance_to(g.a)>14:continue
@@ -866,7 +922,7 @@ func play():
 		var dir=g.a.direction_to(g.target(place)).rotated(g.yaw)
 		if dist>3:
 			var dp=mp+dir*68
-			gem(dp.x,dp.y,10,gold)
+			g.signs.put(self,g.signs.kind(place),dp,28)
 	
 	if g.near!="":
 		var n=g.npcs[g.near]
@@ -926,7 +982,7 @@ func minimap(p):
 		var obj=g.npcs[key]
 		if not obj.ob.visible:continue
 		var delta=(obj.p-g.a).rotated(g.yaw)*scale_factor
-		if delta.length()<66:draw_circle(p+delta,3.5,gold if key==g.track else (green if obj.item else white))
+		if delta.length()<66:g.signs.dot(self,g,key,obj,p+delta)
 	draw_arc(p,73,0,TAU,64,gold,1.8,true)
 	var north=p+Vector2.UP.rotated(g.yaw)*64
 	draw_circle(north,11,ink)
@@ -956,7 +1012,7 @@ func pause():
 	guide.draw(self)
 func info():
 	var help=g.menu=="help"
-	var p=pane("Steuerung" if help else "Mitwirkende","Aurecanto   /   Prolog   /   Heimweg  0.8.14 · Alpha")
+	var p=pane("Steuerung" if help else "Mitwirkende","Aurecanto   /   Prolog   /   Heimweg  0.8.16 · Alpha")
 	if help:
 		var lines=[
 			["Laufen","W A S D   ·   Umschalt zum Rennen","Pos1  Nordblick"],
@@ -1165,7 +1221,7 @@ func show_doll():
 		c.environment=env
 		doll=load("res://actors.gd").new()
 		preview.add_child(doll)
-		doll.setup("hero")
+		doll.setup("hero","hero")
 		doll.rotation.y=PI-.33
 	preview.get_child(0).fov=38.
 	preview.render_target_update_mode=SubViewport.UPDATE_ONCE

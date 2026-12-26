@@ -37,3 +37,6 @@ export_credentials.cfg
 *.zip
 *.apk
 /reports/
+
+# Reproducible actor cache (qa/figures813/e2_bake.gd)
+/game/figures813/e2_meshes.bin

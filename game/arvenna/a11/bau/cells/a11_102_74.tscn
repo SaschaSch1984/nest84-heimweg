@@ -1,0 +1,581 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="../a11_land.gd" id="land"]
+[sub_resource type="StandardMaterial3D" id="m0"]
+albedo_color = Color(0.7725490196078432,0.6313725490196078,0.4823529411764706,1)
+[sub_resource type="BoxMesh" id="b0"]
+material = SubResource("m0")
+size = Vector3(8.0,2.2,6.0)
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(8.0,2.2,6.0)
+[sub_resource type="StandardMaterial3D" id="m1"]
+albedo_color = Color(0.7725490196078432,0.6313725490196078,0.4823529411764706,1)
+[sub_resource type="BoxMesh" id="b1"]
+material = SubResource("m1")
+size = Vector3(112.0,2.2,3.0)
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(112.0,2.2,3.0)
+[sub_resource type="StandardMaterial3D" id="m2"]
+albedo_color = Color(0.5725490196078431,0.5254901960784314,0.5019607843137255,1)
+[sub_resource type="BoxMesh" id="b2"]
+material = SubResource("m2")
+size = Vector3(112.0,0.84,0.18000000000029104)
+[sub_resource type="BoxShape3D" id="s2"]
+size = Vector3(112.0,0.84,0.18000000000029104)
+[sub_resource type="StandardMaterial3D" id="m3"]
+albedo_color = Color(0.5058823529411764,0.3176470588235294,0.23529411764705882,1)
+[sub_resource type="BoxMesh" id="b3"]
+material = SubResource("m3")
+size = Vector3(0.2400000000000091,1.3,0.23999999999978172)
+[sub_resource type="BoxShape3D" id="s3"]
+size = Vector3(0.2400000000000091,1.3,0.23999999999978172)
+[sub_resource type="StandardMaterial3D" id="m4"]
+albedo_color = Color(0.9764705882352941,0.7176470588235294,0.2627450980392157,1)
+[sub_resource type="BoxMesh" id="b4"]
+material = SubResource("m4")
+size = Vector3(0.2999999999999545,0.1,0.2999999999992724)
+[sub_resource type="StandardMaterial3D" id="m23"]
+albedo_color = Color(0.5058823529411764,0.3176470588235294,0.23529411764705882,1)
+[sub_resource type="BoxMesh" id="b23"]
+material = SubResource("m23")
+size = Vector3(12.0,2.2,9.0)
+[sub_resource type="BoxShape3D" id="s23"]
+size = Vector3(12.0,2.2,9.0)
+[sub_resource type="StandardMaterial3D" id="m28"]
+albedo_color = Color(0.7725490196078432,0.6313725490196078,0.4823529411764706,1)
+[sub_resource type="BoxMesh" id="b28"]
+material = SubResource("m28")
+size = Vector3(0.9200000000000728,0.04,8.5)
+[sub_resource type="StandardMaterial3D" id="m40"]
+albedo_color = Color(0.5058823529411764,0.3176470588235294,0.23529411764705882,1)
+[sub_resource type="BoxMesh" id="b40"]
+material = SubResource("m40")
+size = Vector3(0.20000000000004547,0.9,8.0)
+[sub_resource type="BoxShape3D" id="s40"]
+size = Vector3(0.20000000000004547,0.9,8.0)
+[sub_resource type="StandardMaterial3D" id="m41"]
+albedo_color = Color(0.5058823529411764,0.3176470588235294,0.23529411764705882,1)
+[sub_resource type="BoxMesh" id="b41"]
+material = SubResource("m41")
+size = Vector3(6.0,0.2,37.00219550550138)
+[sub_resource type="BoxShape3D" id="s41"]
+size = Vector3(6.0,0.2,37.00219550550138)
+[sub_resource type="StandardMaterial3D" id="m42"]
+albedo_color = Color(0.7725490196078432,0.6313725490196078,0.4823529411764706,1)
+[sub_resource type="BoxMesh" id="b42"]
+material = SubResource("m42")
+size = Vector3(6.0,0.8,6.0)
+[sub_resource type="BoxShape3D" id="s42"]
+size = Vector3(6.0,0.8,6.0)
+[sub_resource type="StandardMaterial3D" id="m43"]
+albedo_color = Color(0.5058823529411764,0.3176470588235294,0.23529411764705882,1)
+[sub_resource type="BoxMesh" id="b43"]
+material = SubResource("m43")
+size = Vector3(32.0,0.2,6.0)
+[sub_resource type="BoxShape3D" id="s43"]
+size = Vector3(32.0,0.2,6.0)
+[sub_resource type="StandardMaterial3D" id="m44"]
+albedo_color = Color(1.0,0.9019607843137255,0.7372549019607844,1)
+[sub_resource type="BoxMesh" id="b44"]
+material = SubResource("m44")
+size = Vector3(0.7999999999999545,2,0.7999999999992724)
+[sub_resource type="BoxShape3D" id="s44"]
+size = Vector3(0.7999999999999545,2,0.7999999999992724)
+[sub_resource type="StandardMaterial3D" id="m45"]
+albedo_color = Color(0.7411764705882353,0.28627450980392155,0.21568627450980393,1)
+[sub_resource type="BoxMesh" id="b45"]
+material = SubResource("m45")
+size = Vector3(0.7999999999999545,2,0.7999999999992724)
+[sub_resource type="StandardMaterial3D" id="m46"]
+albedo_color = Color(1.0,0.9019607843137255,0.7372549019607844,1)
+[sub_resource type="BoxMesh" id="b46"]
+material = SubResource("m46")
+size = Vector3(0.7999999999999545,2,0.7999999999992724)
+[sub_resource type="StandardMaterial3D" id="m47"]
+albedo_color = Color(0.5058823529411764,0.3176470588235294,0.23529411764705882,1)
+[sub_resource type="BoxMesh" id="b47"]
+material = SubResource("m47")
+size = Vector3(5.528000000000247,0.8,0.5)
+[sub_resource type="BoxShape3D" id="s47"]
+size = Vector3(5.528000000000247,0.8,0.5)
+[sub_resource type="StandardMaterial3D" id="m48"]
+albedo_color = Color(0.5058823529411764,0.3176470588235294,0.23529411764705882,1)
+[sub_resource type="BoxMesh" id="b48"]
+material = SubResource("m48")
+size = Vector3(5.378000000000156,0.8,0.5)
+[sub_resource type="BoxShape3D" id="s48"]
+size = Vector3(5.378000000000156,0.8,0.5)
+[sub_resource type="StandardMaterial3D" id="m49"]
+albedo_color = Color(0.5058823529411764,0.3176470588235294,0.23529411764705882,1)
+[sub_resource type="BoxMesh" id="b49"]
+material = SubResource("m49")
+size = Vector3(5.2280000000000655,0.8,0.5)
+[sub_resource type="BoxShape3D" id="s49"]
+size = Vector3(5.2280000000000655,0.8,0.5)
+[sub_resource type="StandardMaterial3D" id="m50"]
+albedo_color = Color(0.5058823529411764,0.3176470588235294,0.23529411764705882,1)
+[sub_resource type="BoxMesh" id="b50"]
+material = SubResource("m50")
+size = Vector3(5.0779999999999745,0.8,0.5)
+[sub_resource type="BoxShape3D" id="s50"]
+size = Vector3(5.0779999999999745,0.8,0.5)
+[sub_resource type="StandardMaterial3D" id="m51"]
+albedo_color = Color(0.5058823529411764,0.3176470588235294,0.23529411764705882,1)
+[sub_resource type="BoxMesh" id="b51"]
+material = SubResource("m51")
+size = Vector3(4.928000000000111,0.8,0.5)
+[sub_resource type="BoxShape3D" id="s51"]
+size = Vector3(4.928000000000111,0.8,0.5)
+[sub_resource type="StandardMaterial3D" id="m52"]
+albedo_color = Color(0.5058823529411764,0.3176470588235294,0.23529411764705882,1)
+[sub_resource type="BoxMesh" id="b52"]
+material = SubResource("m52")
+size = Vector3(4.778000000000247,0.8,0.5)
+[sub_resource type="BoxShape3D" id="s52"]
+size = Vector3(4.778000000000247,0.8,0.5)
+[sub_resource type="StandardMaterial3D" id="m53"]
+albedo_color = Color(0.5058823529411764,0.3176470588235294,0.23529411764705882,1)
+[sub_resource type="BoxMesh" id="b53"]
+material = SubResource("m53")
+size = Vector3(4.628000000000156,0.8,0.5)
+[sub_resource type="BoxShape3D" id="s53"]
+size = Vector3(4.628000000000156,0.8,0.5)
+[sub_resource type="StandardMaterial3D" id="m54"]
+albedo_color = Color(0.5058823529411764,0.3176470588235294,0.23529411764705882,1)
+[sub_resource type="BoxMesh" id="b54"]
+material = SubResource("m54")
+size = Vector3(4.4780000000000655,0.8,0.5)
+[sub_resource type="BoxShape3D" id="s54"]
+size = Vector3(4.4780000000000655,0.8,0.5)
+[sub_resource type="StandardMaterial3D" id="m55"]
+albedo_color = Color(0.5058823529411764,0.3176470588235294,0.23529411764705882,1)
+[sub_resource type="BoxMesh" id="b55"]
+material = SubResource("m55")
+size = Vector3(4.3279999999999745,0.8,0.5)
+[sub_resource type="BoxShape3D" id="s55"]
+size = Vector3(4.3279999999999745,0.8,0.5)
+[sub_resource type="StandardMaterial3D" id="m56"]
+albedo_color = Color(0.5058823529411764,0.3176470588235294,0.23529411764705882,1)
+[sub_resource type="BoxMesh" id="b56"]
+material = SubResource("m56")
+size = Vector3(4.178000000000111,0.8,0.5)
+[sub_resource type="BoxShape3D" id="s56"]
+size = Vector3(4.178000000000111,0.8,0.5)
+[sub_resource type="StandardMaterial3D" id="m57"]
+albedo_color = Color(0.5058823529411764,0.3176470588235294,0.23529411764705882,1)
+[sub_resource type="BoxMesh" id="b57"]
+material = SubResource("m57")
+size = Vector3(4.028000000000247,0.8,0.5)
+[sub_resource type="BoxShape3D" id="s57"]
+size = Vector3(4.028000000000247,0.8,0.5)
+[sub_resource type="StandardMaterial3D" id="m58"]
+albedo_color = Color(0.5058823529411764,0.3176470588235294,0.23529411764705882,1)
+[sub_resource type="BoxMesh" id="b58"]
+material = SubResource("m58")
+size = Vector3(3.8780000000001564,0.8,0.5)
+[sub_resource type="BoxShape3D" id="s58"]
+size = Vector3(3.8780000000001564,0.8,0.5)
+[sub_resource type="ConcavePolygonShape3D" id="ground"]
+data = PackedVector3Array(-948.48,0.0,7680,-896,0.0,7680.0,-896,0.0,7744.0,-948.48,0.0,7680,-896,0.0,7744.0,-929.28,0.0,7744,-896,0.0,7680.0,-832,0.0,7680.0,-832,0.0,7744.0,-896,0.0,7680.0,-832,0.0,7744.0,-896,0.0,7744.0,-832,0.0,7680.0,-768,0.65,7680.0,-768,0.65,7744.0,-832,0.0,7680.0,-768,0.65,7744.0,-832,0.0,7744.0,-929.28,0.0,7744,-896,0.0,7744.0,-896,0.0,7808.0,-929.28,0.0,7744,-896,0.0,7808.0,-910.08,0.0,7808,-896,0.0,7744.0,-832,0.0,7744.0,-832,-0.8989,7808.0,-896,0.0,7744.0,-832,-0.8989,7808.0,-896,0.0,7808.0,-832,0.0,7744.0,-768,0.65,7744.0,-768,-0.2276,7808.0,-832,0.0,7744.0,-768,-0.2276,7808.0,-832,-0.8989,7808.0,-910.08,0.0,7808,-896,0.0,7808.0,-896,-0.8333,7854.93333,-896,0.0,7808.0,-832,-0.8989,7808.0,-832,-0.7516,7872.0,-896,0.0,7808.0,-832,-0.7516,7872.0,-890.88,-0.7893,7872,-896,0.0,7808.0,-890.88,-0.7893,7872,-896,-0.8333,7854.93333,-832,-0.8989,7808.0,-768,-0.2276,7808.0,-768,-0.6593,7872.0,-832,-0.8989,7808.0,-768,-0.6593,7872.0,-832,-0.7516,7872.0,-890.88,-0.7893,7872,-832,-0.7516,7872.0,-832,-0.5915,7936.0,-890.88,-0.7893,7872,-832,-0.5915,7936.0,-871.68,-0.6218,7936,-832,-0.7516,7872.0,-768,-0.6593,7872.0,-768,-0.5218,7936.0,-832,-0.7516,7872.0,-768,-0.5218,7936.0,-832,-0.5915,7936.0)
+
+[sub_resource type="StandardMaterial3D" id="a11_19394a"]
+albedo_color = Color(0.0980392,0.2235294,0.2901961,1)
+roughness = 0.84
+[sub_resource type="BoxMesh" id="a11_poller_0"]
+material = SubResource("a11_19394a")
+size = Vector3(0.54,0.76,0.54)
+[sub_resource type="BoxShape3D" id="s_a11_poller_0"]
+size = Vector3(0.54,0.76,0.54)
+[sub_resource type="StandardMaterial3D" id="a11_d69d48"]
+albedo_color = Color(0.8392157,0.6156863,0.2823529,1)
+metallic = 0.56
+roughness = 0.35
+[sub_resource type="CylinderMesh" id="a11_kappe_1"]
+material = SubResource("a11_d69d48")
+top_radius = 0.39
+bottom_radius = 0.39
+height = 0.16
+radial_segments = 16
+[sub_resource type="StandardMaterial3D" id="a11_d9ccc0"]
+albedo_color = Color(0.8509804,0.8000000,0.7529412,1)
+roughness = 0.84
+[sub_resource type="CylinderMesh" id="a11_tau_2"]
+material = SubResource("a11_d9ccc0")
+top_radius = 0.34
+bottom_radius = 0.34
+height = 0.075
+radial_segments = 16
+[node name="a11_102_74" type="Node3D"]
+[node name="a11_terrain" parent="." type="Node3D"]
+[node name="a11_objects" parent="." type="Node3D"]
+[node name="a11_structures" parent="." type="Node3D"]
+[node name="a11_paths" parent="." type="Node3D"]
+[node name="a11_0" type="MeshInstance3D" parent="a11_terrain"]
+position = Vector3(-772.0,-0.09999999999999998,7683.0)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b0")
+[node name="a11_body" type="StaticBody3D" parent="a11_terrain/a11_0"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_terrain/a11_0/a11_body"]
+shape = SubResource("s0")
+[node name="a11_1" type="MeshInstance3D" parent="a11_terrain"]
+position = Vector3(-832.0,-0.09999999999999998,7681.5)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b1")
+[node name="a11_body" type="StaticBody3D" parent="a11_terrain/a11_1"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_terrain/a11_1/a11_body"]
+shape = SubResource("s1")
+[node name="a11_2" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(-832.0,1.42,7682.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b2")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_2"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_2/a11_body"]
+shape = SubResource("s2")
+[node name="a11_3" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(-885.0,1.65,7682.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_3"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_3/a11_body"]
+shape = SubResource("s3")
+[node name="a11_4" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(-885.0,2.34,7682.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b4")
+[node name="a11_5" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(-873.0,1.65,7682.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_5"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_5/a11_body"]
+shape = SubResource("s3")
+[node name="a11_6" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(-873.0,2.34,7682.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b4")
+[node name="a11_7" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(-861.0,1.65,7682.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_7"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_7/a11_body"]
+shape = SubResource("s3")
+[node name="a11_8" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(-861.0,2.34,7682.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b4")
+[node name="a11_9" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(-849.0,1.65,7682.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_9"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_9/a11_body"]
+shape = SubResource("s3")
+[node name="a11_10" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(-849.0,2.34,7682.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b4")
+[node name="a11_11" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(-837.0,1.65,7682.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_11"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_11/a11_body"]
+shape = SubResource("s3")
+[node name="a11_12" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(-837.0,2.34,7682.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b4")
+[node name="a11_13" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(-825.0,1.65,7682.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_13"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_13/a11_body"]
+shape = SubResource("s3")
+[node name="a11_14" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(-825.0,2.34,7682.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b4")
+[node name="a11_15" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(-813.0,1.65,7682.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_15"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_15/a11_body"]
+shape = SubResource("s3")
+[node name="a11_16" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(-813.0,2.34,7682.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b4")
+[node name="a11_17" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(-801.0,1.65,7682.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_17"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_17/a11_body"]
+shape = SubResource("s3")
+[node name="a11_18" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(-801.0,2.34,7682.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b4")
+[node name="a11_19" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(-789.0,1.65,7682.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_19"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_19/a11_body"]
+shape = SubResource("s3")
+[node name="a11_20" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(-789.0,2.34,7682.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b4")
+[node name="a11_21" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(-777.0,1.65,7682.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_21"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_21/a11_body"]
+shape = SubResource("s3")
+[node name="a11_22" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(-777.0,2.34,7682.9)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b4")
+[node name="a11_23" type="MeshInstance3D" parent="a11_terrain"]
+position = Vector3(-894.0,-0.09999999999999998,7684.5)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b23")
+[node name="a11_body" type="StaticBody3D" parent="a11_terrain/a11_23"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_terrain/a11_23/a11_body"]
+shape = SubResource("s23")
+[node name="a11_24" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(-899.0,1.65,7688.0)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_24"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_24/a11_body"]
+shape = SubResource("s3")
+[node name="a11_25" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(-899.0,2.34,7688.0)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b4")
+[node name="a11_26" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(-889.0,1.65,7688.0)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b3")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_26"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_26/a11_body"]
+shape = SubResource("s3")
+[node name="a11_27" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(-889.0,2.34,7688.0)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b4")
+[node name="a11_28" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(-899.5,1.02,7684.25)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b28")
+[node name="a11_29" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(-898.5,1.02,7684.25)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b28")
+[node name="a11_30" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(-897.5,1.02,7684.25)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b28")
+[node name="a11_31" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(-896.5,1.02,7684.25)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b28")
+[node name="a11_32" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(-895.5,1.02,7684.25)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b28")
+[node name="a11_33" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(-894.5,1.02,7684.25)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b28")
+[node name="a11_34" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(-893.5,1.02,7684.25)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b28")
+[node name="a11_35" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(-892.5,1.02,7684.25)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b28")
+[node name="a11_36" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(-891.5,1.02,7684.25)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b28")
+[node name="a11_37" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(-890.5,1.02,7684.25)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b28")
+[node name="a11_38" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(-889.5,1.02,7684.25)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b28")
+[node name="a11_39" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(-888.5,1.02,7684.25)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b28")
+[node name="a11_40" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(-899.86,1.45,7684.0)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b40")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_40"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_40/a11_body"]
+shape = SubResource("s40")
+[node name="a11_41" type="MeshInstance3D" parent="a11_terrain"]
+position = Vector3(-894.0,0.5749845702188787,7707.5)
+rotation = Vector3(0.01756576067124395,0,0)
+mesh = SubResource("b41")
+[node name="a11_body" type="StaticBody3D" parent="a11_terrain/a11_41"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_terrain/a11_41/a11_body"]
+shape = SubResource("s41")
+[node name="a11_42" type="MeshInstance3D" parent="a11_terrain"]
+position = Vector3(-894.0,-0.050000000000000044,7729.0)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b42")
+[node name="a11_body" type="StaticBody3D" parent="a11_terrain/a11_42"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_terrain/a11_42/a11_body"]
+shape = SubResource("s42")
+[node name="a11_43" type="MeshInstance3D" parent="a11_terrain"]
+position = Vector3(-913.0,0.24999999999999997,7729.0)
+rotation = Vector3(0,0,0.0)
+mesh = SubResource("b43")
+[node name="a11_body" type="StaticBody3D" parent="a11_terrain/a11_43"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_terrain/a11_43/a11_body"]
+shape = SubResource("s43")
+[node name="a11_44" type="MeshInstance3D" parent="a11_structures"]
+position = Vector3(-889.0,2,7685.0)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b44")
+[node name="a11_body" type="StaticBody3D" parent="a11_structures/a11_44"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_structures/a11_44/a11_body"]
+shape = SubResource("s44")
+[node name="a11_45" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(-889.0,4,7685.0)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b45")
+[node name="a11_46" type="MeshInstance3D" parent="a11_objects"]
+position = Vector3(-889.0,6,7685.0)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b46")
+[node name="a11_47" type="MeshInstance3D" parent="a11_terrain"]
+position = Vector3(-931.7640000000001,-0.050000000000000044,7726.25)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b47")
+[node name="a11_body" type="StaticBody3D" parent="a11_terrain/a11_47"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_terrain/a11_47/a11_body"]
+shape = SubResource("s47")
+[node name="a11_48" type="MeshInstance3D" parent="a11_terrain"]
+position = Vector3(-931.6890000000001,-0.050000000000000044,7726.75)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b48")
+[node name="a11_body" type="StaticBody3D" parent="a11_terrain/a11_48"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_terrain/a11_48/a11_body"]
+shape = SubResource("s48")
+[node name="a11_49" type="MeshInstance3D" parent="a11_terrain"]
+position = Vector3(-931.614,-0.050000000000000044,7727.25)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b49")
+[node name="a11_body" type="StaticBody3D" parent="a11_terrain/a11_49"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_terrain/a11_49/a11_body"]
+shape = SubResource("s49")
+[node name="a11_50" type="MeshInstance3D" parent="a11_terrain"]
+position = Vector3(-931.539,-0.050000000000000044,7727.75)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b50")
+[node name="a11_body" type="StaticBody3D" parent="a11_terrain/a11_50"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_terrain/a11_50/a11_body"]
+shape = SubResource("s50")
+[node name="a11_51" type="MeshInstance3D" parent="a11_terrain"]
+position = Vector3(-931.464,-0.050000000000000044,7728.25)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b51")
+[node name="a11_body" type="StaticBody3D" parent="a11_terrain/a11_51"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_terrain/a11_51/a11_body"]
+shape = SubResource("s51")
+[node name="a11_52" type="MeshInstance3D" parent="a11_terrain"]
+position = Vector3(-931.3890000000001,-0.050000000000000044,7728.75)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b52")
+[node name="a11_body" type="StaticBody3D" parent="a11_terrain/a11_52"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_terrain/a11_52/a11_body"]
+shape = SubResource("s52")
+[node name="a11_53" type="MeshInstance3D" parent="a11_terrain"]
+position = Vector3(-931.3140000000001,-0.050000000000000044,7729.25)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b53")
+[node name="a11_body" type="StaticBody3D" parent="a11_terrain/a11_53"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_terrain/a11_53/a11_body"]
+shape = SubResource("s53")
+[node name="a11_54" type="MeshInstance3D" parent="a11_terrain"]
+position = Vector3(-931.239,-0.050000000000000044,7729.75)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b54")
+[node name="a11_body" type="StaticBody3D" parent="a11_terrain/a11_54"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_terrain/a11_54/a11_body"]
+shape = SubResource("s54")
+[node name="a11_55" type="MeshInstance3D" parent="a11_terrain"]
+position = Vector3(-931.164,-0.050000000000000044,7730.25)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b55")
+[node name="a11_body" type="StaticBody3D" parent="a11_terrain/a11_55"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_terrain/a11_55/a11_body"]
+shape = SubResource("s55")
+[node name="a11_56" type="MeshInstance3D" parent="a11_terrain"]
+position = Vector3(-931.089,-0.050000000000000044,7730.75)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b56")
+[node name="a11_body" type="StaticBody3D" parent="a11_terrain/a11_56"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_terrain/a11_56/a11_body"]
+shape = SubResource("s56")
+[node name="a11_57" type="MeshInstance3D" parent="a11_terrain"]
+position = Vector3(-931.0140000000001,-0.050000000000000044,7731.25)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b57")
+[node name="a11_body" type="StaticBody3D" parent="a11_terrain/a11_57"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_terrain/a11_57/a11_body"]
+shape = SubResource("s57")
+[node name="a11_58" type="MeshInstance3D" parent="a11_terrain"]
+position = Vector3(-930.9390000000001,-0.050000000000000044,7731.75)
+rotation = Vector3(0,0,0)
+mesh = SubResource("b58")
+[node name="a11_body" type="StaticBody3D" parent="a11_terrain/a11_58"]
+[node name="a11_shape" type="CollisionShape3D" parent="a11_terrain/a11_58/a11_body"]
+shape = SubResource("s58")
+[node name="a11_land" parent="a11_terrain" type="StaticBody3D"]
+script = ExtResource("land")
+[node name="a11_boden" parent="a11_terrain/a11_land" type="CollisionShape3D"]
+shape = SubResource("ground")
+[node name="a11_poller_0" parent="a11_objects" type="MeshInstance3D"]
+position = Vector3(-891,1.38,7686)
+rotation = Vector3(0,0,0)
+mesh = SubResource("a11_poller_0")
+[node name="a11_body" parent="a11_objects/a11_poller_0" type="StaticBody3D"]
+[node name="a11_shape" parent="a11_objects/a11_poller_0/a11_body" type="CollisionShape3D"]
+shape = SubResource("s_a11_poller_0")
+[node name="a11_kappe_1" parent="a11_objects" type="MeshInstance3D"]
+position = Vector3(-891,1.82,7686)
+rotation = Vector3(0,0,0)
+mesh = SubResource("a11_kappe_1")
+metadata/a11_detail = true
+visibility_range_end = 120.0
+[node name="a11_tau_2" parent="a11_objects" type="MeshInstance3D"]
+position = Vector3(-891,1.27,7686)
+rotation = Vector3(0,0,0)
+mesh = SubResource("a11_tau_2")
+metadata/a11_detail = true
+visibility_range_end = 120.0
+[node name="a11_tau_3" parent="a11_objects" type="MeshInstance3D"]
+position = Vector3(-891,1.36,7686)
+rotation = Vector3(0,0,0)
+mesh = SubResource("a11_tau_2")
+metadata/a11_detail = true
+visibility_range_end = 120.0
+[node name="a11_tau_4" parent="a11_objects" type="MeshInstance3D"]
+position = Vector3(-891,1.45,7686)
+rotation = Vector3(0,0,0)
+mesh = SubResource("a11_tau_2")
+metadata/a11_detail = true
+visibility_range_end = 120.0

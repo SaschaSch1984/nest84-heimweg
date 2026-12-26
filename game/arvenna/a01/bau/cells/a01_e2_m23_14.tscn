@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yq6fd"]
+cull_mode = 2
+albedo_color = Color(0.15686275, 0.5411765, 0.6117647, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t6oi4"]
+cull_mode = 2
+albedo_color = Color(0.8980392, 0.7529412, 0.54901963, 1)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_qy412"]
+_surfaces = [{
+"aabb": AABB(253.57838, 0, 0, 2.4216156, 1e-05, 3.3185184),
+"format": 34359738375,
+"material": SubResource("StandardMaterial3D_yq6fd"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 3,
+"vertex_data": PackedByteArray(0, 0, 128, 67, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 67, 0, 0, 0, 0, 155, 98, 84, 64, 17, 148, 125, 67, 0, 0, 0, 0, 0, 0, 0, 0, 255, 127, 255, 255, 0, 0, 255, 191, 255, 127, 255, 255, 0, 0, 255, 191, 255, 127, 255, 255, 0, 0, 255, 191)
+}, {
+"aabb": AABB(253.57838, 1.8323185e-08, 0, 2.4216156, 0.039409187, 3.3185184),
+"format": 34359738375,
+"material": SubResource("StandardMaterial3D_t6oi4"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 3,
+"vertex_data": PackedByteArray(0, 0, 128, 67, 140, 107, 33, 61, 0, 0, 0, 0, 0, 0, 128, 67, 28, 101, 157, 50, 155, 98, 84, 64, 17, 148, 125, 67, 145, 31, 221, 50, 0, 0, 0, 0, 248, 125, 125, 252, 141, 3, 249, 190, 248, 125, 125, 252, 141, 3, 249, 190, 248, 125, 125, 252, 141, 3, 249, 190)
+}]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_xxc5r"]
+data = PackedVector3Array(256, 0.039409205, 0, 256, 1.8323185e-08, 3.3185184, 253.57838, 2.574214e-08, 0)
+
+[node name="a01_e2_m23_14" type="Node3D" unique_id=1213534940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5888, 0, 3584)
+
+[node name="a01_obj0" type="MeshInstance3D" parent="." unique_id=1508817330]
+mesh = SubResource("ArrayMesh_qy412")
+
+[node name="a01_obj1" type="StaticBody3D" parent="." unique_id=1195831048]
+
+[node name="a01_obj0" type="CollisionShape3D" parent="a01_obj1" unique_id=1140939522]
+shape = SubResource("ConcavePolygonShape3D_xxc5r")

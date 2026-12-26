@@ -1,0 +1,415 @@
+--- naht ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+P14 a05 a09 sides=81/81 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P04 a05 a06 sides=81/72 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P20 a05 a09 sides=81/81 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P01 a01 a02 sides=72/81 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P10 a01 a05 sides=76/77 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P02 a02 a03 sides=79/81 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P11 a02 a06 sides=79/81 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P03 a03 a04 sides=72/81 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P12 a03 a07 sides=81/72 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P13 a04 a08 sides=81/81 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P18 a04 a07 sides=81/72 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P05 a06 a07 sides=81/72 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P15 a06 a10 sides=81/81 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P06 a07 a08 sides=72/81 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P16 a07 a11 sides=81/81 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P19 a07 a10 sides=81/81 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P17 a08 a12 sides=81/81 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P07 a09 a10 sides=81/81 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P08 a10 a11 sides=81/81 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+P09 a11 a12 sides=81/81 edge=13 missing=0 badY=0 obstacle=0 trips=true reload=true
+E2 pairs 20 created 320 peak 11 errors 0
+--- extras ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+A02 bridge (10587.0, 48.0, -9160.0) floor 81/81 contacts 0
+walk (10590.0, 48.0, -9160.0) -> (10658.0, 48.0, -9160.0) regulated=true lost=0 walls=0 error_m=0.00083923339844
+walk (10587.0, 48.0, -9160.0) -> (10661.0, 48.0, -9160.0) regulated=true lost=0 walls=0 error_m=0.0008430480957
+walk (10661.0, 48.0, -9160.0) -> (10587.0, 48.0, -9160.0) regulated=true lost=0 walls=0 error_m=0.00083923339844
+A02 bridge (10587.0, 48.0, -9160.0) floor 81/81 contacts 0
+walk (10590.0, 48.0, -9160.0) -> (10658.0, 48.0, -9160.0) regulated=true lost=0 walls=0 error_m=0.00083923339844
+walk (10587.0, 48.0, -9160.0) -> (10661.0, 48.0, -9160.0) regulated=true lost=0 walls=0 error_m=0.0008430480957
+walk (10661.0, 48.0, -9160.0) -> (10587.0, 48.0, -9160.0) regulated=true lost=0 walls=0 error_m=0.00083923339844
+P09 a11 row 42 gravel d6b780
+P09 a11 row 43 gravel d6b780
+P09 a12 row 42 gravel d6b780
+P09 a12 row 43 gravel d6b780
+walk (23296.0, 23.0, 2048.0) -> (23252.0, 23.0, 2136.56) regulated=false lost=0 walls=0 error_m=0.57442617416382
+walk (23296.0, 23.0, 2048.0) -> (23252.0, 23.0, 2136.56) regulated=true lost=0 walls=0 error_m=0.00083923339844
+A12 direct 10cm (36623.0, 1.0, 11648.0) steps=100 at=(36623.0, 0.982595, 11647.23) normal=(0.0, 0.0, 0.0) error_m=9.23341464996338
+walk (36623.0, 1.0, 11648.0) -> (36623.0, 1.0, 11638.0) regulated=false lost=0 walls=0 error_m=0.00211977236904
+A12 direct 10cm (36623.0, 1.0, 11638.0) steps=100 at=(36623.0, 0.981165, 11643.07) normal=(0.0, 0.0, 0.0) error_m=4.92972326278687
+walk (36623.0, 1.0, 11638.0) -> (36623.0, 1.0, 11648.0) regulated=false lost=0 walls=0 error_m=0.00980043504387
+cells 24/24 failures 0
+--- orte ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+a01_hellerbucht [[0.5, 1.0]] 49/49 49 median 0.5 declared=true repeat=true
+a01_salzsteg [[1.0, 1.0]] 49/49 49 median 1.0 declared=true repeat=true
+a01_klippenpfad [[38.0, 1.0]] 49/49 49 median 38.0 declared=true repeat=true
+a01_netzhaus [[12.0, 1.0]] 49/49 49 median 12.0 declared=true repeat=true
+a02_kesselbrueck [[48.0, 0.994]] 28/49 28 median 48.811 declared=true repeat=true
+a02_fallsteg [[136.0, 1.0]] 49/49 49 median 136.0 declared=true repeat=true
+a02_steinlager [[36.0, 1.0]] 49/49 49 median 36.0 declared=true repeat=true
+a03_grauwehr [[56.0, 1.0]] 49/49 49 median 56.0 declared=true repeat=true
+a03_nordwacht [[182.0, 1.0]] 49/49 49 median 182.0 declared=true repeat=true
+a03_bergweide [[77.0, 1.0]] 49/49 49 median 77.0 declared=true repeat=true
+a04_dornwacht [[36.0, 1.0]] 49/49 49 median 36.0 declared=true repeat=true
+a04_weidensteg [[36.0, 1.0]] 49/49 49 median 36.0 declared=true repeat=true
+a04_grauforst [[36.0, 1.0]] 49/49 49 median 36.0 declared=true repeat=true
+a04_schlund [[36.0, 1.0]] 49/49 49 median 36.0 declared=true repeat=true
+a05_stadtstrand [[0.14, 1.0]] 49/49 49 median 0.14 declared=true repeat=true
+a05_porto_salice [[8.0, 1.0]] 49/49 49 median 8.0 declared=true repeat=true
+a05_cindaro [[8.0, 1.0]] 49/49 49 median 8.0 declared=true repeat=true
+a05_wegehaus [[8.0, 1.0]] 49/49 49 median 8.0 declared=true repeat=true
+a06_kleehagen [[23.99, 1.0]] 49/49 49 median 23.99 declared=true repeat=true
+a06_muehlenrain [[23.99, 1.0]] 49/49 49 median 23.99 declared=true repeat=true
+a06_markthalle [[23.99, 1.0]] 49/49 49 median 23.99 declared=true repeat=true
+a07_steinfurt [[30.0, 1.0]] 49/49 49 median 30.0 declared=true repeat=true
+a07_rabenfurt [[23.0, 1.0]] 49/49 49 median 23.0 declared=true repeat=true
+a07_versunkene_krone [[26.0, 1.0]] 49/49 49 median 26.0 declared=true repeat=true
+a07_speicher [[28.0, 1.0]] 49/49 49 median 28.0 declared=true repeat=true
+a08_graustein [[20.0, 1.0]] 49/49 49 median 20.0 declared=true repeat=true
+a08_reiterhof [[20.0, 1.0]] 49/49 49 median 20.0 declared=true repeat=true
+a08_ostwerft [[20.0, 1.0]] 49/49 49 median 20.0 declared=true repeat=true
+a09_kranichhof [[8.0, 1.0]] 49/49 49 median 8.0 declared=true repeat=true
+a09_caldris [[4.0, 1.0]] 49/49 49 median 4.0 declared=true repeat=true
+a09_nacreva [[8.0, 1.0]] 49/49 49 median 8.0 declared=true repeat=true
+a09_iscalena [[8.0, 1.0]] 49/49 49 median 8.0 declared=true repeat=true
+a09_relais [[8.0, 1.0]] 49/49 49 median 8.0 declared=true repeat=true
+a10_serevia [[26.0, 1.0]] 49/49 49 median 26.0 declared=true repeat=true
+a10_pelluca [[26.0, 1.0]] 49/49 49 median 26.0 declared=true repeat=true
+a10_merisande [[26.0, 1.0]] 49/49 49 median 26.0 declared=true repeat=true
+a10_waage [[26.0, 1.0]] 49/49 49 median 26.0 declared=true repeat=true
+a11_suedkai [[1.0, 1.0]] 49/49 49 median 1.0 declared=true repeat=true
+a11_kalkdorf [[25.0, 1.0], [24.5, 1.0]] 49/49 49 median 25.0 declared=true repeat=true
+a11_leuchtfeuer [[9.0, 1.0], [0.65, 1.0]] 49/49 49 median 9.0 declared=true repeat=true
+a11_muschelstrand [[6.0, 1.0]] 49/49 49 median 6.0 declared=true repeat=true
+a12_ostkap [[1.0, 1.0]] 49/49 49 median 1.0 declared=true repeat=true
+a12_wellenfels [[11.0, 1.0]] 49/49 49 median 11.0 declared=true repeat=true
+a12_zollhaus [[6.0, 1.0]] 49/49 49 median 6.0 declared=true repeat=true
+a12_glasruine [[9.0, 1.0]] 49/49 49 median 9.0 declared=true repeat=true
+cells mounted 278 report {"a01":{"places":{"a01_hellerbucht":{"anchor":true,"axis_y_ny":[[0.5,1.0]],"cells":2,"colliders":290,"neighbour_median":0.5,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-3840.0,"z":-896.0},"a01_klippenpfad":{"anchor":true,"axis_y_ny":[[38.0,1.0]],"cells":2,"colliders":8,"neighbour_median":38.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-1664.0,"z":-2304.0},"a01_netzhaus":{"anchor":true,"axis_y_ny":[[12.0,1.0]],"cells":4,"colliders":10,"neighbour_median":12.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":768.0,"z":768.0},"a01_salzsteg":{"anchor":true,"axis_y_ny":[[1.0,1.0]],"cells":1,"colliders":13,"neighbour_median":1.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-5248.0,"z":3200.0}},"registered":1543},"a02":{"approach":[[-10,[[49.106,0.994]]],[-9,[[48.995,0.994]]],[-8,[[48.885,0.994]]],[-7,[[48.774,0.994]]],[-6,[[48.664,0.994]]],[-5,[[48.553,0.994]]],[-4,[[48.442,0.994]]],[-3,[[48.332,0.994]]],[-2,[[48.221,0.994]]],[-1,[[48.111,0.994]]],[0,[[48.0,0.994]]],[1,[]],[2,[]],[3,[]],[4,[]],[5,[]],[6,[]],[7,[]],[8,[]],[9,[]],[10,[]]],"bridge_lower":40.0,"bridge_upper":[[48.0,1.0]],"gravity":{"end":"(-128.0, 48.09945, -0.880859)","gravity":22,"grounded":true,"lost_ground":null,"speed":4,"x":-128,"y":48.65,"z":-5},"places":{"a02_fallsteg":{"anchor":true,"axis_y_ny":[[136.0,1.0]],"cells":2,"colliders":7,"neighbour_median":136.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":896.0,"z":-2816.0},"a02_kesselbrueck":{"anchor":true,"axis_y_ny":[[48.0,0.994]],"cells":2,"colliders":103,"neighbour_median":48.811,"no_hit_x_z_adjacent_1cm":[[-136.0,0.25,0],[-136.0,4.0,0],[-136.0,8.0,0],[-132.0,0.25,0],[-132.0,4.0,0],[-132.0,8.0,0],[-128.25,0.25,0],[-128.25,4.0,0],[-128.25,8.0,0],[-128.0,0.25,0],[-128.0,4.0,0],[-128.0,8.0,0],[-127.75,0.25,0],[-127.75,4.0,0],[-127.75,8.0,0],[-124.0,0.25,0],[-124.0,4.0,0],[-124.0,8.0,0],[-120.0,0.25,0],[-120.0,4.0,0],[-120.0,8.0,0]],"rays_hit":28,"repeat":true,"upward":28,"x":-128.0,"z":0.0},"a02_steinlager":{"anchor":true,"axis_y_ny":[[36.0,1.0]],"cells":4,"colliders":19,"neighbour_median":36.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-2816.0,"z":1024.0}},"registered":1515,"walks":[{"dir":"(1.0, 0.0, 0.0)","drop":-0.0450248718261719,"end":"(-123.5352, 48.0, 56.0)","rise":0.0,"start_y":48,"steps":90,"wall":"","x":-132.5,"z":56},{"dir":"(0.0, 0.0, 1.0)","drop":-0.0478973388671875,"end":"(-128.0, 40.00009, 60.46484)","rise":0.0,"start_y":40,"steps":90,"wall":"","x":-128,"z":51.5}]},"a03":{"places":{"a03_bergweide":{"anchor":true,"axis_y_ny":[[77.0,1.0]],"cells":1,"colliders":22,"neighbour_median":77.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-2944.0,"z":1920.0},"a03_grauwehr":{"anchor":true,"axis_y_ny":[[56.0,1.0]],"cells":4,"colliders":234,"neighbour_median":56.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":0.0,"z":-256.0},"a03_nordwacht":{"anchor":true,"axis_y_ny":[[182.0,1.0]],"cells":1,"colliders":39,"neighbour_median":182.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":2688.0,"z":-2688.0}},"registered":1525},"a04":{"a04_weg_2":[{"box_hits":0,"rays_blocked":0},{"box_hits":0,"rays_blocked":0}],"places":{"a04_dornwacht":{"anchor":true,"axis_y_ny":[[36.0,1.0]],"cells":4,"colliders":874,"neighbour_median":36.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-1280.0,"z":768.0},"a04_grauforst":{"anchor":true,"axis_y_ny":[[36.0,1.0]],"cells":2,"colliders":39,"neighbour_median":36.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-3456.0,"z":-1024.0},"a04_schlund":{"anchor":true,"axis_y_ny":[[36.0,1.0]],"cells":4,"colliders":11,"neighbour_median":36.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":256.0,"z":1536.0},"a04_weidensteg":{"anchor":true,"axis_y_ny":[[36.0,1.0]],"cells":4,"colliders":17,"neighbour_median":36.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":2816.0,"z":-1792.0}},"registered":1548},"a05":{"Nela":[[9,"(-1954.0, 0.0, -1406.0)",true,false],[20,"(-1978.0, 0.0, -1414.0)",true,false],[9,"(-1954.0, 0.0, -1406.0)",true,false]],"blockers":{"E":{"local_hit":"(1056.5, 8.86, -147.0)","node":"a05_e2_4_m1/Bau/a05_e2_4_-1_0"},"N":{"local_hit":"(18.0, 8.86, -1056.5)","node":"a05_e2_0_m5/Bau/a05_e2_0_-5_0"},"S":{"local_hit":"(240.0, 8.86, 1056.5)","node":"a05_e2_0_4/Bau/a05_e2_0_4_0"},"W":{"local_hit":"(-1025.1, 1.0, -220.0)","node":"a05_5_1/Rand/a05_5_1_11"}},"places":{"a05_aurecanto":"01 reserved","a05_cindaro":{"anchor":true,"axis_y_ny":[[8.0,1.0]],"cells":4,"colliders":15,"neighbour_median":8.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":768.0,"z":3840.0},"a05_porto_salice":{"anchor":true,"axis_y_ny":[[8.0,1.0]],"cells":1,"colliders":11,"neighbour_median":8.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":384.0,"z":2176.0},"a05_stadtstrand":{"anchor":true,"axis_y_ny":[[0.14,1.0]],"cells":9,"colliders":311,"neighbour_median":0.14,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-1920.0,"z":-1408.0},"a05_wegehaus":{"anchor":true,"axis_y_ny":[[8.0,1.0]],"cells":2,"colliders":14,"neighbour_median":8.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":5632.0,"z":128.0}},"registered":1498},"a06":{"places":{"a06_kleehagen":{"anchor":true,"axis_y_ny":[[23.99,1.0]],"cells":2,"colliders":366,"neighbour_median":23.99,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-640.0,"z":-1536.0},"a06_markthalle":{"anchor":true,"axis_y_ny":[[23.99,1.0]],"cells":2,"colliders":30,"neighbour_median":23.99,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-2688.0,"z":512.0},"a06_muehlenrain":{"anchor":true,"axis_y_ny":[[23.99,1.0]],"cells":1,"colliders":28,"neighbour_median":23.99,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":1664.0,"z":1408.0}},"registered":1517},"a07":{"places":{"a07_rabenfurt":{"anchor":true,"axis_y_ny":[[23.0,1.0]],"cells":4,"colliders":94,"neighbour_median":23.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-2048.0,"z":2048.0},"a07_speicher":{"anchor":true,"axis_y_ny":[[28.0,1.0]],"cells":4,"colliders":18,"neighbour_median":28.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":1792.0,"z":-1280.0},"a07_steinfurt":{"anchor":true,"axis_y_ny":[[30.0,1.0]],"cells":1,"colliders":34,"neighbour_median":30.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":2176.0,"z":-2176.0},"a07_versunkene_krone":{"anchor":true,"axis_y_ny":[[26.0,1.0]],"cells":2,"colliders":30,"neighbour_median":26.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-640.0,"z":1280.0}},"registered":1554},"a08":{"places":{"a08_graustein":{"anchor":true,"axis_y_ny":[[20.0,1.0]],"cells":4,"colliders":24,"neighbour_median":20.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-4608.0,"z":3328.0},"a08_ostwerft":{"anchor":true,"axis_y_ny":[[20.0,1.0]],"cells":2,"colliders":7,"neighbour_median":20.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":6144.0,"z":2432.0},"a08_reiterhof":{"anchor":true,"axis_y_ny":[[20.0,1.0]],"cells":1,"colliders":9,"neighbour_median":20.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-1408.0,"z":-640.0}},"registered":1551},"a09":{"cross_sample":[{"dir":"(0.0, 0.0, 1.0)","drop":-0.0489368438720703,"end":"(-3583.75, 7.998366, -1531.491)","rise":0.0,"start_y":8,"steps":90,"wall":"","x":-3583.75,"z":-1540.5},{"dir":"(0.0, 0.0, -1.0)","drop":-0.0489368438720703,"end":"(-3583.75, 8.000172, -1540.509)","rise":0.0,"start_y":8,"steps":90,"wall":"","x":-3583.75,"z":-1531.5}],"places":{"a09_caldris":{"anchor":true,"axis_y_ny":[[4.0,1.0]],"cells":2,"colliders":101,"neighbour_median":4.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-896.0,"z":2048.0},"a09_iscalena":{"anchor":true,"axis_y_ny":[[8.0,1.0]],"cells":1,"colliders":8,"neighbour_median":8.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-7040.0,"z":-2944.0},"a09_kranichhof":{"anchor":true,"axis_y_ny":[[8.0,1.0]],"cells":4,"colliders":11,"neighbour_median":8.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":2560.0,"z":-1280.0},"a09_nacreva":{"anchor":true,"axis_y_ny":[[8.0,1.0]],"cells":4,"colliders":16,"neighbour_median":8.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-3584.0,"z":-1536.0},"a09_relais":{"anchor":true,"axis_y_ny":[[8.0,1.0]],"cells":1,"colliders":6,"neighbour_median":8.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":384.0,"z":128.0}},"registered":1574},"a10":{"places":{"a10_merisande":{"anchor":true,"axis_y_ny":[[26.0,1.0]],"cells":2,"colliders":8,"neighbour_median":26.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-2816.0,"z":-128.0},"a10_pelluca":{"anchor":true,"axis_y_ny":[[26.0,1.0]],"cells":1,"colliders":8,"neighbour_median":26.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-384.0,"z":-1664.0},"a10_serevia":{"anchor":true,"axis_y_ny":[[26.0,1.0]],"cells":4,"colliders":34,"neighbour_median":26.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":2304.0,"z":-3584.0},"a10_waage":{"anchor":true,"axis_y_ny":[[26.0,1.0]],"cells":2,"colliders":10,"neighbour_median":26.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-128.0,"z":768.0}},"registered":1495},"a11":{"places":{"a11_kalkdorf":{"anchor":true,"axis_y_ny":[[25.0,1.0],[24.5,1.0]],"cells":1,"colliders":12,"neighbour_median":25.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-896.0,"z":-1152.0},"a11_leuchtfeuer":{"anchor":true,"axis_y_ny":[[9.0,1.0],[0.65,1.0]],"cells":1,"colliders":286,"neighbour_median":9.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":1664.0,"z":5760.0},"a11_muschelstrand":{"anchor":true,"axis_y_ny":[[6.0,1.0]],"cells":2,"colliders":42,"neighbour_median":6.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-2944.0,"z":5632.0},"a11_suedkai":{"anchor":true,"axis_y_ny":[[1.0,1.0]],"cells":4,"colliders":107,"neighbour_median":1.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-768.0,"z":7680.0}},"registered":1556},"a12":{"glasruine":{"dir":"(0.0, 0.0, 1.0)","drop":-0.0449142456054688,"end":"(-1280.0, 9.000088, 5778.17)","rise":0.0,"start_y":9,"steps":21,"wall":"(0.0, 0.0, -1.0)","x":-1280,"z":5776},"places":{"a12_glasruine":{"anchor":true,"axis_y_ny":[[9.0,1.0]],"cells":2,"colliders":14,"neighbour_median":9.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-1280.0,"z":5760.0},"a12_ostkap":{"anchor":true,"axis_y_ny":[[1.0,1.0]],"cells":2,"colliders":176,"neighbour_median":1.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":1792.0,"z":1664.0},"a12_wellenfels":{"anchor":true,"axis_y_ny":[[11.0,1.0]],"cells":4,"colliders":19,"neighbour_median":11.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-512.0,"z":-2048.0},"a12_zollhaus":{"anchor":true,"axis_y_ny":[[6.0,1.0]],"cells":1,"colliders":9,"neighbour_median":6.0,"no_hit_x_z_adjacent_1cm":[],"rays_hit":49,"repeat":true,"upward":49,"x":-128.0,"z":3456.0}},"registered":1557}}
+--- a01 ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Cell a01_e2_2_3 restored, labels 1
+Cell a01_e2_m7_m10 restored, labels 6
+Cell a01_e2_m15_m4 restored, labels 6
+Cell a01_bucht restored, labels 2
+P01 depth 0.0 hits 0/9
+P01 depth 0.005 hits 9/9
+P01 depth 0.01 hits 9/9
+P01 depth 4.0 hits 9/9
+P10 depth 0.0 hits 4/9
+P10 depth 0.005 hits 5/9
+P10 depth 0.01 hits 5/9
+P10 depth 4.0 hits 9/9
+Place rays 196/196
+Post checks 16 board checks 5
+Walk (-3860.0, 1.400834, -899.9998) ticks 100043 changes 37
+Walk (749.0, 12.90084, 780.008) ticks 100063 changes 37
+Dusk physics steps 200106 grid changes 74 failures 0
+--- a02 ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+A02 P0 Läufe 72 Fehler 0
+--- a03 ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Zellen 1525 Formen 1844 Überstand 0.0
+(73, -28) Bauteile 135 Emission true Wegweiser true
+(0.0, -256.0) Treffer 49/49
+(2688.0, -2688.0) Treffer 49/49
+(-2944.0, 1920.0) Treffer 49/49
+Lauf (0.0, -239.0) -> (-6.0, -260.0) Schritte 97 Ende (-6.0, 56.00085, -260.0)
+(84, -36) Bauteile 18 Emission true Wegweiser true
+(84, -37) Bauteile 36 Emission true Wegweiser false
+(85, -36) Bauteile 23 Emission true Wegweiser true
+(85, -37) Bauteile 40 Emission true Wegweiser false
+a03_pult Abend false Zugang und E true Kontakt (-6.0, 55.99662, -260.1091)
+Lauf (-6.0, -260.0) -> (0.0, -239.0) Schritte 97 Ende (0.0, 56.00093, -239.0)
+Lauf (2651.0, -2688.0) -> (2688.0, -2697.0) Schritte 184 Ende (2688.0, 182.0009, -2697.0)
+(95, -46) Bauteile 221 Emission true Wegweiser true
+a03_signal Abend false Zugang und E true Kontakt (2688.0, 182.0001, -2697.909)
+Lauf (2688.0, -2697.0) -> (2651.0, -2688.0) Schritte 184 Ende (2651.0, 182.0009, -2688.0)
+Lauf (0.0, -239.0) -> (-6.0, -260.0) Schritte 97 Ende (-6.0, 56.00073, -260.0)
+(84, -36) Bauteile 18 Emission true Wegweiser true
+(84, -37) Bauteile 36 Emission true Wegweiser false
+(85, -36) Bauteile 23 Emission true Wegweiser true
+(85, -37) Bauteile 40 Emission true Wegweiser false
+a03_pult Abend true Zugang und E true Kontakt (-6.0, 55.99784, -260.0991)
+Lauf (-6.0, -260.0) -> (0.0, -239.0) Schritte 97 Ende (0.0, 56.00093, -239.0)
+Lauf (2651.0, -2688.0) -> (2688.0, -2697.0) Schritte 184 Ende (2688.0, 182.0009, -2697.0)
+(95, -46) Bauteile 221 Emission true Wegweiser true
+a03_signal Abend true Zugang und E true Kontakt (2688.0, 182.0001, -2697.909)
+Lauf (2688.0, -2697.0) -> (2651.0, -2688.0) Schritte 184 Ende (2651.0, 182.0009, -2688.0)
+A03 getrennte Ziele Fehler 0
+--- a04 ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[-1280, 768] 49/49
+[2816, -1792] 49/49
+[-3456, -1024] 49/49
+[256, 1536] 49/49
+a04_schlund_hinweis Durchlauf 1 Fehler kumuliert 0
+a04_schlund_hinweis Durchlauf 2 Fehler kumuliert 0
+a04_krug_hinweis Durchlauf 1 Fehler kumuliert 0
+a04_krug_hinweis Durchlauf 2 Fehler kumuliert 0
+a04_lager_hinweis Durchlauf 1 Fehler kumuliert 0
+a04_lager_hinweis Durchlauf 2 Fehler kumuliert 0
+a04_muehle_hinweis Durchlauf 1 Fehler kumuliert 0
+a04_muehle_hinweis Durchlauf 2 Fehler kumuliert 0
+Meshüberstand 0.0
+Abend Fehler 0
+--- a05 ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Nela hour=9 count=1 position=(-1954.0, 0.0, -1406.0)
+a05_strand_bank hour=9 anchor=49/49  walks=4 errors=0
+a05_postwand hour=9 anchor=49/49  walks=4 errors=0
+a05_trog hour=9 anchor=49/49  walks=8 errors=0
+Cindaro side lanes x=749,753 walks=4 errors=0
+a05_cindaro_bank hour=9 anchor=49/49  walks=2 errors=0
+Nela hour=21 count=1 position=(-1978.0, 0.0, -1414.0)
+a05_strand_bank hour=21 anchor=49/49  walks=4 errors=0
+a05_postwand hour=21 anchor=49/49  walks=4 errors=0
+a05_trog hour=21 anchor=49/49  walks=8 errors=0
+Cindaro side lanes x=749,753 walks=4 errors=0
+a05_cindaro_bank hour=21 anchor=49/49  walks=2 errors=0
+01 loader created=54 freed=54 errors=[]
+ready false
+a05_strand_bank hour=18 anchor=49/49  walks=4 errors=0
+a05_postwand hour=18 anchor=49/49  walks=4 errors=0
+a05_trog hour=18 anchor=49/49  walks=8 errors=0
+Cindaro side lanes x=749,753 walks=4 errors=0
+a05_cindaro_bank hour=18 anchor=49/49  walks=2 errors=0
+a05_wegehaus_schild dusk viewport centre=(640.0001, 372.4345)
+a05_porto_schild dusk viewport centre=(640.0, 346.7115)
+a05_cindaro_schild dusk viewport centre=(640.0, 316.882)
+a05_strand_schild dusk viewport centre=(640.0001, 276.7362)
+dusk=true low=true signs=6 failures=0
+--- a06_after ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ORT 19 h | low true | sun 0.17000000178814 | 1517 cells
+Cycle 0 anchors 147 floors 23.9900016784668 / 26.9999980926514 market 23.9899997711182
+0 (-640.0, 23.99085, -1498.917) 
+1 (-649.9215, 23.99085, -1498.999) 
+2 (-649.9999, 23.99085, -1518.98) a06_laden
+3 (-649.9999, 23.99085, -1499.083) 
+4 (-640.0784, 23.99085, -1499.001) 
+5 (-640.0002, 27.00084, -1517.953) 
+6 (-648.9187, 27.00083, -1518.0) a06_zimmer
+E 1 Das kleine Fenster über der Werkstatt gehört schon zur Wohnung. Die Besichtigung ist kostenlos.
+7 (-640.0836, 27.00084, -1518.0) 
+8 (-640.0001, 23.99085, -1499.018) 
+0 (-2716.0, 24.09, 514.0) 
+1 (-2716.0, 23.99084, 491.0807) a06_drehbank
+2 (-2716.0, 23.99079, 511.9161) 
+3 (-2688.023, 23.99094, 511.9999) 
+4 (-2688.0, 23.99092, 505.0833) a06_aushang
+5 (-2688.0, 23.99094, 511.9175) 
+6 (-2678.009, 23.99094, 511.9999) 
+7 (-2678.0, 23.99084, 519.9182) a06_anzeigen
+8 (-2678.0, 23.99084, 512.0827) 
+9 (-2662.013, 23.99094, 512.0001) 
+10 (-2662.0, 23.99084, 486.0808) a06_sattel
+11 (-2662.0, 23.99084, 513.9167) 
+0 (1664.0, 24.09, 1408.0) 
+1 (1664.0, 23.99094, 1385.072) a06_muehle
+2 (1664.0, 23.99094, 1407.917) 
+3 (1697.974, 23.99094, 1408.0) 
+4 (1698.0, 23.99084, 1381.026) a06_speicher
+5 (1698.0, 23.99084, 1407.917) 
+clearance 5/5 | signs 4/4 | walking OK
+Cycle 1 anchors 147 floors 23.9900016784668 / 26.9999980926514 market 23.9899997711182
+0 (-640.0, 23.99085, -1498.916) 
+1 (-649.9215, 23.99085, -1498.999) 
+2 (-649.9999, 23.99085, -1518.98) a06_laden
+3 (-649.9999, 23.99085, -1499.083) 
+4 (-640.0784, 23.99085, -1499.001) 
+5 (-640.0002, 27.00084, -1517.955) 
+6 (-648.9187, 27.00083, -1518.0) a06_zimmer
+E 2 Das kleine Fenster über der Werkstatt gehört schon zur Wohnung. Die Besichtigung ist kostenlos.
+7 (-640.0836, 27.00084, -1518.0) 
+8 (-640.0001, 23.99085, -1499.018) 
+0 (-2716.0, 24.09, 514.0) 
+1 (-2716.0, 23.99084, 491.0807) a06_drehbank
+2 (-2716.0, 23.99079, 511.9161) 
+3 (-2688.023, 23.99094, 511.9999) 
+4 (-2688.0, 23.99092, 505.0833) a06_aushang
+5 (-2688.0, 23.99094, 511.9175) 
+6 (-2678.009, 23.99094, 511.9999) 
+7 (-2678.0, 23.99084, 519.9182) a06_anzeigen
+8 (-2678.0, 23.99084, 512.0827) 
+9 (-2662.013, 23.99094, 512.0001) 
+10 (-2662.0, 23.99084, 486.0808) a06_sattel
+11 (-2662.0, 23.99084, 513.9167) 
+0 (1664.0, 24.09, 1408.0) 
+1 (1664.0, 23.99094, 1385.072) a06_muehle
+2 (1664.0, 23.99094, 1407.917) 
+3 (1697.974, 23.99094, 1408.0) 
+4 (1698.0, 23.99084, 1381.026) a06_speicher
+5 (1698.0, 23.99084, 1407.917) 
+clearance 5/5 | signs 4/4 | walking OK
+A06 E3 PASS visits 2 fixture and module unchanged | calls 10400
+--- a06_before ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ORT 18 h | low false | sun 0.39500001072884 | 1517 cells
+Cycle 0 anchors 147 floors 23.9900016784668 / 26.9999980926514 market 23.9899997711182
+0 (-640.0, 23.99085, -1498.917) 
+1 (-649.9215, 23.99085, -1498.999) 
+2 (-649.9999, 23.99085, -1518.98) a06_laden
+3 (-649.9999, 23.99085, -1499.083) 
+4 (-640.0784, 23.99085, -1499.001) 
+5 (-640.0002, 27.00084, -1517.953) 
+6 (-648.9187, 27.00083, -1518.0) a06_zimmer
+E 1 Das kleine Fenster über der Werkstatt gehört schon zur Wohnung. Die Besichtigung ist kostenlos.
+7 (-640.0836, 27.00084, -1518.0) 
+8 (-640.0001, 23.99085, -1499.018) 
+0 (-2716.0, 24.09, 514.0) 
+1 (-2716.0, 23.99084, 491.0807) a06_drehbank
+2 (-2716.0, 23.99079, 511.9161) 
+3 (-2688.023, 23.99094, 511.9999) 
+4 (-2688.0, 23.99092, 505.0833) a06_aushang
+5 (-2688.0, 23.99094, 511.9175) 
+6 (-2678.009, 23.99094, 511.9999) 
+7 (-2678.0, 23.99084, 519.9182) a06_anzeigen
+8 (-2678.0, 23.99084, 512.0827) 
+9 (-2662.013, 23.99094, 512.0001) 
+10 (-2662.0, 23.99084, 486.0808) a06_sattel
+11 (-2662.0, 23.99084, 513.9167) 
+0 (1664.0, 24.09, 1408.0) 
+1 (1664.0, 23.99094, 1385.072) a06_muehle
+2 (1664.0, 23.99094, 1407.917) 
+3 (1697.974, 23.99094, 1408.0) 
+4 (1698.0, 23.99084, 1381.026) a06_speicher
+5 (1698.0, 23.99084, 1407.917) 
+clearance 5/5 | signs 4/4 | walking OK
+Cycle 1 anchors 147 floors 23.9900016784668 / 26.9999980926514 market 23.9899997711182
+0 (-640.0, 23.99085, -1498.916) 
+1 (-649.9215, 23.99085, -1498.999) 
+2 (-649.9999, 23.99085, -1518.98) a06_laden
+3 (-649.9999, 23.99085, -1499.083) 
+4 (-640.0784, 23.99085, -1499.001) 
+5 (-640.0002, 27.00084, -1517.955) 
+6 (-648.9187, 27.00083, -1518.0) a06_zimmer
+E 2 Das kleine Fenster über der Werkstatt gehört schon zur Wohnung. Die Besichtigung ist kostenlos.
+7 (-640.0836, 27.00084, -1518.0) 
+8 (-640.0001, 23.99085, -1499.018) 
+0 (-2716.0, 24.09, 514.0) 
+1 (-2716.0, 23.99084, 491.0807) a06_drehbank
+2 (-2716.0, 23.99079, 511.9161) 
+3 (-2688.023, 23.99094, 511.9999) 
+4 (-2688.0, 23.99092, 505.0833) a06_aushang
+5 (-2688.0, 23.99094, 511.9175) 
+6 (-2678.009, 23.99094, 511.9999) 
+7 (-2678.0, 23.99084, 519.9182) a06_anzeigen
+8 (-2678.0, 23.99084, 512.0827) 
+9 (-2662.013, 23.99094, 512.0001) 
+10 (-2662.0, 23.99084, 486.0808) a06_sattel
+11 (-2662.0, 23.99084, 513.9167) 
+0 (1664.0, 24.09, 1408.0) 
+1 (1664.0, 23.99094, 1385.072) a06_muehle
+2 (1664.0, 23.99094, 1407.917) 
+3 (1697.974, 23.99094, 1408.0) 
+4 (1698.0, 23.99084, 1381.026) a06_speicher
+5 (1698.0, 23.99084, 1407.917) 
+clearance 5/5 | signs 4/4 | walking OK
+A06 E3 PASS visits 2 fixture and module unchanged | calls 10400
+--- a07 ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+lokal P05 direkt 0 innen 9 E2-Ersatz 9
+lokal P06 direkt 9 innen 9 E2-Ersatz 0
+lokal P12 direkt 0 innen 9 E2-Ersatz 9
+lokal P18 direkt 0 innen 9 E2-Ersatz 9
+Welt P05 direkt 0 innen 9 E2-Ersatz 9
+Welt P06 direkt 0 innen 9 E2-Ersatz 0
+Welt P12 direkt 0 innen 9 E2-Ersatz 9
+Welt P18 direkt 0 innen 9 E2-Ersatz 9
+Runde 1 Schilder 77 freie Boxen kumuliert 11 Bodenläufe 22 Fehler 0
+Runde 2 Schilder 77 freie Boxen kumuliert 22 Bodenläufe 44 Fehler 0
+Zellen ein/aus 608/608 Gesamtfehler 0
+--- a08 ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+cells 1551 floor { "position": (-4608.0, 20.0, 3328.0), "normal": (0.0, 1.0, 0.0), "face_index": 481, "collider_id": 66605550244, "collider": a08_terrain:<StaticBody3D#66605550244>, "shape": 0, "rid": RID(4294967296113) }
+bounds 5730 bad 0
+SEAL Edric > preview > Edric · paths unchanged
+RELOAD 12 cells · 9 boards · 1551 roots · dusk true ambient 0.37000000476837
+ANCHOR a08_graustein 49/49
+ANCHOR a08_reiterhof 49/49
+ANCHOR a08_ostwerft 49/49
+RAY P06 step 0.25 total 97 direct 68 all4 96 only4 29
+RAY P06 step 0.05 total 481 direct 341 all4 480 only4 140
+BODY P06 in frames 344 lost 0 dy 0.0439 end (30559.53, 13.99893, 2048.0)
+BODY P06 out frames 344 lost 0 dy 0.0013 end (30536.6, 13.99893, 2048.0)
+RAY P13 step 0.25 total 97 direct 97 all4 96 only4 0
+RAY P13 step 0.05 total 481 direct 457 all4 480 only4 24
+BODY P13 in frames 344 lost 0 dy 0.0019 end (33152.0, 28.99893, -4644.714)
+BODY P13 out frames 344 lost 0 dy 0.0013 end (33152.0, 28.99893, -4667.706)
+RAY P17 step 0.25 total 97 direct 89 all4 96 only4 8
+RAY P17 step 0.05 total 481 direct 432 all4 480 only4 49
+BODY P17 in frames 344 lost 0 dy 0.0013 end (35328.0, 14.99893, 4439.491)
+BODY P17 out frames 344 lost 0 dy 0.0019 end (35328.0, 14.99893, 4462.492)
+BODY -4594 in frames 82 lost 0 dy 0.0019 end (31246.0, 19.99882, 3593.538)
+BODY -4594 out frames 82 lost 0 dy 0.0019 end (31246.0, 19.99883, 3598.963)
+BODY -4608 in frames 331 lost 0 dy 0.0019 end (31232.0, 19.99893, 3636.0)
+BODY -4608 out frames 331 lost 0 dy 0.0019 end (31232.0, 19.99893, 3614.0)
+BODY -1392 in frames 135 lost 0 dy 0.0019 end (34448.0, 19.99893, -375.0)
+BODY -1392 out frames 135 lost 0 dy 0.0019 end (34448.0, 19.99893, -384.0)
+BODY 6160 in frames 180 lost 0 dy 0.0013 end (42000.0, 19.99893, 2699.991)
+BODY 6160 out frames 180 lost 0 dy 0.0019 end (42000.0, 19.99893, 2688.009)
+E3 failures 0
+--- a09 ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+a09 E3 Fehler 0
+--- a10 ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Uhr 10 Schilder 12 Zellen 1495
+Ortsraster 196/196
+Ufer 42 Knoten, 84/84 Strahlen von beiden Seiten
+Kapsel an Abschnittsmitten 42/42
+a10_hofgasse Eingang und Ausgang geprüft
+a10_gastweg Eingang und Ausgang geprüft
+a10_waagweg Eingang und Ausgang geprüft
+Ufer X 896 schräg 0.0 Halt (896.0001, 20.34541, 2336.062) Rückkehr (896.0114, 23.17465, 2297.993)
+Ufer X 880 schräg 0.48 Halt (885.0992, 20.35049, 2339.69) Rückkehr (885.2172, 23.4271, 2297.989)
+Ufer X 908 schräg -0.48 Halt (903.7939, 20.34912, 2337.828) Rückkehr (903.7451, 23.20586, 2297.962)
+Uhr 18 Schilder 12 Zellen 1495
+Ortsraster 196/196
+Ufer 42 Knoten, 84/84 Strahlen von beiden Seiten
+Kapsel an Abschnittsmitten 42/42
+a10_hofgasse Eingang und Ausgang geprüft
+a10_gastweg Eingang und Ausgang geprüft
+a10_waagweg Eingang und Ausgang geprüft
+Ufer X 896 schräg 0.0 Halt (896.0001, 20.34541, 2336.062) Rückkehr (896.0115, 23.1746, 2297.993)
+Ufer X 880 schräg 0.48 Halt (885.0992, 20.35049, 2339.69) Rückkehr (885.2172, 23.43459, 2297.989)
+Ufer X 908 schräg -0.48 Halt (903.7939, 20.34912, 2337.828) Rückkehr (903.7451, 23.20586, 2297.962)
+Fehler 0
+--- a11 ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+steps=32524 errors=0
+--- a12 ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Dusk 19:00, local test
+Place rays 196
+P09 post reload 81/81
+P17 post reload 81/81
+Ruin stop (-1280.0, 9.000088, 5778.17)
+Access (-128.0, 6.000844, 3441.058)
+Access (1807.0, 1.000816, 1653.996)
+Access (-492.0, 11.00084, -2060.003)
+4 m/s quay (1807.0, 0.999297, 1654.039)
+4 m/s quay (1807.0, 1.000078, 1663.961)
+E3 failures 0

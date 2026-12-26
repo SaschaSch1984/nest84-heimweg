@@ -56,6 +56,7 @@ func run():
 	g.battle.calm=8.
 	g.s.weather=0
 	for room in ["","","","","","taverne","rosen","haus"]:
+		if room=="haus":g.s.house=true
 		if g.room!=room:g.transition(room)
 		g.s.day+=1
 		g.s.hour=9.

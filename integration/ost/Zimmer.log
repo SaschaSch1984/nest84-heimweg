@@ -1,0 +1,13 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Heimweg 0.8.16 · Osttor privat | Pakete 0 | Gegner +0 | Ausrüstung +0 | Hinweise 0
+FIXTURE pid=31 d=15811.255774 SHA256=6ad7ae9da9ecd93940e20db32627b8813cde90ad798a55f9babf703b6f323840
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Heimweg 0.8.16 · Osttor privat | Pakete 0 | Gegner +0 | Ausrüstung +0 | Hinweise 0
+RESTORE pid=52 SHA256=6ad7ae9da9ecd93940e20db32627b8813cde90ad798a55f9babf703b6f323840 GPU=llvmpipe (LLVM 19.1.7, 256 bits)
+PNG Ost_15811.256_0000.png px=(960, 540) d=15811.255774 Held=(14199.0, 27.0, -1518.0) Theo=(14200.15, 27.0, -1517.56)
+RENDER frames=0 moving=0 start=15811.255774 end=15811.255774 waits=0

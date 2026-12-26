@@ -1,0 +1,30 @@
+[gd_scene format=4]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rqnl6"]
+cull_mode = 2
+albedo_color = Color(0.52156866, 0.6, 0.34901962, 1)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_yua4r"]
+_surfaces = [{
+"aabb": AABB(0, 31.50768, 0, 256, 4.448824, 256),
+"format": 34359738375,
+"material": SubResource("StandardMaterial3D_rqnl6"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAALr9C0IAAAAAAAAAQ7xKBkIAAABDAAAAAPMQD0IAAABDAAAAQ7xKBkIAAABDAAAAALr9C0IAAAAAAAAAQ1EzA0IAAAAAAAAAQ/APB0IAAIBDAAAAAPMQD0IAAABDAAAAQ7xKBkIAAABDAAAAAPMQD0IAAABDAAAAQ/APB0IAAIBDAAAAAHbTD0IAAIBDAACAQ7sP/EEAAAAAAAAAQ7xKBkIAAABDAAAAQ1EzA0IAAAAAAAAAQ7xKBkIAAABDAACAQ7sP/EEAAAAAAACAQycpAUIAAABDAACAQ670AUIAAIBDAAAAQ7xKBkIAAABDAACAQycpAUIAAABDAAAAQ7xKBkIAAABDAACAQ670AUIAAIBDAAAAQ/APB0IAAIBD5YLZ/SQCbcEpgln+pAERwYaC2P0mAj3BKYJZ/qQBEcHlgtn9JAJtwXeCSP61ATfBC4Ij/tsBAcGGgtj9JgI9wSmCWf6kARHBhoLY/SYCPcELgiP+2wEBwVWC2P0mAiXBB4K6/kMBAcEpgln+pAERwXeCSP61ATfBKYJZ/qQBEcEHgrr+QwEBwb+Bu/5DAd3AdIG7/kMBuMApgln+pAERwb+Bu/5DAd3AKYJZ/qQBEcF0gbv+QwG4wAuCI/7bAQHB")
+}]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_3adh3"]
+data = PackedVector3Array(0, 34.99778, 0, 128, 33.572983, 128, 0, 35.766552, 128, 128, 33.572983, 128, 0, 34.99778, 0, 128, 32.800114, 0, 128, 33.765564, 256, 0, 35.766552, 128, 128, 33.572983, 128, 0, 35.766552, 128, 128, 33.765564, 256, 0, 35.956505, 256, 256, 31.50768, 0, 128, 33.572983, 128, 128, 32.800114, 0, 128, 33.572983, 128, 256, 31.50768, 0, 256, 32.290188, 128, 256, 32.488945, 256, 128, 33.572983, 128, 256, 32.290188, 128, 128, 33.572983, 128, 256, 32.488945, 256, 128, 33.765564, 256)
+
+[node name="a01_e2_m4_m1" type="Node3D" unique_id=1781993373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1024, 0, -256)
+
+[node name="a01_obj0" type="MeshInstance3D" parent="." unique_id=1845322882]
+mesh = SubResource("ArrayMesh_yua4r")
+
+[node name="a01_obj1" type="StaticBody3D" parent="." unique_id=1862901402]
+
+[node name="a01_obj0" type="CollisionShape3D" parent="a01_obj1" unique_id=874825498]
+shape = SubResource("ConcavePolygonShape3D_3adh3")

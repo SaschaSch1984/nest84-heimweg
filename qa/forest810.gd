@@ -29,13 +29,19 @@ func run():
 	land.set_process(false)
 	var before:=land.obstacles.duplicate()
 	var trees:=0
+	var harbor_trees:=0
+	var quay:=Rect2(-152.,-13.,55.,72.)
 	for cell in land._tree_cells:
 		var records:Array=land._tree_cells[cell]
 		trees+=records.size()
+		for record in records:
+			var trunk:Vector3=record[1].origin
+			if quay.has_point(Vector2(trunk.x,trunk.z)):harbor_trees+=1
 		if land._lod[cell].mesh.surface_get_array_index_len(0)!=records.size()*6:
 			check(false,"distant count")
 			break
-	check(trees==11630,"silhouettes")
+	check(trees==11627,"silhouettes including Westkai clearance")
+	check(harbor_trees==0,"dry docks and basin stay clear")
 	var grove:=Grove.new().create(land)
 	grove.visible=false
 	land.add_child(grove)

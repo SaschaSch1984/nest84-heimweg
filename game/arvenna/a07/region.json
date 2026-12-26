@@ -1,0 +1,311 @@
+{
+  "schema": "arvenna.plan/1",
+  "id": "a07",
+  "name": "Rabenfurt",
+  "origin_m": [
+    25344,
+    0
+  ],
+  "boundary": [
+    [
+      -5210.58,
+      -4668.2059
+    ],
+    [
+      -5210.58,
+      4462.9917
+    ],
+    [
+      5192.0622,
+      4462.9917
+    ],
+    [
+      5192.0622,
+      -4668.2059
+    ]
+  ],
+  "area_m2": 94988581.606,
+  "places": [
+    {
+      "id": "a07_steinfurt",
+      "name": "Steinfurt",
+      "kind": "town",
+      "xz": [
+        2176,
+        -2176
+      ],
+      "role": "Feste Wagenfurt und Fußsteg",
+      "source": "Buchort"
+    },
+    {
+      "id": "a07_rabenfurt",
+      "name": "Rabenfurt",
+      "kind": "city",
+      "xz": [
+        -2048,
+        2048
+      ],
+      "role": "Stadt im Binnenland",
+      "source": "Buchort"
+    },
+    {
+      "id": "a07_versunkene_krone",
+      "name": "Versunkene Krone",
+      "kind": "ruin",
+      "xz": [
+        -640,
+        1280
+      ],
+      "role": "Alter Ringwall vor Rabenfurt",
+      "source": "Buchort"
+    },
+    {
+      "id": "a07_speicher",
+      "name": "Speicher",
+      "kind": "guild",
+      "xz": [
+        1792,
+        -1280
+      ],
+      "role": "Botenstation bei Maren Holt",
+      "source": "Arbeitsname"
+    }
+  ],
+  "roads": [
+    {
+      "id": "a07_road_01",
+      "points": [
+        [
+          3328,
+          -4668.2059
+        ],
+        [
+          3328,
+          -4644.2059
+        ],
+        [
+          2176,
+          -2176
+        ],
+        [
+          1792,
+          -1280
+        ],
+        [
+          -640,
+          1280
+        ],
+        [
+          -2048,
+          2048
+        ],
+        [
+          -3200,
+          4438.9917
+        ],
+        [
+          -3200,
+          4462.9917
+        ]
+      ],
+      "width": 6
+    },
+    {
+      "id": "a07_road_02",
+      "points": [
+        [
+          -2048,
+          2048
+        ],
+        [
+          -5186.58,
+          640
+        ],
+        [
+          -5210.58,
+          640
+        ]
+      ],
+      "width": 6
+    },
+    {
+      "id": "a07_road_03",
+      "points": [
+        [
+          -640,
+          1280
+        ],
+        [
+          5168.0622,
+          2048
+        ],
+        [
+          5192.0622,
+          2048
+        ]
+      ],
+      "width": 6
+    },
+    {
+      "id": "a07_road_04",
+      "points": [
+        [
+          1792,
+          -1280
+        ],
+        [
+          896,
+          4438.9917
+        ],
+        [
+          896,
+          4462.9917
+        ]
+      ],
+      "width": 6
+    },
+    {
+      "id": "a07_road_05",
+      "points": [
+        [
+          2176,
+          -2176
+        ],
+        [
+          -1280,
+          -4644.2059
+        ],
+        [
+          -1280,
+          -4668.2059
+        ]
+      ],
+      "width": 6
+    }
+  ],
+  "gates": [
+    {
+      "id": "P05",
+      "to": "a06",
+      "xz": [
+        -5210.58,
+        640
+      ],
+      "world_m": [
+        20133.42,
+        640
+      ],
+      "outward": [
+        -1,
+        0
+      ],
+      "y": 23,
+      "width": 6,
+      "straight_m": 24,
+      "clear_half_width_m": 6
+    },
+    {
+      "id": "P06",
+      "to": "a08",
+      "xz": [
+        5192.0622,
+        2048
+      ],
+      "world_m": [
+        30536.0622,
+        2048
+      ],
+      "outward": [
+        1,
+        0
+      ],
+      "y": 14,
+      "width": 6,
+      "straight_m": 24,
+      "clear_half_width_m": 6
+    },
+    {
+      "id": "P12",
+      "to": "a03",
+      "xz": [
+        -1280,
+        -4668.2059
+      ],
+      "world_m": [
+        24064,
+        -4668.2059
+      ],
+      "outward": [
+        0,
+        -1
+      ],
+      "y": 43,
+      "width": 6,
+      "straight_m": 24,
+      "clear_half_width_m": 6
+    },
+    {
+      "id": "P16",
+      "to": "a11",
+      "xz": [
+        896,
+        4462.9917
+      ],
+      "world_m": [
+        26240,
+        4462.9917
+      ],
+      "outward": [
+        0,
+        1
+      ],
+      "y": 25,
+      "width": 6,
+      "straight_m": 24,
+      "clear_half_width_m": 6
+    },
+    {
+      "id": "P18",
+      "to": "a04",
+      "xz": [
+        3328,
+        -4668.2059
+      ],
+      "world_m": [
+        28672,
+        -4668.2059
+      ],
+      "outward": [
+        0,
+        -1
+      ],
+      "y": 32,
+      "width": 6,
+      "straight_m": 24,
+      "clear_half_width_m": 6
+    },
+    {
+      "id": "P19",
+      "to": "a10",
+      "xz": [
+        -3200,
+        4462.9917
+      ],
+      "world_m": [
+        22144,
+        4462.9917
+      ],
+      "outward": [
+        0,
+        1
+      ],
+      "y": 24,
+      "width": 6,
+      "straight_m": 24,
+      "clear_half_width_m": 6
+    }
+  ],
+  "protected": [],
+  "legacy_docks": [],
+  "topic": "Schatzkarten"
+}
