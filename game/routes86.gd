@@ -1,4 +1,5 @@
 extends RefCounted
+const Coins=preload("res://coins810.gd")
 ## The atlas describes the wider world. Only registered valley destinations can be booked.
 var g
 var d={}
@@ -61,7 +62,7 @@ func mail():
 	var job=d.parcel
 	d.parcel={}
 	g.s.coins+=job.pay
-	d.report=job.agent+" aus "+town(job.k)+"   ·   "+stamp(job.when)+"   ·   "+("Verzögerung "+duration(job.delay) if job.delay>0 else "Pünktlich")+"   ·   +%d Kupfer"%job.pay
+	d.report=job.agent+" aus "+town(job.k)+"   ·   "+stamp(job.when)+"   ·   "+("Verzögerung "+duration(job.delay) if job.delay>0 else "Pünktlich")+"   ·   +%s"%Coins.full(job.pay)
 	g.worldbook.record("Der Frachtbrief ist da",d.report)
 	if job.kind==1:g.worldbook.d.supply=mini(12,g.worldbook.d.supply+1)
 	if job.kind==2:g.s.mate_xp[job.ally]+=18

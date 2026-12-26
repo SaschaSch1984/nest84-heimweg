@@ -1,4 +1,4 @@
-HEIMWEG   /   DIE UNTERARTEN VON AURECANTO   /   0.8.9
+HEIMWEG   /   DIE UNTERARTEN VON AURECANTO   /   0.8.10
 NEST84   ·   Bestiarium der Gilde
 
 Drücke nach dem Einstieg F12. Das Buch enthält 100 Grundarten und
@@ -45,6 +45,7 @@ bestehen. Bezeichnung und Menü passen sich der jeweiligen Art an.
 BESTIARIUM UND FÜTTERUNG
 
 F12                    Bestiarium öffnen oder schließen
+Strg + F12             Wildnis, Pflege, Gefährten, Rivalen und Legenden
 Pfeil links / rechts   Grundart wechseln
 Pfeil hoch / runter    Zwischen Grundform und Unterarten wechseln
 A und D                 3D-Modell drehen
@@ -58,7 +59,10 @@ die Tiere in deiner Nähe, zuerst das nächste. Prüfe den Namen über den
 Mahlzeiten. Gold markiert wirksames Futter. „Fremd“ verdrängt eine
 Portion, kann am aktuellen Ort aber keine solche Unterart erzeugen.
 
-Die Testfütterung ist kostenlos und verbraucht keine Gegenstände.
+Die Probemahlzeiten ändern ausschließlich die Vorschau. „×5“ ersetzt
+keine echten Mahlzeiten. Für eine bleibende Eisenmahlzeit brauchst du im
+Abstand bis 8 m den Knopf „Echt füttern“ und ein Stück Eisen im Vorrat.
+Beim Testen entstehen weder Vertrauen noch Erfahrung oder Beute.
 Ein Formwechsel unterbricht einen laufenden Angriff und erhält ungefähr
 den prozentualen Lebensstand. Beendest du das Menü, geht der Kampf weiter.
 

@@ -1,4 +1,5 @@
 extends RefCounted
+const Coins=preload("res://coins810.gd")
 
 var g
 var who=""
@@ -170,11 +171,11 @@ func talk(k):
 func shop(extra=""):
 	var s=g.s
 	var price=45+35*s.power
-	var acts=[["Heiltrank · 12 Cu","buy"]]
-	if s.power<5:acts.append(["Klinge +1 · %d Cu"%price,"blade"])
+	var acts=[["Heiltrank · %s"%Coins.short(Coins.POTION),"buy"]]
+	if s.power<5:acts.append(["Klinge +1 · %s"%Coins.short(price),"blade"])
 	acts.append(["Wochenmarkt","p:tab:2"])
 	acts.append(["Schließen","close"])
-	dialog("Jorin Falk",extra+"Du trägst %d Kupfer und %d Heiltränke. Deine Klinge ist auf Stufe %d von 5. Jorin verkauft Tränke und verstärkt dein Schwert."%[s.coins,s.pots,s.power],acts,"Händler   /   Marktplatz")
+	dialog("Jorin Falk",extra+"Du hast %s und %d Heiltränke. Deine Klinge ist auf Stufe %d von 5."%[Coins.full(s.coins),s.pots,s.power],acts,"Händler   /   Marktplatz")
 
 func exam():
 	var s=g.s
@@ -196,12 +197,12 @@ func turn_in(i):
 		g.track=g.trail.current() if g.room=="" else "leave"
 		if g.room!="":g.outside_goal=g.trail.current()
 		g.snd("loot")
-		dialog("Mira West","„Hier ist dein Lohn. Und hör mal, ein Fuhrmann hat am Südufer einen kleinen Hund gesehen. Rot um den Hals und so kurze Beine, sagt er. Als ich nach seinem Ohr fragte, musste er lachen.“",[["Zum Südufer","walk:pawprint"],["Später suchen","close"]],"Auftrag erledigt   /   +%d Kupfer   /   +%d EP   /   +1 Lernpunkt"%[JOBS[i][3],JOBS[i][4]])
+		dialog("Mira West","„Hier ist dein Lohn. Und hör mal, ein Fuhrmann hat am Südufer einen kleinen Hund gesehen. Rot um den Hals und so kurze Beine, sagt er. Als ich nach seinem Ohr fragte, musste er lachen.“",[["Zum Südufer","walk:pawprint"],["Später suchen","close"]],"Auftrag erledigt   /   +%s   /   +%d EP   /   +1 Lernpunkt"%[Coins.full(JOBS[i][3]),JOBS[i][4]])
 		return
 	g.snd("loot")
 	update()
 	var bonus=" Du darfst dich jetzt bei Mira freiwillig prüfen lassen." if s.done.size()>=5 and s.rank==0 or s.done.size()==8 and s.rank==1 else ""
-	dialog("Auftrag abgeschlossen","„%s“ bringt dir %d Kupfer, %d Erfahrung und einen Lernpunkt.%s Aktueller Rang %s."%[JOBS[i][0],JOBS[i][3],JOBS[i][4],bonus,g.RANKS[s.rank]],[["Weitere Aufträge","jobs"],["Mit Mira sprechen","mira"],["Weiter","close"]],"Gilde   /   %d von 8 Aufträgen"%s.done.size())
+	dialog("Auftrag abgeschlossen","„%s“ bringt dir %s, %d Erfahrung und einen Lernpunkt.%s Aktueller Rang %s."%[JOBS[i][0],Coins.full(JOBS[i][3]),JOBS[i][4],bonus,g.RANKS[s.rank]],[["Weitere Aufträge","jobs"],["Mit Mira sprechen","mira"],["Weiter","close"]],"Gilde   /   %d von 8 Aufträgen"%s.done.size())
 
 func act(id):
 	if id.get_slice(":",0) in ["life86","world86","routes86","loot86","saga","moped","legion","domain","worldbook","city","hound","change"]:
@@ -244,13 +245,13 @@ func act(id):
 		"shop":shop()
 		"buy","blade":
 			var price=12 if id=="buy" else 45+35*s.power
-			if price>s.coins:shop("Dafür fehlt dir Kupfer. ")
+			if price>s.coins:shop("Dir fehlen %s. "%Coins.full(price-s.coins))
 			else:
 				s.coins-=price
 				if id=="buy":s.pots+=1
 				else:s.power+=1
 				g.snd("loot")
-				shop("Gekauft! ")
+				shop("Bezahlt   ·   "+Coins.full(price)+". ")
 		"ask":
 			s.welcome=true
 			g.create_grid_gate()

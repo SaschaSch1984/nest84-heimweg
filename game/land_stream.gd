@@ -23,11 +23,13 @@ func _linear(data:PackedFloat32Array,x:float,z:float) -> float:
 func bake() -> void:
 	var r := RandomNumberGenerator.new()
 	r.seed=781*cell.x+93017*cell.y+578119
-	batches=[[],[],[],[],[],[],[]]
+	batches=[[],[],[],[],[],[],[],[],[],[],[]]
 	for rec in forest:
 		batches[rec[0]].append(rec[1])
 	# Shrubs, wind-swept tufts and flower clumps are only populated close to the camera.
-	for i in 185:
+	# The last 4 batches are only displayed on High and Ultra. All
+	# transforms remain shared across presets and deterministic per cell.
+	for i in 443:
 		var x := cell.x*32.+r.randf()*32.
 		var z := cell.y*32.+r.randf()*32.
 		if absf(x)<58 and absf(z)<60:continue
@@ -48,5 +50,21 @@ func bake() -> void:
 		var species:=4 if i%6>0 else 5
 		if i%14==0:species=6
 		var scale:=r.randf_range(.66,1.37)
-		var rot:=Basis(Vector3.UP,r.randf()*TAU).scaled(Vector3.ONE*scale)
+		var heading:=r.randf()*TAU
+		var slope:=Vector3(
+			_linear(elevation,x-.4,z)-_linear(elevation,x+.4,z),.8,
+			_linear(elevation,x,z-.4)-_linear(elevation,x,z+.4)).normalized()
+		if i>=185:
+			# Meadows crowd the path margins, thickets and ferns gather in
+			# hollows. Small stones sit on inclines instead of hovering over
+			# one side of the slope.
+			var patch:=sin(x*.33+z*.5)+cos(z*.71-x*.2)
+			species=7
+			if i%10==0 or (slope.y<.85 and i%3==0):
+				species=9
+				scale*=1.24 if slope.y<.88 else .49
+			elif patch<-.7 and h<22.:species=8
+			elif patch>.82 and i%4==0:species=10
+			else:scale*=1.18
+		var rot:=(Basis(Quaternion(Vector3.UP,slope))*Basis(Vector3.UP,heading)).scaled(Vector3.ONE*scale)
 		batches[species].append(Transform3D(rot,Vector3(x,h-.026,z)))

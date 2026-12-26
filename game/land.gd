@@ -45,6 +45,11 @@ var _jobs := {}
 var _pending: Array[Vector2i] = []
 var _prototypes: Array[Mesh] = []
 var _focus := Vector2.INF
+var _horizon:=preload("res://forest810.gd").new()
+var _enhanced:Array=[]
+var _canopy_materials:Array=[]
+var _forest_active:=false
+var _weather:Vector2=Vector2(-1.,-1.)
 var _memorial: Node3D
 var _star_gate: Node3D
 var _bench_tea: Node3D
@@ -1407,17 +1412,13 @@ func _forest() -> void:
 					records.append([kind,xf])
 					_space(x,z,angle,ground)
 					_block(0,0,.108*h,.108*h)
-					_tube(-.53*Y,Y*h*.56,h*.06,h*.032,BEAM,4)
-					if kind==0 or kind==3:
-						_tube(Y*h*.22,Y*h,h*.254,0,Color("26654e") if kind==0 else Color("acd1cd"),6)
-					else:
-						_blob(Y*h*.66,Vector3(.428,.397,.416)*h,Color("599343") if kind==1 else Color("cb6b28"),5)
+					# The old distant deciduous crown advanced the RNG 25 times.
+					if kind==1 or kind==2:
+						for discard in 25:rng.randf()
 			if legacy:legacy_state=rng.state
 			if not records.is_empty():
-				_done("Baumgruppen",false)
-				var distant:MeshInstance3D=get_child(-1)
-				distant.visibility_range_end=262.
-				distant.visibility_range_end_margin=20.
+				var distant:=_horizon.cluster(records)
+				add_child(distant)
 				_lod[cell]=distant
 				_tree_cells[cell]=records
 	_space()
@@ -1464,6 +1465,41 @@ func _prototype_meshes() -> void:
 		_blob(Vector3(_r(-.47,.47),.215,_r(-.47,.47)),Vector3(.563,.413,.48),_tone(Color("508635"),.15),5)
 	_store_prototype(wind)
 
+# The optional profile reuses all transforms. Switching quality never
+# restarts a worker or touches persistent landscape and collision data.
+func set_canopy(grove:Node3D,meshes:Array,materials:Array) -> void:
+	_enhanced=meshes
+	_canopy_materials=materials
+	grove.visibility_changed.connect(_toggle_forest.bind(grove))
+	visibility_changed.connect(_toggle_forest.bind(grove))
+	_toggle_forest(grove)
+
+func _toggle_forest(grove:Node3D) -> void:
+	if not grove.is_inside_tree() or not is_visible_in_tree() or _forest_active==grove.visible:return
+	_forest_active=grove.visible
+	_weather=Vector2(-1.,-1.)
+	if not _forest_active:forest_weather(0.,0.)
+	for group in _loaded.values():
+		for node in group.get_children():_style_batch(node)
+
+func _style_batch(node:MultiMeshInstance3D) -> void:
+	var kind:int=node.get_meta(&"forest_kind")
+	if kind>=_prototypes.size():
+		node.visible=_forest_active
+		if not _forest_active:return
+	node.multimesh.mesh=_enhanced[kind] if _forest_active else _prototypes[kind]
+	if kind>=4:
+		node.visibility_range_end=48. if _forest_active else 66.
+		node.visibility_range_end_margin=6.
+
+func forest_weather(snow:float,wet:float) -> void:
+	if _weather==Vector2(snow,wet):return
+	_weather=Vector2(snow,wet)
+	_horizon.mat.set_shader_parameter("winter",snow)
+	for m:ShaderMaterial in _canopy_materials:
+		m.set_shader_parameter("winter",snow)
+		m.set_shader_parameter("wet",wet)
+
 func _cell_center(cell:Vector2i) -> Vector2:
 	return Vector2(cell)*32.+Vector2(16,16)
 
@@ -1495,15 +1531,14 @@ func _commit_job(job:StreamJob) -> void:
 		if batch.is_empty():continue
 		var m:=MultiMesh.new()
 		m.transform_format=MultiMesh.TRANSFORM_3D
-		m.mesh=_prototypes[i]
 		m.instance_count=batch.size()
 		for j in batch.size():m.set_instance_transform(j,batch[j])
 		var node:=MultiMeshInstance3D.new()
 		node.multimesh=m
+		node.set_meta(&"forest_kind",i)
+		_style_batch(node)
 		if i>=4:
 			node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			node.visibility_range_end=66.
-			node.visibility_range_end_margin=12.
 		group.add_child(node)
 	add_child(group)
 	_loaded[job.cell]=group
@@ -1977,6 +2012,7 @@ func _borderlands() -> void:
 				_tube(p-Y*.6,end,.044,.032,_tone(Color("748844")),4)
 				_tube(end,end+Y*.32,.075,.062,OAK,5)
 		_done("Schilf",false)
+		get_child(-1).set_meta(&"legacy_herbs",true)
 
 func _forges() -> void:
 	_house(0,-17,13,9,2,Color("712d28"))

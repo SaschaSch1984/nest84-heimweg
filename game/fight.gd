@@ -1,5 +1,7 @@
 extends RefCounted
 ## Active combat only. No guild rank is required or changed here.
+const Coins=preload("res://coins810.gd")
+const Motion=preload("res://motion810.gd")
 const ArsenalCombat=preload("res://arsenal/combat.gd")
 const SK = [
 	[
@@ -108,7 +110,9 @@ var link_source=-1
 var roll=0.
 var rollvec=Vector2.ZERO
 var haste=0.
+var fatal_serial=0
 var swing=0.
+var swing_speed=1.
 var cd=0.
 var dashcd=0.
 var hurts=0.
@@ -242,6 +246,11 @@ func potion():
 
 func dodge():
 	if dashcd>0:return
+	for job in jobs.duplicate():
+		if job.kind=="melee810":
+			jobs.erase(job)
+			swing=0.
+			swing_speed=1.
 	g.route.clear()
 	rollvec=g.hud.motion_vector().rotated(-g.yaw)
 	if rollvec.length()<.1:rollvec=-g.face
@@ -266,12 +275,15 @@ func _slash(p,dir,col):
 			var angle=lerpf(-1.39,1.39,progress)
 			var normal=Vector3(sin(angle),0,-cos(angle))
 			var tip=normal*2.35+Vector3.UP*(.66-progress*1.04)
+			arc_mesh.surface_set_color(Color(1.,1.,1.,sin(progress*PI)))
 			arc_mesh.surface_add_vertex(tip)
+			arc_mesh.surface_set_color(Color(1.,1.,1.,0.))
 			arc_mesh.surface_add_vertex(tip-normal*sin(PI*progress)*.33)
 		arc_mesh.surface_end()
 	var arc=MeshInstance3D.new()
 	arc.mesh=arc_mesh
-	arc.material_override=g.solid(Color(col,.89))
+	arc.material_override=g.solid(Color(col,.97))
+	arc.material_override.vertex_color_use_as_albedo=true
 	arc.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	g.world.add_child(arc)
 	arc.position=g.v3(p,.97)
@@ -285,6 +297,8 @@ func _slash(p,dir,col):
 
 func attack():
 	if blade_cd>0. or roll>0:return
+	for job in jobs:
+		if job.kind=="melee810":return
 	var piece=g.inv.arsenal.current()
 	if not piece.is_empty():
 		ArsenalCombat.attack(self,piece)
@@ -292,22 +306,73 @@ func attack():
 	var target=_nearest(g.a,3.55)
 	if target!=null and target.p.distance_to(g.a)>.05:g.face=g.a.direction_to(target.p)
 	blade_cd=(.31 if haste>0. else .46)*(1.-g.classes.amount("tempo")*.07)
+	_begin_swing({},g.ICE)
+
+func _begin_swing(piece:Dictionary,tint:Color):
+	g.forge_style.start_draw()
+	var kind=piece.get("kind",Motion.hand_weapon(g.hero))
+	var cfg=Motion.profile(kind)
+	var span=minf(cfg[0],maxf(.10,blade_cd*.945))
 	swing=.30
+	swing_speed=.30/span
+	# Capture the weapon and aim, never the contacts. Menus pause the job.
+	jobs.append({"kind":"melee810","wait":span*cfg[1],"contact":cfg[1],
+		"item":g.s.worn.get("weapon",-1),"weapon":piece,"color":tint,
+		"room":g.room,"face":g.face,"style":kind})
+
+func _advance_swing(job,dt):
+	if g.s.worn.get("weapon",-1)!=job.item or g.room!=job.room or roll>0. or g.s.hp<=0 or (g.room=="" and g.wild86.safe(g.a)) or (not job.weapon.is_empty() and g.s.tough.get(job.item,100)<=0):
+		swing=0.
+		swing_speed=1.
+		jobs.erase(job)
+		return
+	job.wait-=dt
+	if job.wait>0.:return
+	jobs.erase(job)
+	g.face=job.face
+	# Snap the visible frame to contact even if a slow frame crosses it.
+	g.hero.rotation.y=g.angle(job.face)
+	g.hero.pose(0.,g.running,1.-job.contact)
 	g.snd("swipe")
+	if job.weapon.is_empty():_base_contact()
+	else:ArsenalCombat._strike(self,job.weapon,job.color)
+
+func _base_contact():
 	var connected=false
 	var crit=hits%3==2
-	_slash(g.a,g.face,g.GOLD if crit else g.ICE)
+	ArsenalCombat._sweep(g,2.67,1.53,g.GOLD if crit else g.ICE,false,Motion.hand_weapon(g.hero))
 	for u in g.units:
 		if not _hostile(u):continue
 		var d=g.a.distance_to(u.p)
 		if d>(3.7 if u.id=="titan" else 3.42 if u.id=="dragon" else 3.22 if u.id in MAJOR else 2.67):continue
 		if d>.82 and g.face.dot(g.a.direction_to(u.p))<.04:continue
+		if not ArsenalCombat._clear(g,g.a,u.p):continue
 		_damage(u,_weapon_power(crit),g.GOLD if crit else Color.WHITE)
+		_melee_feedback(u,g.GOLD if crit else g.ICE,not connected)
 		if u.hp>0 and g.s.worn.get("weapon",-1)==g.inv.ritter+1 and g.s.tough.get(g.inv.ritter+1,100)>0:
 			u.fire=3
 			u.burn_cd=.65
 		connected=true
 	if connected:_weapon_contact()
+
+func _melee_feedback(u,tint,first):
+	if first:g.snd("tap")
+	if u.hp<=0:return
+	# Only the presentation recoils. No forced movement or stun.
+	u.recoil810=.16
+	u.recoil_dir810=g.a.direction_to(u.p)*(.048 if u.id in MAJOR else .145)
+	if first and g.s.outdoor_detail and DisplayServer.get_name()!="headless":
+		ArsenalCombat.sparks(g,u,tint)
+
+func _recoil(u,dt):
+	u.recoil810=maxf(0.,u.recoil810-dt)
+	var k=u.recoil810/.16
+	var bounce=sin(PI*pow(k,2.))*k
+	var shift=u.recoil_dir810*bounce
+	u.ob.position=g.v3(u.p,u.get("hop",0.))+Vector3(shift.x,.078*bounce,shift.y)
+	if k<=0.:
+		u.erase("recoil810")
+		u.erase("recoil_dir810")
 
 func _weapon_power(crit):
 	return (18+3*(g.s.lv-1)+g.inv.bonus())*(1.6 if blessings>0 else 1.)*(1.55+g.classes.amount("critical")*.25 if crit else 1.)*(1.+g.classes.amount("blade")*.08)
@@ -316,11 +381,25 @@ func _weapon_power(crit):
 func _weapon_contact():
 	g.codex.event(8)
 	g.saga.hit()
+	g.smith.on_hit()
+	g.forge_style.contact()
 	hits+=1
 	if hits%8==0:g.inv.wear("weapon",1)
 	blessings=maxi(0,blessings-1)
 	g.s.mp=minf(g.maxmp(),g.s.mp+2.+g.classes.amount("thirst")*2.)
 	if hits%3==0:_trigger(4)
+
+# Only actual, registered animals may be killed by wilderness simulation.
+# No calls to the player damage pipeline, even on the last point of life.
+func wild_hurt(u,amount,cause="wildlife"):
+	if cause not in ["creature","wildlife","environment"] or amount<=0:return false
+	if g.room!="" or not u is Dictionary or u.get("hp",0)<=0 or not u.has("pack86"):return false
+	if u.get("code","")!="" or g.wild86.safe(u.p) or u.has("lured"):return false
+	if not u.has("fauna_id") or g.fauna.views.identity(u).is_empty():return false
+	u.hp=maxi(0,u.hp-maxi(1,roundi(amount)))
+	g.fauna.hurt(u,"environment" if cause=="environment" else "wildlife")
+	if u.hp==0:_finish_down(u,"environment" if cause=="environment" else "wildlife")
+	return true
 
 func _damage(u,n,col):
 	if not _hostile(u):return
@@ -332,6 +411,7 @@ func _damage(u,n,col):
 	if g.academy.damage(u,dealt):return
 	var before_hp=u.hp
 	u.hp=maxi(0,u.hp-dealt)
+	if u.has("fauna_id"):g.fauna.hurt(u)
 	if u.id=="titan" and u.hp>0:
 		for threshold in [.70,.35]:
 			if before_hp>=u.maxhp*threshold and u.hp<u.maxhp*threshold:
@@ -355,11 +435,42 @@ func _damage(u,n,col):
 	if u.hp>0:
 		g.pulse(u.p,col,.39,.17,.61)
 		return
+	_finish_down(u,"player")
+
+func _finish_down(u,cause):
+	if u.hp>0 or u.get("resolved810",false):return
+	u.resolved810=true
 	_cancel(u)
 	u.ob.visible=false
 	u.anger=false
 	u.dead=35.
+	var simulated=false
+	for field in ["test","test_feeding","sandbox","preview","free_feed","practice","training","simulation","test_feed","free_feeding"]:
+		if u.get(field,false):simulated=true
+	if simulated:
+		if u.has("fauna_id"):g.fauna.release(u)
+		return
+	g.reward_depth+=1
+	var linked=u.has("fauna_id")
+	var report=g.fauna.begin_defeat(u,cause) if linked else {}
 	g.wild86.down(u)
+	var grant=cause in ["player","companion"]
+	if linked:
+		grant=grant and report.get("review",false) and report.get("base")==u.id and report.get("cause")==cause
+		if grant and g.smith.forge!=null:
+			# The two modules can advise on a material. Only inv.loot writes stock.
+			var proposal=report.duplicate()
+			proposal.merge({"individual_id":report.entity_id,"confirmed":true,"credited":true})
+			var hint=g.smith.forge.on_defeat(proposal)
+			if hint.get("ok",false):u.forge_material=hint.get("material","")
+		var result=g.fauna.end_defeat(report,grant)
+		grant=grant and result.get("recorded",false)
+		if u.has("fauna_id"):g.fauna.release(u)
+	if grant:_reward(u)
+	g.reward_depth-=1
+	if g.reward_depth==0:g.save_game()
+
+func _reward(u):
 	g.pulse(u.p,g.GOLD,1.5,.44)
 	var credit=u.id
 	if u.has("species"):
@@ -380,7 +491,7 @@ func _damage(u,n,col):
 	g.gain(xp,coins)
 	g.inv.loot(u)
 	g.packs87.reward(g,u)
-	_label(u.p+Vector2(.23,-.8),"+%d EP · +%d Cu"%[xp,coins],g.GOLD)
+	_label(u.p+Vector2(.23,-.8),"+%d EP · +%s"%[xp,Coins.short(coins)],g.GOLD)
 	if u.id=="boss":
 		g.track="portal"
 		g.route.clear()
@@ -392,7 +503,6 @@ func _damage(u,n,col):
 			g.track="mira"
 			g.toast("Auftrag erfüllt · Hol deinen Lohn bei Mira ab.")
 	_trigger(6)
-	g.save_game()
 
 func cast():
 	if cd>0.:return
@@ -891,6 +1001,7 @@ func _deliver(u):
 	if hidden>0. or hurts>.17:return
 	var hurt=combat_stats[u.get("form",u.id)][4]*(1.32 if u.heavy else 1.)*(.5 if shield>0. else 1.)*g.inv.defense()
 	hurt*=(1.+.18*u.depth)*g.classes.protection(u.heavy)
+	if u.has("fauna_id"):hurt*=g.fauna.power(u)
 	cd=maxf(0.,cd-g.classes.amount("counter")*.45)
 	if u.blinded>0.:hurt*=.65
 	if _rift(u,1):hurt*=.5
@@ -900,6 +1011,7 @@ func _deliver(u):
 			var gain=mini(u.maxhp-u.hp,roundi(minf(g.s.hp,roundi(hurt))*.5))
 			if gain>0:
 				u.hp+=gain
+				if u.has("fauna_id"):g.fauna.hurt(u,"heal")
 				g.beam(g.a,u.p,g.GREEN)
 				_label(u.p,"+%d"%gain,g.GREEN)
 	hurts=.35
@@ -915,6 +1027,13 @@ func _deliver(u):
 	_label(g.a,"−%d"%roundi(hurt),g.RED)
 	g.route.clear()
 	if g.s.hp<=0:
+		fatal_serial+=1
+		var rescued=g.smith.rescue("hero/%d/%d/%d"%[g.s.day,blows_taken,fatal_serial])
+		g.fauna.player_down(u,rescued)
+		if rescued:
+			g.pulse(g.a,g.GOLD,2.,.66)
+			g.toast("Phönixamulett   ·   Ein Viertel deiner Lebenskraft kehrt zurück.")
+			return
 		_revive()
 		return
 	if mirror>0.:
@@ -924,9 +1043,13 @@ func _deliver(u):
 	if g.s.hp<.35*g.maxhp():_trigger(5)
 
 func _restore(u):
+	u.erase("resolved810")
+	u.erase("recoil810")
+	u.erase("recoil_dir810")
 	_cancel(u)
 	u.p=u.home
 	u.hp=u.maxhp
+	if u.has("fauna_id"):g.fauna.hurt(u,"heal")
 	u.ob.position=g.v3(u.home)
 	u.ob.rotation.y=PI
 	u.ob.visible=true
@@ -1037,6 +1160,9 @@ func _ai(u,dt):
 		return
 	var step=dt*(.53 if u.slow>0. else 1.)
 	u.recover=maxf(0.,u.recover-step)
+	if u.has("fauna_id") and g.fauna.evade(u):
+		if u.wind>0.:_cancel(u)
+		u.anger=false
 	if u.anger:
 		calm=0.
 		if u.wind>0.:
@@ -1062,6 +1188,7 @@ func _ai(u,dt):
 				var previous=u.p
 				_move(u,g.a,stats[1]*(1.+.043*u.depth)*step)
 				moved=u.p!=previous
+	elif u.has("fauna_id") and g.fauna.roaming(u):return
 	elif u.p.distance_to(u.home)>.1:
 		u.ob.rotation.y=g.angle(u.home-u.p)
 		_move(u,u.home,stats[1]*dt)
@@ -1087,7 +1214,8 @@ func tick(dt):
 	hidden=maxf(0.,hidden-dt)
 	shield=maxf(0.,shield-dt)
 	greed=maxf(0.,greed-dt)
-	swing=maxf(0.,swing-dt)
+	swing=maxf(0.,swing-dt*swing_speed)
+	if swing<=0.:swing_speed=1.
 	calm+=dt
 	if roll>0.:
 		roll=maxf(0.,roll-dt)
@@ -1097,6 +1225,9 @@ func tick(dt):
 		floats[i].time-=dt
 		if floats[i].time<=0.:floats.remove_at(i)
 	for job in jobs.duplicate():
+		if job.kind=="melee810":
+			_advance_swing(job,dt)
+			continue
 		if job.kind=="arsenal_shot":
 			if ArsenalCombat.advance(self,job,dt):
 				jobs.erase(job)
@@ -1114,6 +1245,7 @@ func tick(dt):
 	var melee=false
 	for u in g.units:
 		_ai(u,dt)
+		if u.has("recoil810") and u.hp>0:_recoil(u,dt)
 		if not _hostile(u):continue
 		var d=g.a.distance_to(u.p)
 		if d<=8.:

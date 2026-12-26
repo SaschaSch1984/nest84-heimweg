@@ -86,6 +86,9 @@ func mechanics():
 	for i in 8:
 		b.blade_cd=0.
 		b.attack()
+		# Resolve contact without advancing the Titan AI between controlled hits.
+		for j in b.jobs.duplicate():
+			if j.kind=="melee810":b._advance_swing(j,j.wait)
 	check(g.s.tough.get(5,100)==99,"Weapon wear")
 	g.s.hp=g.maxhp()
 	for i in 3:
@@ -140,7 +143,7 @@ func all_builds():
 
 func run():
 	var temp=OS.get_environment("XDG_DATA_HOME").simplify_path()
-	if not temp.begins_with("/tmp/") or not OS.get_user_data_dir().begins_with(temp+"/") or FileAccess.file_exists("user://heimweg_089_1.sav"):
+	if not temp.begins_with("/tmp/") or not OS.get_user_data_dir().begins_with(temp+"/") or FileAccess.file_exists("user://heimweg_0810_1.sav"):
 		printerr("Use a fresh XDG_DATA_HOME below /tmp.")
 		quit(2)
 		return

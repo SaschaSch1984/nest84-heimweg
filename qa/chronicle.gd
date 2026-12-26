@@ -15,7 +15,7 @@ func choose(id):
 	for row in g.story.options:
 		if row[1]==id:ok=true
 	ck(ok,"option "+id)
-	g.story.act(id)
+	if ok and g.menu=="dialog":g.story.act(id)
 func goto(id):
 	if g.menu!="":g.show_screen("")
 	var count=0
@@ -42,10 +42,25 @@ func goto(id):
 func arrive():
 	goto(g.quest.goal())
 	g.interact()
+func pier_lesson():
+	# Wild encounters can consume Q shortly before the pier. Wait for the
+	# real cooldown and mana regeneration, never edit either clock or save.
+	# A combat cast within eight metres may already have taught Lina.
+	for frame in 240:
+		if g.s.lina!=4 or g.menu!="":return
+		if g.battle.cd<=0. and g.s.mp>=g.battle.cost():
+			g.hud.action("cast")
+			return
+		if g.battle._nearest(g.a,4.)!=null:
+			g.battle.attack()
+			if g.s.hp<.45*g.maxhp():g.battle.potion()
+		g._process(dt)
+
 func run():
-	if OS.get_environment("XDG_DATA_HOME")=="" or FileAccess.file_exists("user://heimweg_089_1.sav"):
+	if OS.get_environment("XDG_DATA_HOME")=="" or FileAccess.file_exists("user://heimweg_0810_1.sav"):
 		quit(12)
 		return
+	seed(810)
 	g=load("res://main.tscn").instantiate()
 	root.add_child(g)
 	await process_frame
@@ -58,6 +73,7 @@ func run():
 	ck(g.s.name=="Sascha" and g.s.rank==1 and g.s.build[0]==2 and g.s.dog and g.s.schema==3 and sha==FileAccess.get_sha256("user://heimweg_01.sav"),"migration")
 	g.to_title()
 	for j in 2:
+		seed(810+j)
 		g.choose_slot(2+j)
 		g.new_name=["Luna","Aren"][j]
 		g.creating=[j,1,2,j]
@@ -82,7 +98,7 @@ func run():
 		choose(["l:frost","l:fire"][j])
 		choose("walk:pier")
 		goto("pier")
-		g.battle.cast()
+		pier_lesson()
 		ck(g.s.lina==5 and g.s.lesson==j,"lesson")
 		g._process(dt)
 		g.interact()

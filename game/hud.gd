@@ -1,4 +1,6 @@
 extends Control
+var fieldbook=preload("res://fieldbook810.gd").new()
+const Coins=preload("res://coins810.gd")
 const title_pic=preload("res://title.png")
 const logo=preload("res://icon.svg")
 const body=preload("res://Inter_400Regular.ttf")
@@ -28,6 +30,7 @@ var preview
 var doll
 var typing=false
 var photo=false
+var purse=preload("res://wallet810.gd").new()
 var mirror=preload("res://mirror.gd").new()
 var g
 var W:float
@@ -67,8 +70,12 @@ func motion_vector():
 	if m.length()>.1:return m.normalized()
 	return joy_vec
 func back():
+	if g.smith.active():
+		g.smith.close()
+		return
 	match g.menu:
 		"load":return
+		"purse":g.show_screen("pack")
 		"":g.show_screen("pause")
 		"title":g.show_screen("quit")
 		"quit","slots":g.show_screen("title")
@@ -94,8 +101,14 @@ func window_mode():
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 	else:DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 func _input(e):
-	if g==null or g.loading:return
+	if g==null or g.loading or g.smith.active():return
 	if g.started and e is InputEventKey and e.pressed and not e.echo:
+		if e.keycode==KEY_F12 and g.menu=="fieldbook":
+			g.show_screen("")
+			return
+		if e.keycode==KEY_F12 and e.ctrl_pressed and g.menu in ["","fauna","pause"]:
+			fieldbook.open(self)
+			return
 		if e.keycode==KEY_F12 and g.menu in ["","pause","fauna","feeding"]:
 			if g.menu=="feeding":
 				back()
@@ -199,6 +212,8 @@ func _input(e):
 		elif g.menu=="classes" and e.keycode==KEY_X:action("close")
 		elif g.menu in ["classes","skills","codex"] and e.keycode==KEY_TAB:action("tree88")
 		elif g.menu=="expeditions" and e.keycode==KEY_G:back()
+		elif g.menu=="pack" and e.keycode==KEY_M:action("purse")
+		elif g.menu=="purse" and e.keycode in [KEY_M,KEY_I]:back()
 		elif (g.menu=="pack" and (e.keycode==KEY_I or e.keycode==KEY_U and g.closet.tab==2 or e.keycode==KEY_O and g.closet.tab==3)) or (g.menu=="chronicle" and e.keycode==KEY_L) or (g.menu=="people" and e.keycode==KEY_B):back()
 		elif (g.menu=="map" and e.keycode==KEY_M) or (g.menu=="skills" and e.keycode==KEY_K) or (g.menu=="jobs" and e.keycode==KEY_J) or (g.menu=="card" and e.keycode==KEY_C):back()
 		elif g.menu=="title" and e.keycode==KEY_ENTER:action("continue" if g.saved else "choose")
@@ -288,6 +303,7 @@ func action(id):
 		"world86":g.world86.act(id.substr(8))
 		"life86":g.life86.act(id.substr(7))
 		"wild86":g.wild86.act(id.substr(7))
+		"fieldbook":fieldbook.act(self,id)
 		"fauna":
 			if id=="fauna":fauna.open(self)
 			else:fauna.act(self,id)
@@ -320,6 +336,7 @@ func action(id):
 		"job":g.beruf.act(id)
 		"contract":g.contracts.act(id.substr(9))
 		"pack":g.closet.open(0)
+		"purse":purse.act(self,id)
 		"packrings7":g.closet.open(2)
 		"trail":g.trail.hint()
 		"company":g.company.open()
@@ -502,7 +519,7 @@ func pane(title,subtitle):
 	var y=cy-322
 	box(x,y,1130,644,dark,edge,18,2)
 	text(x+34,y+19,title,35,white,serif)
-	text(x+35,y+68,subtitle,18,gold,bold,false,965)
+	text(x+35,y+68,subtitle,18,gold,bold,false,657 if g.menu=="pack" else 965)
 	btn(x+1038,y+26,61,56,"×","back",3,31)
 	line(x+33,y+104,1063)
 	return Vector2(x+34,y+122)
@@ -515,6 +532,7 @@ func _draw():
 	cy=H/2.
 	pad=clampf((W-1280.)*.17+27.,27.,82.)
 	hot.clear()
+	if g.smith.active():return
 	if not g.started or g.menu=="load":
 		var k=maxf(W/title_pic.get_width(),H/title_pic.get_height())
 		var span=title_pic.get_size()*k
@@ -545,6 +563,7 @@ func _draw():
 			"worldbook":g.worldbook.draw(self)
 			"loot86":g.loot86.draw(self)
 			"fauna":fauna.draw(self)
+			"fieldbook":fieldbook.draw(self)
 			"feeding":feeding.draw(self)
 			"legion":g.legion.draw(self)
 			"domain":g.domain.draw(self)
@@ -557,6 +576,7 @@ func _draw():
 			"map":cart.draw()
 			"slots":slots()
 			"pack":g.closet.draw()
+			"purse":purse.draw(self)
 			"company":g.company.draw()
 			"lives":g.lives.draw()
 			"time":g.clockwork.panel_time()
@@ -592,7 +612,7 @@ func home():
 	if g.saved:btn(x+3,y+325,355,57,"Neue Reise","again",3)
 	btn(x+3,y+397 if g.saved else y+325,172,54,"Steuerung","help",0,19)
 	btn(x+186,y+397 if g.saved else y+325,172,54,"Beenden","quit",0,19)
-	text(x+4,H-45,"0.8.9    /    TAB   SKILLBAUM    /    F12   BESTIARIUM",15,sub,bold)
+	text(x+4,H-45,"0.8.10 · Alpha    /    TAB   SKILLBAUM    /    F12   BESTIARIUM",15,sub,bold)
 	btn(W-pad-148,H-68,148,48,"Mitwirkende","credits",3,16)
 func confirm():
 	var reset=g.menu=="reset"
@@ -865,7 +885,7 @@ func pause():
 	btn(p.x+854,p.y+16,204,47,"Pakete"+("  (!) " if not g.packs87.notes.is_empty() else ""),"packs87",1,18)
 func info():
 	var help=g.menu=="help"
-	var p=pane("Steuerung" if help else "Mitwirkende","Aurecanto   /   Prolog   /   Heimweg  0.8.9")
+	var p=pane("Steuerung" if help else "Mitwirkende","Aurecanto   /   Prolog   /   Heimweg  0.8.10 · Alpha")
 	if help:
 		var lines=[
 			["Laufen","W A S D   ·   Umschalt zum Rennen","Pos1  Nordblick"],
@@ -873,7 +893,7 @@ func info():
 			["Angriff","Linksklick oder Leertaste halten","M  Wegführung"],
 			["Kunst / Ausweichen","Q   /   Strg oder Alt","Rote Kreise meiden"],
 			["Reden / Sammeln","E oder F   ·   Antwort 1 bis 4","Auch an Türen"],
-			["Trank / Inventar","R   /   I","L  Linas Chronik"],
+			["Trank / Inventar","R   /   I   ·   Im Inventar öffnet M die Münzen","L  Linas Chronik"],
 			["Menüs","M Karte   ·   J Aufträge   ·   Tab Skillbaum","F1 Weltbuch  ·  G Reisen"],
 			["Pause / Gildenkarte","Esc   /   C     ·     F11 Vollbild","B  Persönlicher Ruf"]]
 		for i in lines.size():
@@ -901,7 +921,7 @@ func card():
 	text(x+198,y+226,s.name+"   ·   Stufe "+str(s.lv),23,white,bold,true,364)
 	bar(x+51,y+287,294,12,float(s.xp)/g.needxp(),gold)
 	text(x+198,y+314,"%d / %d Erfahrung"%[s.xp,g.needxp()],19,sub,body,true)
-	text(x+198,y+366,"%d Kupfer   /   %d Tränke"%[s.coins,s.pots],21,white,bold,true)
+	text(x+198,y+366,"%s   /   %d Tränke"%[Coins.short(s.coins),s.pots],21,white,bold,true,376)
 	var marks=0
 	for group in s.known:marks+=group.size()
 	var info=[
@@ -944,7 +964,7 @@ func journal():
 	text(x,y+174,"Fortschritt   "+st.progress(qi),20,green if st.ready(qi) else white,bold)
 	bar(x,y+213,500,10,float(st.count(qi))/st.total(qi),green)
 	text(x,y+248,"Lohn",21,gold,bold)
-	text(x,y+286,"%d Kupfer   ·   %d EP   ·   1 Lernpunkt"%[q[3],q[4]],21,white)
+	text(x,y+286,"%s   ·   %d EP   ·   1 Lernpunkt"%[Coins.full(q[3]),q[4]],21,white)
 	var paid=qi in s.done
 	var here="mira" in g.npcs and g.a.distance_to(g.npcs.mira.p)<=3.2 and st.ready(qi) and s.talked
 	text(x,y+357,"Bereits abgerechnet." if paid else ("Erst mit Mira sprechen." if not s.talked else ("Abgabe bei Mira in der Gilde." if st.ready(qi) else "Die Markierung führt dich zum Ziel.")),19,sub)

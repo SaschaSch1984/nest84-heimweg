@@ -32,7 +32,7 @@ for platform in Windows Linux; do
   else
     file "$exe" | grep -q 'PE32+'
   fi
-  cp "$root/PROJEKTSTAND.md" "$root/ANLEITUNG.txt" "$root/LICENSE" "$root/THIRD_PARTY_NOTICES.md" "$folder/"
+  cp "$root/NEU-0810.md" "$root/PROJEKTSTAND.md" "$root/ANLEITUNG.txt" "$root/LICENSE" "$root/THIRD_PARTY_NOTICES.md" "$folder/"
   cp -r "$root/$project/LICENSES" "$root/Pakete" "$root/docs" "$folder/"
   cp "$root/Baukasten.html" "$root/PACKFORMAT.md" "$root/GEGNER.md" "$root/AUSRUESTUNG.md" "$root/BESTIARIUM.txt" "$folder/"
   cp "$root/docs/Weltentwurf.html" "$folder/"

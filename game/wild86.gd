@@ -51,6 +51,9 @@ func tick(dt):
 		if u.p.distance_squared_to(g.a)>64*64:continue
 		u.feed_cd-=dt
 		if u.feed_cd<=0.:
+			# Linked animals search the pre-existing forage sites first.
+			# Preserve the legacy meal if no path is available after 10 s.
+			if u.has("fauna_id") and u.forage!="" and u.feed_cd> -10.:continue
 			feed(u,u.forage)
 
 	if g.room!="":return
@@ -174,6 +177,7 @@ func scout():
 	for u in g.units.duplicate():
 		if not u.has("pack86"):continue
 		if u.home.distance_squared_to(g.a)>112*112 or (u.period!=watch and u.p.distance_squared_to(g.a)>52*52):
+			g.fauna.release(u)
 			g.battle._cancel(u)
 			g.units.erase(u)
 			g.actor_pool.erase(u.ob)
@@ -216,7 +220,8 @@ func scout():
 				if before==g.units.size():continue
 				var u=g.units.back()
 				u.merge({"cell86":cell,"pack86":token,"period":watch})
-				u.ob.visible=at.distance_to(g.a)<75
+				g.fauna.bind(u)
+				u.ob.visible=u.p.distance_to(g.a)<75
 				pop+=1
 
 # F12 provides one optional test encounter. The wilderness generator and
@@ -291,7 +296,10 @@ func feed(u,portion):
 	if u.has("diet_slot"):
 		if u.code!="" and g.s.cave_morning==g.change.active:g.s.cave_meals[u.diet_slot]=u.meals
 		elif u.get("period",-1)==g.s.wild_watch:g.s.wild_meals[u.diet_slot]=u.meals
-	g.battle.adapt(u,Eco.resolve(u.id,u.biome,u.meals))
+	var next=Eco.resolve(u.id,u.biome,u.meals)
+	if next!=u.form and u.has("fauna_id"):g.fauna.views.before_form_change(u)
+	g.battle.adapt(u,next)
+	g.fauna.food_changed(u)
 
 func cave(at,code,i):
 	var seed_value=hash([g.s.wild_seed,g.change.active,code])

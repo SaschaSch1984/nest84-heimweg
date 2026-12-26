@@ -367,7 +367,7 @@ func _bond(h,x,y,r):
 	else:
 		h.text(x+21,y+128,"Seelenname    ·    "+r.name,17,h.white,h.bold,false,315)
 	h.btn(x+341,y+119,174,42,"Übernehmen" if editing else "Umbenennen","legion:save" if editing else "legion:name",1 if editing else 0,16)
-	h.btn(x+20,y+176,245,48,"Mahl teilen   ·   2 Cu" if r.fed!=g.s.day else "Heute schon satt","legion:food" if r.fed!=g.s.day else "",0,16)
+	h.btn(x+20,y+176,245,48,"Mahl teilen   ·   2 K" if r.fed!=g.s.day else "Heute schon satt","legion:food" if r.fed!=g.s.day else "",0,16)
 	h.btn(x+273,y+176,242,48,("Reden" if r.word else "Zuwenden") if r.praise!=g.s.day else "Morgen wieder","legion:talk" if r.praise!=g.s.day else "",0,16)
 	h.text(x+20,y+240,"Erinnerungen",21,h.gold,h.serif)
 	h.text(x+365,y+246,"Letzte Einträge",14,h.sub,h.body)
@@ -389,7 +389,7 @@ func _skills(h,x,y,r):
 		h.text(x+461,yy+4,"Aktiv" if active else "Erlernt" if known else "Stufe %d"%FREE[i],14,h.green if known else h.sub,h.bold,true)
 		h.text(x+28,yy+24,a[1],14,h.sub,h.body,false,480)
 	h.text(x+20,y+258,"Paktgeschirr",22,h.white,h.serif)
-	h.text(x+280,y+263,"%d Erz   ·   %d Cu"%[g.inv.ore_total(),g.s.coins],14,h.sub,h.bold,false,226)
+	h.text(x+280,y+263,"%d Erz   ·   %s"%[g.inv.ore_total(),Coins.short(g.s.coins)],14,h.sub,h.bold,false,226)
 	for i in range(1,5):
 		var a=KIT[i]
 		var yy=y+295+(i-1)*50
@@ -397,7 +397,7 @@ func _skills(h,x,y,r):
 		var owned=_bit(r.chest,i-1)
 		_row_btn(h,Vector2(x+16,yy),503,46,"legion:gear:"+str(0 if active else i),active)
 		h.text(x+28,yy+4,a[0],16,h.gold if active else h.white,h.bold)
-		h.text(x+432,yy+5,"Ablegen" if active else "Anlegen" if owned else "%d Erz   ·   %d Cu"%[a[2],a[3]],14,h.green if owned else h.gold,h.bold,true,148)
+		h.text(x+432,yy+5,"Ablegen" if active else "Anlegen" if owned else "%d Erz   ·   %s"%[a[2],Coins.short(a[3])],14,h.green if owned else h.gold,h.bold,true,148)
 		h.text(x+28,yy+24,a[1],14,h.sub,h.body,false,480)
 func _evo(h,x,y,r):
 	h.text(x+20,y+14,"Sieben Gestalten",22,h.white,h.serif)

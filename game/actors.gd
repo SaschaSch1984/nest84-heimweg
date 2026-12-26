@@ -17,6 +17,8 @@ const BLUE=Color("1a5097")
 const RED=Color("e92f39")
 const SEA=Color("218290")
 const Identity=preload("res://identity.gd")
+const ForgeView=preload("res://forge810/appearance.gd")
+const ForgeWeapon=preload("res://forge810/visual_weapon.gd")
 const ArsenalModels=preload("res://arsenal/models.gd")
 const HAIR=Identity.HAIR
 const SKINS=Identity.SKINS
@@ -58,6 +60,17 @@ var rig:Dictionary={}
 var clock:=0.0
 var step:=0.0
 var pace:=0.0
+const Motion=preload("res://motion810.gd")
+var stride_speed:=0.
+var steering:=0.
+var push:=0.
+var stride_distance:=-1.
+var tumble_time:=-1.
+var tumble_dir:=Vector2.UP
+var look_yaw:=0.
+var eye_contact:=0.
+var salutation:=0.
+var noticed:=false
 var a:=PackedVector3Array()
 var ns:=PackedVector3Array()
 var cs:=PackedColorArray()
@@ -153,7 +166,7 @@ func _build()->void:
 				has_finish=true
 				break
 		for item in outfit_data.get("arsenal",{}).values():
-			if item.get("surface","")!="":
+			if item.get("surface","")!="" or item.has("forge810"):
 				has_finish=true
 				break
 	var id:=kind
@@ -1545,6 +1558,37 @@ func _golem()->void:
 			_gem(knee-Z*.192,.226,.261,.137,GOLD)
 			_gem(knee-Z*.276,.148,.166,.094,glow)
 
+# Movement comes from the distance actually covered after collision resolution.
+# The editor, mirrors and the wardrobe can still pose the rig without a world.
+func locomotion(dt:float,displacement:Vector2,roll:float,direction:Vector2)->void:
+	var dist:=displacement.length()
+	var speed:=minf(dist/maxf(.001,dt),9.)
+	stride_distance=minf(dist,dt*9.) if not mounted else -1.
+	var old:=stride_speed
+	var response:=1.-exp(-dt*12.)
+	stride_speed=lerpf(old,speed,response)
+	push=lerpf(push,clampf((speed-old)*.24,-1.,1.),response)
+	var lateral:=displacement.normalized().rotated(rotation.y).x
+	steering=lerpf(steering,lateral,response)
+	tumble_time=-1.
+	if roll>0. and not mounted and not direction.is_zero_approx():
+		tumble_time=clampf(1.-(roll-dt)/.255,0.,1.)
+		tumble_dir=direction.rotated(rotation.y)
+		stride_distance=0.
+
+func notice(dt:float,offset:Vector2)->void:
+	var d2:=offset.length_squared()
+	# Hysteresis prevents a second greeting at every step near a threshold.
+	if d2>5.5*5.5:noticed=false
+	elif d2<3.6*3.6 and not noticed:
+		noticed=true
+		salutation=1.
+	var response:=1.-exp(-dt*8.)
+	var local:=offset.rotated(rotation.y)
+	var angle:=atan2(-local.x,-local.y) if d2>.035 else 0.
+	look_yaw=lerpf(look_yaw,clampf(angle,-.53,.53),response)
+	eye_contact=lerpf(eye_contact,1.-smoothstep(2.1,5.1,sqrt(d2)),response)
+
 func pose(delta:float,moving:bool,attack:float)->void:
 	clock+=delta
 	pace=move_toward(pace,1.0 if moving else 0.0,delta*8)
@@ -1553,7 +1597,15 @@ func pose(delta:float,moving:bool,attack:float)->void:
 	var boss:=kind in ["boss","titan"]
 	var tdog:=kind=="theo"
 	var rate:=21.4 if tdog else 16.2 if canine else 6.35 if boss or kind in ["dragon","hatchling","drake"] else 12.6
-	step+=delta*pace*rate
+	if hero:
+		body.rotation=O
+		body.position.x=0.
+	if hero and stride_distance>=0.:
+		# One stride spans 2.45 m at jogging speed. Faster gaits open up.
+		step+=stride_distance*TAU/lerpf(1.58,2.95,smoothstep(.35,7.25,stride_speed))
+		stride_distance=-1.
+	else:
+		step+=delta*pace*rate
 	var walk:=pace*sin(step)
 	var breath:=sin(clock*2.7)
 	var hit:=sin(attack*PI)
@@ -1624,14 +1676,29 @@ func pose(delta:float,moving:bool,attack:float)->void:
 		rig.tail.rotation.y=sin(clock*(12 if tdog else 5))*(.71 if tdog else .32)
 		rig.tail.rotation.x=.16*cos(clock*6)-pace*.301
 		if tdog:
-			rig.trunk.rotation.z=0.
+			# A short dog's spine flexes when he accelerates. The ears lag by
+			# half a beat, flop forward on landing and hang loose when sniffing.
+			var sniff:=(1.-pace)*smoothstep(.45,.94,sin(clock*.924-1.43))
+			var bounce:=maxf(0.,sin(step-.42))*pace
+			var nose:=sniff*(.59+.049*cos(clock*16.))
+			body.position.y=-.018*pace+.063*bounce-.016*sniff
+			rig.trunk.rotation.z=.049*walk
+			rig.trunk.rotation.x=.114*cos(step-.23)*pace-.15*sniff
+			rig.head.rotation.y+=sniff*.26*sin(clock*4.52)
+			rig.head.rotation.x+=.066*bounce-nose
+			rig.tail.rotation.y=sin(clock*11.78+step*.13)*(.53+.29*listen+.19*sniff)
+			rig.tail.rotation.x=.115*cos(clock*5.93)-pace*.32+.35*sniff
 			for d:int in [-1,1]:
-				rig["ear"+str(d)].rotation.x=-pace*(.221+.232*cos(step*2))-.041*breath
-				rig["ear"+str(d)].rotation.z=d*.104*pace
+				var flap:float=step-1.24+d*.21
+				var ear:Node3D=rig["ear"+str(d)]
+				ear.rotation.x=-pace*(.39+.42*sin(flap))-.06*breath+.55*nose
+				ear.rotation.z=d*(.012+pace*(.18+.16*sin(flap-.3))+.11*listen)
+				ear.rotation.y=d*(.16*bounce+.059*sin(clock*2.7))
 		else:
 			rig.jaw.rotation.x=-.038-.091*pace-hit*.652-.037*breath
 		for i in 4:
 			var cycle:=step+(0. if i in [0,3] else PI)
+			if tdog:cycle=step+(0. if i<2 else PI*.86)+(.58 if i%2 else 0.)
 			var kick:=pace*maxf(0.,cos(cycle))
 			rig["paw%d"%i].rotation.x=sin(cycle)*pace*(.74 if tdog else .592)+(.18 if i<2 else -.16)*kick
 			rig["paw%d"%i].position.y=(.236 if tdog else .613)+kick*(.059 if tdog else .131)
@@ -1644,7 +1711,7 @@ func pose(delta:float,moving:bool,attack:float)->void:
 		body.position.y=-bounce+.007*breath
 		trunk.rotation.x=-pace*.13+.021*breath-.17*hit
 		trunk.rotation.z=.027*walk
-		trunk.rotation.y=(.27*walk if hero else .18*walk)+sin(attack*TAU)*.831
+		trunk.rotation.y=.27*walk if hero else .18*walk+sin(attack*TAU)*.831
 		rig.head.rotation.y=-trunk.rotation.y*.583+sin(clock*1.468)*.096*(1-pace)
 	else:
 		trunk.rotation.x=.023*breath
@@ -1655,7 +1722,18 @@ func pose(delta:float,moving:bool,attack:float)->void:
 		rig.cape.rotation.z=.093*breath-swing*.116
 		rig.cape.rotation.y=.064*sin(clock*1.91)+walk*.19
 	if hero:
-		body.position.y=pace*(-.012-.134*pow(sin(step),2))-.035*hit
+		body.position.y=pace*(-.012-.134*pow(sin(step),2))-.023*hit
+		if not mounted:
+			var sprint:=smoothstep(4.35,7.15,stride_speed)
+			trunk.rotation.x-=.108*push+.091*sprint*pace
+			trunk.rotation.z-=.17*steering
+			body.position.x=-.043*pace*cos(step)+.056*steering
+			rig.head.rotation.x+=.074*push+.054*sprint*pace
+			rig.head.rotation.z=.045*steering-.015*walk
+			if rig.has("cape"):
+				rig.cape.rotation.x-=.14*push+.06*sprint*pace
+				rig.cape.rotation.z+=.18*steering
+		else:rig.head.rotation.z=0.
 		_stride("r",step)
 		_stride("l",step+PI)
 	elif rig.has("rleg"):
@@ -1669,6 +1747,7 @@ func pose(delta:float,moving:bool,attack:float)->void:
 	rig.larm.rotation.z=-.046-.037*breath
 	rig.rarm.rotation.z=.046+.036*breath
 	rig.rarm.rotation.y=0
+	if hero:rig.larm.rotation.y=0.
 	if kind in ["asgard","ravna","liora","oskar","dhoran","lina2","lina3","lina4","elou","elin","rike","innkeeper","jorin","ally1","ally2"]:
 		rig.rarm.rotation.x=.032*breath
 	if kind in ["mira","jorin"]:
@@ -1806,6 +1885,20 @@ func pose(delta:float,moving:bool,attack:float)->void:
 	if kind in ["grandpa","grandma"]:
 		trunk.rotation.x=-.076+.037*breath
 		rig.rarm.rotation.x=.021-.026*breath
+	if hero and not mounted and tumble_time>=0.:
+		Motion.tumble(self,tumble_time,tumble_dir)
+		return
+	if eye_contact>.001 and not hero and not shadow:
+		salutation=maxf(0.,salutation-delta*1.32)
+		var nod:=sin(PI*smoothstep(.15,.83,1.-salutation))
+		var focus:=eye_contact*(1.-hit)
+		# Follow the visitor with the eyes before turning the shoulders.
+		rig.head.rotation.y=lerpf(rig.head.rotation.y,look_yaw-trunk.rotation.y,focus*.9)
+		rig.head.rotation.x+=(clampf((1.-size)*.74,-.23,.29)-.22*nod)*focus
+		if kind in VILLAGERS and heritage%3==0:
+			var greet:=focus*nod*(1.-pace)
+			rig.rarm.rotation.x+=.92*greet
+			rig.rarm.rotation.z+=.79*greet
 	if attack<=0:return
 	var time:=1-attack
 	var slash:=smoothstep(.2,.72,time)
@@ -1819,6 +1912,8 @@ func pose(delta:float,moving:bool,attack:float)->void:
 		rig.larm.rotation.z=.136*hit
 	elif hero and ArsenalModels.shoot(rig,weight,time,_item("offhand")==0):
 		return
+	elif hero and Motion.hand_weapon(self) in Motion.RHYTHM:
+		Motion.apply_strike(self,time)
 	elif hero and rig.has("lance"):
 		var thrust:=sin(PI*smoothstep(.218,.981,time))
 		trunk.rotation.y=(-.419+.927*thrust)*weight
@@ -1836,6 +1931,22 @@ func pose(delta:float,moving:bool,attack:float)->void:
 		rig.larm.rotation.x-=.503*hit
 		if hero and costume[4]==1:
 			rig.rarm.rotation.x+=(1-slash)*.474*weight
+
+# Blend toward the hip grip or over the shoulder during transfer only.
+# pose() has just established the shoulder's independent walk/attack pose.
+func reach_for_weapon(t:float)->void:
+	if t<=0. or t>=1. or mounted or tumble_time>=0. or not rig.has("forge_hook"):return
+	var arm:MeshInstance3D=rig.rarm
+	var target:Vector3=rig.forge_hook.position-arm.position
+	var back:=target.z>.25
+	if back:
+		target=target.lerp(Vector3(.252,.511,-.119),smoothstep(.0,.68,t))
+	else:
+		target.z-=.253*sin(PI*t)
+	var palm:=Vector3(.056,-.551,-.16).normalized()
+	var goal:=Basis(Quaternion(palm,target.normalized()))
+	var weight:=smoothstep(.0,.18,t)*(1.-smoothstep(.32,.93,t))
+	arm.basis=arm.basis.slerp(goal,weight)
 
 # Two-link leg solve, keeping the planted foot flat while the opposite foot lifts.
 func _stride(key:String,phase:float)->void:
@@ -1857,6 +1968,9 @@ func _stride(key:String,phase:float)->void:
 # Weapon axes are local to the striking hand. The spear uses a separate
 # thrust pose, the axe a large overhead arc, and blades follow a sweeping cut.
 func _weapon(hand:Vector3,w:int)->void:
+	if kind=="hero" and _kit("weapon").has("forge810"):
+		ForgeWeapon.new().build(self,hand,_kit("weapon"))
+		return
 	if kind=="hero" and _kit("weapon"):
 		ArsenalModels.new().build(self,hand,_kit("weapon"))
 		return
@@ -2655,6 +2769,7 @@ func _dye(key:String,base:Color)->Color:
 		# Identity.appearance supplies a fallback for the everyday shirt.
 		# Only an explicit wardrobe dye overrides the chosen fabric.
 		if key=="shirt" and row.get("surface","")=="primary" and dye in Identity.LINEN:dye=null
+		if row.has("forge810"):return ForgeView.fabric(row,dye,key)
 		return ArsenalModels.tone(row,dye,key)
 	return outfit_data.get("dyes",{}).get(key,base)
 
@@ -2663,6 +2778,7 @@ func _tone(key:String)->Color:
 
 func _magic(key:String,default_tone:Color)->Color:
 	var row:=_kit(key)
+	if row.has("forge810"):return ForgeView.edging(row,outfit_data.get("glow",{}).get(key))
 	if row:return ArsenalModels.trim(row,outfit_data.get("glow",{}).get(key))
 	var col:Color=outfit_data.get("glow",{}).get(key,default_tone)
 	if key in outfit_data.get("glow",{}):col.a=.04

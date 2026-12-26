@@ -1,4 +1,5 @@
 extends RefCounted
+const Coins=preload("res://coins810.gd")
 ## Daily decisions use the previous morning's snapshot. A person's outcome
 ## must not depend on whether their friend was processed first.
 var w
@@ -643,7 +644,7 @@ func draw(h,x,y):
 	a+=20
 	h.text(a,y+100,nm(focus)+"   ·   "+str(age(focus))+" Jahre",24,h.white,h.serif,false,400)
 	h.btn(a+447,y+99,196,38,"Zu "+r.name,"worldbook:people:visit",1,16)
-	h.text(a,y+139,"%s  ·  Stufe %d   /   %d Kupfer   /   Vertrauen %+d"%[r.job,r.level,r.cash,r.trust],15,h.gold,h.bold)
+	h.text(a,y+139,"%s  ·  Stufe %d   /   %s   /   Vertrauen %+d"%[r.job,r.level,Coins.short(r.cash),r.trust],15,h.gold,h.bold)
 	for i in 3:
 		var ox=a+i*218
 		var amount=[r.food,r.energy,r.health][i]

@@ -66,6 +66,7 @@ static func attack(b,w:Dictionary):
 	if g.face.is_zero_approx():g.face=Vector2.UP
 	b.blade_cd=w.delay*(.31/.46 if b.haste>0.0 else 1.0)*(1.0-g.classes.amount("tempo")*.07)
 	b.swing=.30
+	b.swing_speed=1.
 	var color:=Color(w.gem).lightened(.16)
 	var id:int=g.s.worn.weapon
 	var rune:String=g.hero.outfit_data.get("arsenal",{}).get("weapon",{}).get("rune_color","")
@@ -73,20 +74,20 @@ static func attack(b,w:Dictionary):
 	if id in g.s.enchanted:
 		var spell:Color=[Color("ff863d"),Color("7bdcff"),Color("86ffac")][g.s.enchanted[id]]
 		color=spell if rune=="" else spell.lerp(color,.42)
-	g.snd("spell" if w.kind in MAGIC else "swipe")
 	if w.kind in SPEED:
+		g.snd("spell" if w.kind in MAGIC else "swipe")
 		_launch(b,w,id,color,target)
 	else:
-		_strike(b,w,color)
+		b._begin_swing(w,color)
 
 static func _strike(b,w,color:Color):
 	var g=b.g
 	var crit:bool=b.hits%3==2
 	if crit:color=g.GOLD
 	var angle:=deg_to_rad(ANGLES.get(w.kind,82.0))
-	_sweep(g,w.reach,angle,color,false)
+	_sweep(g,w.reach,angle,color,false,w.kind)
 	if w.kind=="twin":
-		_sweep(g,w.reach*.89,angle,color.lightened(.42),true)
+		_sweep(g,w.reach*.89,angle,color.lightened(.42),true,w.kind)
 	var connected=false
 	var damage:float=b._weapon_power(crit)*w.power
 	for u in g.units:
@@ -96,13 +97,18 @@ static func _strike(b,w,color:Color):
 		if d>.65 and g.face.dot(g.a.direction_to(u.p))<cos(angle):continue
 		if not _clear(g,g.a,u.p):continue
 		b._damage(u,damage,color)
+		b._melee_feedback(u,color,not connected)
 		if w.get("legacy",-1)==g.inv.ritter+1 and u.hp>0:
 			u.fire=3
 			u.burn_cd=.65
 		connected=true
 	if connected:b._weapon_contact()
 
-static func _sweep(g,reach:float,angle:float,tint:Color,reverse:bool):
+# The leading edge is bright. Each gesture leaves a different transparent
+# falloff behind it, without changing reach, angle or occlusion.
+static func _sweep(g,reach:float,angle:float,tint:Color,reverse:bool,kind:String):
+	var point:=kind in ["spear","dagger","rapier"]
+	var over:=kind in ["hammer","greataxe","axe","mace"]
 	var strip:=ImmediateMesh.new()
 	strip.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
 	for i in 29:
@@ -110,19 +116,30 @@ static func _sweep(g,reach:float,angle:float,tint:Color,reverse:bool):
 		var a:=lerpf(-angle,angle,t)
 		var d:=Vector3(sin(a),0,-cos(a))
 		var y:float=lerpf(.72,1.36,t if reverse else 1.0-t)
+		var alpha:=sin(PI*t)
+		var width:=.345*alpha
+		if point:
+			y=1.04-.23*(t-.5)
+			width=.94*alpha*alpha
+		elif over:
+			y=1.24-.57*alpha
+			width=.465*alpha
 		var radius:float=g.a.distance_to(_clip(g,g.a,g.a+g.face.rotated(a)*reach))
 		var p:=d*radius+Vector3.UP*y
+		strip.surface_set_color(Color(tint.lightened(.64),sqrt(maxf(0.,alpha))))
 		strip.surface_add_vertex(p)
-		strip.surface_add_vertex(p-d*sin(t*PI)*minf(.30,radius*.12))
+		strip.surface_set_color(Color(tint,0.))
+		strip.surface_add_vertex(p-d*minf(width,radius*.48)+Vector3.UP*((.43 if over else .095)*alpha))
 	strip.surface_end()
 	var arc:=MeshInstance3D.new()
 	arc.mesh=strip
-	arc.material_override=g.solid(Color(tint,.84))
+	arc.material_override=g.solid(Color(1.,1.,1.,.98))
+	arc.material_override.vertex_color_use_as_albedo=true
 	arc.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	g.world.add_child(arc)
 	arc.position=g.v3(g.a)
 	arc.rotation.y=g.angle(g.face)
-	arc.scale=Vector3(.34,1,.34)
+	arc.scale=Vector3(.87,.98,.87) if not point else Vector3(.69,1.,.69)
 	var tween:=arc.create_tween().set_parallel(true)
 	tween.tween_property(arc,"scale",Vector3.ONE,.17).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_property(arc.material_override,"albedo_color:a",0.0,.13).set_delay(.055)
@@ -260,3 +277,37 @@ static func advance(b,j,dt:float)->bool:
 	j.marker.position=g.v3(z,1.2-.20*t+arch)
 	if w.kind in MAGIC:j.marker.rotation.z+=dt*8.0
 	return false
+
+# One radial fan per contact. Camera-facing slivers are double-sided and
+# share one material. No physics particles, RNG consumption or loot actors.
+static func sparks(g,u,tint:Color):
+	var fan:=ImmediateMesh.new()
+	fan.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in 12:
+		var az:=2.39996*i
+		var d:=Vector3(cos(az),.79*sin(az)+.34,.40*sin(az*2.7)).normalized()
+		var n:=d.cross(Vector3.BACK).normalized()*.016
+		var tip:=d*(.32+.34*fmod(.38197*i,1.))
+		fan.surface_add_vertex(d*.13-n)
+		fan.surface_add_vertex(d*.13+n)
+		fan.surface_add_vertex(tip)
+	fan.surface_end()
+	var shards:=MeshInstance3D.new()
+	shards.mesh=fan
+	var mat:=StandardMaterial3D.new()
+	mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.blend_mode=BaseMaterial3D.BLEND_MODE_ADD
+	mat.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.cull_mode=BaseMaterial3D.CULL_DISABLED
+	mat.albedo_color=tint.lightened(.57)
+	shards.material_override=mat
+	shards.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	g.world.add_child(shards)
+	shards.position=g.v3(u.p,u.get("hop",0.)+clampf(u.get("tag_y",1.56)*.49,.34,1.27))
+	shards.rotation.y=g.angle(g.face)
+	shards.scale=Vector3.ONE*.28
+	var tween:=shards.create_tween().set_parallel(true)
+	tween.tween_property(shards,"scale",Vector3.ONE,.17).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(shards,"position:y",shards.position.y-.28,.19).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tween.tween_property(mat,"albedo_color:a",0.,.16).set_delay(.03)
+	tween.chain().tween_callback(shards.queue_free)

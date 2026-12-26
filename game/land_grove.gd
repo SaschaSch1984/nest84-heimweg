@@ -150,7 +150,7 @@ func _tree(variant:int)->ArrayMesh:
 	var bark:Color=BARK_COLOURS[variant]
 	var leaf:Color=LEAF_COLOURS[variant]
 	var phase:=_r(-PI,PI)
-	var spine:=[Vector3(0,-.15,0),Y*.23,Y*.57+_angle()*.034,Y*1.21+_angle()*.08]
+	var spine:=[Vector3(0,-.48,0),Y*.23,Y*.57+_angle()*.034,Y*1.21+_angle()*.08]
 	var lean:=_angle()*_r(.27,.75)
 	for j in 7:spine.append(Y*(1.9+j*.88)+lean*(j*.14)+_angle()*_r(.085,.20))
 	_limb(trunk,spine,[.54,.392,.321,.287,.253,.224,.183,.146,.11,.07,.017],bark,16,true)
@@ -218,8 +218,9 @@ func create(land)->Node3D:
 	_meadows(land.wilds)
 	_litter()
 	_planters(land.sills)
-	_fringe(land.town_woods,shapes)
+	var fringe:=_fringe(land.town_woods,shapes)
 	_river()
+	_highlands(land,shapes[3],fringe[0],fringe[1])
 	return root
 
 ## Static meshes are shared within a patch. Each plant still gets its own
@@ -533,8 +534,7 @@ func herb_mesh()->Mesh:
 	return b.mesh(mat)
 
 ## At the town fringe, the old pine markers get mixed-height whorls of
-## fronds instead of stacked solid cones. Outside this grove, use the normal
-## terrain streamer as before.
+## fronds. The terrain streamer shares this canopy outside the central grove.
 func _fronds()->ImageTexture:
 	var s:='<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 384 384">'
 	s+='<path d="M183,383 L193,9 L198,383Z" fill="#806349"/>'
@@ -565,7 +565,7 @@ func _pine(i:int,needles:Material)->Mesh:
 	var fronds:=Batch.new()
 	var stem:=Color("715244")
 	var tint:Color=[Color("52784b"),Color("4c764f"),Color("456d56")][i]
-	_limb(trunk,[-Y*.07,Y*.26,Y*1.25,Y*4.29,Y*7.97],[.35,.245,.21,.128,.018],stem,8,true)
+	_limb(trunk,[-Y*.49,Y*.26,Y*1.25,Y*4.29,Y*7.97],[.35,.245,.21,.128,.018],stem,8,true)
 	for j in 11:
 		var ratio:=j*.1
 		var h:=1.52+j*.58
@@ -598,7 +598,7 @@ func _pine(i:int,needles:Material)->Mesh:
 	mesh.surface_set_material(1,needles)
 	return mesh
 
-func _fringe(records:Array,shapes:Array):
+func _fringe(records:Array,shapes:Array)->Array:
 	var needles:=ShaderMaterial.new()
 	needles.shader=LEAVES
 	needles.set_shader_parameter("bough",_fronds())
@@ -607,9 +607,12 @@ func _fringe(records:Array,shapes:Array):
 		var entry:Vector4=records[i]
 		var kind:=i%3 if entry.w>0. else 3+i%3
 		batches[kind].append(_xf(Vector3(entry.x,0.,entry.y),entry.z/8.32))
+	var pines:=[]
 	for i in 3:
-		_many(_pine(i,needles),batches[i],156.,true)
+		pines.append(_pine(i,needles))
+		_many(pines[i],batches[i],156.,true)
 		_many(shapes[i],batches[i+3],156.,true)
+	return [pines[2],needles]
 
 func _river():
 	# Airy reeds and seed heads break up the stone edge at water level.
@@ -649,3 +652,175 @@ func _river():
 	_put(reeds.mesh(plant_mat),Vector3.ZERO,1.,0.,86.)
 	var m:=_put(tufts.mesh(plant_mat),Vector3.ZERO,1.,0.,86.)
 	m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+## Nature outside Aurecanto. A second set of shared prototypes for the same
+## streamed tree positions. Keep the four species indices and the underlying
+## collision grid untouched, including when swapping between F8 profiles.
+func _highlands(land,oak:Mesh,fir:Mesh,needles:ShaderMaterial):
+	rng.seed=177424
+	var golden:=leaf_mat.duplicate() as ShaderMaterial
+	golden.set_shader_parameter("foliage_tint",Vector3(1.73,.72,.52))
+	var snow:=needles.duplicate() as ShaderMaterial
+	snow.set_shader_parameter("frost",.85)
+	var amber:=oak.duplicate() as Mesh
+	var frost:=fir.duplicate() as Mesh
+	amber.surface_set_material(1,golden)
+	frost.surface_set_material(1,snow)
+	var stone:=ShaderMaterial.new()
+	stone.shader=preload("res://grove_stone.gdshader")
+	var rocks:=_gravel(stone)
+	var field:=_field()
+	var shade:=_bush(2)
+	var frond:=_fern()
+	var thyme:=_bloom(3)
+	var white:=_bloom(0)
+	var rush:=_rush()
+	var clumps:=[fir,oak,amber,frost,field,white,shade,field,frond,rocks,thyme]
+	land.set_canopy(root,clumps,[leaf_mat,wood_mat,needles,golden,snow,plant_mat,stone])
+	for bay:Vector4 in land.BAYS:
+		_bank(land,bay,4.52,rush,rocks,field,white,frond)
+	_bank(land,Vector4(112.,157.,42.,31.),2.25,rush,rocks,field,white,frond)
+
+## Low, wind-combed patches with scattered seed heads. Root colour is
+## darker than the tip so that adjacent patches read as shallow shade.
+func _field()->Mesh:
+	var b:=Batch.new()
+	for i in 51:
+		var ray:=_angle()
+		var p:=ray*_r(.025,.77)-Y*.046
+		var d:=_angle()
+		var u:=d.cross(Y)
+		var green:=Color("607432").lerp(Color("acc357"),rng.randf())
+		var h:=_r(.165,.51)
+		var n:=(Y+d*.31).normalized()
+		var w:=u*_r(.009,.027)
+		var top:=p+Y*h+(d+X*.54)*_r(.05,.24)
+		var base:=green.darkened(.56)
+		var mid:=p.lerp(top,.59)+Y*.065
+		if i%4==0:_petal(b,p,top-p-Y*h,w,n,Y*h,base,green)
+		else:b.triangle(p-w,p+w,top,n,base,base,green)
+		if i%19==0:
+			var pale:=Color("ddc792")
+			b.triangle(p-u*.008,p+u*.008,mid,n,base,base,green)
+			b.triangle(mid-u*.007,mid+u*.007,top,n,green,green,pale)
+			var tip:=top+(top-mid).normalized()*.125
+			_petal(b,top,tip-top,u*.023,n,Y*.018,green,pale)
+	return b.mesh(plant_mat)
+
+## Curled, paired leaflets along each rachis, keeping the fern silhouette
+## distinct from flowering meadow herbs and the dense understorey shrubs.
+func _fern()->Mesh:
+	var b:=Batch.new()
+	for j in 8:
+		var dir:=_rad(2.4*j)
+		var side:=dir.cross(Y)
+		var l:=_r(.33,.75)
+		var last:=-Y*.04
+		var col:=Color("427347").lerp(Color("9bac3f"),_r(.04,.77))
+		var low:=col.darkened(.63)
+		for k in range(1,10):
+			var t:=k/9.
+			var tip:=(dir*t*t+Y*(1.94*t-1.42*t*t))*l
+			var hue:=low.lerp(col,sqrt(t))
+			b.triangle(last-side*.010,last+side*.010,tip+Y*.006,Y,hue,hue,col)
+			for s:float in [-1.,1.]:
+				var w:=sin(t*PI)*.22+.041
+				var v:=side*s*w*l+dir*.124*l+Y*(.089-.06*t)
+				var offset:=(tip-last)*.37
+				b.triangle(last-offset,tip,tip+v,(Y-side*.42*s).normalized(),hue,hue,col.lightened(.10))
+			last=tip
+	return b.mesh(plant_mat)
+
+## Graded banks of tumbled mineral pebbles. The irregular upper two rings
+## are shared by all faces, unlike a pointy diamond with a single apex.
+func _gravel(mat:Material)->Mesh:
+	var b:=Batch.new()
+	for j in 7:
+		var a:=_angle()
+		var p:=a*_r(.14,.68)
+		var r:=_r(.028,.16)
+		if j==0:
+			p=Vector3.ZERO
+			r=.368
+		var tone:=Color("726961").lerp(Color("c3baa3"),_r(.0,.92))
+		var aspect:=Vector3(1.,_r(.42,.93),_r(.68,.95))*r
+		var start:=b.pts.size()
+		for ring in 3:
+			for k in 7:
+				var dir:=_rad(k*TAU/7.+.24*ring)
+				var inset:float=[.89,1.,.616][ring]
+				var height:float=[-.48,.21,.76][ring]
+				var q:=dir*inset*_r(.83,1.14)+Y*(height+_r(-.102,.102))
+				var n:=(dir+Y*(ring*ring*.36)).normalized()
+				b.add(p+q*aspect,n,tone.darkened(.26-.13*ring))
+		for k in 7:
+			var a0:=start+k
+			var a1:=start+(k+1)%7
+			b.ix.append_array([a0,a1,a0+7,a1,a1+7,a0+7,a0+7,a1+7,a0+14,a1+7,a1+14,a0+14])
+			if k in [1,2,3,4,5]:b.ix.append_array([start+14,a0+14,a1+14])
+	return b.mesh(mat)
+
+func _rush()->Mesh:
+	var b:=Batch.new()
+	var root_tint:=Color("48492b")
+	for j in 21:
+		var d:=_angle()
+		var side:=d.cross(Y)
+		var p:=d*_r(.06,.68)-Y*.29
+		var h:=_r(.66,1.51)
+		var top:=p+d*_r(.08,.33)+Y*h
+		var n:=(Y*.92-d*.32).normalized()
+		var hue:=Color("668446").lerp(Color("c8be67"),_r(.0,.77))
+		if j%5==0:
+			var tip:=top+Y*.22
+			_limb(b,[p,top.lerp(p,.53),tip],[.019,.016,.009],hue,4)
+			var fruit:=Color("835431")
+			_limb(b,[tip,tip+Y*.057,tip+Y*.27,tip+Y*.29],[.013,.044,.035,.003],fruit,5)
+		for i in 2:
+			var v:=top-p+d*(.16*i)-Y*(.27*i)
+			var w:=side*_r(.031,.062)
+			var m:=p+v*.49+Y*.15-d*.086
+			var dark:=hue.darkened(.19)
+			b.triangle(p-w,p+w,m+w,n,root_tint,root_tint,dark)
+			b.triangle(p-w,m+w,m-w,n,root_tint,dark,dark)
+			b.triangle(m-w,m+w,p+v,n,dark,dark,hue)
+	return b.mesh(plant_mat)
+
+## Place contours on the real terrain rather than a constant-height hoop.
+## Leave sunlit stretches of open water, and keep the jetty clear.
+func _bank(land,bay:Vector4,surface:float,rush:Mesh,rocks:Mesh,field:Mesh,flowers:Mesh,fern:Mesh):
+	var center:=Vector2(bay.x,bay.y)
+	var radii:=Vector2(bay.z,bay.w)
+	var early:=bay.x==112.
+	for sector in 8:
+		var reeds:=[]
+		var stones:=[]
+		var sedge:=[]
+		var white:=[]
+		var fronds:=[]
+		for j in 56:
+			var t:=(sector+(j+rng.randf())/56.)*TAU/8.
+			var normal:=Vector2(cos(t),sin(t))
+			var bank:=center+radii*normal
+			if early and bank.x<88. and absf(bank.y-157.)<5.:continue
+			var mass:=.38*sin(t*7.+.31)+.21*cos(19.*t)+.19*sin(t*31.)
+			if mass>.09 and j%2==0:
+				var edge:=bank-normal*_r(.81,1.86)
+				var h:float=maxf(surface,land.height_at(edge))
+				reeds.append(_xf(Vector3(edge.x,h-.075,edge.y),_r(.45,.87)+.27*mass))
+			var stone:=bank+normal*_r(-1.48,2.38)
+			if j%3 or mass>.14:
+				var floor_y:float=land.height_at(stone)
+				var size:=_r(.22,.85) if j%5 else _r(.94,1.82)
+				stones.append(_xf(Vector3(stone.x,floor_y-.03,stone.y),size))
+			var w:=bank+normal*_r(.27,4.66)
+			var pos:=Vector3(w.x,land.height_at(w),w.y)
+			if mass>-.16:
+				sedge.append(_xf(pos,_r(.74,1.47)))
+				if j%4==0:white.append(_xf(pos,_r(.77,1.31)))
+				if j%5==0:fronds.append(_xf(pos,_r(.81,1.29)))
+		_batch(rush,reeds,67.,false)
+		_batch(rocks,stones,52.,false)
+		_batch(field,sedge,43.,false)
+		_batch(flowers,white,32.,false)
+		_batch(fern,fronds,35.,false)

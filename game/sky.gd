@@ -9,6 +9,9 @@ var wait=7.
 var interval=0.
 var sky
 var rain_field
+var old_drop
+var fine_drop=QuadMesh.new()
+var mist=ShaderMaterial.new()
 var bloom
 var rng=RandomNumberGenerator.new()
 const WEATHER=["Sonne","Regen","Nebel","Gewitter","Klar"]
@@ -30,8 +33,11 @@ func setup():
 	rng.seed=86442
 	sky=g.skyenv.sky.sky_material
 	var line=BoxMesh.new()
-	line.size=Vector3(.012,.43,.012)
-	line.material=g.solid(Color(.71,.86,1.,.51))
+	line.size=Vector3(.009,.34,.009)
+	line.material=g.solid(Color(.765,.866,1.,.348))
+	old_drop=line
+	mist.shader=preload("res://precip810.gdshader")
+	fine_drop.material=mist
 	rain=multimesh(line,780)
 	for i in 780:drops.append(Vector3(rng.randf_range(-10,10),rng.randf_range(0,12),rng.randf_range(-10,10)))
 	rain_field=Basis(Vector3.FORWARD,-.22)
@@ -64,6 +70,12 @@ func apply():
 	sun.shadow_enabled=outdoors and g.s.shadow
 	rain.visible=outdoors and g.s.weather in [1,3]
 	var intensity=clampf((sin((g.s.hour-6.)*PI/12.)+.12)*1.95,0.,1.)
+	var flurry=outdoors and g.worldbook.winter() and g.s.weather==1
+	var drop=fine_drop if g.room=="" and g.polish.enabled else old_drop
+	if rain.multimesh.mesh!=drop:rain.multimesh.mesh=drop
+	mist.set_shader_parameter("winter",flurry)
+	mist.set_shader_parameter("wind",.18 if g.s.weather==3 else .245)
+	mist.set_shader_parameter("sunlight",intensity)
 	stars.visible=outdoors and intensity<.23 and g.s.weather in [0,4]
 	for l in lamps:
 		l.visible=outdoors and intensity<.6 and g.a.distance_squared_to(g.flat(l.position))<2100.
@@ -115,13 +127,15 @@ func tick(dt):
 	if rain.visible:
 		rain.position=g.hero.position
 		var frost=g.worldbook.winter() and g.s.weather==1
-		var form=Basis.IDENTITY.scaled(Vector3(3.2,.09,3.2)) if frost else rain_field
+		var form=Basis.IDENTITY.scaled(Vector3(4.1,.105,4.1)) if frost else rain_field
 		for i in drops.size():
 			var d=drops[i]
-			d.y-=dt*(1.55 if frost else 15 if g.s.weather==3 else 11)
+			d.y-=dt*((1.17+.59*sin(i*3.48)) if frost else 15 if g.s.weather==3 else 11)
 			d.x+=dt*(.35+cos(i+d.y)*.65 if frost else 2.7)
-			if d.y<-.4:
-				d.y+=12.
+			if frost:d.z+=dt*.42*sin(i+d.y*.8)
+			if d.y<-.4 or d.x>10. or absf(d.z)>10.:
+				d.y=fposmod(d.y+.4,12.)-.4 if d.y<-.4 else 11.6
+				d.z=rng.randf_range(-10.,10.)
 				d.x=rng.randf_range(-10.,10.)
 			drops[i]=d
 			rain.multimesh.set_instance_transform(i,Transform3D(form,d))

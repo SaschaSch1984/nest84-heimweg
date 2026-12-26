@@ -1,4 +1,5 @@
 extends RefCounted
+const Coins=preload("res://coins810.gd")
 ## Only the remaining rows are saved. Deposits share the real inventory backend.
 var g
 var key=""
@@ -201,7 +202,7 @@ func act(id):
 	g.save_game()
 
 func draw(h):
-	var p=h.pane(caption,"Freie Plätze   %d / %d      ·      %d Kupfer      ·      %d Erz      ·      %d Heiltränke"%[maxi(0,g.inv.capacity()-g.inv.carried()),g.inv.capacity(),g.s.coins,g.s.metal,g.s.pots])
+	var p=h.pane(caption,"Freie Plätze   %d / %d      ·      %s      ·      %d Erz      ·      %d Heiltränke"%[maxi(0,g.inv.capacity()-g.inv.carried()),g.inv.capacity(),Coins.full(g.s.coins),g.s.metal,g.s.pots])
 	var x=p.x
 	var y=p.y
 	for side in 2:
@@ -237,11 +238,11 @@ func draw(h):
 				label=g.inv.arsenal.materials_by_key[id.trim_prefix("mat_")].name if id.begins_with("mat_") else WORDS[id]
 				if id=="pots":h.icon("potion",pos,h.green,.68)
 				elif id=="coins":
-					h.draw_circle(pos,10,h.gold)
-					h.draw_arc(pos,7,0,TAU,24,h.ink,1.3,true)
+					label=Coins.full(row[1])
+					h.purse.emblem(h,pos,13,Coins.metal(row[1]))
 				else:h.gem(pos.x,pos.y,11,color)
 			h.text(a+64,b+11,label,16,h.white,h.bold,false,225)
-			h.text(a+318,b+12,"×"+str(row[1]),15,color,h.bold,true,58)
+			if typeof(id)==TYPE_INT or id!="coins":h.text(a+318,b+12,"×"+str(row[1]),15,color,h.bold,true,58)
 			if action=="worn":h.text(a+434,b+12,"Angelegt",15,h.muted,h.body,true)
 			elif action!="":
 				var prefix="loot86:"+action+":"+str(j if action=="take" else id)

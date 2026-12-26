@@ -193,7 +193,16 @@ func reward_hint(id):
 func current():
 	var s=a.g.s
 	var id=s.worn.get("weapon",-1)
-	return get_item(id) if s.tough.get(id,100)>0 else {}
+	if s.tough.get(id,100)<=0:return {}
+	var source=get_item(id)
+	if source.is_empty() or not ("smith" in a.g) or a.g.smith==null:return source
+	var stats=a.g.smith.profile(id)
+	if stats.is_empty():return source
+	# Combat reads the effective profile, never modify the shared catalogue.
+	var item=source.duplicate()
+	for field in ["value","power","delay","hardness"]:
+		if field in stats:item[field]=stats[field]
+	return item
 
 func init_save():
 	var s=a.g.s
@@ -324,8 +333,9 @@ func spoil(id,n):
 	var g=a.g
 	var before=g.s.tough.get(id,100)
 	if before<=0:return
-	if is_variant(id):
-		var hardness=get_item(id).hardness
+	var stats=g.smith.profile(id) if "smith" in g and g.smith!=null else {}
+	if not stats.is_empty() or is_variant(id):
+		var hardness=stats.get("hardness",get_item(id).get("hardness",100))
 		var accrued=g.s.hw_abrasion.get(id,0)+100*n
 		g.s.hw_abrasion[id]=accrued%hardness
 		n=int(accrued/hardness)
@@ -424,7 +434,9 @@ func draw_icon(h,id,center,size,preview_stage=-1):
 	var state=preview_stage if preview_stage>=0 else band(a.g.s.tough.get(id,100))
 	var dst=Rect2(center-Vector2.ONE*size*.5,Vector2.ONE*size)
 	var src=Rect2((i%10)*TILE,((i%PER_PAGE)/10)*TILE,TILE,TILE)
-	var texture=_aged_icon(atlas,src,id,state) if state or d.mat!="" or d.get("recolored",false) else null
+	var texture=null
+	if preview_stage<0 and "forge_style" in a.g and a.g.forge_style!=null:texture=a.g.forge_style.icon(id,state)
+	if texture==null and (state or d.mat!="" or d.get("recolored",false)):texture=_aged_icon(atlas,src,id,state)
 	if texture!=null:
 		h.draw_texture_rect(texture,dst,false,[Color.WHITE,Color("eed9c1"),Color("c69a7c"),Color("886564")][state])
 	else:h.draw_texture_rect_region(atlas,dst,src)

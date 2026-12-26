@@ -1,5 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled;
+uniform float wet=0.;
+uniform float winter=0.;
 float hash(vec2 p) {
 	vec3 a = fract(vec3(p.xyx)*vec3(.1031,.103,.0973));
 	a += dot(a,a.yzx+33.33);
@@ -21,7 +23,8 @@ void fragment() {
 	float moss = smoothstep(.46,.79,cloud*.68+t*.32)*(1.-smoothstep(.2,2.,p.y));
 	float fade = 1.-smoothstep(8.,19.,length(VERTEX));
 	vec3 c = mix(COLOR.rgb,vec3(.36,.42,.18),moss) * (.81+.34*cloud + fade * (.23*bark+.36*fibre-.26-.36*cracks));
+	c=mix(c*(1.-wet*.22),vec3(.79,.85,.85),winter*.52*(1.-smoothstep(.0,.45,p.y)));
 	ALBEDO = OUTPUT_IS_SRGB ? c : pow(c,vec3(2.2));
-	ROUGHNESS=.96;
+	ROUGHNESS=.96-.29*wet;
 	SPECULAR=.12;
 }

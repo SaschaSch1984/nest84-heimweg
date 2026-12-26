@@ -1,4 +1,5 @@
 extends "res://legion_ledger.gd"
+const Coins=preload("res://coins810.gd")
 ## Permanent cohort counts stay in the save. Only the advancing files have
 ## animated bodies. Their strength is backed by the rest of the formation.
 const Body=preload("res://pact_body.gd")
@@ -122,7 +123,7 @@ func _orders(j):
 	if not _on_duty(j):return TASKS[0]
 	var n=_logistics(j)
 	match book.tasks[j]:
-		1:return "%d Kupfer je Tag"%(n*2)
+		1:return "%s je Tag"%Coins.full(n*2)
 		2:return "%d Erz je Tag"%maxi(1,n/3)
 		3:return "%d Splitter je Tag"%n
 		4:return "Bis zu %d neue Einheiten je Tag. Kostet Splitter."%n
@@ -150,7 +151,7 @@ func dawn():
 			_raise(j*3,_logistics(j))
 			raised+=count()-before
 	if coins+ore+souls+raised>0:
-		book.report="Tag %d   ·   +%d Kupfer   ·   +%d Erz   ·   +%d Splitter   ·   %d ausgehoben"%[g.s.day,coins,ore,souls,raised]
+		book.report="Tag %d   ·   +%s   ·   +%d Erz   ·   +%d Splitter   ·   %d ausgehoben"%[g.s.day,Coins.full(coins),ore,souls,raised]
 func kill(u):
 	if book.is_empty() or u.get("dummy",false) or g.codex.trial():return
 	_win(u)

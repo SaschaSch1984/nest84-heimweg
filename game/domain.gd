@@ -1,4 +1,5 @@
 extends RefCounted
+const Coins=preload("res://coins810.gd")
 ## Separate local clock. The chapter, the player's inventory and the old
 ## furniture are left intact when a property is folded up.
 var g
@@ -159,7 +160,7 @@ func interact(k):
 func _save():g.save_game()
 func _enough(cu,ore):
 	if g.s.coins<cu or g.inv.ore_total()<ore:
-		note="Du brauchst %d Kupfer und %d Erz."%[cu,ore]
+		note="Du brauchst %s und %d Erz."%[Coins.full(cu),ore]
 		return false
 	g.s.coins-=cu
 	if ore>0:g.inv.use_ore(ore)
@@ -300,7 +301,7 @@ func _offer(n):
 	var price=num*[3,3,6,2][n]
 	bag[k]-=num
 	g.s.coins+=price
-	note="%d %s verkauft.   +%d Kupfer"%[num,MAT[k],price]
+	note="%d %s verkauft.   +%s"%[num,MAT[k],Coins.full(price)]
 func _forge(n):
 	match n:
 		0:

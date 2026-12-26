@@ -3,6 +3,7 @@ shader_type sky;
 uniform vec3 zenith : source_color;
 uniform vec3 haze : source_color;
 uniform vec3 sun_vector;
+uniform vec3 moon_vector;
 uniform float coverage;
 uniform float daylight;
 uniform float ember;
@@ -44,7 +45,17 @@ void sky(){
     vec3 vapor=mix(vec3(.427,.533,.614),ivory,shade);
     vapor=mix(vec3(.15,.202,.294),vapor,daylight);
     col=mix(col,vapor,den*smoothstep(.01,.123,h)*.95);
-    col+=vec3(1.,.865,.627)*daylight*(1.-den)*(.92*edge+pow(phase,350.)*.83);
+    float transmission=clamp((1.-.86*den)*(1.13-coverage),.0,1.);
+    float disc=1.-smoothstep(.021,.023,length(v-sun_vector));
+    col+=vec3(1.,.642,.352)*daylight*transmission*(.72*edge+pow(phase,224.)*.57);
+    col+=vec3(1.,.939,.741)*transmission*(.9*daylight*disc+pow(phase,1500.)*.34*daylight);
+    col+=vec3(.58,.258,.074)*pow(phase,8.)*ember*(1.-den)*(.81-h);
+    if(daylight<.46){
+      float a=length(v-moon_vector);
+      float maria=layer(v.xz*86.+v.y*53.);
+      float intensity=(1.-smoothstep(.024,.026,a))*(.81+.35*maria);
+      col+=vec3(.692,.844,1.)*transmission*(intensity+.17*exp(-a*12.))*(1.-smoothstep(.0,.46,daylight));
+    }
  }
  COLOR=col;
 }

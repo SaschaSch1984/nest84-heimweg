@@ -1,4 +1,5 @@
 extends RefCounted
+const Coins=preload("res://coins810.gd")
 
 var g
 const HOUSE_PRICE=120
@@ -140,11 +141,11 @@ func house_door():
 		g.enter("haus")
 		return
 	if s.done.is_empty():
-		say("Ein Schlüssel am roten Band","Am Türgriff hängt ein Schild. „Stadthaus mit Bett und Truhe für %d Kupfer. Die Gilde bürgt für alle, die bei Mira einen Auftrag abgerechnet haben. Rang F genügt.“"%HOUSE_PRICE,[["Zu Mira","walk:mira"],["Zur Taverne","walk:taverne"],["Später","close"]])
+		say("Ein Schlüssel am roten Band","Am Türgriff hängt ein Schild. „Stadthaus mit Bett und Truhe für %s. Die Gilde bürgt für alle, die bei Mira einen Auftrag abgerechnet haben. Rang F genügt.“"%Coins.full(HOUSE_PRICE),[["Zu Mira","walk:mira"],["Zur Taverne","walk:taverne"],["Später","close"]])
 	elif s.coins<HOUSE_PRICE:
-		say("Noch ein paar Münzen","Miras Siegel öffnet dir den Weg zum Kauf. Für das Stadthaus fehlen dir noch %d Kupfer. Der Wirt der Taverne bietet ein Bett für sechs Kupfer an."%(HOUSE_PRICE-s.coins),[["Aufträge","jobs"],["Zur Taverne","walk:taverne"],["Später","close"]])
+		say("Noch ein paar Münzen","Miras Siegel öffnet dir den Weg zum Kauf. Für das Stadthaus fehlen dir noch %s. Der Wirt der Taverne bietet ein Bett für sechs Kupfer an."%Coins.full(HOUSE_PRICE-s.coins),[["Aufträge","jobs"],["Zur Taverne","walk:taverne"],["Später","close"]])
 	else:
-		say("Der Schlüssel zum Stadthaus","Die Gilde hat für dich gebürgt. Für %d Kupfer bekommst du den Schlüssel. Danach kannst du hier jederzeit schlafen und über die Truhe auf dein Gildendepot zugreifen. Du hast %d Kupfer."%[HOUSE_PRICE,s.coins],[["Für %d Kupfer kaufen"%HOUSE_PRICE,"a:buy_house"],["Später","close"]])
+		say("Der Schlüssel zum Stadthaus","Die Gilde hat für dich gebürgt. Für %s bekommst du den Schlüssel, ein Bett und Zugang zum Gildendepot. Danach bleiben dir %s."%[Coins.full(HOUSE_PRICE),Coins.full(s.coins-HOUSE_PRICE)],[["Für %s kaufen"%Coins.full(HOUSE_PRICE),"a:buy_house"],["Später","close"]])
 
 func interact(k):
 	if g.academy.interact(k):return true
@@ -160,7 +161,7 @@ func interact(k):
 			if s.rose<0:say(g.Names[k],"„Der Weg nach draußen ist frei. Sprich mit Ravna.“",[["Zu Ravna","walk:ravna"],["Zurück","close"]])
 			else:
 				var acts=[["Ruf im Haus","people"],["Weiter","close"]]
-				if k in FAMILIE and not k in ["elian","alva"] and rep(k)<50:acts.push_front(["Auf Tee einladen · 5 Cu","a:tea:"+k])
+				if k in FAMILIE and not k in ["elian","alva"] and rep(k)<50:acts.push_front(["Auf Tee einladen · 5 K","a:tea:"+k])
 				say(g.Names[k],HOUSE[k],acts)
 			return true
 	if k in ["lina","rift"] or k=="tree" and s.lina in [1,2,3,13,14] or k=="pier" and s.lina in [4,5,6] or k=="academy" and s.lina in [7,8,9,10,11] or k=="observatory" and s.lina==12:

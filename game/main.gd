@@ -11,6 +11,10 @@ var former_life=-1
 var world86=preload("res://world86.gd").new()
 var life86=preload("res://life86.gd").new()
 var packs87=preload("res://packs87.gd").new()
+var fauna=preload("res://fauna_link.gd").new()
+var smith=preload("res://smith.gd").new()
+var forge_style=preload("res://forge_style.gd").new()
+var reward_depth=0
 var wild86=preload("res://wild86.gd").new()
 var routes86=preload("res://routes86.gd").new()
 var loot86=preload("res://loot86.gd").new()
@@ -26,7 +30,7 @@ var company=preload("res://company.gd").new()
 var closet=preload("res://wardrobe.gd").new()
 var contracts=preload("res://contracts.gd").new()
 var slot=1
-var FILE="user://heimweg_089_1.sav"
+var FILE="user://heimweg_0810_1.sav"
 var academy=preload("res://academy.gd").new()
 var arts=preload("res://arts.gd").new()
 var pacts=preload("res://pacts.gd").new()
@@ -135,14 +139,14 @@ func _ready():
 	hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	story.g=self
 	battle.g=self
-	for system in [world86,life86,wild86,routes86,loot86,worldbook,city,change,hound,moped,legion,domain,saga,codex,academy,arts,pacts,classes,beruf,trail,lives,company,closet,contracts,atlas,clockwork,inv,quest]:system.g=self
+	for system in [smith,fauna,forge_style,world86,life86,wild86,routes86,loot86,worldbook,city,change,hound,moped,legion,domain,saga,codex,academy,arts,pacts,classes,beruf,trail,lives,company,closet,contracts,atlas,clockwork,inv,quest]:system.g=self
 	Names.merge(atlas.LABELS,true)
 	Names["titan"]="Ewiger Titan"
 	get_window().files_dropped.connect(packs87.install.bind(self))
 	packs87.scan(Names.keys()+battle.FOES.keys())
 	Beasts.load_extras(packs87)
 	inv.arsenal.read_packs(packs87)
-	print("Heimweg 0.8.9 | Pakete ",packs87.included.size()," | Gegner +",Beasts.extras.size()," | Ausrüstung +",inv.arsenal.custom.definitions.size()," | Hinweise ",packs87.notes.size())
+	print("Heimweg 0.8.10 · Alpha | Pakete ",packs87.included.size()," | Gegner +",Beasts.extras.size()," | Ausrüstung +",inv.arsenal.custom.definitions.size()," | Hinweise ",packs87.notes.size())
 	battle.register_book()
 	for j in Beasts.count():Names[Beasts.id(j)]=Beasts.row(Beasts.id(j))[0]
 	saved=not slots_empty()
@@ -161,7 +165,7 @@ func _notification(what):
 
 func choose_slot(index):
 	slot=index
-	FILE="user://heimweg_089_%d.sav"%slot
+	FILE="user://heimweg_0810_%d.sav"%slot
 func slots_empty():
 	for j in range(1,4):
 		if not inspect_slot(j).is_empty():return false
@@ -181,7 +185,7 @@ func valid_slot(data):
 		if typeof(data.skin)!=TYPE_ARRAY or data.skin.size()!=4:return false
 	return true
 func inspect_slot(index):
-	var path="user://heimweg_089_%d.sav"%index
+	var path="user://heimweg_0810_%d.sav"%index
 	var old_path="user://heimweg_02_%d.sav"%index
 	var prior="user://heimweg_03_%d.sav"%index
 	var last="user://heimweg_031_%d.sav"%index
@@ -192,8 +196,9 @@ func inspect_slot(index):
 	var previous="user://heimweg_08_%d.sav"%index
 	var prior86="user://heimweg_086_%d.sav"%index
 	var prior87="user://heimweg_087_%d.sav"%index
+	var prior89="user://heimweg_089_%d.sav"%index
 	var prior88="user://heimweg_088_%d.sav"%index
-	var names=[path,path+".bak",prior88,prior88+".bak",prior87,prior87+".bak",prior86,prior86+".bak",previous,previous+".bak",seventh,seventh+".bak",sixth,sixth+".bak",fifth,fifth+".bak",fourth,fourth+".bak",last,last+".bak",prior,prior+".bak",old_path,old_path+".bak"]
+	var names=[path,path+".bak",prior89,prior89+".bak",prior88,prior88+".bak",prior87,prior87+".bak",prior86,prior86+".bak",previous,previous+".bak",seventh,seventh+".bak",sixth,sixth+".bak",fifth,fifth+".bak",fourth,fourth+".bak",last,last+".bak",prior,prior+".bak",old_path,old_path+".bak"]
 	if index==1:names.append_array(["user://heimweg_01.sav","user://heimweg_01.sav.bak"])
 	for file in names:
 		if not FileAccess.file_exists(file):continue
@@ -203,8 +208,11 @@ func inspect_slot(index):
 			f.close()
 			if valid_slot(data):return data
 	return {}
-func save_game():
-	if not started or loading or saving or is_switching: return
+const SAVE_LIMIT=8*1024*1024
+func save_game()->bool:
+	# A loot transaction can trigger other requests to save. The outer
+	# caller commits once after inventory, quest and encounter agree.
+	if not started or loading or saving or is_switching or reward_depth>0:return false
 	saving=true
 	s.pos=a
 	s.goal=track
@@ -215,37 +223,53 @@ func save_game():
 	s.yaw=yaw
 	s.clock=playtime
 	s.fx=optsound
-	var f=FileAccess.open(FILE+".new",FileAccess.WRITE)
-	if f:
-		f.store_var(s)
-		f.flush()
-		var ok=f.get_error()==OK
-		var oversized=f.get_length()>=8388608
-		f.close()
-		if oversized:
-			DirAccess.remove_absolute(ProjectSettings.globalize_path(FILE+".new"))
-			latest_save="Spielstand zu groß · Letzte Sicherung bleibt erhalten."
-			toast(latest_save)
-			saving=false
-			return
-		var dir=DirAccess.open("user://")
-		if ok:
-			if dir.file_exists(FILE):
-				if dir.file_exists(FILE+".bak"): dir.remove(FILE+".bak")
-				dir.rename(FILE,FILE+".bak")
-			if dir.rename(FILE+".new",FILE)==OK:
-				saved=true
-				latest_save="Gespeichert"
-				saving=false
-				return
-	latest_save="Speichern fehlgeschlagen"
+	fauna.sync_save()
+	smith.sync_save()
+	var bytes=var_to_bytes(s)
+	if bytes.size()+4>=SAVE_LIMIT:
+		return _save_failed("Spielstand zu groß · Letzte Sicherung bleibt erhalten.")
+	var dir=DirAccess.open("user://")
+	var temp=FILE+".new"
+	var f=FileAccess.open(temp,FileAccess.WRITE)
+	if not f:return _save_failed()
+	f.store_32(bytes.size())
+	f.store_buffer(bytes)
+	f.flush()
+	var ok=f.get_error()==OK and f.get_length()==bytes.size()+4
+	f.close()
+	if not ok:
+		dir.remove(temp)
+		return _save_failed()
+	# Never displace a usable backup with a corrupt primary.
+	var rotated=false
+	if dir.file_exists(FILE):
+		var old=FileAccess.open(FILE,FileAccess.READ)
+		if not old:return _save_failed()
+		var valid=old.get_length()>16 and old.get_length()<SAVE_LIMIT and valid_slot(old.get_var(false))
+		old.close()
+		var target=FILE+".bak" if valid else FILE+".bad"
+		if dir.rename(FILE,target)!=OK:return _save_failed()
+		rotated=valid
+	if dir.rename(temp,FILE)!=OK:
+		if rotated:dir.rename(FILE+".bak",FILE)
+		return _save_failed()
+	saved=true
+	latest_save="Gespeichert"
+	saving=false
+	return true
+
+func _save_failed(label="Speichern fehlgeschlagen")->bool:
+	latest_save=label
 	toast(latest_save)
 	saving=false
+	return false
 
 func read_slot():return inspect_slot(slot)
 
 func begin(which:int):
 	if loading:return
+	smith.close()
+	if started:fauna.clear()
 	loading=true
 	show_screen("load")
 	await get_tree().process_frame
@@ -301,6 +325,8 @@ func begin(which:int):
 	company.init_save()
 	closet.init_save()
 	for mod in [saga,legion,moped,domain,city,worldbook,change,hound,world86,life86,wild86,routes86,loot86]:mod.init_save()
+	fauna.init_save()
+	smith.init_save()
 	if world:world.visible=true
 	story=Story.new()
 	story.g=self
@@ -320,6 +346,9 @@ func begin(which:int):
 	save_game()
 
 func clear_scene():
+	smith.close()
+	forge_style.clear()
+	fauna.clear()
 	for mod in [saga,legion,moped,domain,worldbook,city,change,hound,world86,life86,wild86,routes86,loot86]:mod.clear()
 	academy.clear()
 	codex.clear()
@@ -378,6 +407,7 @@ func transition(id,at=null,goal="",facing=0.):
 	else:atlas.populate_room()
 	company.spawn()
 	for mod in [domain,legion,moped,saga,city,hound,worldbook,change,world86,life86,wild86,routes86,loot86]:mod.spawn()
+	polish.tracks.reset()
 	polish.set_enabled(s.outdoor_detail)
 	polish.actors()
 	track=goal
@@ -462,7 +492,10 @@ func show_screen(id):
 	route.clear()
 
 func to_title():
+	smith.close()
 	save_game()
+	fauna.clear()
+	forge_style.clear()
 	msgtime=0.
 	started=false
 	if world:world.visible=false
@@ -874,7 +907,9 @@ func _process(d):
 			snd("step")
 	hero.position=v3(a)
 	hero.rotation.y=lerp_angle(hero.rotation.y,angle(face),1.-exp(-16*dt))
+	if hero.has_method("locomotion"):hero.locomotion(dt,a-old,battle.roll,battle.rollvec)
 	hero.pose(dt,running,clampf(battle.swing/.30,0.,1.))
+	var past_dog=dog
 	var dogmove=s.theo_found and dog.distance_to(a)>1.65
 	if dogmove:
 		theo.rotation.y=lerp_angle(theo.rotation.y,angle(dog.direction_to(a)),1-exp(-9*dt))
@@ -882,12 +917,17 @@ func _process(d):
 	if dog.distance_to(a)>8.:dog=freepoint(a+Vector2(1,.5))
 	theo.position=v3(dog)
 	if s.theo_found:theo.pose(dt,dogmove,0.)
+	if polish.active:
+		polish.tracks.tick(dt,old,past_dog)
+		polish.beacon.tick(dt)
 	company.tick(dt)
 	if hud.attack_down or codex.held(19):battle.attack()
 	battle.tick(dt)
 	academy.tick(dt)
 	codex.tick(dt)
 	for mod in [domain,legion,moped,saga,city,hound,worldbook,change,world86,life86,wild86,routes86,loot86]:mod.tick(dt)
+	fauna.tick(dt)
+	forge_style.tick(dt)
 	update_cam(dt)
 	near=""
 	var closest=2.92 if room=="" else 2.45
@@ -904,6 +944,7 @@ func _process(d):
 			n.ob.position.y=height(n.p)+.79+.13*sin(age*2.7+n.p.x)
 		elif dist<22:
 			if dist<5:n.ob.rotation.y=lerp_angle(n.ob.rotation.y,angle(n.p.direction_to(a)),1-exp(-4*dt))
+			if n.ob.has_method("notice"):n.ob.notice(dt,a-n.p)
 			n.ob.pose(dt,n.get("moving",false),0.)
 		if dist<closest:
 			closest=dist

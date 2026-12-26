@@ -1,4 +1,5 @@
 extends RefCounted
+const Coins=preload("res://coins810.gd")
 var g
 var page=0
 var riding=false
@@ -137,7 +138,7 @@ func open(i=0):
 	g.show_screen("company")
 func spend(coins,metal=0):
 	if g.s.coins<coins or g.s.metal<metal:
-		message="Du brauchst %d Kupfer und %d Erz."%[coins,metal]
+		message="Du brauchst %s und %d Erz."%[Coins.full(coins),metal] if metal else "Dir fehlen %s."%Coins.full(coins-g.s.coins)
 		return false
 	g.s.coins-=coins
 	g.s.metal-=metal
@@ -159,7 +160,8 @@ func rates():
 func tradable():
 	var items=[]
 	for i in g.s.bag_items:
-		if i>=g.inv.ringstart and g.inv.freeqty(i)>0:items.append(i)
+		if i>=g.inv.ringstart and g.inv.freeqty(i)>0:
+			if i<g.inv.arsenal.start or g.smith.can_sell(i):items.append(i)
 	return items
 func act(id):
 	var s=g.s
@@ -243,6 +245,10 @@ func act(id):
 					if spend(cost):s.pots+=1
 		"next":selected+=n
 		"sell":
+			if n>=g.inv.arsenal.start:
+				if n not in tradable() or not g.smith.sell(n):message="Dieses Stück kann nicht verkauft werden."
+				else:message="Verkauft   ·   "+g.inv.label(n)
+				return
 			if n in tradable() and g.inv.subtract(n,1):s.coins+=int(g.inv.price(n)*.5)
 		"horse":
 			if not s.mount and spend(60):s.mount=true
@@ -282,7 +288,7 @@ func draw():
 	var s=g.s
 	var h=g.hud
 	var a=g.inv
-	var p=h.pane("Reich und Reise","Tag %d     /     %d Kupfer     /     %d Erz     /     %d Wegsteine"%[s.day,s.coins,s.metal,s.ways.size()])
+	var p=h.pane("Reich und Reise","Tag %d     /     %s     /     %d Erz     /     %d Wegsteine"%[s.day,Coins.full(s.coins),s.metal,s.ways.size()])
 	var x=p.x
 	var y=p.y
 	var decor=g.room in ["hof","pocket"]
@@ -312,17 +318,17 @@ func draw():
 		1:
 			h.text(x,y,"Das eigene Landgut" if s.estate else "Ein Stück Heimat",26,h.gold,h.serif)
 			if not s.house:
-				h.para(x,y+47,"Nach deinem ersten abgerechneten Gildenauftrag kannst du das Stadthaus für %d Kupfer kaufen. Das Angebot hängt direkt an der Haustür."%g.atlas.HOUSE_PRICE,670,19,h.sub,27)
+				h.para(x,y+47,"Nach deinem ersten abgerechneten Gildenauftrag kannst du das Stadthaus für %s kaufen. Das Angebot hängt direkt an der Haustür."%Coins.full(g.atlas.HOUSE_PRICE),670,19,h.sub,27)
 				h.btn(x+714,y+40,340,56,"Zum Stadthaus","walkdirect:haus",1,18)
 				h.line(x,y+148,1055)
 				h.text(x,y+170,"Bis dahin in Aurecanto",21,h.white,h.bold)
-				h.para(x,y+210,"Eine Nacht in der Taverne kostet sechs Kupfer. Dein Gildendepot ist in der Gildenhalle kostenlos zugänglich. Nach dem Hauskauf kannst du hier für weitere 125 Kupfer ein Landgut erwerben.",1015,18,h.sub,26)
+				h.para(x,y+210,"Eine Nacht in der Taverne kostet sechs Kupfer. Dein Gildendepot ist in der Gildenhalle kostenlos zugänglich. Nach dem Hauskauf kannst du hier für weitere %s ein Landgut erwerben."%Coins.full(Coins.ESTATE),1015,18,h.sub,26)
 				h.btn(x,y+321,335,48,"Zu Mira","walkdirect:mira",3,16)
 				h.btn(x+354,y+321,335,48,"Zur Gildenhalle","walkdirect:gilde",3,16)
 				h.btn(x+708,y+321,345,48,"Zur Taverne","walkdirect:taverne",3,16)
 				return
 			h.para(x,y+47,"Das Stadthaus gehört dir. Auf deinem eigenen Hof kannst du Möbel aufstellen, Getreide anbauen und Hühner halten.",670,19,h.sub,27)
-			h.btn(x+714,y+40,340,56,"Landgut besuchen" if s.estate else "Landgut kaufen   ·   125 K","p:hof" if s.estate else "p:estate",1,18)
+			h.btn(x+714,y+40,340,56,"Landgut besuchen" if s.estate else "Landgut kaufen   ·   %s"%Coins.short(Coins.ESTATE),"p:hof" if s.estate else "p:estate",1,18)
 			h.line(x,y+148,1055)
 			h.text(x,y+170,"Feld    /    "+["Brache","Saat","Ähren","Erntereif"][s.crop],21,h.white,h.bold)
 			h.text(x+548,y+170,"Hühnerstall    /    %d Eier"%s.eggs,21,h.white,h.bold)
@@ -350,12 +356,12 @@ func draw():
 				h.btn(x,y+294,57,51,"‹","p:next:-1",0,25)
 				h.text(x+82,y+306,a.label(item)+"   ×%d"%a.freeqty(item),20,h.cyan,h.bold,false,506)
 				h.btn(x+603,y+294,57,51,"›","p:next:1",0,25)
-				h.btn(x+690,y+294,364,51,"1 verkaufen   ·   %d K"%int(a.price(item)*.5),"p:sell:"+str(item),1,18)
+				h.btn(x+690,y+294,364,51,"1 verkaufen   ·   %s"%Coins.short(int(a.price(item)*.5)),"p:sell:"+str(item),1,18)
 			h.text(x,y+359,"Die Preise ändern sich mit dem Tageswechsel. Angelegte Ringe bleiben bei dir.",16,h.sub)
 		3:
-			h.btn(x,y,328,52,("Absteigen" if riding else "Aufsteigen    V") if s.mount else "Pferd kaufen   ·   60 K","p:horse",1,17)
+			h.btn(x,y,328,52,("Absteigen" if riding else "Aufsteigen    V") if s.mount else "Pferd kaufen   ·   %s"%Coins.short(Coins.HORSE),"p:horse",1,17)
 			h.btn(x+342,y,325,52,"In der Sternenremise" if s.get("domain",{}).get("cart",false) else "Kutsche aktiv" if s.carriage else "Kutschenpass   ·   95 K","p:car",0,17)
-			h.btn(x+681,y,372,52,("Manawagen aktiv" if s.rose==1 else "Fahrpass gesperrt") if s.manapass else "Rosen-Fahrpass   ·   160 K","p:mana",0,17)
+			h.btn(x+681,y,372,52,("Manawagen aktiv" if s.rose==1 else "Fahrpass gesperrt") if s.manapass else "Rosen-Fahrpass   ·   1 S 60 K","p:mana",0,17)
 			h.para(x,y+68,"Wege kosten Zeit. Die Kutsche halbiert deine Reisezeit ungefähr. Mit dem Fahrpass der Schwarzen Rosen erreichst du jeden entdeckten Wegstein in einer Stunde.",1051,18,h.sub,26)
 			for i in 9:
 				var k=(["start"]+g.landscape.SITES.keys())[i]
@@ -385,7 +391,7 @@ func draw():
 				h.btn(x,y+219,550,51,"Legion gründen   ·   80 K","p:found",1,18)
 			else:
 				h.text(x,y+140,s.clan,29,h.white,h.serif)
-				h.btn(x,y+215,550,51,"Kasse leeren   ·   %d K"%s.fund,"p:collect",1,18)
+				h.btn(x,y+215,550,51,"Kasse leeren   ·   %s"%Coins.short(s.fund),"p:collect",1,18)
 			h.para(x,y+305,"Jedes angeworbene Mitglied bringt täglich zwei Kupfer in die Legionskasse. Dein Gildenrang bleibt deine Entscheidung.",639,18,h.sub,25)
 		5:
 			h.text(x,y,"Platz wählen",22,h.gold,h.serif)

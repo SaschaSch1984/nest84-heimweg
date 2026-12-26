@@ -1,4 +1,5 @@
 extends RefCounted
+const Coins=preload("res://coins810.gd")
 ## A small illustrated elevation doubles as a five-stage progress indicator.
 func _poly(h,x,y,points,color):
 	var pts=PackedVector2Array()
@@ -85,8 +86,8 @@ func draw(a,h,x,y):
 	h.bar(x+16,y+37,173,7,a.prosperity()/100.,h.gold)
 	for j in 4:
 		var u=x+225+j*143
-		h.text(u,y+5,["Arbeitskräfte","Überschuss","Material","Kupfer"][j],14,h.sub)
-		h.text(u,y+23,[str(d.workers)+" / 17",str(d.supplies)+" Essen",d.stock,a.g.s.coins][j],21,[h.white,h.green,h.cyan,h.gold][j],h.bold,false,127)
+		h.text(u,y+5,["Arbeitskräfte","Überschuss","Material","Münzen"][j],14,h.sub)
+		h.text(u,y+23,[str(d.workers)+" / 17",str(d.supplies)+" Essen",d.stock,Coins.short(a.g.s.coins)][j],21,[h.white,h.green,h.cyan,h.gold][j],h.bold,false,127)
 	h.btn(x+786,y+8,174,42,"Zum Ausbau" if a.journal>=0 else "Bautagebuch","city:journal",3,18)
 	y+=68
 	if a.journal>=0:

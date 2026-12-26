@@ -9,7 +9,7 @@ func ck(condition,label):
 		print("FAIL ",label)
 func _initialize():call_deferred("run")
 func run():
-	if not OS.get_environment("XDG_DATA_HOME").begins_with("/tmp/") or FileAccess.file_exists("user://heimweg_089_1.sav"):
+	if not OS.get_environment("XDG_DATA_HOME").begins_with("/tmp/") or FileAccess.file_exists("user://heimweg_0810_1.sav"):
 		quit(2)
 		return
 	g=load("res://main.tscn").instantiate()

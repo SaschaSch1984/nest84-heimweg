@@ -1,4 +1,5 @@
 extends RefCounted
+const Coins=preload("res://coins810.gd")
 ## Inventar > Waffenkammer. Die Auswahl wird beim Filtern neu aufgebaut.
 ## Die Grafik lädt nur für sichtbare Stücke. Alle Werte bleiben in gear.gd.
 const GROUPS=["Alle","Waffen","Rüstung","Ringe","Zubehör"]
@@ -236,6 +237,8 @@ func act(w,id):
 	var previous=popup
 	popup=-1
 	match cmd:
+		"forge":
+			if item>=ar.start and item<a.ITEMS.size():g.smith.open(g.smith.key_for(item))
 		"materials":
 			if item<ar.start:return
 			if showing_materials:
@@ -380,6 +383,7 @@ func draw(w,p):
 		var hint=a.label(id)+"   ·   "+d.house+"   ·   "+a.describe(id) if id!=w.item else d.material+"   ·   "+d.desc
 		if id==w.item and d.mat!="" and not showing_materials:
 			hint=d.part+" aus "+d.material+"   ·   Haltbarkeit %d %%   ·   %s"%[d.hardness,d.source]
+		if id==w.item and d.key=="hw1_necklace_0_0":hint="Phönixamulett   ·   Setze in der Feinschmiede einen Rubin ein. Angelegt rettet es dich einmal je Spieltag."
 		h.text(x+530,y+414,hint,16,h.sub,h.body,true,1040)
 
 func material_name(id):
@@ -427,7 +431,7 @@ func draw_materials(x,y,id):
 		h.box(xx,yy,256,57,h.tint if over else BUTTON if chosen else NIGHT,h.gold if chosen else TEAL if over else RIM,8,2 if chosen else 1)
 		ar.draw_icon(h,candidate,Vector2(xx+29,yy+28),53)
 		h.text(xx+59,yy+6,material_name(candidate),16,h.gold if chosen else h.white,h.bold,false,187)
-		var status="Angelegt" if a.worn(candidate) else "Im Besitz" if a.have(candidate)>0 else "%d Kupfer"%a.price(candidate)
+		var status="Angelegt" if a.worn(candidate) else "Im Besitz" if a.have(candidate)>0 else Coins.short(a.price(candidate))
 		h.text(xx+59,yy+31,"+%d %s"%[row.value,a.STAT[row.stat]],14,TEAL,h.bold,false,100)
 		h.text(xx+205,yy+31,status,14,h.sub,h.body,true,88)
 	h.box(x,y+297,520,98,h.panel,RIM,9)
@@ -522,8 +526,9 @@ func draw_detail(w,x,y):
 	h.text(xx+278,y+67,"Defekt" if hp==0 else "%d / 100"%hp,15,h.red if hp<35 else h.sub,h.bold,true,95)
 	h.bar(xx,y+90,326,5,hp*.01,h.red if hp<35 else h.gold if hp<70 else TEAL)
 	var spec="Set "+d.house
+	var profile=g.smith.profile(id)
 	if d.slot=="weapon":
-		spec=("%.1f m   ·   %.2f s   ·   %d %% Schaden"%[d.reach,d.delay,roundi(d.power*100.)]).replace(".",",")
+		spec=("%.1f m   ·   %.2f s   ·   %d %% Schaden"%[d.reach,profile.get("delay",d.delay),roundi(profile.get("power",d.power)*100.)]).replace(".",",")
 	elif d.weight:spec+="   ·   "+WEIGHTS[d.weight]
 	h.text(xx,y+100,spec,15,h.sub,h.body,false,327)
 	var hover=h.keyrect(xx,y+123,327,40,"i:ars:materials")
@@ -532,7 +537,15 @@ func draw_detail(w,x,y):
 	h.text(xx+103,y+132,d.material if d.mat!="" else d.material+" · Original",16,h.white,h.bold,false,188)
 	var tip=xx+305
 	h.draw_polyline(PackedVector2Array([Vector2(tip-5,y+141),Vector2(tip,y+146),Vector2(tip+5,y+141)]),h.gold,1.8,true)
-	h.text(x+16,y+174,"Runen %d / %d    ·    %s    ·    Set %s (%d)"%[ar.runes(id).size(),d.sockets,SIGILS[g.s.enchanted[id]] if g.s.enchanted.has(id) else "Ohne Magie",d.house,ar.count_set(id)],15,h.sub,h.bold,false,491)
+	h.text(x+16,y+174,"Runen %d / %d    ·    %s    ·    Set %s (%d)"%[ar.runes(id).size(),d.sockets,SIGILS[g.s.enchanted[id]] if g.s.enchanted.has(id) else "Ohne Magie",d.house,ar.count_set(id)],15,h.sub,h.bold,false,327)
+	var allowed=g.smith.can_open(id)
+	var caption="Feinschmiede"
+	if not allowed:
+		if d.get("archived",false) or d.get("conflict",false):caption="Paket inaktiv"
+		elif a.have(id)>0:caption="Zuerst ins Gepäck"
+		elif d.has("archived"):caption="Erst herstellen"
+		else:caption="Vorlage fehlt"
+	h.btn(x+349,y+167,159,33,caption,"i:ars:forge" if allowed else "",1 if allowed else 0,16)
 	for j in MODES.size():
 		h.btn(x+14+j*100,y+205,94,35,MODES[j],"i:ars:mode:"+str(j),1 if j==mode else 0,16)
 	match mode:
@@ -558,12 +571,12 @@ func bench(x,y,id,d,in_bag,hp):
 		var level=mini(10,g.s.trade[d.job])
 		h.text(x,y+1,"%s   ·   Stufe %d   ·   Benötigt %d"%[a.JOBS[d.job],level,a.needed(id)],16,h.red if level<a.needed(id) else h.white,h.bold,false,490)
 		var ore=a.materials(id)
-		var costs="%d Kupfer"%a.price(id)+("   +   %d Erz"%ore if ore else "")
+		var costs=Coins.full(a.price(id))+("   +   %d Erz"%ore if ore else "")
 		h.text(x,y+26,"Gesamt   ·   "+costs,16,h.sub,h.bold,false,489)
 		if d.mat!="":
 			var extra=ar.surcharge(id)
 			var info="%d × %s im Vorrat"%[d.units,d.material]
-			if extra>0:info="Enthält %d Kupfer für %d × %s im Zukauf"%[extra,d.units-ar.stock(id),d.material]
+			if extra>0:info="Enthält %s für %d × %s im Zukauf"%[Coins.full(extra),d.units-ar.stock(id),d.material]
 			h.text(x,y+50,info,14,h.gold if extra>0 else TEAL,h.bold,false,489)
 		elif ar.reward_sources.has(id):h.text(x,y+50,ar.reward_hint(id),14,TEAL,h.body,false,490)
 		var cost=a.practice_cost(d.job)
@@ -577,7 +590,7 @@ func bench(x,y,id,d,in_bag,hp):
 		var cost=0 if g.saga.got(5) else a.repair_price(id)
 		var held=a.worn(id)>0
 		var action="Finger wählen" if d.slot=="ring" else "Ablegen" if held else "Anlegen"
-		var status="Zustand %d / 100   ·   Haltbarkeit %d %%"%[hp,d.hardness]
+		var status="Zustand %d / 100   ·   Haltbarkeit %d %%"%[hp,g.smith.profile(id).get("hardness",d.hardness)]
 		if hp==0:status="Defekt. Der Stauraum bleibt erhalten." if d.slot in ["pack","pouch"] else "Defekt. Repariere das Stück für seine Boni."
 		h.text(x,y+3,status,16,h.red if hp==0 else h.white,h.bold,false,490)
 		h.btn(x,y+35,240,41,action,"i:ars:wear",1,17)

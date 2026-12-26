@@ -1,8 +1,8 @@
 ![NEST84 — Open Source Workshop](https://github.com/SaschaSch1984/SaschaSch1984/raw/main/nest84-banner.svg)
 
-# Heimweg · Glut und Gebein
+# Heimweg · Licht über Aurecanto
 
-**Playable alpha 0.8.9 · Godot 4.8 Standard · offline single-player · German**
+**Alpha 0.8.10 · Godot 4.8 Standard · offline single-player · German**
 
 You arrive at the gates of Aurecanto without a home or a profession. Find a lost dachshund, build a life among the Black Roses or study the forbidden arts. One character can eventually learn all 1,680 techniques and eight fusions. Guild promotion is optional.
 
@@ -10,7 +10,16 @@ You arrive at the gates of Aurecanto without a home or a profession. Find a lost
 
 ![The summoned undead wolves in front of Aurecanto](docs/Hoellenwoelfe.png)
 
-## What's new in 0.8.9
+## New in 0.8.10
+
+* **Track an individual creature.** Use **Ctrl + F12** to open the field journal. The feeding preview is free. Feed a suitable slime real iron five times to transform it. A defeated iron slime drops one quartz.
+* **Forge your own weapon.** Open **I → Waffenkammer → Feinschmiede**. Set the quartz into the pommel, name your sword and add a maker's mark. Reforging preserves its identity.
+* **Explore Aurecanto.** Set **F1 → Bild & Sicht** to High or Ultra for the new forests, lighting, reflections and tracks. A melee attack now checks range on contact.
+* **Count your coins.** The wallet uses whole copper pieces. 100 copper make 1 silver and 100 silver make 1 gold.
+
+See the [German guide](ANLEITUNG.txt) for the controls, the phoenix amulet and save compatibility. Back up files from earlier 0.8.10 previews before using the same slots.
+
+## Previously in 0.8.9
 
 * **Evolve a technique.** Under **Tab → Evolution**, pair Nebelwölfe with a fire spell three times. Select Glutwolf, then use five pairs with necromancy to unlock Untoter Höllenwolf. Successful casts must be within 15 seconds of one another. Each of the 1,240 usable techniques can progress along four shared elemental paths. Progress stays with each skill. Passive development remains in the grimoire.
 * **Discover 448 subspecies.** Open **F12** to browse the 100 base species, their forms and installed packs. Visit Windkluft and use **Shift + F12** near a slime to try different diets. Details are in [BESTIARIUM.txt](BESTIARIUM.txt).
@@ -65,7 +74,7 @@ Choose the ZIP for your operating system under [Releases](https://github.com/Sas
 
 Extract the complete ZIP and keep the data pack next to the executable. Launch `Heimweg.exe` on Windows or `./Heimweg.x86_64` on Linux. For Linux archives extracted without execute permissions, run `chmod +x Heimweg.x86_64` in the game folder first. The in-game text and bundled manual are in German.
 
-**Save compatibility** · An empty 0.8.9 slot imports version 0.8.8 or earlier without modifying the original or its backup.
+**Save compatibility** · An empty 0.8.10 slot imports version 0.8.9 or earlier without modifying the original or its backup.
 
 ## First ride
 
@@ -86,7 +95,7 @@ Extract the complete ZIP and keep the data pack next to the executable. Launch `
 
 The game uses keyboard and mouse and includes touch controls. Minimum performance requirements have yet to be measured.
 
-Desktop releases use three local slots. A free slot can import a previous version. Version 0.8.9 writes its own files. Back up your profile before editing save data or testing project changes. The editor and release builds use the same local game directory.
+Desktop releases use three local slots. A free slot can import a previous version. Version 0.8.10 writes its own files. Back up your profile before editing save data or testing project changes. The editor and release builds use the same local game directory.
 
 ## Scope and development
 

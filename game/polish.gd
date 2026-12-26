@@ -13,29 +13,64 @@ var herb
 var details=[]
 var mats=[]
 var skydome=ShaderMaterial.new()
+var enhanced_sky=Sky.new()
 var settings=[]
 var last_body
 var last_count=-1
+var waters=[]
+var lens:MeshInstance3D
+var beacon=preload("res://lantern810.gd").new()
+var tracks=preload("res://traces810.gd").new()
+var air=ShaderMaterial.new()
+var environment={"wetness":0.0,"snow":0.0,"mud":0.0,"wind":0.0,"indoors":true,"detail":0}
+func _lens():
+	lens=MeshInstance3D.new()
+	lens.name="LichtUndTiefe"
+	lens.mesh=QuadMesh.new()
+	lens.mesh.size=Vector2(2,2)
+	lens.mesh.flip_faces=true
+	lens.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	lens.extra_cull_margin=16384.
+	air.shader=preload("res://air810.gdshader")
+	air.render_priority=-120
+	lens.material_override=air
+	lens.visible=false
+	g.cam.add_child(lens)
+	detail.append(lens)
+
+# Actors and attachments receive a copy. Nothing here is saved with the player.
+func surface_state(under_roof:bool=false)->Dictionary:
+	var state=environment.duplicate()
+	if under_roof or g.room!="":
+		state.merge({"wetness":0.,"snow":0.,"mud":0.,"wind":0.,"indoors":true},true)
+	return state
 
 func setup(game):
 	g=game
 
 func _build():
+	tracks.setup(g)
+	beacon.setup(g)
+	_lens()
 	skydome.shader=preload("res://skyline.gdshader")
+	enhanced_sky.sky_material=skydome
 
 	for i in 6:
 		var mat=ShaderMaterial.new()
 		mat.shader=load("res://study.gdshader")
 		mat.set_shader_parameter("kind",i)
 		mats.append(mat)
-		if i in [0,1,2]:details.append(mat)
+		details.append(mat)
 	for m in g.landscape.get_children():
 		if not m is MeshInstance3D or not m.mesh or not m.mesh.get_surface_count():continue
 		if m.has_meta(&"legacy_herbs") or m.has_meta(&"legacy_market"):classic.append(m)
 		var index=-1
-		if m.name=="Fluss":
-			var water=m.material_override.duplicate()
-			water.set_shader_parameter("detail",1.)
+		if m.material_override is ShaderMaterial and m.material_override.shader==preload("res://land_water.gdshader"):
+			var water=ShaderMaterial.new()
+			water.shader=preload("res://river810.gdshader")
+			for param in ["running","lake","shore"]:water.set_shader_parameter(param,m.material_override.get_shader_parameter(param))
+			water.render_priority=-104
+			waters.append(water)
 			surfaces.append([m,m.material_override,water])
 		if m.name=="Wege":index=1
 		elif m.name=="Steinbruecke":index=2
@@ -63,6 +98,9 @@ func _change(obj,key,v):
 func _profile(on):
 	if on==active:return
 	active=on
+	tracks.reset()
+	if tracks.layer:tracks.layer.visible=active
+	if not on:beacon.off()
 	if on and not built:_build()
 	for pair in surfaces:
 		if is_instance_valid(pair[0]):pair[0].material_override=pair[2] if active else pair[1]
@@ -84,7 +122,7 @@ func _profile(on):
 		_change(g.skyenv,"adjustment_saturation",.88)
 		_change(g.skyenv,"adjustment_contrast",1.09)
 		_change(g.skyenv,"adjustment_brightness",1.01)
-		_change(g.skyenv.sky,"sky_material",skydome)
+		_change(g.skyenv,"sky",enhanced_sky)
 	else:
 		for v in settings:v[0].set(v[1],v[2])
 		settings.clear()
@@ -132,42 +170,73 @@ func actors():
 func apply():
 	if g==null:return
 	_profile(enabled and g.room=="")
+	var outdoor=g.room==""
+	var view=int(g.worldbook.d.get("view",2))
+	var raining=g.s.weather in [1,3]
+	var snow=1. if outdoor and g.worldbook.winter() else 0.
+	var wet=1. if outdoor and raining and (snow<.5 or g.s.weather==3) else 0.
+	environment={"wetness":wet,"snow":snow,"mud":wet*(1.-snow),"wind":[.29,.62,.15,1.,.19][g.s.weather] if outdoor else 0.,"indoors":not outdoor,"detail":view}
 	if not active:return
-	var ultra=g.worldbook.d.get("view",2)==3
-	g.light.directional_shadow_max_distance=78. if ultra else 53.
+	tracks.update_surface(snow,wet)
+	if g.landscape.has_method("forest_weather"):g.landscape.forest_weather(snow,wet)
+	var ultra=view==3
+	g.light.directional_shadow_max_distance=87. if ultra else 56.
 	g.get_viewport().msaa_3d=Viewport.MSAA_8X if ultra else Viewport.MSAA_4X
-	var snow=1. if g.worldbook.winter() else 0.
-	for m in mats:m.set_shader_parameter("winter",snow)
 	if g.actor_pool.size()!=last_count or not is_instance_valid(last_body) or last_body!=g.hero.body:actors()
 	var l=g.light
 	var e=g.skyenv
-	var sky=g.clockwork.sky
 	var h=g.s.hour
-	var day=smoothstep(.03,.31,sin((h-6.)*PI/12.))
-	for m in details:
-		m.set_shader_parameter("dusk",1.-day)
-		m.set_shader_parameter("rain",1. if g.s.weather in [1,3] else 0.)
-	town.light(1.-day,g.s.weather)
-	var k=day*[1.,.24,.12,.08,1.][g.s.weather]
-	var angle=lerpf(22.,33.,day)
-	var heading=-35.+(h-10.)*12.6
-	if h>18.:heading+=(h-18.)*4.8
-	if h<6.:heading+=(h-6.)*4.8
-	l.rotation_degrees=Vector3(-angle,heading,0)
-	l.light_energy-=.031*k
-	l.light_color=l.light_color.lerp(Color("ffe3bc"),k)
-	e.ambient_light_color=e.ambient_light_color.lerp(Color("bcd7ff"),k)
-	e.ambient_light_energy+=.026*k
-	e.fog_density+=.00145*k
-	e.fog_light_color=e.fog_light_color.lerp(Color("b4ced9"),k)
-	sky.sky_top_color=sky.sky_top_color.lerp(Color("2d72a9"),k)
-	sky.sky_horizon_color=sky.sky_horizon_color.lerp(Color("fff6db"),k)
-	sky.ground_horizon_color=sky.sky_horizon_color
-	var sunset=clampf(1.-absf(sin((h-6.)*PI/12.)-.14)*4.,0.,1.)
-	skydome.set_shader_parameter("zenith",sky.sky_top_color.lerp(Color("16567e"),k*.76))
-	skydome.set_shader_parameter("haze",sky.sky_horizon_color.lerp(Color("e5f3f6"),k*.55))
-	skydome.set_shader_parameter("sun_vector",l.global_basis.z.normalized())
+	var phase=sin((h-6.)*PI/12.)
+	var day=smoothstep(-.116,.255,phase)
+	var glow=1.-smoothstep(.025,.48,absf(phase-.03))
+	var k=[1.,.15,.06,.02,.98][g.s.weather]
+	var flash=g.clockwork.lightning
+	var ember=glow*(.18+.82*k)
+	var sun_y=clampf(5.5+phase*47.,0.,64.)
+	var heading=lerpf(-51.,175.,clampf((h-6.)/12.,0.,1.))
+	# Keep the lunar key light above the horizon throughout the night.
+	if h>=18. or h<6.:heading=lerpf(175.,309.,fposmod(h-18.,24.)/12.)
+	l.rotation_degrees=Vector3(-sun_y if phase>0. else -5.5+phase*32.,heading,0.)
+	l.light_energy=.105+day*(.16+.355*k)-.112*ember+flash
+	l.light_color=Color("82aaff").lerp(Color("fff1dc"),day).lerp(Color("ff9c52"),ember)
+	var sky_ambient=Color("94b6ed").lerp(Color("d2e3ff"),day)
+	e.ambient_light_color=sky_ambient.lerp(Color("ebbfbd"),ember*.49)
+	e.ambient_light_energy=.231+.162*day-.066*k*day+.019*ember+flash
+	e.fog_density=[.00265,.006,.022,.010,.0019][g.s.weather]+.0012*ember
+	e.fog_light_color=Color("29385e").lerp(Color("b2cfe7").lerp(Color("97acbc"),1.-k),day).lerp(Color("f3a978"),ember*.80)
+	e.fog_height_density=.026+.06*glow
+	e.fog_height=-1.24
+	e.fog_sky_affect=.035
+	e.adjustment_contrast=1.05
+	e.adjustment_saturation=.985
+	e.adjustment_brightness=1.025
+	var zenith=Color("081334").lerp(Color("2769a4").lerp(Color("526779"),1.-k),day).lerp(Color("505080"),.52*ember)
+	var haze=Color("464975").lerp(Color("d4ecf7").lerp(Color("acbecd"),1.-k),day).lerp(Color("ffaf68"),ember)
+	var sun_dir=l.global_basis.z.normalized()
+	if phase<0.:sun_dir=Vector3(sun_dir.x,clampf(phase*.84+.096,-1.,.096),sun_dir.z).normalized()
+	skydome.set_shader_parameter("zenith",zenith)
+	skydome.set_shader_parameter("haze",haze)
+	skydome.set_shader_parameter("sun_vector",sun_dir)
+	skydome.set_shader_parameter("moon_vector",l.global_basis.z.normalized())
 	skydome.set_shader_parameter("daylight",day)
-	skydome.set_shader_parameter("ember",sunset)
-	skydome.set_shader_parameter("coverage",[.06,.87,.96,1.,0.][g.s.weather])
-
+	skydome.set_shader_parameter("ember",ember)
+	skydome.set_shader_parameter("coverage",[.115,.87,.96,1.,0.][g.s.weather])
+	air.set_shader_parameter("quality",ultra)
+	air.set_shader_parameter("daylight",day)
+	air.set_shader_parameter("sun_dir",sun_dir)
+	air.set_shader_parameter("amber",ember)
+	air.set_shader_parameter("clear_sky",k)
+	for m in waters:
+		m.set_shader_parameter("sky_tint",haze)
+		m.set_shader_parameter("sun_dir",sun_dir)
+		m.set_shader_parameter("rain",wet)
+		m.set_shader_parameter("daylight",day)
+		m.set_shader_parameter("sun_glow",k*day)
+		m.set_shader_parameter("quality",ultra)
+	var evening=maxf(1.-day,.78*glow)
+	for m in mats:
+		m.set_shader_parameter("winter",snow)
+		m.set_shader_parameter("dusk",evening)
+		m.set_shader_parameter("rain",wet)
+	town.light(evening,g.s.weather)
+	beacon.refresh(evening)

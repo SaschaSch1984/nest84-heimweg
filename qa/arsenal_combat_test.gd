@@ -82,6 +82,7 @@ func safe_areas():
 	g.a=Vector2(0,81)
 	u.p=Vector2(0,79)
 	b.attack()
+	settle()
 	check(u.hp==hp and b.hits==0,"west quarter protection")
 
 func all_weapons():
@@ -98,9 +99,9 @@ func all_weapons():
 		var power=b._weapon_power(false)*w.power
 		if w.kind in ["staff","wand","tome"]:power*=1.0+minf(.25,g.inv.total.magic*.005)
 		b.attack()
-		if w.get("legacy",-1)==g.inv.ritter+1:check(g.units[0].fire==3,"burn")
 		check(is_equal_approx(b.blade_cd,w.delay*(1.-g.classes.amount("tempo")*.07)),w.title+" timing")
 		settle(.048)
+		if w.get("legacy",-1)==g.inv.ritter+1:check(g.units[0].fire==3,"burn")
 		check(hp-g.units[0].hp==roundi(power) and b.hits==1 and b.jobs.is_empty(),w.title+" contact")
 		g.s.worn.weapon=0
 		if temp:g.inv.subtract(n,1)
@@ -111,7 +112,7 @@ func all_weapons():
 	print("ATTACKS ",count)
 
 func run():
-	if not OS.get_environment("XDG_DATA_HOME").begins_with("/tmp/") or FileAccess.file_exists("user://heimweg_089_1.sav") or FileAccess.file_exists("user://heimweg_08_1.sav"):
+	if not OS.get_environment("XDG_DATA_HOME").begins_with("/tmp/") or FileAccess.file_exists("user://heimweg_0810_1.sav") or FileAccess.file_exists("user://heimweg_08_1.sav"):
 		printerr("Bitte leeres Testprofil in /tmp verwenden.")
 		quit(2)
 		return
@@ -145,7 +146,6 @@ func run():
 		u.p=FIELD_ORIGIN+Vector2(w.reach*.8,0)
 		var expected=roundi(b._weapon_power(false)*w.power*(1.0+minf(.25,g.inv.total.magic*.005) if kind in ["staff","wand","tome"] else 1.0))
 		b.attack()
-		if w.get("legacy",-1)==g.inv.ritter+1:check(g.units[0].fire==3,"burn")
 		check(is_equal_approx(b.blade_cd,w.delay*(1.-g.classes.amount("tempo")*.07)),kind+" delay")
 		b.attack()
 		if ranged:
@@ -153,6 +153,7 @@ func run():
 			b.tick(.13)
 			check(b.jobs.size()==1 and b.jobs[0].marker.visible and b.jobs[0].marker.get_child_count()>=4,kind+" projectile visible")
 		settle()
+		if w.get("legacy",-1)==g.inv.ritter+1:check(g.units[0].fire==3,"burn")
 		check(hp-u.hp==expected and b.hits==1,kind+" primary damage expected "+str(expected)+" dealt "+str(hp-u.hp))
 		check(b.jobs.is_empty() and g.actor_pool.size()==pool_size,kind+" cleanup")
 		prepare(kind,[Vector2(w.reach+.15,0)])
@@ -201,9 +202,11 @@ func run():
 	check(u.hp==hp and b.hits==0 and g.actor_pool.size()==pool_size,"swap clears flying projectiles")
 	prepare("rapier",[Vector2(1,0),Vector2(0,1.3)])
 	b.attack()
+	settle()
 	check(u.hp<hp and v.hp==hp,"narrow stab")
 	prepare("scythe",[Vector2(1,0),Vector2(0,1.3),Vector2(-1.5,0)])
 	b.attack()
+	settle()
 	check(u.hp<hp and v.hp<hp and third.hp==hp and b.hits==1,"broad sweep")
 	prepare("wand",[Vector2(3,0)])
 	b.haste=1.0
@@ -217,9 +220,11 @@ func run():
 	g.s.tough[ids.bow]=0
 	g.inv.recount()
 	b.attack()
+	settle()
 	check(b.jobs.is_empty() and u.hp==hp and b.hits==0,"broken bow defaults to base melee")
 	prepare("base",[Vector2(2.6,0)])
 	b.attack()
+	settle()
 	check(b.hits==1 and u.hp<hp and b.jobs.is_empty(),"original weapon unchanged")
 	await all_weapons()
 	print("ARSENAL COMBAT checks ",passed+failed," failures ",failed)

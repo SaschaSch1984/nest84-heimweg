@@ -1,4 +1,5 @@
 extends RefCounted
+const Coins=preload("res://coins810.gd")
 var g
 var h
 var a
@@ -213,7 +214,8 @@ func type_key(e):
 func per_page():return workshop.PER_PAGE if tab==6 else 6 if tab==2 else 7
 func draw():
 	var s=g.s
-	var p=h.pane("Waffenkammer" if tab==6 else "Reisegepäck","%d / %d Plätze   ·   %d Kupfer   ·   %d Erz   ·   %d Tränke   ·   Itembox Stufe %d"%[a.carried(),a.capacity(),s.coins,s.metal,s.pots,s.box_lv])
+	var p=h.pane("Waffenkammer" if tab==6 else "Reisegepäck","%d / %d Plätze   ·   %d Erz   ·   %d Tränke   ·   Itembox Stufe %d"%[a.carried(),a.capacity(),s.metal,s.pots,s.box_lv])
+	h.purse.button(h,p,s.coins)
 	for j in TABS.size():h.btn(p.x+150*j,p.y-4,162 if j==6 else 144,44,TABS[j],"i:tab:"+str(j),1 if tab==j else 0,17)
 	p.y+=53
 	match tab:
@@ -483,10 +485,10 @@ func crafting(p):
 	if item<0:return
 	var lv=mini(10,s.trade[job])
 	h.text(x,y+235,a.JOBS[job]+"   ·   Stufe %d / 10   ·   Benötigt %d"%[lv,a.needed(item)],18,h.cyan,h.bold)
-	h.text(x,y+275,"Kosten   ·   %d Kupfer   /   %d Erz"%[a.price(item),a.materials(item)]+("   ·   Box +%d Erz"%s.reserve if s.reserve else ""),18,h.sub,h.bold)
+	h.text(x,y+275,"Kosten   ·   %s   /   %d Erz"%[Coins.full(a.price(item)),a.materials(item)]+("   ·   Box +%d Erz"%s.reserve if s.reserve else ""),18,h.sub,h.bold)
 	h.btn(x,y+325,189,55,"2 × herstellen" if a.craft_amount(item)==2 else "Herstellen","i:craft",1,17)
 	var price=a.practice_cost(job)
-	h.btn(x+201,y+325,201,55,("Üben   ·   %d Kupfer"%price if price else "Gratis lernen") if lv<10 else "Meisterstufe","i:train" if lv<10 else "",0,16)
+	h.btn(x+201,y+325,201,55,("Üben   ·   %s"%Coins.full(price) if price else "Gratis lernen") if lv<10 else "Meisterstufe","i:train" if lv<10 else "",0,16)
 	h.btn(x+414,y+325,196,55,"Spezialisieren","job:open:"+str(job),3,16)
 func atelier(p):
 	var x=p.x
@@ -505,15 +507,15 @@ func atelier(p):
 	h.text(x+(78 if item>=a.arsenal.start else 0),y+46,"Zustand %d / 100   ·   Verbesserung +%d"%( [s.tough.get(item,100),s.upgrades.get(item,0)] ),16,h.cyan,h.bold,false,410)
 	var cost=a.repair_price(item)
 	if k not in ["pack","pouch"]:
-		h.btn(x,y+82,321,42,"Reparieren   ·   %d Cu"%cost,"i:repair",3,16)
-		h.btn(x+335,y+82,325,42,"Verstärken   ·   15 Cu + 1 Erz","i:improve",3,16)
-	h.text(x,y+144,"Farbe wählen   ·   %d Cu"%a.dye_price(),17,h.gold,h.bold)
+		h.btn(x,y+82,321,42,"Reparieren   ·   %d K"%cost,"i:repair",3,16)
+		h.btn(x+335,y+82,325,42,"Verstärken   ·   15 K + 1 Erz","i:improve",3,16)
+	h.text(x,y+144,"Farbe wählen   ·   %d K"%a.dye_price(),17,h.gold,h.bold)
 	for j in 7:
 		var xx=x+94*j
 		var active=h.keyrect(xx,y+175,88,45,"i:dye:"+str(j))
 		h.box(xx,y+175,88,45,a.DYE[j],h.white if active or s.dyed.get(item,-1)==j else h.edge,7,2)
 		h.text(xx+44,y+224,a.PAINT[j],13,h.sub,h.bold,true)
-	h.text(x,y+254,"Verzaubern   ·   %d Cu + 1 Erz"%a.enchant_price(),17,h.gold,h.bold)
+	h.text(x,y+254,"Verzaubern   ·   %d K + 1 Erz"%a.enchant_price(),17,h.gold,h.bold)
 	for j in 3:h.btn(x+j*222,y+284,216,40,["+4 Angriff","+5 % Magie","+12 Leben"][j],"i:enchant:"+str(j),3 if s.enchanted.get(item,-1)!=j else 1,16)
 	if editing:
 		h.box(x,y+342,487,46,h.ink,h.gold)

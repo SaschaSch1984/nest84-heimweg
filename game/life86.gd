@@ -1,4 +1,5 @@
 extends RefCounted
+const Coins=preload("res://coins810.gd")
 ## Lokale Simulation. Die Post ist ein gemeinsames Gewerbe der Familien Auen und Lenz.
 ## Jede abgeschlossene Schicht bewegt genau eine reservierte Sendung, nie die Zeit im Menü.
 const QUAY=Vector2(-7,27.5)
@@ -450,7 +451,7 @@ func draw(h,x,y):
 			h.text(px,y+319,["Boot","Straße","Hilfe","Ruhe"][i]+"  "+str(d.scores[i]),14,h.green if sky==i else h.sub,h.bold,false,102)
 			h.bar(px,y+344,99,5,d.scores[i]/100.,h.green if sky==i else h.muted)
 	else:
-		h.text(a,y+318,("Kasse   ·   %d Kupfer   /   Ausfälle   ·   %d"%[d.revenue,d.cancelled]) if running() else "Geld für den Kahn   ·   %d / %d Kupfer"%[d.capital,COST],16,h.gold,h.bold)
+		h.text(a,y+318,("Kasse   ·   %s   /   Ausfälle   ·   %d"%[Coins.short(d.revenue),d.cancelled]) if running() else "Geld für den Kahn   ·   %d / %d Kupfer"%[d.capital,COST],16,h.gold,h.bold)
 	h.line(a,y+367,435,w.EDGE)
 	h.text(a,y+381,"Aus dem Fahrtenbuch",16,h.white,h.bold)
 	for i in 3:
@@ -489,7 +490,7 @@ func draw(h,x,y):
 func _person(h,x,y):
 	var i=p.focus
 	var r=p.folk[i]
-	w.title(h,x,y,p.nm(i),r.job+"   /   "+p.TEMPERS86[i]+"   /   "+p.GOODS86[i]+"   /   "+str(r.cash)+" Kupfer")
+	w.title(h,x,y,p.nm(i),r.job+"   /   "+p.TEMPERS86[i]+"   /   "+p.GOODS86[i]+"   /   "+Coins.short(r.cash))
 	h.btn(x+537,y+4,54,44,"‹","life86:previous",3,24)
 	h.btn(x+598,y+4,54,44,"›","life86:next",3,24)
 	h.btn(x+668,y+4,145,44,"Lebensweg","worldbook:folk",3,16)

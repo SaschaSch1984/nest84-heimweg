@@ -44,6 +44,7 @@ void fragment() {
  float dust=(noise2(uv*26.15)-.5)*(1.-smoothstep(.012,.065,footprint));
  float h=0.;
  float emission=0.;
+ vec3 sheen=vec3(0.);
  float wet=0.;
  bool path=kind==1 || (kind==2 && n.y>.8 && worldp.y<.03 && abs(worldp.x)<3.54) || (kind==3 && worldp.y<.04 && base.r>base.g);
  if ((kind==4 && worldp.y>13.) || (kind==5 && length(worldp.xz)>400.)){
@@ -57,6 +58,21 @@ void fragment() {
     base=mix(base,cap,smoothstep(13.,29.,worldp.y));
     base*=.81+.14*cloud;
     h=.018*rock+.005*bands;
+ } else if(kind==4) {
+   // Leave the coloured road network intact. Sand grades into a darker wet strand.
+   float patch=noise2(uv*.238+vec2(.34*cloud));
+   float sand=smoothstep(.86,1.08,base.r/max(.01,base.g)) * smoothstep(.44,.64,base.r);
+   float dark=1.-smoothstep(.15,.55,worldp.y-(worldp.x>270.?4.52:2.25)+.089*patch);
+   float wave=sin(dot(uv,vec2(4.4,17.1))+3.3*noise2(uv*vec2(.75,1.85))+.28*grit);
+   float flint=smoothstep(.69,.86,dust+.61*grit)*far_f;
+   float tufts=smoothstep(.27,.75,.48*patch+.29*grit+.18*cloud+.23*grain);
+   vec3 moor=base*mix(vec3(.55,.65,.60),vec3(.98,.89,.76),tufts);
+   vec3 beach=base*vec3(.897,.822,.762)*(.81+.29*patch+.16*grit+.23*dust+.29*grain+.036*wave*far_f);
+   beach=mix(beach,beach*vec3(.568,.612,.668),dark);
+   base=mix(moor,beach,sand)*(.998-.145*rain);
+   base=mix(base,vec3(.24,.205,.167),flint*.52);
+   h=far_f*(.006*grit+.004*dust+.002*grain+.004*wave*sand+.009*flint);
+   wet=sand*dark*.77+.21*rain;
  } else if(path) {
    vec2 st=(uv+vec2(grit-.5,dust*.38+cloud-.5)*.032)*vec2(2.84,4.35);
    float row=floor(st.y);
@@ -123,7 +139,19 @@ void fragment() {
      wet=smoothstep(.525,.693,cloud*.74+.185*grit+.12*(1.-grout)+.06*dust)*far_f;
      float sky=smoothstep(.31,.91,1.-dot(VIEW,NORMAL))*(1.-.86*dusk);
      base=mix(base*.776,vec3(.526,.608,.696),wet*.355*sky);
-     h*=1.-.76*wet;
+     vec2 cell=uv*1.77;
+     float t=fract(TIME*1.47+dice(floor(cell)));
+     float ring=length(fract(cell)-.5)-t*.426;
+     float ripple=(1.-smoothstep(.009,.051,abs(ring)))*(1.-t);
+     wet=clamp(wet*1.54,0.,1.);
+     h=h*(1.-.81*wet)+.005*ripple*wet;
+     float lantern=0.;
+     if(kind==2 || abs(worldp.z-22.)<14.){
+       vec2 delta=abs(worldp.xz-vec2(0.,22.))-vec2(3.86,4.4);
+       lantern=1.-smoothstep(.18,3.8,length(vec2(delta.x*1.24,delta.y*.49)));
+     }
+     sheen=wet*(vec3(.156,.204,.237)*(.24+.76*sky)+vec3(1.,.51,.128)*lantern*dusk*.39+vec3(ripple*.29));
+
    }
  } else {
    float raw=dot(base,vec3(.24,.62,.14));
@@ -196,8 +224,8 @@ void fragment() {
  float det=dot(axisX,t);
  vec3 deriv=dFdx(h)*t+dFdy(h)*b;
  NORMAL=normalize(max(abs(det),.0000001)*NORMAL-sign(det)*deriv*.29);
- EMISSION=vec3(1.,.616,.245)*emission;
+ EMISSION=vec3(1.,.616,.245)*emission+sheen;
  ALBEDO=OUTPUT_IS_SRGB?base:pow(base,vec3(2.2));
- ROUGHNESS=path?.82-.62*wet:.94;
+ ROUGHNESS=path?.82-.62*wet:.94-.49*wet;
  SPECULAR=path?.29+.42*wet:.16;
 }

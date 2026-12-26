@@ -1,4 +1,5 @@
 extends RefCounted
+const Coins=preload("res://coins810.gd")
 const INK=Color("0c1b2b")
 const CARD=Color("112935")
 const ICE=Color("89def7")
@@ -11,7 +12,7 @@ static func paint(m,h):
 	var s=m.g.s
 	var label=m.LAND[maxi(0,d.stage)]
 	var when="Stimme den Sternenkern auf deine Itembox ein" if d.stage<0 else "%s    ·    Tag %d    ·    %02d:%02d    ·    Zeit ×%d"%[label,m.day(),int(d.clock)%24,floori(d.clock*60)%60,d.speed]
-	var p=h.pane("Sternenhort",when+"    /    %d Kupfer   ·   %d Erz"%[s.coins,m.g.inv.ore_total()])
+	var p=h.pane("Sternenhort",when+"    /    %s   ·   %d Erz"%[Coins.full(s.coins),m.g.inv.ore_total()])
 	var x=p.x
 	var y=p.y
 	h.btn(x+828,y-95,156,47,"Abenteuer","saga",3,16)
@@ -88,7 +89,7 @@ static func _home(m,h,x,y):
 		var target=d.stage+1
 		var req=m._gate()
 		h.text(x,y+198,req if req!="" else "Dein nächstes Ziel   ·   "+m.LAND[target],17,h.gold if req!="" else h.green,h.bold,false,637)
-		h.btn(x,y+232,639,59,"%s erschließen    ·    %d Kupfer + %d Erz"%[m.LAND[target],m.BUDGET[target][0],m.BUDGET[target][1]],"domain:expand" if req=="" else "",1 if req=="" else 0,18)
+		h.btn(x,y+232,639,59,"%s erschließen    ·    %s + %d Erz"%[m.LAND[target],Coins.full(m.BUDGET[target][0]),m.BUDGET[target][1]],"domain:expand" if req=="" else "",1 if req=="" else 0,18)
 	else:
 		h.text(x,y+198,"Im Thronsaal von Morgenrot ist dein Name verewigt.",17,h.green,h.bold)
 		h.btn(x,y+232,639,59,"Zum Thronsaal","domain:walk:-1",1,18)
@@ -109,7 +110,7 @@ static func _catalog(m,h,x,y):
 		var hue=h.gold if i==selected else h.green if available else STAR if i in d.folded else h.sub
 		h.box(xx,yy,229,68,h.tint if over or i==selected else CARD,hue if i==selected else h.edge,9,2 if i==selected else 1)
 		h.text(xx+12,yy+11,("%d  "%(i+1))+(site[5] if folk else site[0]),17,hue,h.bold,false,207)
-		var line=site[0] if folk else "Errichtet" if available else "Eingelagert" if i in d.folded else ("%d Kupfer + %d Erz"%[site[2],site[3]]) if d.stage>=site[1] else "Ab "+m.LAND[site[1]]
+		var line=site[0] if folk else "Errichtet" if available else "Eingelagert" if i in d.folded else ("%s + %d Erz"%[Coins.short(site[2]),site[3]]) if d.stage>=site[1] else "Ab "+m.LAND[site[1]]
 		h.text(xx+13,yy+39,line,15,h.sub,h.body,false,201)
 		if folk and i in d.thanks:h.gem(xx+204,yy+22,7,h.gold)
 	x+=487
@@ -130,7 +131,7 @@ static func _catalog(m,h,x,y):
 	else:
 		h.para(x,y+114,b[7],528,18,h.sub,25)
 		h.text(x,y+207,"Bewohner   ·   "+b[5],18,h.white,h.bold)
-		var text="Zusammenfalten stoppt die Nutzung. Aufbau gratis." if exists else "Der Platz bleibt für diesen Bau reserviert." if selected in d.folded else "Baupreis   ·   %d Kupfer und %d Erz"%[b[2],b[3]]
+		var text="Zusammenfalten stoppt die Nutzung. Aufbau gratis." if exists else "Der Platz bleibt für diesen Bau reserviert." if selected in d.folded else "Baupreis   ·   %s und %d Erz"%[Coins.full(b[2]),b[3]]
 		h.text(x,y+243,text,16,h.sub,h.body,false,524)
 		var label="Einlagern" if exists else "Wieder aufbauen" if selected in d.folded else "Errichten" if d.stage>=b[1] else "Ab "+m.LAND[b[1]]
 		h.btn(x,y+292,305,54,label,"domain:build:"+str(selected) if active and d.stage>=b[1] else "",3 if exists else 1 if active and d.stage>=b[1] else 0,18)

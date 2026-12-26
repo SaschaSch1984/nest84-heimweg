@@ -1,4 +1,5 @@
 extends RefCounted
+const Coins=preload("res://coins810.gd")
 ## Independent craft tracks. A speciality is just a reference to an unlocked
 ## technique. Calculate effects from equipment each time to avoid stacking.
 var g
@@ -253,7 +254,7 @@ func _details(h,x,y):
 	var lv=level(j)
 	var current=active(j)
 	h.text(x+1,y+1,g.inv.JOBS[j]+"   ·   Stufe %d"%lv,26,h.white,h.serif,false,473)
-	h.text(x+613,y+8,str(g.s.coins)+" Kupfer",17,h.gold,h.bold,true,210)
+	h.text(x+613,y+8,Coins.short(g.s.coins),17,h.gold,h.bold,true,210)
 	var notify=note!="" and Time.get_ticks_msec()<notice_until
 	h.text(x+2,y+41,note if notify else HINT[j],17,h.gold if notify else h.sub,h.body,false,726)
 	for i in 3:

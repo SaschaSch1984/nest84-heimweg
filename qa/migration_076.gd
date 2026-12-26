@@ -70,7 +70,7 @@ func make_profile(idx):
 
 func migrate(idx):
 	var path="user://heimweg_07_%d.sav"%(idx+1)
-	var next="user://heimweg_089_%d.sav"%(idx+1)
+	var next="user://heimweg_0810_%d.sav"%(idx+1)
 	if not ck(FileAccess.file_exists(path) and not FileAccess.file_exists(next),"expected clean source"):return
 	var original=FileAccess.get_file_as_bytes(path)
 	var backup=FileAccess.get_file_as_bytes(path+".bak")

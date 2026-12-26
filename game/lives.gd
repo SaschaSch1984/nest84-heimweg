@@ -1,4 +1,5 @@
 extends RefCounted
+const Coins=preload("res://coins810.gd")
 
 ## Independent atlas timelines. Progress is explicit, never based on wall time.
 ## The city, Lina and the Rosen household keep their own chronology.
@@ -251,7 +252,7 @@ func interact(k):
 	var j=work(i)
 	if not j.is_empty() and st.work!=2:
 		var opts=[]
-		if st.work==0 and j[0]=="cost":opts.append(["Kaufen · "+str(j[2])+" Cu","v:buy"])
+		if st.work==0 and j[0]=="cost":opts.append(["Kaufen · "+str(j[2])+" K","v:buy"])
 		opts.append(["Zum Auftrag laufen" if st.work==1 else "Ich helfe","v:start"])
 		opts.append(["Später","v:close"])
 		var desc=j[3]
@@ -352,7 +353,7 @@ func consequence(i):
 			if ch==0 and choice(i,0)==2:
 				g.s.coins+=100
 				st.bond=maxi(0,st.bond-5)
-				return "Der Händler überreicht dir 100 Kupfer."
+				return "Der Händler überreicht dir 1 Silber."
 			if ch==1 and choice(i,0)==0:return drake_friend()
 			if ch==4:
 				var txt=loot(i,13)
@@ -415,7 +416,7 @@ func choose(i,j):
 	var coins=18+st.chapter*4
 	g.gain(xp,coins,1 if st.done else 0)
 	var prize=consequence(i)
-	var note=("%d EP, %d Kupfer. "%[xp,coins])+prize
+	var note=("%d EP, %s. "%[xp,Coins.full(coins)])+prize
 	st.receipts.append(note.strip_edges())
 	g.track=target(i)
 	g.snd("level" if st.done else "loot")

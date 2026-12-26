@@ -1,4 +1,5 @@
 extends RefCounted
+const Coins=preload("res://coins810.gd")
 const TABS=["Künste","Entwicklung","Fusionen","Werkbank","Sets","Tasten"]
 const FILTER=["Pfad","Gelernt","Favoriten","Lernbar","Alle"]
 const STYLES=[Color("88d9ee"),Color("ade7b4"),Color("ffb28e"),Color("deb7fc"),Color("f4d284"),Color("ffd785")]
@@ -499,14 +500,14 @@ func atelier(x,y):
 	var start=shop>=4 and d.get(shop,0)==0
 	var cost=f.fee(shop)
 	var reason=f.knowledge(shop)
-	var label="Fertigen   ·   %d Erz   /   %d Kupfer"%[cost[0],cost[1]]
+	var label="Fertigen   ·   %d Erz   /   %s"%[cost[0],Coins.full(cost[1])]
 	if f.done(shop):label="Bereits gefertigt"
 	elif start:label=f.EXTRA[shop-4]+" lernen   ·   gratis"
 	var xx=x+351
 	h.box(xx,y,829,419,CARD,EDGE,12)
 	xx+=26
 	h.text(xx,y+21,r[2],28,h.white,h.serif)
-	h.text(xx+498,y+30,"%d Erz    /    %d Kupfer"%[g.inv.ore_total(),g.s.coins],17,h.gold,h.bold,false,267)
+	h.text(xx+498,y+30,"%d Erz    /    %s"%[g.inv.ore_total(),Coins.short(g.s.coins)],17,h.gold,h.bold,false,267)
 	h.text(xx,y+73,r[1],19,h.cyan,h.bold)
 	h.para(xx,y+117,r[3],748,21,h.white,30)
 	if shop==1:

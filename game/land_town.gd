@@ -254,6 +254,7 @@ func create(surface,walk):
 	_roof_banners()
 	_air()
 	_swallows()
+	_planters()
 	weave.shader=preload("res://land_loom.gdshader")
 	weave.set_shader_parameter("silk",_standard())
 	_place(fabric,weave,"Tuchwerk")
@@ -492,3 +493,33 @@ func _swallows():
 	birds=_place(flock,mat,"Schwalben")
 	birds.custom_aabb=AABB(Vector3(-19.,6.,-2.),Vector3(36.,14.,22.))
 	birds.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+# Geranium planters hang from the outside of the bridge parapet.
+# The same batched geometry is used in rain and snow.
+func _planters():
+	b._space()
+	var palette=[Color("cc293f"),Color("e75567"),Color("a42148"),Color("ffc3a0"),Color("f7e5cd")]
+	for side:int in [-1,1]:
+		for j in 4:
+			var start=Vector3(3.55*side,.86,19.41+1.725*j)
+			b._box(start,Vector3(.34,.202,1.42),WALNUT)
+			b._box(start+Y*.099,Vector3(.389,.041,1.48),CEDAR)
+			for offset in [-.58,.58]:
+				var pin=start+Z*offset
+				b._box(pin,Vector3(.361,.231,.045),IRON)
+				b._box(pin-X*side*.17,Vector3(.062,.066,.074),BRASS)
+			for k in 13:
+				var p=start+Z*(k-6)*.108+Y*b._r(.14,.28)+X*b._r(-.129,.129)
+				var leaf=Color("2a4e39").lerp(Color("90a844"),b._r(.08,.88))
+				b._blob(p,Vector3(.21,.12,.16),leaf,5)
+				var count=1 if k%4 else 6
+				for i in count:
+					var v=p-X*side*(.167+.22*sin(i*.36))-Y*i*.105+Z*.044*cos(i*3.)
+					b._blob(v,Vector3(.10,.093,.122)*(1.-i*.074),leaf.darkened(i*.066),4)
+					var hue=palette[(k+2*j+i)%5]
+					var center=v+Y*.082-X*side*.04
+					for q in 5:
+						var phi=TAU*q*.2
+						b._blob(center+(Y*sin(phi)+Z*cos(phi))*.05,Vector3.ONE*b._r(.034,.06),hue,4)
+					b._blob(center-X*side*.032,Vector3.ONE*.025,GOLD,4)
+	_seal("Brueckengaerten",false,53.)

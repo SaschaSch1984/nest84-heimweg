@@ -282,7 +282,7 @@ func interact(k):
 	return false
 
 func loot_label():
-	return ["4 Erz","2 Heiltränke","1 Erz, 1 Heiltrank"][kind()]+("  +  8 Cu" if d.seen.size()>=3 else "")
+	return ["4 Erz","2 Heiltränke","1 Erz, 1 Heiltrank"][kind()]+("  +  8 K" if d.seen.size()>=3 else "")
 
 func collect(send):
 	if not below() or not close_to(CACHE) or collected() or g.atlas.enemies_left()>0:return

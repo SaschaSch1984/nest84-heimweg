@@ -187,7 +187,7 @@ func run():
 	check_index()
 	check_unlocks()
 	g.to_title()
-	ck(FileAccess.file_exists("user://heimweg_089_1.sav"),"0.8.9 slot")
+	ck(FileAccess.file_exists("user://heimweg_0810_1.sav"),"0.8.10 slot")
 	await g.begin(-1)
 	g.set_process(false)
 	g.show_screen("")

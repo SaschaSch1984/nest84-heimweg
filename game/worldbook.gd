@@ -1,4 +1,5 @@
 extends RefCounted
+const Coins=preload("res://coins810.gd")
 ## Weltbuch. Only settled days use the simulation. No wall clock or network.
 var g
 var d={}
@@ -205,7 +206,7 @@ func draw(h):
 	h.box(x,y,1236,664,Color("091825fa"),h.edge,18,2)
 	h.text(x+27,y+17,"Weltbuch",30,h.white,h.serif)
 	h.text(x+250,y+26,"AURECANTO    /    "+g.clockwork.date_label()+"    /    "+g.clockwork.time_label(),16,col,h.bold,false,684)
-	h.text(x+1110,y+26,str(g.s.coins)+" Kupfer",16,h.gold,h.bold,true,110)
+	h.text(x+1049,y+26,Coins.short(g.s.coins),16,h.gold,h.bold,true,219)
 	h.btn(x+1170,y+12,49,44,"×","close",3,26)
 	h.line(x+22,y+67,1190,EDGE)
 	var left=x+19
@@ -328,7 +329,7 @@ func archive(h,x,y):
 func view(h,x,y):
 	title(h,x,y,"Licht und Blickwinkel","Die Darstellung kannst du jederzeit ändern. Alle Profile behalten den gleichen Spielstand.")
 	for j in 4:h.btn(x+j*242,y+93,232,46,["Sparsam","Mittel","Hoch","Ultra"][j],"worldbook:view:"+str(j),1 if j==d.view else 0,17)
-	h.para(x,y+157,["Einfache Materialien und keine Sonnenschatten.","Klassische Landschaft mit Sonnenschatten.","Detaillierte Landschaft, bewegte Wolken und Vegetation.","Detailprofil mit größerer Schattenreichweite und feiner Kantenglättung."][d.view],950,16,h.sub,22)
+	h.para(x,y+157,["Einfache Materialien und keine Sonnenschatten.","Klassische Landschaft mit Sonnenschatten.","Wald, Ufer, Wetterspuren, Wellen und Abendlicht.","Spiegelungen, Lichtstrahlen, feinere Konturen und weite Schatten."][d.view],950,16,h.sub,22)
 	h.text(x,y+215,"Jahreszeiten",22,h.white,h.serif)
 	for j in 3:h.btn(x+242*j,y+257,230,45,["Nach Kalender","Grünes Tal","Schneedecke"][j],"worldbook:season:"+str(j-1),1 if d.winter==j-1 else 0,16)
 	h.text(x,y+325,"Wetter   ·   vier Spielstunden",20,h.white,h.serif)

@@ -20,7 +20,7 @@ func visit():
 	ck(g.near=="expedition","reach")
 	g.interact()
 func run():
-	if OS.get_environment("XDG_DATA_HOME")=="" or FileAccess.file_exists("user://heimweg_089_1.sav"):
+	if OS.get_environment("XDG_DATA_HOME")=="" or FileAccess.file_exists("user://heimweg_0810_1.sav"):
 		quit(12)
 		return
 	g=load("res://main.tscn").instantiate()

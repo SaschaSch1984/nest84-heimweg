@@ -1,4 +1,5 @@
 extends RefCounted
+const Coins=preload("res://coins810.gd")
 ## Optional schools of knowledge and civic work. All benefits require the
 ## player's deliberate choice. Assignment is settled on each new game day.
 var w
@@ -287,7 +288,7 @@ func draw(h,x,y,page):
 			h.draw_arc(p,36,0.,TAU,32,Color(COLOR[d.ink]),2.,true)
 			g.saga.emblem(h,p,d.ink,20.)
 			h.text(x+115,y+105,d.name,24,h.white,h.serif,false,350)
-			h.text(x+115,y+151,"%d / 6 Mitglieder   ·   %d Dienste   ·   %d Kupfer"%[d.roster.size(),d.renown,d.vault],15,h.sub,h.bold)
+			h.text(x+115,y+151,"%d / 6 Mitglieder   ·   %d Dienste   ·   %s"%[d.roster.size(),d.renown,Coins.short(d.vault)],15,h.sub,h.bold)
 			h.btn(x+465,y+119,131,42,"Name","worldbook:name:guild",3,16)
 			button(h,x+605,y+119,157,SIGN[d.ink],"ink")
 			button(h,x+770,y+119,177,"Kasse +6" if d.founded else "Gründen   ·   12","fund" if d.founded else "found",true)

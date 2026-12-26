@@ -1,5 +1,5 @@
-HEIMWEG   /   GLUT UND GEBEIN
-NEST84   ·   Aurecanto   ·   Spielbare Alpha 0.8.9   ·   Einzelspieler
+HEIMWEG   /   LICHT ÜBER AURECANTO   /   ALPHA
+NEST84   ·   Aurecanto   ·   Spielbare Alpha 0.8.10   ·   Einzelspieler
 
 SCHNELLSTART
 
@@ -15,7 +15,73 @@ Linux x86_64    Starte Heimweg.x86_64 im entpackten Ordner Heimweg.
                 chmod +x Heimweg.x86_64
                 ./Heimweg.x86_64
 
-GLUT UND GEBEIN   /   NEU IN 0.8.9
+LICHT ÜBER AURECANTO   /   0.8.10 ALPHA
+
+Entpacke diese Version in einen eigenen Ordner. Ein leerer Spielplatz kann
+deinen 0.8.9-Spielstand übernehmen. Die alten Dateien bleiben erhalten.
+Falls du bereits eine Vorabversion von 0.8.10 gespielt hast, sichere vor
+dem Start deine Dateien heimweg_0810_N.sav und die zugehörigen .bak-Dateien.
+Die Alpha verwendet dieselben Plätze wie die Vorabversion.
+
+VOM SCHLEIM ZUM EIGENEN SCHWERT
+
+1. Drücke F12 und wähle „Wildnis“ oder öffne das Buch direkt mit Strg + F12.
+   Draußen siehst du Tiere im Umkreis von 32 m. Im Reiter „Legenden“ findest
+   du die Hinweise zu ihren Geschichten. Über „Theos Fährte“ kann dein
+   Dackel später bei der Suche helfen, solange er bei dir ist.
+2. Nähere dich einem geeigneten Tauschleim bis auf 8 m. Im Feuertiegel
+   kann er Eisen fressen. „Eisen geben“ kostet jedes Mal ein Stück Eisen
+   aus dem Werkstoffvorrat. Fünf Eisenmahlzeiten ergeben die Eisenform.
+   Umschalt + F12 bietet auch eine kostenlose Vorschau ohne Fortschritt.
+3. Besiege den Eisenschleim selbst. Der Quarz der Grundart landet
+   einmal in den Werkstoffen. Er ist eine Zutat für den Schwertknauf.
+4. Öffne I → Waffenkammer, wähle das Langschwert von Aurecanto und
+   gehe zur Feinschmiede. Blättere zum Knaufstein und setze Quarz ein.
+   Name und Zeichen kannst du selbst vergeben. Vergleiche Werte, Kosten
+   und Materialverbrauch vor dem Auftrag. Bei Werkstoffen der Stufe 2
+   bestätigst du den Zukauf extra. Ab Stufe 3 brauchst du eigene Vorräte.
+5. Lege dein Schwert an. Es sammelt beim Treffen Erfahrung. Dasselbe
+   Muster kannst du später umschmieden. Runen und Erinnerungen bleiben.
+   Beim Einschmelzen prüfst du die Rückgabe und bestätigst sie separat.
+
+PHÖNIXAMULETT
+
+Wähle das einfache Amulett von Aurecanto und schmiede einen echten Rubin
+in die Einlage. Trage es im Kampf. Ein tödlicher Treffer lässt dir einmal
+pro Spieltag ein Viertel deiner maximalen LP. Umziehen und Laden füllen die
+Rettung am selben Tag nicht auf. Eine andere Optik verleiht keine Rettung.
+
+DREI ORTE ZUM AUSPROBIEREN
+
+• Stell dich gegen 17.30 Uhr vor die Südbrücke und blick zur Stadt.
+  Mit F1 → Bild & Sicht → Hoch oder Ultra siehst du die neue Beleuchtung,
+  wehende Baumkronen, Uferpflanzen und Spiegelungen. F8 schaltet die
+  Details um. Die beiden kleineren Profile entlasten die Grafik.
+• Wähle unter Bild & Sicht „Schneedecke“ und „Schneefall“. Lauf über die
+  Brücke und dreh die Kamera. Wenn Theo bereits bei dir ist und mitläuft,
+  siehst du im Schnee auch seine Pfoten. Im Regen verschwinden Spuren
+  schneller. Stelle hinterher die Jahreszeit wieder auf „Nach Kalender“.
+• Abends am Leuchtturm bestimmt deine erste Antwort an Ilvi das Signal.
+  Auch nach der letzten Nachtschicht lohnt sich der Blick aufs Wasser.
+
+BEWEGUNG UND KAMPF
+
+Greif außerhalb der sicheren Stadt mit der linken Maustaste an. Je nach
+Waffe unterscheiden sich Ausholen, Kontakt und Schwung. Bis zum Kontakt
+kannst du mit Strg ausweichen und so den eigenen Hieb abbrechen.
+
+GELDBÖRSE
+
+Öffne mit I das Inventar. „Münzen“ oder M öffnet dort die Geldbörse.
+Im Freien öffnet M weiterhin die Karte. 100 Kupfer ergeben 1 Silber.
+100 Silber ergeben 1 Gold. Ein Goldstück ist damit 10.000 Kupfer wert.
+Im kompakten Text stehen G für Gold, S für Silber und K für Kupfer.
+
+Die Kasse wechselt automatisch. Beispiel mit 1 Silber Guthaben und einem
+Heiltrank für 12 Kupfer bei Jorin. Es bleiben 88 Kupfer. „Preis prüfen“
+zeigt nur eine Vorschau. Die Preise am Wochenmarkt können abweichen.
+
+GLUT UND GEBEIN   /   SEIT 0.8.9
 
 Eine Figur kann alle Künste lernen. Für 1.240 einsetzbare Künste gibt es
 jetzt je vier Formen. Jede Kunst hat dafür eigene Zähler. Die 448 passiven
@@ -138,7 +204,7 @@ zwei zusammengehörige Beispiele im Ordner docs/Beispiele.
 
 PACKFORMAT.md erklärt das Zusammenspiel der Pakete. GEGNER.md und
 AUSRUESTUNG.md erklären die Felder und die Werkbank. Ein freier Platz
-übernimmt normale Spielstände aus 0.8.8 oder früher als Kopie. Separate Testprofile
+übernimmt normale Spielstände aus 0.8.9 oder früher als Kopie. Separate Testprofile
 der beiden Sonderfassungen bleiben eigenständig.
 
 AURECANTO WÄCHST   /   NEU IN 0.8.6
@@ -918,13 +984,13 @@ Für einen Wechsel über Esc zum Titelbild gehen und einen Platz wählen.
 
 Windows    %APPDATA%\NEST84\Heimweg\
 Linux      ~/.local/share/NEST84/Heimweg/
-Dateien    heimweg_089_1.sav, heimweg_089_2.sav, heimweg_089_3.sav
+Dateien    heimweg_0810_1.sav, heimweg_0810_2.sav, heimweg_0810_3.sav
 Sicherung  .bak enthält jeweils die vorherige Fassung des Platzes.
 
-Spielstände aus 0.8.8, 0.8.7, 0.8.6, 0.8.5, 0.7.5 und 0.7.6 werden auf freie Plätze übernommen.
-0.8.9 sucht pro leerem Platz nach 0.8.8, 0.8.7, 0.8.6, 0.8.5, 0.7, 0.6, 0.5, 0.4, 0.3.1, 0.3.0 und 0.2.
+Spielstände aus 0.8.9, 0.8.8, 0.8.7, 0.8.6, 0.8.5, 0.7.5 und 0.7.6 werden auf freie Plätze übernommen.
+0.8.10 sucht pro leerem Platz nach 0.8.9, 0.8.8, 0.8.7, 0.8.6, 0.8.5, 0.7, 0.6, 0.5, 0.4, 0.3.1, 0.3.0 und 0.2.
 Platz 1 kann auch heimweg_01.sav lesen. Beim ersten Laden wird ein
-eigener 0.8.9-Spielstand im selben Benutzerordner angelegt.
+eigener 0.8.10-Spielstand im selben Benutzerordner angelegt.
 Bei Spielständen vor 0.5 bestimmt die Q-Technik die erste Hauptklasse.
 Figuren ohne Herkunft starten als Mensch. Mit F4 kannst du ihre
 Herkunft wechseln. Heldenstufe und neue Klassenstufen laufen getrennt.

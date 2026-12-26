@@ -1,4 +1,5 @@
 extends RefCounted
+const Coins=preload("res://coins810.gd")
 
 var g
 const BASE=[
@@ -224,12 +225,15 @@ func describe(id):
 	return n
 func value(id):
 	var base=ITEMS[id][2]
+	if id>=arsenal.start and g!=null and "smith" in g and g.smith!=null:
+		base=g.smith.profile(id).get("value",base)
 	if id>=arsenal.start and ITEMS[id][6]!="space" and g.s.tough.get(id,100)<=0:return 0
 	if ITEMS[id][4]=="food":return roundi(float(base)*g.beruf.food_potency()*.01)
 	if ITEMS[id][4] in ["pack","pouch","tool","food","ring"]:return base
 	if g.s.tough.get(id,100)<=0:return 0
 	return base+g.s.upgrades.get(id,0)
 func recount():
+	if g!=null and "smith" in g and g.smith!=null:g.smith.refresh()
 	total={"attack":0,"guard":0,"mana":0,"life":0,"speed":0,"magic":0,"space":0,"work":0,"use":0}
 	var s=g.s
 	s.weapon=variant("weapon")
@@ -266,7 +270,12 @@ func config():
 	return preload("res://identity.gd").appearance(d,s.skin,s.portrait)
 func dress():
 	recount()
-	if g.hero.has_method("outfit"):g.hero.outfit(config())
+	if g.hero.has_method("outfit"):
+		var outfit=config()
+		var layers="forge_style" in g and g.forge_style!=null
+		if layers:outfit=g.forge_style.prepare(outfit)
+		g.hero.outfit(outfit)
+		if layers:g.forge_style.dress()
 	else:g.hero.dress(g.s.skin[0],g.s.skin[1],g.s.skin[2],g.s.skin[3],g.s.weapon,g.s.armor)
 func bonus():return total.attack+g.s.power*4
 func defense():return 1.-mini(75,total.guard)*.01
@@ -314,6 +323,7 @@ func award(id,amount=1,drop=false):
 	else:
 		store_in(s.chest_items,id,amount)
 		title+="   ·   Gildendepot"
+	if (id>=arsenal.start or id==18) and "smith" in g and g.smith!=null:g.smith.refresh()
 	g.snd("loot")
 	notice=title
 	g.toast("Erhalten   ·   "+title)
@@ -344,6 +354,7 @@ func transfer(id,where,to_store,all=false):
 		container[id]-=n
 		if container[id]==0:container.erase(id)
 		deposit(id,n)
+	if id>=arsenal.start and "smith" in g and g.smith!=null:g.smith.refresh()
 	return "Umgelagert   ·   "+label(id)
 func home_access():return g.room in ["gilde","pocket","hof"] or g.room=="haus" and g.s.get("house",false) or g.s.box_lv>=75 or variant("pouch")==6
 func equip(id):
@@ -416,7 +427,7 @@ func preset(i,save):
 	g.save_game()
 	return "Set %d angelegt."%(i+1)
 
-func train(n):
+func train(n,announce=true):
 	var s=g.s
 	if s.box_lv==0 or s.box_lv==100:return
 	s.box_xp+=ceili(n*1.5) if g.beruf.is_on(3,0) else n
@@ -427,7 +438,7 @@ func train(n):
 	if s.box_lv!=old:
 		if g.beruf.active(3)>=0:recount()
 		if s.box_lv==100:s.box_xp=0
-		g.toast("Itembox   ·   Stufe %d   %s"%[s.box_lv,POWERS.get(s.box_lv,"")])
+		if announce:g.toast("Itembox   ·   Stufe %d   %s"%[s.box_lv,POWERS.get(s.box_lv,"")])
 func xp_need():return 7+int(g.s.box_lv/5)
 func study():
 	var s=g.s
@@ -547,10 +558,11 @@ func craft(id):
 	if s.trade[job]<needed(id):return "Erst einfachere Stücke fertigen oder trainieren."
 	var ore=materials(id)
 	var cost=price(id)
-	if s.coins<cost or ore_total()<ore:return "Dir fehlen Kupfer oder Erz."
+	if ore_total()<ore:return "Du brauchst %d Erz."%ore
+	if not Coins.affordable(s.coins,cost):return "Dir fehlen "+Coins.full(cost-s.coins)+"."
 	var amount=craft_amount(id)
 	if freeqty(id)==0 and carried()>=capacity() and not can_box(id,amount):return "Schaffe etwas Platz im Gepäck."
-	s.coins-=cost
+	if not Coins.debit(s,cost):return "Der Preis ist ungültig."
 	use_ore(ore)
 	if arsenal.is_variant(id):arsenal.consume(id)
 	s.forged+=1
@@ -570,8 +582,7 @@ func practice(j):
 	if j<0 or j>=JOBS.size():return ""
 	if g.s.trade[j]>=10:return "Meisterstufe erreicht."
 	var cost=practice_cost(j)
-	if g.s.coins<cost:return "Dir fehlen %d Kupfer."%(cost-g.s.coins)
-	g.s.coins-=cost
+	if not Coins.debit(g.s,cost):return "Dir fehlen "+Coins.full(cost-g.s.coins)+"."
 	trade_point(j)
 	if j==3:train(8)
 	g.save_game()
@@ -624,8 +635,8 @@ func modify(i,verb,num=0):
 			ore=1
 		"dye":price_cu=dye_price()
 		_:return ""
-	if s.coins<price_cu or ore_total()<ore:return "Zu wenig Erz oder Kupfer."
-	s.coins-=price_cu
+	if ore_total()<ore:return "Du brauchst %d Erz."%ore
+	if not Coins.debit(s,price_cu):return "Dir fehlen "+Coins.full(price_cu-s.coins)+"."
 	use_ore(ore)
 	match verb:
 		"repair":

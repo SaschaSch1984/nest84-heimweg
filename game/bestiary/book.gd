@@ -1,4 +1,5 @@
 extends RefCounted
+const Coins=preload("res://coins810.gd")
 ## Gildenbestie im eigenen 3D-Raum. Die Vorschau gehört nicht zur Kampfgruppe.
 const Book=preload("res://bestiary/catalog.gd")
 const Eco=preload("res://ecology/diet.gd")
@@ -435,12 +436,12 @@ func _details(h,x:float,y:float,r:Array):
 	var habitat:String=_shorten(r[1],h.bold,228)+"   /   "+Book.ZONE[r[2]] if _profile()=="" else Eco.areas(_profile())
 	h.text(x,y+40,habitat,17,h.gold,h.bold,false,406)
 	h.box(x,y+76,406,67,h.panel,Color("29414e"),8)
-	var stats:=[["Leben",0],["Schaden",4],["EP",5],["Kupfer",6]]
+	var stats:=[["Leben",0],["Schaden",4],["EP",5],["Münzen",6]]
 	for idx in stats.size():
 		var px:=x+50+idx*102
 		if idx>0:h.draw_line(Vector2(px-51,y+88),Vector2(px-51,y+130),Color("38505e"))
 		h.text(px,y+84,stats[idx][0],14,h.sub,h.bold,true)
-		h.text(px,y+104,values[stats[idx][1]],21,h.white,h.bold,true)
+		h.text(px,y+104,Coins.short(values[6]) if idx==3 else values[stats[idx][1]],21,h.white,h.bold,true,94)
 	_fit_note(h,x,y+157,405,r[7],4)
 	h.box(x,y+253,406,109,Color("102c39"),Color("345364"),8)
 	h.text(x+15,y+262,_shorten(r[5],h.bold,375),19,h.cyan,h.bold,false,375)
@@ -473,9 +474,10 @@ func draw(h):
 	var x:=p.x
 	var y:=p.y
 	var tabs:=4 if Book.extras.is_empty() else 5
-	var stride:=520./tabs
+	var stride:=443./tabs
+	h.btn(x+422,y-85,124,43,"Wildnis","fieldbook",3,16)
 	for i in tabs:
-		h.btn(x+465+i*stride,y-85,stride-8,43,RANKS[i],"fauna:rank:"+str(i),1 if section==i and zone==0 else 0,17)
+		h.btn(x+553+i*stride,y-85,stride-8,43,RANKS[i],"fauna:rank:"+str(i),1 if section==i and zone==0 else 0,17)
 	var r:=Book.row(selected)
 	_index(h,x,y)
 	_plate(h,x+266,y,r)

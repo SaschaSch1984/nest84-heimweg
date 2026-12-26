@@ -1,4 +1,5 @@
 extends RefCounted
+const Coins=preload("res://coins810.gd")
 ## Gildenexpeditionen. Four ways to play a three-stop route through 12 different sites.
 var g
 const COUNT=5280
@@ -92,7 +93,7 @@ func book(h):
 	h.text(x,y+91,TITLES[mode],29,h.gold,h.serif)
 	h.text(x+478,y+98,"Nr. %04d"%(selected+1),17,h.sub,h.bold,true)
 	h.para(x,y+151,(DESC[mode] if g.s.theo_found or mode!=0 else "Folge der Spur des Boten, suche die Posttasche und bringe die Briefe zur nächsten Station."),508,21,h.white,30)
-	h.text(x,y+295,"%d Kupfer   /   %d EP   /   1 Lernpunkt"%[REWARDS[mode],REWARDS[mode]+15],19,h.green,h.bold)
+	h.text(x,y+295,"%s   /   %d EP   /   1 Lernpunkt"%[Coins.full(REWARDS[mode]),REWARDS[mode]+15],19,h.green,h.bold)
 	h.line(x,y+342,510)
 	for i in 3:
 		var yy=y+83+i*88
@@ -178,7 +179,7 @@ func act(id):
 				s.journeys.append(s.ticket)
 				g.gain(pay+15,pay,1)
 				s.preview=(s.ticket+1)%COUNT
-				g.toast("Expedition abgeschlossen   ·   +%d Kupfer   ·   +1 Lernpunkt"%pay)
+				g.toast("Expedition abgeschlossen   ·   +%s   ·   +1 Lernpunkt"%Coins.full(pay))
 			for u in g.units.duplicate():
 				if u.code.begins_with("watch."):
 					g.units.erase(u)
