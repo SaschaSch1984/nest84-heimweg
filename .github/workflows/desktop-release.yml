@@ -16,17 +16,23 @@ jobs:
       contents: write
     env:
       RELEASE_TAG: v0.8.10
-      RELEASE_SHA: e9f2c32fe2ee6f18d551b5411077ef630c9d612d
+      RELEASE_SHA: ff384fb821a9e114de66d0133f03451aaafadb0f
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          ref: e9f2c32fe2ee6f18d551b5411077ef630c9d612d
+          ref: ff384fb821a9e114de66d0133f03451aaafadb0f
+          fetch-depth: 2
           persist-credentials: false
       - name: Check release source
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$RELEASE_SHA"
-          test "$(git rev-parse HEAD^{tree})" = "3f10d17574b137d6dad9f44d6cb95d92a49cecb6"
+          test "$(git rev-parse HEAD^{tree})" = "e7f704085dd802660575f26f3ef7a13352d5a8b3"
+          # Full regression run 51945020278 passed on the parent. Only the missing player notes may differ.
+          test "$(git rev-parse HEAD^)" = "e9f2c32fe2ee6f18d551b5411077ef630c9d612d"
+          test "$(git rev-parse HEAD~1^{tree})" = "3f10d17574b137d6dad9f44d6cb95d92a49cecb6"
+          test "$(git diff --name-only HEAD^ HEAD)" = NEU-0810.md
+          echo "2c3a46451ec9a48ba675a10777c9870eb854c04d3504713107c6031aa43ef53f  NEU-0810.md" | sha256sum --check
       - name: Install verified Godot 4.8 Standard
         shell: bash
         run: |
@@ -38,8 +44,16 @@ jobs:
           mv "$RUNNER_TEMP/godot-bin/Godot_v4.8-stable_linux.x86_64" "$RUNNER_TEMP/godot-bin/godot"
           chmod +x "$RUNNER_TEMP/godot-bin/godot"
           echo "$RUNNER_TEMP/godot-bin" >> "$GITHUB_PATH"
-      - name: Verify the tagged code
-        run: bash scripts/ci-test.sh
+      - name: Recheck the integrated game and money handling after the guide-only fix
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/check-baseline.py
+          godot --headless --path game --import
+          for test in joint810 coins810; do
+            XDG_DATA_HOME="$(mktemp -d /tmp/heim-test.XXXXXXXX)" godot --headless --path game --script "$PWD/qa/$test.gd" 2>&1 | tee "$RUNNER_TEMP/$test.log"
+            ! grep -Eq '^FAIL|ERROR:' "$RUNNER_TEMP/$test.log" || exit 1
+          done
       - name: Install official desktop export templates
         shell: bash
         run: |
@@ -60,6 +74,11 @@ jobs:
           test "$(gh api repos/SaschaSch1984/nest84-heimweg/commits/main --jq .sha)" = "$RELEASE_SHA"
           cd "$RUNNER_TEMP/nest84-dist"
           sha256sum --check SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          for os in Windows Linux; do
+            file="Heimweg-0.8.10-$os-x64"
+            unzip -p "$file.zip" "$file/NEU-0810.md" | cmp - "$GITHUB_WORKSPACE/NEU-0810.md"
+          done
           cat >"$RUNNER_TEMP/notes.md" <<'NOTES'
           **Spielbare Alpha · Deutsch · Offline-Rollenspiel für Windows und Linux (x64)**
           
