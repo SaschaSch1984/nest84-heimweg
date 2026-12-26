@@ -32,7 +32,7 @@ func run():
 		quit(3)
 		return
 	g.optsound=false
-	g.s={"theo_found":true,"trophies":{"hw021":2,"hw044":3}}
+	g.s={"talked":false,"day":1,"hour":9.0,"theo_found":true,"trophies":{"hw021":2,"hw044":3}}
 	g.saving=true
 	g.started=true
 	g.menu="pause"
