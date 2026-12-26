@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+root=$PWD
+tag=${1:?Usage: release-desktop.sh vMAJOR.MINOR.PATCH ABSOLUTE_OUTPUT_DIRECTORY}
+out=${2:?Missing output directory}
+[[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+[[ "$out" == /* ]]
+mkdir -p "$out"
+version=${tag#v}
+project=game
+product=Heimweg
+temp=$(mktemp -d)
+trap 'rm -rf -- "$temp"' EXIT
+# Preserve the project and engine license notices in the standalone archives.
+for platform in Windows Linux; do
+  folder="$temp/$product-$version-$platform-x64"
+  mkdir -p "$folder"
+  if [[ "$platform" == Windows ]]; then
+    exe="$folder/$product.exe"
+  else
+    exe="$folder/$product.x86_64"
+  fi
+  godot --headless --path "$root/$project" --export-release "$platform" "$exe"
+  test -s "$exe"
+  test -s "$folder/$product.pck"
+  if [[ "$platform" == Linux ]]; then
+    chmod +x "$exe"
+    file "$exe" | grep -q 'ELF.*64-bit'
+  else
+    file "$exe" | grep -q 'PE32+'
+  fi
+  cp "$root/LICENSE" "$root/THIRD_PARTY_NOTICES.md" "$folder/"
+  cp -r "$root/$project/LICENSES" "$folder/"
+  if [[ -d "$root/$project/art" ]]; then
+    find "$root/$project/art" -maxdepth 1 -type f \( -iname '*OFL*.txt' -o -iname '*license*.txt' \) -exec cp {} "$folder/LICENSES/" \;
+  fi
+  printf '%s\n' "Development build $tag (unsigned). Extract the complete folder and start $product." > "$folder/START.txt"
+  (cd "$temp"; zip -qr "$out/$product-$version-$platform-x64.zip" "$(basename "$folder")")
+  unzip -tq "$out/$product-$version-$platform-x64.zip"
+done
+(cd "$out"; sha256sum -- "$product-$version-Windows-x64.zip" "$product-$version-Linux-x64.zip" > SHA256SUMS.txt)

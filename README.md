@@ -40,3 +40,7 @@ Original project code and project-created assets are offered under the MIT licen
 This is an alpha: issues and development feedback are welcome. Never upload personal save data or credentials in issue reports.
 
 [More NEST84 projects](https://nest84.de)
+
+## Development tracking
+
+See [ROADMAP.md](ROADMAP.md) for milestones and [GitHub Actions](https://github.com/SaschaSch1984/nest84-heimweg/actions) for automated checks. On a published tagged release, the separate desktop workflow attempts to build unsigned Windows and Linux ZIPs from that tag, with SHA-256 checksums. Check the release assets and workflow status before downloading.
