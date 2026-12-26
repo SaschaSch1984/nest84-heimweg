@@ -32,7 +32,7 @@ func run():
 	g=load("res://main.tscn").instantiate()
 	root.add_child(g)
 	g.optsound=false
-	g.s={"theo_found":true,"trophies":{"hw001":25,"hw001/moss":1,"hw001/iron":2,"hw001/bad":99,"hw043":3,"hw043/honey":0,"hw100":2,"hw100/crystal":1}}
+	g.s={"talked":false,"day":1,"hour":9.0,"theo_found":true,"trophies":{"hw001":25,"hw001/moss":1,"hw001/iron":2,"hw001/bad":99,"hw043":3,"hw043/honey":0,"hw100":2,"hw100/crystal":1}}
 	g.saving=true
 	g.started=true
 	g.menu="pause"
