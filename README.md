@@ -1,10 +1,40 @@
 # Heimweg · Westkai und Osttor
 
-**0.8.16 · Entwicklungsstand auf main**　/　3D-Rollenspiel　/　Einzelspieler · offline　/　Godot 4.8
+**[Downloadable desktop alpha: 0.8.10 (Windows/Linux x64)](https://github.com/SaschaSch1984/nest84-heimweg/releases/tag/v0.8.10) · Main source preview: 0.8.16**　/　Offline single-player 3D RPG　/　Godot 4.8
+
+**Desktop-Alpha zum Download: 0.8.10 · Entwicklungsvorschau aus dem Quellcode: 0.8.16**
 
 [Spielen](#spielen) · [Desktop-Releases](https://github.com/SaschaSch1984/nest84-heimweg/releases) · [Anleitung](ANLEITUNG.txt) · [English](docs/EN.md)
 
 ![Die Heimkehr im Hafen von Aurecanto](integration/hafen/Bilder/panorama.png)
+
+## Development update / Entwicklungsbericht · 27 December 2026
+
+**English**
+
+HEIMWEG is an offline fantasy RPG set in the world of Sascha's story *Die schwarzen Rosen* (The Black Roses). Explore Aurecanto, choose your own classes and crafts, meet its inhabitants and follow your own path through a living world.
+
+Today's private development work focused on a connected world rather than more isolated features:
+
+- **World foundations.** All twelve districts of Arvenna have regional modules. A private, automated player-character test covered 11.37 km out and back with 54 cell transitions, without a fall through the ground or a position reset. A second 220 m road connection between two districts has been built and traversed in both directions. These routes are not yet available as unrestricted campaign travel.
+- **Shared systems.** A reusable supply-chain prototype uses the same logic for grain, timber and ore. It passed 475 automated checks, including reservation, processing, interruption and recovery. A private mill visit also tested one-time conversion of grain into flour.
+- **Content and variety.** Regional building and production designs, distinct equipment silhouettes and 49 modular dungeon pieces are being prepared and checked separately. Reusable building kits and near/far models help keep the world varied without duplicating implementation.
+- **Next steps.** Finish coherent terrain, roads, ports and access points, improve loading times and complete rendered graphics testing before bringing more regions into the normal game. The performance acceptance gate is not yet met.
+
+**This is a progress report, not a new game release.** The downloadable desktop alpha remains **0.8.10**. The public source preview is **0.8.16**; the experiments described above are not included in the public download.
+
+**Deutsch**
+
+HEIMWEG ist ein Offline-Fantasy-Rollenspiel in der Welt von Saschas Geschichte *Die schwarzen Rosen*. Erkunde Aurecanto, entdecke Klassen und Handwerke, lerne die Bewohner kennen und finde deinen eigenen Weg durch eine lebendige Welt.
+
+Die heutige private Entwicklungsarbeit konzentrierte sich auf eine zusammenhängende Welt statt weiterer isolierter Funktionen:
+
+- **Weltgrundgerüst.** Für alle zwölf Gebiete Arvennas liegen Regionalmodule vor. Eine private, automatisierte Spielfigur-Probe führte 11,37 km hin und zurück über 54 Zellwechsel, ohne Sturz durch den Boden oder Positionsreset. Ein zweiter, etwa 220 m langer Straßenanschluss zwischen zwei Gebieten wurde gebaut und in beiden Richtungen durchlaufen. Freies Reisen in der Kampagne ist dort noch nicht freigegeben.
+- **Gemeinsame Systeme.** Ein wiederverwendbarer Lieferketten-Prototyp verwendet dieselbe Technik für Getreide, Holz und Erz. 475 automatisierte Prüfungen bestanden, darunter Reservierung, Verarbeitung, Störung und Wiederaufnahme. In einem privaten Mühlenversuch wurde Getreide genau einmal zu Mehl verarbeitet.
+- **Inhalte und Vielfalt.** Regionale Gebäude- und Produktionsentwürfe, unterschiedliche Ausrüstungssilhouetten und 49 modulare Dungeonbauteile werden separat vorbereitet und geprüft. Wiederverwendbare Gebäudebaukästen sowie Nah- und Fernmodelle helfen, die Welt abwechslungsreich zu gestalten.
+- **Als Nächstes.** Zusammenhängendes Gelände, Straßen, Häfen und Zugänge fertigstellen, Ladezeiten verbessern und die grafische Abnahme durchführen, bevor weitere Gebiete ins normale Spiel kommen. Die Leistungsgrenze ist noch nicht erreicht.
+
+**Das ist ein Entwicklungsbericht, kein neues Spiel-Release.** Die herunterladbare Desktop-Alpha bleibt **0.8.10**. Die öffentliche Quellcode-Vorschau steht bei **0.8.16**; die oben beschriebenen Experimente sind nicht im öffentlichen Download enthalten.
 
 Du wachst am Südweg auf. Du hast die Waffe deiner Klasse, ein paar Kupfer und weder Haus noch Gildenruf. Am Schalter wartet ein Brief auf dich. Und irgendwo draußen verliert sich die Spur eines kleinen Dackels.
 
