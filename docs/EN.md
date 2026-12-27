@@ -1,6 +1,6 @@
 # Heimweg · Paths through Aurecanto
 
-[Deutsch](../README.md) · **0.8.16 alpha** · Windows & Linux x64 · Godot 4.8 Standard · Offline single-player RPG
+[Deutsch / bilingual development update](../README.md) · **[Downloadable desktop alpha: 0.8.10 (Windows/Linux x64)](https://github.com/SaschaSch1984/nest84-heimweg/releases/tag/v0.8.10) · Main source preview: 0.8.16** · Godot 4.8 Standard · Offline single-player RPG
 
 ![The South Road into Aurecanto](0814/suedweg.jpg)
 
