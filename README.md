@@ -8,13 +8,35 @@
 
 ![Die Heimkehr im Hafen von Aurecanto](integration/hafen/Bilder/panorama.png)
 
-## Development update / Entwicklungsbericht · 27 December 2026
+## Development update / Entwicklungsbericht · 2 January 2027
+
+**English**
+
+The new year started with the foundations of a shared party and progression system, while the world and its assets continue to take shape.
+
+- **Party and save tests.** In a private Godot test, a four-member party completed a shared movement sequence. A fresh process loaded all four positions without displacement and preserved 186 checked save fields and six regional bindings. This is a local test, not yet intercontinental party travel.
+- **RPG progression.** Sixteen initial class profiles, free attribute allocation and separate attribute and learning-point balances have been prepared and tested offline. Repeatable dungeon reward rules are being developed to allow renewed rewards after a genuine dungeon refresh without rewarding a reload twice.
+- **World-building.** Modular buildings, equipment and regional props are being prepared separately. Our [Sculta modeling comparison](https://youtu.be/-8pslS6gZ6E) shows 60 new prop designs, not integrated gameplay.
+- **Next steps.** The actual land-to-ship transition and intercontinental journeys still need verification. The new RPG rules still need integration and gameplay balancing; Windows graphics and performance acceptance also remain open.
+
+**Deutsch**
+
+Zum Jahresstart arbeiten wir am gemeinsamen Gruppen- und Fortschrittssystem, während die Welt und ihre Modelle weiter Gestalt annehmen.
+
+- **Gruppe und Spielstände.** Eine Vierergruppe hat in einem privaten Godot-Test gemeinsam einen Bewegungsablauf absolviert. Ein neuer Prozess lud alle vier Positionen ohne Abweichung und erhielt 186 geprüfte Speicherfelder sowie sechs Regionalbindungen. Das ist ein lokaler Test, noch keine Kontinentüberfahrt.
+- **RPG-Fortschritt.** 16 einmalige Startklassenprofile, freie Attributverteilung und getrennte Attribut- und Lernpunktekonten sind privat vorbereitet und offline geprüft. Wiederholbare Dungeonbelohnungen sollen nach einem echten Dungeonwechsel erneut verfügbar sein, ohne durch Neuladen doppelt vergeben zu werden.
+- **Weltbau.** Modulare Gebäude, Ausrüstung und regionale Requisiten entstehen separat. Unser [Sculta-Modellvergleich](https://youtu.be/-8pslS6gZ6E) zeigt 60 neue Requisitenentwürfe, keinen integrierten Spielablauf.
+- **Als Nächstes.** Der tatsächliche Übergang vom Land aufs Schiff und die Kontinentreisen müssen noch nachgewiesen werden. Auch Integration und Spielbalance der neuen RPG-Regeln sowie die Windows-Grafik- und Leistungsabnahme stehen aus.
+
+**Progress report only / Nur Entwicklungsbericht:** Desktop alpha **0.8.10**, public source preview **0.8.16**. None of the private tests above constitutes a new public build. / Die privaten Tests sind kein neues öffentliches Spiel-Release.
+
+## Earlier development update / Früherer Entwicklungsbericht · 27 December 2026
 
 **English**
 
 HEIMWEG is an offline fantasy RPG set in the world of Sascha's story *Die schwarzen Rosen* (The Black Roses). Explore Aurecanto, choose your own classes and crafts, meet its inhabitants and follow your own path through a living world.
 
-Today's private development work focused on a connected world rather than more isolated features:
+The private development work on 27 December focused on a connected world rather than more isolated features:
 
 - **World foundations.** All twelve districts of Arvenna have regional modules. A private, automated player-character test covered 11.37 km out and back with 54 cell transitions, without a fall through the ground or a position reset. A second 220 m road connection between two districts has been built and traversed in both directions. These routes are not yet available as unrestricted campaign travel.
 - **Shared systems.** A reusable supply-chain prototype uses the same logic for grain, timber and ore. It passed 475 automated checks, including reservation, processing, interruption and recovery. A private mill visit also tested one-time conversion of grain into flour.
@@ -27,7 +49,7 @@ Today's private development work focused on a connected world rather than more i
 
 HEIMWEG ist ein Offline-Fantasy-Rollenspiel in der Welt von Saschas Geschichte *Die schwarzen Rosen*. Erkunde Aurecanto, entdecke Klassen und Handwerke, lerne die Bewohner kennen und finde deinen eigenen Weg durch eine lebendige Welt.
 
-Die heutige private Entwicklungsarbeit konzentrierte sich auf eine zusammenhängende Welt statt weiterer isolierter Funktionen:
+Die private Entwicklungsarbeit vom 27. Dezember konzentrierte sich auf eine zusammenhängende Welt statt weiterer isolierter Funktionen:
 
 - **Weltgrundgerüst.** Für alle zwölf Gebiete Arvennas liegen Regionalmodule vor. Eine private, automatisierte Spielfigur-Probe führte 11,37 km hin und zurück über 54 Zellwechsel, ohne Sturz durch den Boden oder Positionsreset. Ein zweiter, etwa 220 m langer Straßenanschluss zwischen zwei Gebieten wurde gebaut und in beiden Richtungen durchlaufen. Freies Reisen in der Kampagne ist dort noch nicht freigegeben.
 - **Gemeinsame Systeme.** Ein wiederverwendbarer Lieferketten-Prototyp verwendet dieselbe Technik für Getreide, Holz und Erz. 475 automatisierte Prüfungen bestanden, darunter Reservierung, Verarbeitung, Störung und Wiederaufnahme. In einem privaten Mühlenversuch wurde Getreide genau einmal zu Mehl verarbeitet.
